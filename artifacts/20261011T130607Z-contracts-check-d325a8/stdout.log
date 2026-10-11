@@ -1,0 +1,11 @@
+{"record_size":4500,"mono_offset":8,"path_offset":148,"argv_offset":404}
+
+........................................................................ [ 61%]
+.............................................                            [100%]
+117 passed in 0.23s
+
+Go validated 115 golden cases
+
+ok  	hostsec/agent/internal/record	(cached)
+
+TypeScript/AJV validated 115 golden cases; uint64 fields remain strings

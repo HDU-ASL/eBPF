@@ -1,0 +1,2086 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://host-security.local/contracts/event.v1.schema.json",
+  "title": "EventV1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "data_space_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "data_origin": {
+      "enum": [
+        "live",
+        "replay"
+      ]
+    },
+    "source_origin": {
+      "enum": [
+        "live",
+        "synthetic"
+      ]
+    },
+    "host_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "boot_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "agent_epoch": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "sequence": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20
+    },
+    "event_time_mono_ns": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20
+    },
+    "event_time_wall": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "event_type": {
+      "enum": [
+        "process.fork",
+        "process.exec",
+        "process.exec_failed",
+        "process.thread_exit",
+        "process.exit",
+        "file.open",
+        "file.read",
+        "file.write",
+        "net.connect",
+        "net.state",
+        "sensor.health"
+      ]
+    },
+    "proc_uid": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exec_seq": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "image_resolution_status": {
+      "enum": [
+        "exec_observed",
+        "snapshot_observed",
+        "image_unknown"
+      ]
+    },
+    "tgid": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 4194304
+    },
+    "tid": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 4194304
+    },
+    "parent_proc_uid": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uid": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "euid": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "result": {},
+    "object": {},
+    "capture_quality": {
+      "type": "object",
+      "properties": {
+        "flags": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "coverage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "flags",
+        "truncated",
+        "errors",
+        "coverage"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "data_space_id",
+    "data_origin",
+    "source_origin",
+    "host_id",
+    "boot_id",
+    "agent_epoch",
+    "sequence",
+    "event_time_mono_ns",
+    "event_time_wall",
+    "event_type",
+    "proc_uid",
+    "exec_seq",
+    "image_resolution_status",
+    "tgid",
+    "tid",
+    "parent_proc_uid",
+    "uid",
+    "euid",
+    "operation",
+    "result",
+    "object",
+    "capture_quality"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "process.fork"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "fork"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "child_proc_uid": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "child_tgid": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 4194304
+              },
+              "child_tid": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 4194304
+              },
+              "child_start_ns": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "maxLength": 20
+              },
+              "creation_type": {
+                "enum": [
+                  "process",
+                  "thread",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "child_proc_uid",
+              "child_tgid",
+              "child_tid",
+              "child_start_ns",
+              "creation_type"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "created",
+                  "thread_created",
+                  "executed",
+                  "thread_exited",
+                  "exited",
+                  "lifecycle_unknown",
+                  "established",
+                  "closed",
+                  "state_changed",
+                  "healthy",
+                  "degraded",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "process.exec"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "exec"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "exe_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "exe_file": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "file_uid": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "path_raw": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 4096
+                      },
+                      "path_display": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 4096
+                      },
+                      "path_resolution": {
+                        "enum": [
+                          "kernel_open",
+                          "startup_stat",
+                          "path_unknown",
+                          "raw_only"
+                        ]
+                      },
+                      "dev_major": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "dev_minor": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "inode": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,19})$",
+                            "maxLength": 20
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mount_context": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "lifecycle_quality": {
+                        "enum": [
+                          "unconfirmed",
+                          "partial",
+                          "confirmed"
+                        ]
+                      },
+                      "i_generation": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,19})$",
+                            "maxLength": 20
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "observed_write_generation": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      }
+                    },
+                    "required": [
+                      "file_uid",
+                      "path_raw",
+                      "path_display",
+                      "path_resolution",
+                      "dev_major",
+                      "dev_minor",
+                      "inode",
+                      "mount_context",
+                      "lifecycle_quality",
+                      "i_generation",
+                      "observed_write_generation"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "argv": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string",
+                  "maxLength": 4096
+                }
+              },
+              "argv_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4096
+              },
+              "argv_truncated": {
+                "type": "boolean"
+              },
+              "leader_start_ns": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "maxLength": 20
+              },
+              "kernel_exec_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "old_pid": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "identity_uncertain": {
+                "type": "boolean"
+              },
+              "snapshot_source": {
+                "type": "boolean"
+              },
+              "cwd": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "service": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "task_boundary": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "exe_path",
+              "exe_file",
+              "argv",
+              "argv_bytes",
+              "argv_truncated",
+              "leader_start_ns",
+              "kernel_exec_id",
+              "old_pid",
+              "identity_uncertain",
+              "snapshot_source",
+              "cwd",
+              "service",
+              "task_boundary"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "created",
+                  "thread_created",
+                  "executed",
+                  "thread_exited",
+                  "exited",
+                  "lifecycle_unknown",
+                  "established",
+                  "closed",
+                  "state_changed",
+                  "healthy",
+                  "degraded",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "process.exec_failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "exec"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "exe_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "exe_file": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "file_uid": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "path_raw": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 4096
+                      },
+                      "path_display": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 4096
+                      },
+                      "path_resolution": {
+                        "enum": [
+                          "kernel_open",
+                          "startup_stat",
+                          "path_unknown",
+                          "raw_only"
+                        ]
+                      },
+                      "dev_major": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "dev_minor": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "inode": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,19})$",
+                            "maxLength": 20
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "mount_context": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "lifecycle_quality": {
+                        "enum": [
+                          "unconfirmed",
+                          "partial",
+                          "confirmed"
+                        ]
+                      },
+                      "i_generation": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,19})$",
+                            "maxLength": 20
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "observed_write_generation": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      }
+                    },
+                    "required": [
+                      "file_uid",
+                      "path_raw",
+                      "path_display",
+                      "path_resolution",
+                      "dev_major",
+                      "dev_minor",
+                      "inode",
+                      "mount_context",
+                      "lifecycle_quality",
+                      "i_generation",
+                      "observed_write_generation"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "argv": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string",
+                  "maxLength": 4096
+                }
+              },
+              "argv_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4096
+              },
+              "argv_truncated": {
+                "type": "boolean"
+              },
+              "leader_start_ns": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "maxLength": 20
+              },
+              "kernel_exec_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "old_pid": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "identity_uncertain": {
+                "type": "boolean"
+              },
+              "snapshot_source": {
+                "type": "boolean"
+              },
+              "cwd": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "service": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "task_boundary": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "exe_path",
+              "exe_file",
+              "argv",
+              "argv_bytes",
+              "argv_truncated",
+              "leader_start_ns",
+              "kernel_exec_id",
+              "old_pid",
+              "identity_uncertain",
+              "snapshot_source",
+              "cwd",
+              "service",
+              "task_boundary"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "denied",
+                  "pending",
+                  "unknown"
+                ]
+              },
+              "return_value": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,18})$",
+                "maxLength": 20
+              },
+              "errno": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4095
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "return_value",
+              "errno"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "process.thread_exit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "exit"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "exit_code": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "group_dead": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "exit_code",
+              "group_dead"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "created",
+                  "thread_created",
+                  "executed",
+                  "thread_exited",
+                  "exited",
+                  "lifecycle_unknown",
+                  "established",
+                  "closed",
+                  "state_changed",
+                  "healthy",
+                  "degraded",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "process.exit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "exit"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "exit_code": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "group_dead": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "exit_code",
+              "group_dead"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "created",
+                  "thread_created",
+                  "executed",
+                  "thread_exited",
+                  "exited",
+                  "lifecycle_unknown",
+                  "established",
+                  "closed",
+                  "state_changed",
+                  "healthy",
+                  "degraded",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "file.open"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "open"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "file_uid": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "path_raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "path_display": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "path_resolution": {
+                "enum": [
+                  "kernel_open",
+                  "startup_stat",
+                  "path_unknown",
+                  "raw_only"
+                ]
+              },
+              "dev_major": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dev_minor": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "inode": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$",
+                    "maxLength": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mount_context": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lifecycle_quality": {
+                "enum": [
+                  "unconfirmed",
+                  "partial",
+                  "confirmed"
+                ]
+              },
+              "i_generation": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$",
+                    "maxLength": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "observed_write_generation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "dirfd": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": -100,
+                "maximum": 2147483647
+              },
+              "flags": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "fd": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "file_uid",
+              "path_raw",
+              "path_display",
+              "path_resolution",
+              "dev_major",
+              "dev_minor",
+              "inode",
+              "mount_context",
+              "lifecycle_quality",
+              "i_generation",
+              "observed_write_generation",
+              "dirfd",
+              "flags",
+              "fd"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "denied",
+                  "pending",
+                  "unknown"
+                ]
+              },
+              "return_value": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,18})$",
+                "maxLength": 20
+              },
+              "errno": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4095
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "return_value",
+              "errno"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "file.read"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "read"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "file_uid": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "path_raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "path_display": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "path_resolution": {
+                "enum": [
+                  "kernel_open",
+                  "startup_stat",
+                  "path_unknown",
+                  "raw_only"
+                ]
+              },
+              "dev_major": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dev_minor": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "inode": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$",
+                    "maxLength": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mount_context": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lifecycle_quality": {
+                "enum": [
+                  "unconfirmed",
+                  "partial",
+                  "confirmed"
+                ]
+              },
+              "i_generation": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$",
+                    "maxLength": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "observed_write_generation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "bytes_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "synchronous": {
+                "const": true
+              }
+            },
+            "required": [
+              "file_uid",
+              "path_raw",
+              "path_display",
+              "path_resolution",
+              "dev_major",
+              "dev_minor",
+              "inode",
+              "mount_context",
+              "lifecycle_quality",
+              "i_generation",
+              "observed_write_generation",
+              "bytes_count",
+              "synchronous"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "denied",
+                  "pending",
+                  "unknown"
+                ]
+              },
+              "return_value": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,18})$",
+                "maxLength": 20
+              },
+              "errno": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4095
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "return_value",
+              "errno"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "file.write"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "write"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "file_uid": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "path_raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "path_display": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4096
+              },
+              "path_resolution": {
+                "enum": [
+                  "kernel_open",
+                  "startup_stat",
+                  "path_unknown",
+                  "raw_only"
+                ]
+              },
+              "dev_major": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dev_minor": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "inode": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$",
+                    "maxLength": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mount_context": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lifecycle_quality": {
+                "enum": [
+                  "unconfirmed",
+                  "partial",
+                  "confirmed"
+                ]
+              },
+              "i_generation": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$",
+                    "maxLength": 20
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "observed_write_generation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "bytes_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "synchronous": {
+                "const": true
+              }
+            },
+            "required": [
+              "file_uid",
+              "path_raw",
+              "path_display",
+              "path_resolution",
+              "dev_major",
+              "dev_minor",
+              "inode",
+              "mount_context",
+              "lifecycle_quality",
+              "i_generation",
+              "observed_write_generation",
+              "bytes_count",
+              "synchronous"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "denied",
+                  "pending",
+                  "unknown"
+                ]
+              },
+              "return_value": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,18})$",
+                "maxLength": 20
+              },
+              "errno": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4095
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "return_value",
+              "errno"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "net.connect"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "connect"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "connection_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "family": {
+                "const": "AF_INET"
+              },
+              "protocol": {
+                "const": "TCP"
+              },
+              "net_namespace": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "socket_generation": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "maxLength": 20
+              },
+              "direction": {
+                "enum": [
+                  "active",
+                  "unknown"
+                ]
+              },
+              "dst_ip": {
+                "type": "string",
+                "format": "ipv4"
+              },
+              "dst_port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "owner_proc_uid": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "owner_exec_seq": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "owner_quality": {
+                "enum": [
+                  "initiation_mapping",
+                  "owner_unknown",
+                  "identity_uncertain"
+                ]
+              },
+              "old_state": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "new_state": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "connection_id",
+              "family",
+              "protocol",
+              "net_namespace",
+              "socket_generation",
+              "direction",
+              "dst_ip",
+              "dst_port",
+              "owner_proc_uid",
+              "owner_exec_seq",
+              "owner_quality",
+              "old_state",
+              "new_state"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "denied",
+                  "pending",
+                  "unknown"
+                ]
+              },
+              "return_value": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,18})$",
+                "maxLength": 20
+              },
+              "errno": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4095
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "return_value",
+              "errno"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "net.state"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "state"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "connection_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "family": {
+                "const": "AF_INET"
+              },
+              "protocol": {
+                "const": "TCP"
+              },
+              "net_namespace": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "socket_generation": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "maxLength": 20
+              },
+              "direction": {
+                "enum": [
+                  "active",
+                  "unknown"
+                ]
+              },
+              "dst_ip": {
+                "type": "string",
+                "format": "ipv4"
+              },
+              "dst_port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "owner_proc_uid": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "owner_exec_seq": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "owner_quality": {
+                "enum": [
+                  "initiation_mapping",
+                  "owner_unknown",
+                  "identity_uncertain"
+                ]
+              },
+              "old_state": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "new_state": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "connection_id",
+              "family",
+              "protocol",
+              "net_namespace",
+              "socket_generation",
+              "direction",
+              "dst_ip",
+              "dst_port",
+              "owner_proc_uid",
+              "owner_exec_seq",
+              "owner_quality",
+              "old_state",
+              "new_state"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "created",
+                  "thread_created",
+                  "executed",
+                  "thread_exited",
+                  "exited",
+                  "lifecycle_unknown",
+                  "established",
+                  "closed",
+                  "state_changed",
+                  "healthy",
+                  "degraded",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "sensor.health"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "health"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "counters": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$",
+                  "maxLength": 20
+                },
+                "maxProperties": 64
+              },
+              "missing_intervals": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start_mono_ns": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,19})$",
+                      "maxLength": 20
+                    },
+                    "end_mono_ns": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,19})$",
+                      "maxLength": 20
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  "required": [
+                    "start_mono_ns",
+                    "end_mono_ns",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "capabilities": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                }
+              },
+              "agent_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "counters",
+              "missing_intervals",
+              "capabilities",
+              "agent_version"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "created",
+                  "thread_created",
+                  "executed",
+                  "thread_exited",
+                  "exited",
+                  "lifecycle_unknown",
+                  "established",
+                  "closed",
+                  "state_changed",
+                  "healthy",
+                  "degraded",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "object": {
+            "required": [
+              "direction"
+            ],
+            "properties": {
+              "direction": {
+                "const": "unknown"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "const": "net.state"
+          },
+          "proc_uid": {
+            "type": "null"
+          },
+          "exec_seq": {
+            "type": "null"
+          },
+          "result": {
+            "properties": {
+              "status": {
+                "const": "state_changed"
+              }
+            }
+          },
+          "object": {
+            "properties": {
+              "owner_proc_uid": {
+                "type": "null"
+              },
+              "owner_exec_seq": {
+                "type": "null"
+              },
+              "owner_quality": {
+                "const": "owner_unknown"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

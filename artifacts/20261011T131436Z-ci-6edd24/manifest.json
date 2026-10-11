@@ -1,0 +1,20 @@
+{
+  "run_id": "20261011T131436Z-ci-6edd24",
+  "executed_at": "2026-10-11T13:15:20.967923+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "2c00ae6a6d022f4547236a9e6c008639322b3c9c738078629cc9278e9984d62d",
+  "source_sha256_after": "2c00ae6a6d022f4547236a9e6c008639322b3c9c738078629cc9278e9984d62d",
+  "source_changed_during_run": false,
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "ci"
+}

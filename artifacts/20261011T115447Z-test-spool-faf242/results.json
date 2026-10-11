@@ -1,0 +1,21 @@
+{
+  "status": "fail",
+  "duration_seconds": 32.905999999988126,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "./internal/spool",
+        "./internal/transport"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T115447Z-test-spool-faf242\\stdout.log",
+    "artifacts\\20261011T115447Z-test-spool-faf242\\stderr.log"
+  ]
+}

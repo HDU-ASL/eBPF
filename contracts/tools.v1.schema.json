@@ -1,0 +1,184 @@
+{
+  "get_alert": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "get_process_context": {
+    "type": "object",
+    "properties": {
+      "proc_uid": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "depth": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+      },
+      "start_ns": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20
+      },
+      "end_ns": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20
+      }
+    },
+    "required": [
+      "proc_uid",
+      "depth"
+    ],
+    "additionalProperties": false
+  },
+  "query_events": {
+    "type": "object",
+    "properties": {
+      "entity_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "event_types": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "process.fork",
+            "process.exec",
+            "process.exec_failed",
+            "process.thread_exit",
+            "process.exit",
+            "file.open",
+            "file.read",
+            "file.write",
+            "net.connect",
+            "net.state",
+            "sensor.health"
+          ]
+        },
+        "maxItems": 11
+      },
+      "start_ns": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20
+      },
+      "end_ns": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20
+      },
+      "cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "entity_id",
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "get_file_history": {
+    "type": "object",
+    "properties": {
+      "file_uid": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "start_ns": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20
+      },
+      "end_ns": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20
+      },
+      "cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "required": [
+      "file_uid"
+    ],
+    "additionalProperties": false
+  },
+  "get_connection_context": {
+    "type": "object",
+    "properties": {
+      "connection_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "required": [
+      "connection_id"
+    ],
+    "additionalProperties": false
+  },
+  "get_evidence_subgraph": {
+    "type": "object",
+    "properties": {
+      "seed_ids": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "hops": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+      },
+      "max_events": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "seed_ids",
+      "hops",
+      "max_events"
+    ],
+    "additionalProperties": false
+  },
+  "lookup_attack_technique": {
+    "type": "object",
+    "properties": {
+      "technique_ids": {
+        "type": "array",
+        "maxItems": 10,
+        "items": {
+          "enum": [
+            "T1059.004",
+            "T1105",
+            "T1552.001"
+          ]
+        }
+      }
+    },
+    "required": [
+      "technique_ids"
+    ],
+    "additionalProperties": false
+  }
+}

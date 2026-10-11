@@ -1,0 +1,15 @@
+{
+  "file": "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\hostsec-delivery.zip",
+  "files": 699,
+  "sha256": "0c835737174ec11d337678c8445b728f9e79f608fa239abdcaf105867555cd5f",
+  "excluded": [
+    ".local",
+    ".tools",
+    ".venv",
+    "raw credentials",
+    "PostgreSQL dumps",
+    "node_modules",
+    "Windows executable binaries"
+  ],
+  "P0_complete": false
+}

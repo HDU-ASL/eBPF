@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "duration_seconds": 8.90600000001723,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/agent_build.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T123925Z-agent-build-702e46\\stdout.log",
+    "artifacts\\20261011T123925Z-agent-build-702e46\\stderr.log"
+  ]
+}

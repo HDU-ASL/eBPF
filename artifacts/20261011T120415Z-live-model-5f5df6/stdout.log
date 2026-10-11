@@ -1,0 +1,1 @@
+{"status": "blocked", "code": "BLOCKED_MODEL", "detail": "Required provider configuration missing", "missing_variables": ["MODEL_BASE_URL", "MODEL_ID", "MODEL_API_KEY"], "provider_mode": "unconfigured", "no_real_calls_performed": true}

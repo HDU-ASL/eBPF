@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "duration_seconds": 0.10899999999674037,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "experiments/evaluate.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T123309Z-evaluate-7ca547\\stdout.log",
+    "artifacts\\20261011T123309Z-evaluate-7ca547\\stderr.log"
+  ]
+}

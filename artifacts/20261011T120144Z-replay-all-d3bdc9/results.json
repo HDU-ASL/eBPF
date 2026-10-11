@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "duration_seconds": 1.375,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/replay.py",
+        "--all"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T120144Z-replay-all-d3bdc9\\stdout.log",
+    "artifacts\\20261011T120144Z-replay-all-d3bdc9\\stderr.log"
+  ]
+}

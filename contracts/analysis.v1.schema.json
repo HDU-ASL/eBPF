@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "facts": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "fact_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "timeline_fact_ids": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "observed_edge_ids": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "supporting_fact_ids": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "missing_evidence": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "text",
+          "supporting_fact_ids",
+          "missing_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_gaps": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "code",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "technique_mappings": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "technique_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "supporting_fact_ids": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        },
+        "required": [
+          "technique_id",
+          "supporting_fact_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recommended_checks": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      }
+    },
+    "analysis_status": {
+      "enum": [
+        "succeeded",
+        "partial"
+      ]
+    }
+  },
+  "required": [
+    "summary",
+    "facts",
+    "timeline_fact_ids",
+    "observed_edge_ids",
+    "hypotheses",
+    "evidence_gaps",
+    "technique_mappings",
+    "recommended_checks",
+    "analysis_status"
+  ],
+  "additionalProperties": false
+}

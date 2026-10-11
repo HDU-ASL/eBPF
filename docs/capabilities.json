@@ -1,0 +1,62 @@
+{
+  "contract_version": 1,
+  "baseline_candidate": "x86_64 Ubuntu 24.04 LTS kernel 6.8 with BTF",
+  "verified_linux_baseline": null,
+  "process": {
+    "route": "execve/execveat syscalls + raw sched fork/exec/exit",
+    "live": "blocked"
+  },
+  "file": {
+    "route": "open/openat/openat2 + fentry security_file_open + fexit vfs_read/vfs_write",
+    "live": "blocked",
+    "lifecycle_default": "unconfirmed",
+    "requested_coverage": [
+      "read",
+      "pread64",
+      "write",
+      "pwrite64"
+    ],
+    "verified_live_coverage": []
+  },
+  "network": {
+    "route": "connect syscall + fentry tcp_v4_connect + inet_sock_set_state",
+    "live": "blocked",
+    "owner": "initiation mapping, never callback current",
+    "requested_coverage": [
+      "IPv4 active TCP"
+    ],
+    "verified_live_coverage": []
+  },
+  "excluded": [
+    "io_uring",
+    "mmap",
+    "readv",
+    "sendfile",
+    "UDP",
+    "IPv6",
+    "pipe/PTY propagation",
+    "HTTP request attribution",
+    "automatic blocking"
+  ],
+  "reverse_shell": {
+    "P0": "candidate",
+    "FD_evidence": "not implemented P1"
+  },
+  "real_model": "blocked",
+  "development_verified": {
+    "C_ABI": "4500 bytes; C/Go binary golden",
+    "BPF_ELF": "20 programs, BTF present, parsed by cilium/ebpf 0.19.0",
+    "Linux_link": "amd64 cross build only",
+    "kernel_verifier": "not_run",
+    "live_scenario_helpers": "source and Linux cross compilation only"
+  },
+  "limits": {
+    "detector_partition_events": 10000,
+    "snapshot_events": 5000,
+    "retention": "not implemented",
+    "startup_proc_snapshot": "not implemented; initial unknown image is preserved",
+    "cwd": "unknown in live collector",
+    "service_role": "configured exact executable plus uid; target-host validation pending",
+    "live_coverage": "no actual behavior qualified"
+  }
+}

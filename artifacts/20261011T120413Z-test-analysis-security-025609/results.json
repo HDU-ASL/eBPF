@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "duration_seconds": 1.5460000000020955,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/integration/test_analysis.py",
+        "-k",
+        "security or unserved or forged or invalid",
+        "-q"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T120413Z-test-analysis-security-025609\\stdout.log",
+    "artifacts\\20261011T120413Z-test-analysis-security-025609\\stderr.log"
+  ]
+}

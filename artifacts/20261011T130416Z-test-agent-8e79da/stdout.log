@@ -1,0 +1,14 @@
+?   	hostsec/agent/cmd/contract-check	[no test files]
+?   	hostsec/agent/cmd/host-agent	[no test files]
+?   	hostsec/agent/cmd/object-check	[no test files]
+?   	hostsec/agent/internal/collector	[no test files]
+?   	hostsec/agent/internal/contract	[no test files]
+ok  	hostsec/agent/internal/identity	(cached)
+--- FAIL: TestUnknownStateIsDiagnosticAndHasNoCallbackOwner (0.00s)
+    normalize_test.go:117: jsonschema: '/object/direction' does not validate with https://host-security.local/contracts/event.v1.schema.json#/allOf/9/then/properties/object/properties/direction/const: value must be "active"
+FAIL
+FAIL	hostsec/agent/internal/normalize	1.370s
+ok  	hostsec/agent/internal/record	(cached)
+ok  	hostsec/agent/internal/spool	(cached)
+ok  	hostsec/agent/internal/transport	(cached)
+FAIL

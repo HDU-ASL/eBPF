@@ -1,0 +1,604 @@
+[
+  {
+    "dataset_id": "d-c9ff178dcb17",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-fbd48f81ebdf83cf61e05c258d89daea"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-fbd48f81ebdf83cf61e05c258d89daea"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-96abc4fcc0dc",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-f03cb47ed3278f5a13d8bcd143c64c31"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-f03cb47ed3278f5a13d8bcd143c64c31"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-491250f7ea06",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-45decb4eb2cd",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-f03cb47ed3278f5a13d8bcd143c64c31"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-f03cb47ed3278f5a13d8bcd143c64c31"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-bc4942610cc0",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-fbd48f81ebdf83cf61e05c258d89daea"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-fbd48f81ebdf83cf61e05c258d89daea"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-e4f206d8d63a",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-f03cb47ed3278f5a13d8bcd143c64c31"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-f03cb47ed3278f5a13d8bcd143c64c31"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-bd964a85d6d3",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-c609b5536e1b",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-b3b19478e287",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-395a7e04e515de9c8424a926716b3535",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-395a7e04e515de9c8424a926716b3535",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-eea194f22c6c",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-c67442fa5791",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-0ef1ac7f3229",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-88903d225a4f",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-720960b1dc6d",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-c28801be9b55",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-24476fed6287",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-7b235394a4ec",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-702f61e5de7b3f922a749df0c0c92f69",
+      "fact-e9399a77e49a5f468cedd85517d842ac",
+      "fact-3bdcbcad77c684d191f29f54df147d40",
+      "fact-15eb3f896cac06f672f4eaf19b999240",
+      "fact-a0138667060140b3d318fcd184d38c13",
+      "fact-95d9ddadb3844f99feeb4b7d669438ec"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-702f61e5de7b3f922a749df0c0c92f69",
+      "edge-e9399a77e49a5f468cedd85517d842ac",
+      "edge-3bdcbcad77c684d191f29f54df147d40",
+      "edge-15eb3f896cac06f672f4eaf19b999240",
+      "edge-a0138667060140b3d318fcd184d38c13",
+      "edge-95d9ddadb3844f99feeb4b7d669438ec"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-dc3650476e29",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4",
+      "fact-a8141628e79d945ea28b589dfa0c5e81"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4",
+      "edge-a8141628e79d945ea28b589dfa0c5e81"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-6dfbedc7d60b",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-77a82e8abffa",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-e9399a77e49a5f468cedd85517d842ac",
+      "fact-595873e78b692b98b0212fb2973677d4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-e9399a77e49a5f468cedd85517d842ac",
+      "edge-595873e78b692b98b0212fb2973677d4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-94a92f185b2c",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-7d492767d9de",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-f4088bdfec07",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-4bf92fd8ac58",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4",
+      "fact-994a0078c7acc3de0d44e7f3e8dd54fd",
+      "fact-c984054c158bdce655478f04225b7993"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4",
+      "edge-994a0078c7acc3de0d44e7f3e8dd54fd",
+      "edge-c984054c158bdce655478f04225b7993"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-319705b927e9",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-ea7325cb0ad285849cdf63aa1504b094",
+      "fact-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-ea7325cb0ad285849cdf63aa1504b094",
+      "edge-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-a37eb1094923",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83",
+      "fact-722d3e820063e015a7a590dc91f1661a",
+      "fact-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83",
+      "edge-722d3e820063e015a7a590dc91f1661a",
+      "edge-14a82120e4ffbd2f99bc4f138e3450e4"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-feec0425d0be",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-702f61e5de7b3f922a749df0c0c92f69",
+      "fact-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-702f61e5de7b3f922a749df0c0c92f69",
+      "edge-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-3cb9edd94abf",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-702f61e5de7b3f922a749df0c0c92f69",
+      "fact-e9399a77e49a5f468cedd85517d842ac",
+      "fact-3bdcbcad77c684d191f29f54df147d40",
+      "fact-99ed807fe8c1bc1003e48019af464887"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-702f61e5de7b3f922a749df0c0c92f69",
+      "edge-e9399a77e49a5f468cedd85517d842ac",
+      "edge-3bdcbcad77c684d191f29f54df147d40",
+      "edge-99ed807fe8c1bc1003e48019af464887"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-2bf1dfc62d7b",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-702f61e5de7b3f922a749df0c0c92f69",
+      "fact-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-702f61e5de7b3f922a749df0c0c92f69",
+      "edge-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-ce66a1605505",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-702f61e5de7b3f922a749df0c0c92f69",
+      "fact-e9399a77e49a5f468cedd85517d842ac",
+      "fact-3bdcbcad77c684d191f29f54df147d40",
+      "fact-99ed807fe8c1bc1003e48019af464887",
+      "fact-7c1fc39f84d96a9961fe5f9d95380885"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-702f61e5de7b3f922a749df0c0c92f69",
+      "edge-e9399a77e49a5f468cedd85517d842ac",
+      "edge-3bdcbcad77c684d191f29f54df147d40",
+      "edge-99ed807fe8c1bc1003e48019af464887",
+      "edge-7c1fc39f84d96a9961fe5f9d95380885"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-7bb1fd5c7dab",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-94bebe0dad150789180ef2a4633dfb83"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-57861c2355d5",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-702f61e5de7b3f922a749df0c0c92f69",
+      "fact-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-702f61e5de7b3f922a749df0c0c92f69",
+      "edge-e9399a77e49a5f468cedd85517d842ac"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  },
+  {
+    "dataset_id": "d-79b431706d0e",
+    "method": "T0",
+    "provider_mode": "template",
+    "summary_source": "backend facts",
+    "fact_ids": [
+      "fact-22daec6947444bf75e7d2ec336aaab53",
+      "fact-790bdcd7de503b99fe55dfe5504fa76c"
+    ],
+    "edge_ids": [
+      "edge-22daec6947444bf75e7d2ec336aaab53",
+      "edge-790bdcd7de503b99fe55dfe5504fa76c"
+    ],
+    "model_tokens": null,
+    "model_quality": "not a model score"
+  }
+]

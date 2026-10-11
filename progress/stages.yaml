@@ -1,0 +1,825 @@
+{
+  "stages": [
+    {
+      "stage_id": "S00",
+      "dependencies": [],
+      "requirements": [
+        "ENV-01"
+      ],
+      "targets": [
+        "doctor",
+        "doctor-live"
+      ],
+      "status": "verified",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "blocked",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "doctor": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123936Z-doctor-805263"
+        },
+        "doctor-live": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T053743Z-doctor-live-431a96"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T053742Z-doctor-5e094b\\results.json",
+        "artifacts\\20261011T053743Z-doctor-live-431a96\\results.json",
+        "artifacts\\20261011T123936Z-doctor-805263\\results.json"
+      ],
+      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "blocker": {
+        "code": "BLOCKED_KERNEL",
+        "detail": "See actual command error in artifacts\\20261011T053743Z-doctor-live-431a96\\stdout.log"
+      },
+      "changed_files": [
+        "scripts/doctor.py",
+        "scripts/bootstrap.py",
+        "docs/env.lock.json",
+        "docs/capabilities.json"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits"
+    },
+    {
+      "stage_id": "S01",
+      "dependencies": [
+        "S00"
+      ],
+      "requirements": [
+        "EVT-01"
+      ],
+      "targets": [
+        "contracts-check"
+      ],
+      "status": "verified",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "contracts-check": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T130607Z-contracts-check-d325a8"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T055544Z-contracts-check-c0ca80\\results.json",
+        "artifacts\\20261011T055735Z-contracts-check-4929d2\\results.json",
+        "artifacts\\20261011T130607Z-contracts-check-d325a8\\results.json"
+      ],
+      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "changed_files": [
+        "contracts/event.v1.schema.json",
+        "contracts/batch.v1.schema.json",
+        "contracts/samples.json",
+        "backend/app/domain/contracts.py",
+        "agent/internal/record/decode.go",
+        "agent/internal/contract/validate.go",
+        "tests/contracts/test_contracts.py",
+        "contracts/abi-v1.bin",
+        "web/src/types/event.ts"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S02",
+      "dependencies": [
+        "S01"
+      ],
+      "requirements": [
+        "ING-01"
+      ],
+      "targets": [
+        "test-integration"
+      ],
+      "status": "verified",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "test-integration": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123349Z-test-integration-aafec4"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T055717Z-test-integration-011deb\\results.json",
+        "artifacts\\20261011T123349Z-test-integration-aafec4\\results.json"
+      ],
+      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "changed_files": [
+        "backend/app/api/main.py",
+        "backend/app/security.py",
+        "backend/app/ingest.py",
+        "backend/app/domain/models.py",
+        "backend/migrations/schema0001.sql",
+        "tests/integration/test_ingest.py"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S03",
+      "dependencies": [
+        "S02"
+      ],
+      "requirements": [
+        "REP-01",
+        "GRA-01"
+      ],
+      "targets": [
+        "replay-smoke",
+        "test-projector",
+        "web-smoke"
+      ],
+      "status": "verified",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "replay-smoke": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T055858Z-replay-smoke-94f9b8"
+        },
+        "test-projector": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T055858Z-test-projector-36a5ac"
+        },
+        "web-smoke": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T115144Z-web-smoke-9dec30"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T055858Z-replay-smoke-94f9b8\\results.json",
+        "artifacts\\20261011T055858Z-test-projector-36a5ac\\results.json",
+        "artifacts\\20261011T115144Z-web-smoke-9dec30\\results.json"
+      ],
+      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "changed_files": [
+        "backend/app/replay.py",
+        "backend/app/domain/projector.py",
+        "scripts/replay.py",
+        "tests/fixtures/catalog.json",
+        "tests/truth/fixture.v1.json",
+        "tests/unit/test_rules.py"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S04",
+      "dependencies": [
+        "S01",
+        "S02",
+        "live-kernel"
+      ],
+      "requirements": [
+        "COL-P-01"
+      ],
+      "targets": [
+        "agent-build",
+        "test-agent",
+        "live-process"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "blocked",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "test-agent": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T130645Z-test-agent-0d7d3b"
+        },
+        "agent-build": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T125957Z-agent-build-ff4f9a"
+        },
+        "live-process": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122505Z-live-process-886c8b"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T115648Z-test-agent-76feda\\results.json",
+        "artifacts\\20261011T115653Z-agent-build-10ae9b\\results.json",
+        "artifacts\\20261011T121334Z-agent-build-afabe7\\results.json",
+        "artifacts\\20261011T121619Z-test-agent-28dea8\\results.json",
+        "artifacts\\20261011T122146Z-agent-build-009bc1\\results.json",
+        "artifacts\\20261011T122505Z-live-process-886c8b\\results.json",
+        "artifacts\\20261011T123925Z-agent-build-702e46\\results.json",
+        "artifacts\\20261011T124044Z-test-agent-03d2af\\results.json",
+        "artifacts\\20261011T125858Z-agent-build-b49805\\results.json",
+        "artifacts\\20261011T125957Z-agent-build-ff4f9a\\results.json",
+        "artifacts\\20261011T130416Z-test-agent-8e79da\\results.json",
+        "artifacts\\20261011T130645Z-test-agent-0d7d3b\\results.json"
+      ],
+      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "blocker": {
+        "code": "BLOCKED_KERNEL",
+        "detail": "See actual command error in artifacts\\20261011T122505Z-live-process-886c8b\\stdout.log"
+      },
+      "changed_files": [
+        "agent/bpf/sensor.bpf.c",
+        "agent/internal/collector/linux.go",
+        "agent/internal/identity/identity.go",
+        "agent/internal/normalize/normalize.go",
+        "scripts/agent_build.py",
+        "scripts/live.py",
+        "tests/live/helper.c"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S05",
+      "dependencies": [
+        "S04"
+      ],
+      "requirements": [
+        "COL-F-01"
+      ],
+      "targets": [
+        "test-file-identity",
+        "live-file"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "blocked",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "test-file-identity": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T122151Z-test-file-identity-4901a3"
+        },
+        "live-file": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122506Z-live-file-a3963c"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T122151Z-test-file-identity-4901a3\\results.json",
+        "artifacts\\20261011T122506Z-live-file-a3963c\\results.json"
+      ],
+      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "blocker": {
+        "code": "BLOCKED_KERNEL",
+        "detail": "See actual command error in artifacts\\20261011T122506Z-live-file-a3963c\\stdout.log"
+      },
+      "changed_files": [
+        "agent/bpf/sensor.bpf.c",
+        "agent/internal/normalize/normalize.go",
+        "agent/internal/identity/identity.go",
+        "tests/unit/test_rules.py",
+        "tests/live/helper.c"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S06",
+      "dependencies": [
+        "S05",
+        "S02"
+      ],
+      "requirements": [
+        "COL-N-01",
+        "REL-01"
+      ],
+      "targets": [
+        "test-spool",
+        "live-tcp",
+        "live-ingest"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "blocked",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "test-spool": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120005Z-test-spool-5d4b9c"
+        },
+        "live-tcp": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122507Z-live-tcp-152d77"
+        },
+        "live-ingest": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122507Z-live-ingest-191560"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T115447Z-test-spool-faf242\\results.json",
+        "artifacts\\20261011T120005Z-test-spool-5d4b9c\\results.json",
+        "artifacts\\20261011T122507Z-live-tcp-152d77\\results.json",
+        "artifacts\\20261011T122507Z-live-ingest-191560\\results.json"
+      ],
+      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "blocker": {
+        "code": "BLOCKED_KERNEL",
+        "detail": "See actual command error in artifacts\\20261011T122507Z-live-ingest-191560\\stdout.log"
+      },
+      "changed_files": [
+        "agent/internal/spool/spool.go",
+        "agent/internal/transport/transport.go",
+        "agent/cmd/host-agent/main.go",
+        "agent/bpf/sensor.bpf.c",
+        "scripts/live.py"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S07",
+      "dependencies": [
+        "S03"
+      ],
+      "requirements": [
+        "DET-RS-01",
+        "DET-SF-01",
+        "DET-DX-01",
+        "DET-WX-01",
+        "GRA-01"
+      ],
+      "targets": [
+        "test-rules",
+        "replay-all",
+        "live-detection"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "blocked",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "test-rules": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T121625Z-test-rules-f72326"
+        },
+        "replay-all": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120144Z-replay-all-d3bdc9"
+        },
+        "live-detection": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122508Z-live-detection-a8f683"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T055859Z-test-rules-eded06\\results.json",
+        "artifacts\\20261011T120144Z-replay-all-d3bdc9\\results.json",
+        "artifacts\\20261011T121625Z-test-rules-f72326\\results.json",
+        "artifacts\\20261011T122508Z-live-detection-a8f683\\results.json"
+      ],
+      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "blocker": {
+        "code": "BLOCKED_KERNEL",
+        "detail": "See actual command error in artifacts\\20261011T122508Z-live-detection-a8f683\\stdout.log"
+      },
+      "changed_files": [
+        "backend/app/detection/config.py",
+        "backend/app/detection/engine.py",
+        "backend/app/detection/regression.py",
+        "backend/app/workers/detector.py",
+        "tests/unit/test_rules.py",
+        "tests/integration/test_detection.py",
+        "rules/default.v1.json"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S08",
+      "dependencies": [
+        "S07-fixture"
+      ],
+      "requirements": [
+        "SNP-01",
+        "JOB-01"
+      ],
+      "targets": [
+        "test-snapshots",
+        "test-tools",
+        "test-jobs"
+      ],
+      "status": "verified",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "test-snapshots": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120139Z-test-snapshots-c33224"
+        },
+        "test-tools": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120141Z-test-tools-e4f512"
+        },
+        "test-jobs": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120143Z-test-jobs-2f3bc7"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T120139Z-test-snapshots-c33224\\results.json",
+        "artifacts\\20261011T120141Z-test-tools-e4f512\\results.json",
+        "artifacts\\20261011T120143Z-test-jobs-2f3bc7\\results.json"
+      ],
+      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "changed_files": [
+        "backend/app/analysis/snapshots.py",
+        "backend/app/analysis/tools.py",
+        "backend/app/analysis/jobs.py",
+        "contracts/tools.v1.schema.json",
+        "tests/integration/test_analysis.py"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S09",
+      "dependencies": [
+        "S08",
+        "model-credentials"
+      ],
+      "requirements": [
+        "LLM-01",
+        "LLM-02"
+      ],
+      "targets": [
+        "test-analysis",
+        "test-analysis-security",
+        "live-model"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "not_run",
+        "real_model": "blocked"
+      },
+      "executions": {
+        "test-analysis": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123534Z-test-analysis-f3dc08"
+        },
+        "test-analysis-security": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123544Z-test-analysis-security-a3aaba"
+        },
+        "live-model": {
+          "mode": "real_model",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T131953Z-live-model-29d220"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T120119Z-test-analysis-41dc8c\\results.json",
+        "artifacts\\20261011T120403Z-test-analysis-de8190\\results.json",
+        "artifacts\\20261011T120413Z-test-analysis-security-025609\\results.json",
+        "artifacts\\20261011T120415Z-live-model-5f5df6\\results.json",
+        "artifacts\\20261011T121628Z-test-analysis-caa024\\results.json",
+        "artifacts\\20261011T123534Z-test-analysis-f3dc08\\results.json",
+        "artifacts\\20261011T123544Z-test-analysis-security-a3aaba\\results.json",
+        "artifacts\\20261011T131953Z-live-model-29d220\\results.json"
+      ],
+      "next_action": "Configure the three missing MODEL_* variables securely and run live-model.",
+      "blocker": {
+        "code": "BLOCKED_MODEL",
+        "detail": "See actual command error in artifacts\\20261011T131953Z-live-model-29d220\\stdout.log"
+      },
+      "changed_files": [
+        "backend/app/analysis/provider.py",
+        "backend/app/analysis/validator.py",
+        "backend/app/analysis/prompt.v1.txt",
+        "backend/app/workers/analyzer.py",
+        "tests/integration/test_analysis.py",
+        "scripts/live_model.py",
+        "contracts/analysis.v1.schema.json"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S10",
+      "dependencies": [
+        "S07",
+        "S09-fixture"
+      ],
+      "requirements": [
+        "UI-01"
+      ],
+      "targets": [
+        "web-check",
+        "web-e2e"
+      ],
+      "status": "verified",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "pass",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "web-check": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T131304Z-web-check-ba7690"
+        },
+        "web-e2e": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132456Z-web-e2e-cc7702"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T121805Z-web-check-d66f1f\\results.json",
+        "artifacts\\20261011T121818Z-web-e2e-de1e20\\results.json",
+        "artifacts\\20261011T122107Z-web-e2e-40647f\\results.json",
+        "artifacts\\20261011T122302Z-web-e2e-0dd8bd\\results.json",
+        "artifacts\\20261011T122533Z-web-e2e-bc3d55\\results.json",
+        "artifacts\\20261011T122553Z-web-e2e-c71dfd\\results.json",
+        "artifacts\\20261011T122745Z-web-e2e-e16ebc\\results.json",
+        "artifacts\\20261011T125344Z-web-e2e-1295b0\\results.json",
+        "artifacts\\20261011T131208Z-web-e2e-85f90a\\results.json",
+        "artifacts\\20261011T131304Z-web-check-ba7690\\results.json",
+        "artifacts\\20261011T131914Z-web-e2e-a22213\\results.json",
+        "artifacts\\20261011T132456Z-web-e2e-cc7702\\results.json"
+      ],
+      "next_action": "next ready dependency",
+      "changed_files": [
+        "web/src/App.vue",
+        "web/src/api.ts",
+        "web/src/style.css",
+        "web/src/charts.ts",
+        "web/scripts/e2e.mjs",
+        "scripts/web_e2e.py"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S11",
+      "dependencies": [
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "requirements": [
+        "OPS-01"
+      ],
+      "targets": [
+        "ci",
+        "deploy-check",
+        "resilience",
+        "loadtest"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "blocked",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "resilience": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T122828Z-resilience-2f8669"
+        },
+        "deploy-check": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T131949Z-deploy-check-3e7309"
+        },
+        "loadtest": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132424Z-loadtest-e4219a"
+        },
+        "ci": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T122753Z-resilience-d8eea3\\results.json",
+        "artifacts\\20261011T122802Z-deploy-check-7dd868\\results.json",
+        "artifacts\\20261011T122828Z-resilience-2f8669\\results.json",
+        "artifacts\\20261011T123300Z-loadtest-973f35\\results.json",
+        "artifacts\\20261011T123345Z-loadtest-dd95d9\\results.json",
+        "artifacts\\20261011T131119Z-ci-110936\\results.json",
+        "artifacts\\20261011T131436Z-ci-6edd24\\results.json",
+        "artifacts\\20261011T131634Z-ci-d6fba3\\results.json",
+        "artifacts\\20261011T131914Z-loadtest-7b0825\\results.json",
+        "artifacts\\20261011T131949Z-deploy-check-3e7309\\results.json",
+        "artifacts\\20261011T132030Z-loadtest-0b11be\\results.json",
+        "artifacts\\20261011T132310Z-ci-ca937b\\results.json",
+        "artifacts\\20261011T132424Z-loadtest-e4219a\\results.json"
+      ],
+      "next_action": "complete remaining acceptance; external gates stay open",
+      "blocker": {
+        "code": "BLOCKED_DEPLOYMENT",
+        "detail": "See actual command error in artifacts\\20261011T131949Z-deploy-check-3e7309\\stdout.log"
+      },
+      "changed_files": [
+        "deploy/compose.yaml",
+        "deploy/backend.Dockerfile",
+        "deploy/web.Dockerfile",
+        ".github/workflows/ci.yml",
+        "scripts/dev.py",
+        "scripts/deploy_check.py",
+        "tests/integration/test_resilience.py",
+        "experiments/loadtest.py",
+        "docs/operations.md",
+        ".github/workflows/live.yml"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+      }
+    },
+    {
+      "stage_id": "S12",
+      "dependencies": [
+        "S00-S11-P0"
+      ],
+      "requirements": [
+        "EXP-01"
+      ],
+      "targets": [
+        "experiment",
+        "evaluate",
+        "acceptance",
+        "evidence-bundle"
+      ],
+      "status": "blocked",
+      "contract_version": 1,
+      "verification": {
+        "fixture": "blocked",
+        "live": "not_run",
+        "real_model": "not_run"
+      },
+      "executions": {
+        "experiment": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132525Z-experiment-49be9a"
+        },
+        "evaluate": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132541Z-evaluate-d54d5a"
+        },
+        "acceptance": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T132545Z-acceptance-322bcf"
+        },
+        "evidence-bundle": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132901Z-evidence-bundle-7527dc"
+        }
+      },
+      "evidence": [
+        "artifacts\\20261011T123308Z-experiment-17c44a\\results.json",
+        "artifacts\\20261011T123309Z-evaluate-7ca547\\results.json",
+        "artifacts\\20261011T131934Z-experiment-bcee79\\results.json",
+        "artifacts\\20261011T131945Z-evaluate-d28f8f\\results.json",
+        "artifacts\\20261011T132056Z-acceptance-cb536c\\results.json",
+        "artifacts\\20261011T132525Z-experiment-49be9a\\results.json",
+        "artifacts\\20261011T132541Z-evaluate-d54d5a\\results.json",
+        "artifacts\\20261011T132545Z-acceptance-322bcf\\results.json",
+        "artifacts\\20261011T132726Z-evidence-bundle-832eaf\\results.json",
+        "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\results.json"
+      ],
+      "next_action": "complete remaining acceptance; external gates stay open",
+      "blocker": {
+        "code": "P0_GATES_INCOMPLETE",
+        "detail": "See actual command error in artifacts\\20261011T132545Z-acceptance-322bcf\\stdout.log"
+      },
+      "changed_files": [
+        "experiments/plans/final.yaml",
+        "experiments/run.py",
+        "experiments/evaluate.py",
+        "scripts/acceptance.py",
+        "scripts/evidence_bundle.py",
+        "docs/experiments.md",
+        "docs/demo.md",
+        "progress/HANDOFF.md"
+      ],
+      "change_origin": "new files in initially empty repository; shared files refined across stages",
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits"
+    }
+  ]
+}

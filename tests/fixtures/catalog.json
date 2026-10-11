@@ -1,0 +1,167 @@
+{
+  "d-c9ff178dcb17": {
+    "path": "tests/fixtures/d-c9ff178dcb17.jsonl",
+    "sha256": "214f280591d9443f522e2dc4ceef1c2460aa41542e5ab282b93f85528487348e",
+    "source_origin": "synthetic"
+  },
+  "d-96abc4fcc0dc": {
+    "path": "tests/fixtures/d-96abc4fcc0dc.jsonl",
+    "sha256": "39958be29cbfe411fe42366a30239cde6a39de12890f575d53c0aae2f2247767",
+    "source_origin": "synthetic"
+  },
+  "d-491250f7ea06": {
+    "path": "tests/fixtures/d-491250f7ea06.jsonl",
+    "sha256": "63afc3c0abec80e2ca1e2f28c5b9644fa7855c09113e4588c5bcb1563c2ab2e2",
+    "source_origin": "synthetic"
+  },
+  "d-45decb4eb2cd": {
+    "path": "tests/fixtures/d-45decb4eb2cd.jsonl",
+    "sha256": "20d255816c0edfa4b0ab39b76b8717b803fbc62873cb3725c4ace7c4dca8024c",
+    "source_origin": "synthetic"
+  },
+  "d-bc4942610cc0": {
+    "path": "tests/fixtures/d-bc4942610cc0.jsonl",
+    "sha256": "9002acc65492f1d74848adebdefb4d2e0fb352d10c5b4640980976554f261e85",
+    "source_origin": "synthetic"
+  },
+  "d-e4f206d8d63a": {
+    "path": "tests/fixtures/d-e4f206d8d63a.jsonl",
+    "sha256": "428bd86730eb27d0cb56cd84ddc22fd4ce5db0a08a71331094fd757a59f19c01",
+    "source_origin": "synthetic"
+  },
+  "d-bd964a85d6d3": {
+    "path": "tests/fixtures/d-bd964a85d6d3.jsonl",
+    "sha256": "993094b3acae3cc7144b59f502fd070eb7f0f09d185cb11a7c2d35b325915f28",
+    "source_origin": "synthetic"
+  },
+  "d-c609b5536e1b": {
+    "path": "tests/fixtures/d-c609b5536e1b.jsonl",
+    "sha256": "e07b131e0ae194a7d8897c5e92bc52a42cede99fe4186a412feb5806379b30e2",
+    "source_origin": "synthetic"
+  },
+  "d-b3b19478e287": {
+    "path": "tests/fixtures/d-b3b19478e287.jsonl",
+    "sha256": "e41e8b0f46f027e891b4aef8578f31e3f127b3810e5bce510807682413127b47",
+    "source_origin": "synthetic"
+  },
+  "d-eea194f22c6c": {
+    "path": "tests/fixtures/d-eea194f22c6c.jsonl",
+    "sha256": "5b76165fd526f77fe4c3b3c045bf2328f108d43859afa3fbc4b14d7e9ffd407d",
+    "source_origin": "synthetic"
+  },
+  "d-c67442fa5791": {
+    "path": "tests/fixtures/d-c67442fa5791.jsonl",
+    "sha256": "00bff82603ff307d36b904665df80235f7c1f59d8b06ab47d36a4bbe2e9606e0",
+    "source_origin": "synthetic"
+  },
+  "d-0ef1ac7f3229": {
+    "path": "tests/fixtures/d-0ef1ac7f3229.jsonl",
+    "sha256": "a287274287ca9d115068c1ed8ab68151e5fd2eb46420ac43cd3e26fed886c8ca",
+    "source_origin": "synthetic"
+  },
+  "d-88903d225a4f": {
+    "path": "tests/fixtures/d-88903d225a4f.jsonl",
+    "sha256": "90a23eb18adc05e18130bef86e9263d62ac7501a391cf280019b1f4c1ec4d8f4",
+    "source_origin": "synthetic"
+  },
+  "d-720960b1dc6d": {
+    "path": "tests/fixtures/d-720960b1dc6d.jsonl",
+    "sha256": "cb32cab87f67092201d1f45cd842417621c5bc322e2dcc92bbcc33eebdbcd26a",
+    "source_origin": "synthetic"
+  },
+  "d-c28801be9b55": {
+    "path": "tests/fixtures/d-c28801be9b55.jsonl",
+    "sha256": "a287274287ca9d115068c1ed8ab68151e5fd2eb46420ac43cd3e26fed886c8ca",
+    "source_origin": "synthetic"
+  },
+  "d-24476fed6287": {
+    "path": "tests/fixtures/d-24476fed6287.jsonl",
+    "sha256": "35acf79aebacda2fbfa870d2047bf5de7a590b4d5a4f986e341a0346135b6834",
+    "source_origin": "synthetic"
+  },
+  "d-7b235394a4ec": {
+    "path": "tests/fixtures/d-7b235394a4ec.jsonl",
+    "sha256": "f8bb98c504957bdbf07f4cc1909e3a6a8da99b414e7e5ab2fd8114a75ad09373",
+    "source_origin": "synthetic"
+  },
+  "d-dc3650476e29": {
+    "path": "tests/fixtures/d-dc3650476e29.jsonl",
+    "sha256": "aaaeeac5048a801b4e80b5cdc56e329548a9d54a337a53f61804d8e6e297e9c8",
+    "source_origin": "synthetic"
+  },
+  "d-6dfbedc7d60b": {
+    "path": "tests/fixtures/d-6dfbedc7d60b.jsonl",
+    "sha256": "eaf4988d6a90ca89c2b69fe452e4eb840913031245e05c0c5241b59ebfe7be84",
+    "source_origin": "synthetic"
+  },
+  "d-77a82e8abffa": {
+    "path": "tests/fixtures/d-77a82e8abffa.jsonl",
+    "sha256": "4e9cc0e9ca0396654f873dab7566588b071f53dafd0fb07d894bdcf9643e7a63",
+    "source_origin": "synthetic"
+  },
+  "d-94a92f185b2c": {
+    "path": "tests/fixtures/d-94a92f185b2c.jsonl",
+    "sha256": "4550d474aa3c463a813b824bbe8b08641944c8c10f2138fddf2df58a445206c8",
+    "source_origin": "synthetic"
+  },
+  "d-7d492767d9de": {
+    "path": "tests/fixtures/d-7d492767d9de.jsonl",
+    "sha256": "34bd186a5fb080e8b016d8dbe1ca407e981ff459c4a50d3125657a5fe4eeea69",
+    "source_origin": "synthetic"
+  },
+  "d-f4088bdfec07": {
+    "path": "tests/fixtures/d-f4088bdfec07.jsonl",
+    "sha256": "17a033073cd0c74a1c7a757d982b06a5aeb9a0a34a141aec5d8dc3c7201cc532",
+    "source_origin": "synthetic"
+  },
+  "d-4bf92fd8ac58": {
+    "path": "tests/fixtures/d-4bf92fd8ac58.jsonl",
+    "sha256": "79f06eb52989201099727a8346f3a72a952ec31700b88d78ce09ca9c6bb0a687",
+    "source_origin": "synthetic"
+  },
+  "d-319705b927e9": {
+    "path": "tests/fixtures/d-319705b927e9.jsonl",
+    "sha256": "743af1ab4c368a4b298e00a2f9ccaca7bb28ed073832bcd5f44e2aa08b4d1428",
+    "source_origin": "synthetic"
+  },
+  "d-a37eb1094923": {
+    "path": "tests/fixtures/d-a37eb1094923.jsonl",
+    "sha256": "d98642609914f0bee08f769e973e92e1b0d574beb42e131863b351c7e6de004b",
+    "source_origin": "synthetic"
+  },
+  "d-feec0425d0be": {
+    "path": "tests/fixtures/d-feec0425d0be.jsonl",
+    "sha256": "442a332fcd6467fa1282b0a6a2240890458bccb0f65aadd5ff0343f2d53832cd",
+    "source_origin": "synthetic"
+  },
+  "d-3cb9edd94abf": {
+    "path": "tests/fixtures/d-3cb9edd94abf.jsonl",
+    "sha256": "f851041e7402ce8e73e4a35fc2c9ab4493f400d65116a446431a77176c755389",
+    "source_origin": "synthetic"
+  },
+  "d-2bf1dfc62d7b": {
+    "path": "tests/fixtures/d-2bf1dfc62d7b.jsonl",
+    "sha256": "d82f9d2eff8d1f7ebcee5bb1763fcb27e3a694663a60380611f18a5f391d91ce",
+    "source_origin": "synthetic"
+  },
+  "d-ce66a1605505": {
+    "path": "tests/fixtures/d-ce66a1605505.jsonl",
+    "sha256": "4c8a357abc2ab98592c061420477975499b2609d3be65d5d3ada0bc9e83a5616",
+    "source_origin": "synthetic"
+  },
+  "d-7bb1fd5c7dab": {
+    "path": "tests/fixtures/d-7bb1fd5c7dab.jsonl",
+    "sha256": "0efdb61505362eb4d3b62ccbfed48429aea233c7ac5b89d59b6692db89bfecee",
+    "source_origin": "synthetic"
+  },
+  "d-57861c2355d5": {
+    "path": "tests/fixtures/d-57861c2355d5.jsonl",
+    "sha256": "ee752cef743d8d02f6daf53f12e0d1e37362a87e26127b2ff3b4d1391cd8aab6",
+    "source_origin": "synthetic"
+  },
+  "d-79b431706d0e": {
+    "path": "tests/fixtures/d-79b431706d0e.jsonl",
+    "sha256": "a7161d00b3cb57057dfcd8efde547c0f98344fd3dfe8032c19dd200aab1eb663",
+    "source_origin": "synthetic"
+  }
+}

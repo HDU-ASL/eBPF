@@ -1,0 +1,2099 @@
+{
+  "run_id": "20261011T123308Z-experiment-17c44a",
+  "mode": "fixture",
+  "source_origin": "synthetic",
+  "case_count": 33,
+  "macro_F1": {
+    "B0": 0.40202020202020206,
+    "B1": 1.0,
+    "drop_1": 1.0,
+    "drop_10": 0.9285714285714286,
+    "drop_5": 0.7892857142857143,
+    "drop_burst": 0.5222222222222223,
+    "ignore_result": 0.9222222222222223,
+    "no_file": 0.5,
+    "no_network": 0.5,
+    "no_process": 0.22222222222222224,
+    "path_proxy": 0.9642857142857143
+  },
+  "metrics": [
+    {
+      "group": "B0",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 4,
+      "FP": 10,
+      "FN": 0,
+      "precision": 0.2857142857142857,
+      "recall": 1.0,
+      "F1": 0.4444444444444445,
+      "deleted_events": 0
+    },
+    {
+      "group": "B0",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 2,
+      "FN": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "F1": 0.8,
+      "deleted_events": 0
+    },
+    {
+      "group": "B0",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 2,
+      "FP": 6,
+      "FN": 1,
+      "precision": 0.25,
+      "recall": 0.6666666666666666,
+      "F1": 0.36363636363636365,
+      "deleted_events": 0
+    },
+    {
+      "group": "B0",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 0
+    },
+    {
+      "group": "B1",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "B1",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "B1",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "B1",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "drop_1",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 1
+    },
+    {
+      "group": "drop_1",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 1
+    },
+    {
+      "group": "drop_1",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 1
+    },
+    {
+      "group": "drop_1",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 1
+    },
+    {
+      "group": "drop_10",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 1,
+      "precision": 1.0,
+      "recall": 0.75,
+      "F1": 0.8571428571428571,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_10",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 1,
+      "precision": 1.0,
+      "recall": 0.75,
+      "F1": 0.8571428571428571,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_10",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_10",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_5",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 1,
+      "precision": 1.0,
+      "recall": 0.75,
+      "F1": 0.8571428571428571,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_5",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_5",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "F1": 0.5,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_5",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 2,
+      "FP": 0,
+      "FN": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "F1": 0.8,
+      "deleted_events": 8
+    },
+    {
+      "group": "drop_burst",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 1,
+      "FP": 0,
+      "FN": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "F1": 0.4,
+      "deleted_events": 33
+    },
+    {
+      "group": "drop_burst",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 1,
+      "FN": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "F1": 0.888888888888889,
+      "deleted_events": 33
+    },
+    {
+      "group": "drop_burst",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 33
+    },
+    {
+      "group": "drop_burst",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 2,
+      "FP": 0,
+      "FN": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "F1": 0.8,
+      "deleted_events": 33
+    },
+    {
+      "group": "ignore_result",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 4,
+      "FP": 2,
+      "FN": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "F1": 0.8,
+      "deleted_events": 0
+    },
+    {
+      "group": "ignore_result",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 1,
+      "FN": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "F1": 0.888888888888889,
+      "deleted_events": 0
+    },
+    {
+      "group": "ignore_result",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "ignore_result",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "no_file",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 19
+    },
+    {
+      "group": "no_file",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 19
+    },
+    {
+      "group": "no_file",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 19
+    },
+    {
+      "group": "no_file",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 19
+    },
+    {
+      "group": "no_network",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 20
+    },
+    {
+      "group": "no_network",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 20
+    },
+    {
+      "group": "no_network",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 20
+    },
+    {
+      "group": "no_network",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 20
+    },
+    {
+      "group": "no_process",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 65
+    },
+    {
+      "group": "no_process",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 1,
+      "FN": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "F1": 0.888888888888889,
+      "deleted_events": 65
+    },
+    {
+      "group": "no_process",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 65
+    },
+    {
+      "group": "no_process",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "F1": 0,
+      "deleted_events": 65
+    },
+    {
+      "group": "path_proxy",
+      "category": "reverse_shell",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "path_proxy",
+      "category": "sensitive_file",
+      "cases": 33,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    },
+    {
+      "group": "path_proxy",
+      "category": "download_execute",
+      "cases": 33,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "F1": 0.8571428571428571,
+      "deleted_events": 0
+    },
+    {
+      "group": "path_proxy",
+      "category": "web_command",
+      "cases": 33,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "deleted_events": 0
+    }
+  ],
+  "failed_cases": [
+    {
+      "dataset_id": "d-c9ff178dcb17",
+      "family": "sf",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "sensitive_file"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.034900003811344504,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [
+        "sensitive_file"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-96abc4fcc0dc",
+      "family": "sf",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "sensitive_file"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.030499999411404133,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [
+        "sensitive_file"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-491250f7ea06",
+      "family": "sf",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "sensitive_file"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.0049000082071870565,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "sensitive_file"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-491250f7ea06",
+      "family": "sf",
+      "split": "development",
+      "group": "ignore_result",
+      "expected": [],
+      "predicted": [
+        "sensitive_file"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.058600009651854634,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "sensitive_file"
+      ],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-45decb4eb2cd",
+      "family": "sf",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "sensitive_file"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.028999987989664078,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [
+        "sensitive_file"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-45decb4eb2cd",
+      "family": "sf",
+      "split": "development",
+      "group": "drop_10",
+      "expected": [
+        "sensitive_file"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.02880001557059586,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [
+        "sensitive_file"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-bc4942610cc0",
+      "family": "sf",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "sensitive_file"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.005600013537332416,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "sensitive_file"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-bc4942610cc0",
+      "family": "sf",
+      "split": "development",
+      "group": "no_process",
+      "expected": [],
+      "predicted": [
+        "sensitive_file"
+      ],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.04320000880397856,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "sensitive_file"
+      ],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-bc4942610cc0",
+      "family": "sf",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [],
+      "predicted": [
+        "sensitive_file"
+      ],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.04149999585933983,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "sensitive_file"
+      ],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-e4f206d8d63a",
+      "family": "sf",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "sensitive_file"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.029999995604157448,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [
+        "sensitive_file"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-bd964a85d6d3",
+      "family": "rs",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.035999983083456755,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-bd964a85d6d3",
+      "family": "rs",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.026900001103058457,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-bd964a85d6d3",
+      "family": "rs",
+      "split": "development",
+      "group": "drop_5",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.02720000338740647,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-bd964a85d6d3",
+      "family": "rs",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 2,
+      "visible_events": 1,
+      "deleted_events": 1,
+      "duration_ms": 0.026599998818710446,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-c609b5536e1b",
+      "family": "rs",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 3,
+      "visible_events": 1,
+      "deleted_events": 2,
+      "duration_ms": 0.03090000245720148,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-c609b5536e1b",
+      "family": "rs",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 3,
+      "visible_events": 2,
+      "deleted_events": 1,
+      "duration_ms": 0.04490002174861729,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-c609b5536e1b",
+      "family": "rs",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 3,
+      "visible_events": 2,
+      "deleted_events": 1,
+      "duration_ms": 0.04809998790733516,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-b3b19478e287",
+      "family": "rs",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 1,
+      "deleted_events": 3,
+      "duration_ms": 0.033899996196851134,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-b3b19478e287",
+      "family": "rs",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 3,
+      "deleted_events": 1,
+      "duration_ms": 0.06569997640326619,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-b3b19478e287",
+      "family": "rs",
+      "split": "development",
+      "group": "drop_10",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 2,
+      "deleted_events": 2,
+      "duration_ms": 0.04939999780617654,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-b3b19478e287",
+      "family": "rs",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "reverse_shell"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 3,
+      "deleted_events": 1,
+      "duration_ms": 0.06799999391660094,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-eea194f22c6c",
+      "family": "rs",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.00689999433234334,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-eea194f22c6c",
+      "family": "rs",
+      "split": "development",
+      "group": "ignore_result",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.06749999010935426,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-c67442fa5791",
+      "family": "rs",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.0048999791033566,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-c67442fa5791",
+      "family": "rs",
+      "split": "development",
+      "group": "ignore_result",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.06299998494796455,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-0ef1ac7f3229",
+      "family": "rs",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.005600013537332416,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-88903d225a4f",
+      "family": "rs",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 1,
+      "visible_events": 1,
+      "deleted_events": 0,
+      "duration_ms": 0.0044000043999403715,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-720960b1dc6d",
+      "family": "rs",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.004799978341907263,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-c28801be9b55",
+      "family": "rs",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.004699977580457926,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-24476fed6287",
+      "family": "dx",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 2,
+      "deleted_events": 2,
+      "duration_ms": 0.0577000027988106,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-24476fed6287",
+      "family": "dx",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 3,
+      "deleted_events": 1,
+      "duration_ms": 0.1168999879155308,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-24476fed6287",
+      "family": "dx",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 3,
+      "deleted_events": 1,
+      "duration_ms": 0.09009998757392168,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-24476fed6287",
+      "family": "dx",
+      "split": "development",
+      "group": "drop_5",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 3,
+      "deleted_events": 1,
+      "duration_ms": 0.0788999896030873,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-24476fed6287",
+      "family": "dx",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 4,
+      "visible_events": 3,
+      "deleted_events": 1,
+      "duration_ms": 0.08289999095723033,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-7b235394a4ec",
+      "family": "dx",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 7,
+      "visible_events": 2,
+      "deleted_events": 5,
+      "duration_ms": 0.06120000034570694,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:6"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-7b235394a4ec",
+      "family": "dx",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 7,
+      "visible_events": 6,
+      "deleted_events": 1,
+      "duration_ms": 0.14859999646432698,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:7"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-7b235394a4ec",
+      "family": "dx",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 7,
+      "visible_events": 6,
+      "deleted_events": 1,
+      "duration_ms": 0.15380000695586205,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:6",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:7"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-7b235394a4ec",
+      "family": "dx",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 7,
+      "visible_events": 6,
+      "deleted_events": 1,
+      "duration_ms": 0.14600000577047467,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:6",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:7"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-dc3650476e29",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 5,
+      "deleted_events": 0,
+      "duration_ms": 0.009800016414374113,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-dc3650476e29",
+      "family": "dx",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 3,
+      "deleted_events": 2,
+      "duration_ms": 0.07970002479851246,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-dc3650476e29",
+      "family": "dx",
+      "split": "development",
+      "group": "no_file",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 3,
+      "deleted_events": 2,
+      "duration_ms": 0.0751999905332923,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-dc3650476e29",
+      "family": "dx",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 4,
+      "deleted_events": 1,
+      "duration_ms": 0.09859999408945441,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-dc3650476e29",
+      "family": "dx",
+      "split": "development",
+      "group": "drop_5",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 4,
+      "deleted_events": 1,
+      "duration_ms": 0.08560001151636243,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-dc3650476e29",
+      "family": "dx",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "download_execute"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 4,
+      "deleted_events": 1,
+      "duration_ms": 0.08609998621977866,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "download_execute"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-77a82e8abffa",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 4,
+      "visible_events": 4,
+      "deleted_events": 0,
+      "duration_ms": 0.006999995093792677,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-94a92f185b2c",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 4,
+      "visible_events": 4,
+      "deleted_events": 0,
+      "duration_ms": 0.00689999433234334,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-94a92f185b2c",
+      "family": "dx",
+      "split": "development",
+      "group": "path_proxy",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 4,
+      "visible_events": 4,
+      "deleted_events": 0,
+      "duration_ms": 0.1306000049225986,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-7d492767d9de",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 4,
+      "visible_events": 4,
+      "deleted_events": 0,
+      "duration_ms": 0.006499991286545992,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-4bf92fd8ac58",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 6,
+      "visible_events": 6,
+      "deleted_events": 0,
+      "duration_ms": 0.010399991879239678,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:6"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-319705b927e9",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 3,
+      "visible_events": 3,
+      "deleted_events": 0,
+      "duration_ms": 0.009000010322779417,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-a37eb1094923",
+      "family": "dx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "download_execute"
+      ],
+      "original_events": 4,
+      "visible_events": 4,
+      "deleted_events": 0,
+      "duration_ms": 0.007299997378140688,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "download_execute"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-feec0425d0be",
+      "family": "wx",
+      "split": "development",
+      "group": "B0",
+      "expected": [
+        "web_command"
+      ],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 3,
+      "visible_events": 3,
+      "deleted_events": 0,
+      "duration_ms": 0.006799993570894003,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-feec0425d0be",
+      "family": "wx",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "web_command"
+      ],
+      "predicted": [],
+      "original_events": 3,
+      "visible_events": 0,
+      "deleted_events": 3,
+      "duration_ms": 0.0039000005926936865,
+      "alert_count": 0,
+      "raw_ids": [],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-feec0425d0be",
+      "family": "wx",
+      "split": "development",
+      "group": "drop_5",
+      "expected": [
+        "web_command"
+      ],
+      "predicted": [],
+      "original_events": 3,
+      "visible_events": 2,
+      "deleted_events": 1,
+      "duration_ms": 0.0509000092279166,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-feec0425d0be",
+      "family": "wx",
+      "split": "development",
+      "group": "drop_burst",
+      "expected": [
+        "web_command"
+      ],
+      "predicted": [],
+      "original_events": 3,
+      "visible_events": 2,
+      "deleted_events": 1,
+      "duration_ms": 0.04879999323748052,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-3cb9edd94abf",
+      "family": "wx",
+      "split": "development",
+      "group": "B0",
+      "expected": [
+        "web_command"
+      ],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 5,
+      "visible_events": 5,
+      "deleted_events": 0,
+      "duration_ms": 0.008099974365904927,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-3cb9edd94abf",
+      "family": "wx",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "web_command"
+      ],
+      "predicted": [],
+      "original_events": 5,
+      "visible_events": 0,
+      "deleted_events": 5,
+      "duration_ms": 0.0041000021155923605,
+      "alert_count": 0,
+      "raw_ids": [],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-ce66a1605505",
+      "family": "wx",
+      "split": "development",
+      "group": "B0",
+      "expected": [
+        "reverse_shell",
+        "web_command"
+      ],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 6,
+      "visible_events": 6,
+      "deleted_events": 0,
+      "duration_ms": 0.008400005754083395,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:6"
+      ],
+      "missing_original_categories": [
+        "web_command"
+      ],
+      "extra_categories": [],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-ce66a1605505",
+      "family": "wx",
+      "split": "development",
+      "group": "no_process",
+      "expected": [
+        "reverse_shell",
+        "web_command"
+      ],
+      "predicted": [],
+      "original_events": 6,
+      "visible_events": 1,
+      "deleted_events": 5,
+      "duration_ms": 0.03510000533424318,
+      "alert_count": 0,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:6"
+      ],
+      "missing_original_categories": [
+        "reverse_shell",
+        "web_command"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-ce66a1605505",
+      "family": "wx",
+      "split": "development",
+      "group": "no_network",
+      "expected": [
+        "reverse_shell",
+        "web_command"
+      ],
+      "predicted": [
+        "web_command"
+      ],
+      "original_events": 6,
+      "visible_events": 5,
+      "deleted_events": 1,
+      "duration_ms": 0.13020000187680125,
+      "alert_count": 2,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:5"
+      ],
+      "missing_original_categories": [
+        "reverse_shell"
+      ],
+      "extra_categories": [],
+      "seeds_present": true
+    },
+    {
+      "dataset_id": "d-57861c2355d5",
+      "family": "wx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 3,
+      "visible_events": 3,
+      "deleted_events": 0,
+      "duration_ms": 0.007299997378140688,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    },
+    {
+      "dataset_id": "d-79b431706d0e",
+      "family": "wx",
+      "split": "development",
+      "group": "B0",
+      "expected": [],
+      "predicted": [
+        "reverse_shell"
+      ],
+      "original_events": 2,
+      "visible_events": 2,
+      "deleted_events": 0,
+      "duration_ms": 0.006300018867477775,
+      "alert_count": 1,
+      "raw_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "missing_original_categories": [],
+      "extra_categories": [
+        "reverse_shell"
+      ],
+      "seeds_present": null
+    }
+  ],
+  "limits": [
+    "All cases are development cases, with no held-out validation or test claims.",
+    "No Linux sensor performance or real-model accuracy has been measured.",
+    "Small independent semantic fixtures are not 120 independent attack runs.",
+    "Deletion preserves original truth denominator; effective deletion counts are reported.",
+    "T0 is backend fact formatting; no synthetic model-quality scores.",
+    "Normal host-hours and human semantic review remain not_run."
+  ],
+  "real_research": "blocked"
+}

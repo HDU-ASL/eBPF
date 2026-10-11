@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\scripts\web_e2e.py", line 47, in <module>
+    else:raise RuntimeError("local e2e endpoint not ready")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: local e2e endpoint not ready

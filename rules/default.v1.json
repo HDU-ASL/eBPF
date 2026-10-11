@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "allowlist_version": "1.0.0",
+  "windows": {"reverse_shell": 30, "sensitive_file": 60, "download_execute": 300, "web_command": 60},
+  "max_ancestry_depth": 4,
+  "normal_lateness_seconds": 2,
+  "correction_seconds": 600,
+  "sensitive_paths": ["/opt/lab/private/demo.conf"],
+  "sensitive_objects": [],
+  "public_roots": ["/usr/lib/systemd/systemd", "/sbin/init", "/usr/sbin/sshd", "/usr/bin/gunicorn"],
+  "shells": ["/bin/sh", "/bin/bash", "/usr/bin/dash", "/usr/bin/bash"],
+  "interpreters": ["/usr/bin/python3", "/bin/sh", "/bin/bash"],
+  "web_services": [{"service": "web", "exe": "/usr/bin/gunicorn", "uid": 1001}],
+  "allowlists": [
+    {"category": "sensitive_file", "service": "backup", "exe": "/usr/sbin/lab-backup", "uid": 1001, "cwd_prefix": "/opt/lab", "file_prefix": "/opt/lab/private/", "dst_ip": null, "dst_port": null, "argv_prefix": []},
+    {"category": "reverse_shell", "service": "maintenance", "exe": "/bin/sh", "uid": 1001, "cwd_prefix": "/opt/maintenance", "file_prefix": null, "dst_ip": "127.0.0.1", "dst_port": 45679, "argv_prefix": ["/bin/sh"]},
+    {"category": "download_execute", "service": "ci", "exe": null, "uid": 1001, "cwd_prefix": "/opt/ci", "file_prefix": "/opt/ci/", "dst_ip": "127.0.0.1", "dst_port": 45680, "argv_prefix": []},
+    {"category": "web_command", "service": "web", "exe": "/usr/bin/convert", "uid": 1001, "cwd_prefix": "/opt/app", "file_prefix": null, "dst_ip": null, "dst_port": null, "argv_prefix": ["convert", "input.png", "output.png"]}
+  ]
+}

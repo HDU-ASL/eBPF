@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "duration_seconds": 6.453000000008615,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/integration/test_resilience.py",
+        "-q"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T122828Z-resilience-2f8669\\stdout.log",
+    "artifacts\\20261011T122828Z-resilience-2f8669\\stderr.log"
+  ]
+}

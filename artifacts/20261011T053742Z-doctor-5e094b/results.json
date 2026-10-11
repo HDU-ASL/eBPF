@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "duration_seconds": 1.4070000000065193,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/doctor.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T053742Z-doctor-5e094b\\stdout.log",
+    "artifacts\\20261011T053742Z-doctor-5e094b\\stderr.log"
+  ]
+}

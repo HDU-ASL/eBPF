@@ -1,0 +1,6 @@
+--- FAIL: TestCrashRecoveryAndOverflow (0.02s)
+    spool_test.go:3: recovery <nil> {Overflow:0 Expired:0 Corrupt:0 QuarantineOverflow:0 Missing:[]}
+FAIL
+FAIL	hostsec/agent/internal/spool	1.270s
+ok  	hostsec/agent/internal/transport	3.070s
+FAIL

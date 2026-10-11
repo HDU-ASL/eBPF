@@ -1,0 +1,18 @@
+{
+  "run_id": "20261011T115653Z-agent-build-10ae9b",
+  "executed_at": "2026-10-11T11:56:58.543370+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "ee2c0d5fcada75095a6b4fe26de1c0de5a65bf99cd41987e40424706803841b8",
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "agent-build"
+}

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "database_unavailable",
+    "message": "database unavailable",
+    "request_id": "b3c09c7c-588d-41cd-9d0a-bdd0803bb970",
+    "details": null
+  }
+}

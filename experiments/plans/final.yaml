@@ -1,0 +1,19 @@
+version: fixture-study-v1
+mode: fixture
+dataset: tests/fixtures/catalog.json
+truth: tests/truth/fixture.v1.json
+splits:
+  development: all 33 engineering cases
+  validation: []
+  test: []
+split_reason: All cases were used during development; no retrospective held-out claim.
+seed: 20261011
+repetitions: 1
+groups: [B0, B1, T0]
+blocked_groups: [B2, B2G, B3, no_dynamic_tools, no_reference_constraint, no_gap_prompt]
+ablations: [no_process, no_file, no_network, path_proxy, ignore_result]
+deletion_percent: [1, 5, 10]
+burst_deletion: middle contiguous 25 percent, at least one event
+denominator: original run-instance by category truth is retained after deletion
+model_limits: {rounds: 4, tools: 6, events: 200, input_tokens: 36000, output_tokens: 6000, seconds: 60}
+real_research: blocked pending Linux behaviors, independent template-family splits, model and normal host-hours

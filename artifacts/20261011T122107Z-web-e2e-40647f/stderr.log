@@ -1,0 +1,24 @@
+Error: Download failed: server closed connection. URL: https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1193/chromium-win64.zip
+    at IncomingMessage.<anonymous> (C:\Users\ROG\Documents\ChatGPT\毕业设计\web\node_modules\.pnpm\playwright-core@1.55.1\node_modules\playwright-core\lib\server\registry\oopDownloadBrowserMain.js:82:24)
+    at IncomingMessage.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Download failed: server closed connection. URL: https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1193/chromium-win64.zip
+    at IncomingMessage.<anonymous> (C:\Users\ROG\Documents\ChatGPT\毕业设计\web\node_modules\.pnpm\playwright-core@1.55.1\node_modules\playwright-core\lib\server\registry\oopDownloadBrowserMain.js:82:24)
+    at IncomingMessage.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Download failed: server closed connection. URL: https://cdn.playwright.dev/builds/chromium/1193/chromium-win64.zip
+    at IncomingMessage.<anonymous> (C:\Users\ROG\Documents\ChatGPT\毕业设计\web\node_modules\.pnpm\playwright-core@1.55.1\node_modules\playwright-core\lib\server\registry\oopDownloadBrowserMain.js:82:24)
+    at IncomingMessage.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+Error: Download failed: server closed connection. URL: https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1193/chromium-win64.zip
+    at IncomingMessage.<anonymous> (C:\Users\ROG\Documents\ChatGPT\毕业设计\web\node_modules\.pnpm\playwright-core@1.55.1\node_modules\playwright-core\lib\server\registry\oopDownloadBrowserMain.js:82:24)
+    at IncomingMessage.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)

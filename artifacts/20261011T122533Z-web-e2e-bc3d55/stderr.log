@@ -1,0 +1,11 @@
+$ node scripts/e2e.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+apiRequestContext.get: Invalid URL
+    at C:\Users\ROG\Documents\ChatGPT\毕业设计\web\scripts\e2e.mjs:20:41 {
+  name: 'TypeError'
+}
+
+Node.js v24.19.0

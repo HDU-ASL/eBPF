@@ -1,0 +1,26 @@
+[
+  {
+    "file": "bpf_helpers.h",
+    "url": "https://raw.githubusercontent.com/libbpf/libbpf/v1.6.2/src/bpf_helpers.h",
+    "sha256": "48a427f30cce7458f56340c2c2085063b05ed0b227186ac1480c2025c135e2a6",
+    "version": "libbpf-v1.6.2"
+  },
+  {
+    "file": "bpf_helper_defs.h",
+    "url": "https://raw.githubusercontent.com/libbpf/libbpf/v1.6.2/src/bpf_helper_defs.h",
+    "sha256": "4dce471e2406e0e9ce3f9d838b2d774f36279d3afc4b457db7253ddb232a6ba1",
+    "version": "libbpf-v1.6.2"
+  },
+  {
+    "file": "bpf_core_read.h",
+    "url": "https://raw.githubusercontent.com/libbpf/libbpf/v1.6.2/src/bpf_core_read.h",
+    "sha256": "ffd0d663cb7f3a5c243c7dfc13313438bb83c73d6646da92ef1e912a8d5d9e35",
+    "version": "libbpf-v1.6.2"
+  },
+  {
+    "file": "bpf_tracing.h",
+    "url": "https://raw.githubusercontent.com/libbpf/libbpf/v1.6.2/src/bpf_tracing.h",
+    "sha256": "17588b4aa73bc1428b0d1b23e6c0e4195ccf0882f813e0625d4c62db4b331d1a",
+    "version": "libbpf-v1.6.2"
+  }
+]

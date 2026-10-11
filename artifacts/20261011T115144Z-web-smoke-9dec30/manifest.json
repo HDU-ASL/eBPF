@@ -1,0 +1,18 @@
+{
+  "run_id": "20261011T115144Z-web-smoke-9dec30",
+  "executed_at": "2026-10-11T11:52:22.133910+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "551176e0b8977c1457f3cdb4936cfdf99ba0917be20a2c09b34662b0e5f37a8d",
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "web-smoke"
+}

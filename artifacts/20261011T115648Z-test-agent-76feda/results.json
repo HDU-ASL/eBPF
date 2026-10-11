@@ -1,0 +1,20 @@
+{
+  "status": "fail",
+  "duration_seconds": 5.171999999991385,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "./..."
+      ],
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T115648Z-test-agent-76feda\\stdout.log",
+    "artifacts\\20261011T115648Z-test-agent-76feda\\stderr.log"
+  ]
+}

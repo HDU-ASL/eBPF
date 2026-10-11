@@ -1,0 +1,24 @@
+[Unit]
+Description=Host evidence Agent 0.1.0
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=root
+ExecStart=/opt/hostsec/host-agent run --config /etc/host-agent/config.json
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/host-agent
+MemoryMax=384M
+TasksMax=64
+LimitMEMLOCK=infinity
+StandardOutput=journal
+StandardError=journal
+[Install]
+WantedBy=multi-user.target

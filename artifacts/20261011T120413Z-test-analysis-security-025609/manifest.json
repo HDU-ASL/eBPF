@@ -1,0 +1,18 @@
+{
+  "run_id": "20261011T120413Z-test-analysis-security-025609",
+  "executed_at": "2026-10-11T12:04:15.392518+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "883037489b3950f903a3758d59f1648273aceac17632015df1cf00f8fafa63e5",
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "test-analysis-security"
+}

@@ -1,0 +1,40 @@
+# 续接交接
+
+2026-10-11。用户授权本轮按执行指南 v1.0 从 S00 推进至 S12，包括实际开发、测试、部署配置和验收记录。初始仓库只有 .git，master 尚无提交；本轮文件均为新增，没有覆盖用户未提交代码。首次实现验收时尚无 Git 提交，运行版本使用源码 SHA256 标识。随后用户授权上传到 https://github.com/WhisperAutumn/eBPF.git；Git版本和推送状态以 git log、远端引用为准。构建二进制与ZIP保留本地，源码、制品摘要、验收日志和实验记录纳入Git。
+
+先读本文件、progress/final_acceptance.json、progress/acceptance_cases.csv、requirements.csv 中每个 target/mode 的最新记录、docs/adr，再核对实际文件及 git status。历史失败不能删除，fixture、live、real_model 不互相替代。
+
+## 已实现的工程闭环
+
+- S00：Windows/WSL、固定工具链、真实内核/模型资源检查及具体错误记录。S01：4500 字节 C/Go ABI，严格 JSON 契约、uint64 字符串、Python/Go/TypeScript 共用115个有效/无效样例。
+- S02–S03：独立 FastAPI、PostgreSQL 16 事实/队列、固定迁移、主机与用户鉴权、事务提交后 ACK、冲突/重复处理、回放隔离、稳定实体和可追溯图投影。
+- S04–S06：20个 C CO-RE 程序、Go 解码/身份/映像历史、文件实际对象与结果、TCP 发起归属、未知归属诊断、落盘 spool、容量/丢失计数、有界重试和 ACK。Linux Agent、BPF ELF 与无害场景助手已交叉编译；未通过真实内核 verifier/load/attach。Windows 不支持实际 bpf2go 生成，Linux 构建入口保留真实生成步骤。
+- S07：四类有界规则、候选/强证据等级、窄允许条件、乱序及迟到重建、去重和隔离；33个独立语义开发案例均有单独真值。
+- S08–S09：不可变快照、七个只读工具、实际提供 ID 台账、严格引用校验、事实/假设分离、持久预算、租约 fencing、取消、受限模型 HTTP 适配及失败事实模板。FakeProvider 仅用于明确的 fixture 验证，无真实调用成绩。
+- S10：Vue 3 平台、真实 API、主机/事件/告警/图/分析/规则/复核、三种角色授权、原始证据跳转、有界图展开及 JSON 报告导出。浏览器验证存储的 HTML 文本不会执行。
+- S11–S12：Compose/TLS/secrets/systemd 配置、普通及独立 live CI、真实 PostgreSQL故障/恢复和 dump/restore、局部负载测量、冻结开发实验/消融/删减、验收汇总和交付包入口。容器部署和完整研究仍有必需门槛未通过。
+
+最终执行状态以 stages.yaml 和 final_acceptance.json 为准；S00/S01/S02/S03/S08/S10 可以在当前环境验收工程内容，其余阶段保留必要阻塞。acceptance 在 P0 必需门槛未通过时返回3，不能改成成功或称为全部完成。C01–C24 的范围、模式和证据见 acceptance_cases.csv。
+
+## 当前环境与运行
+
+Python3.12.14 的项目 .venv；.tools 固定 Go1.24.7、PostgreSQL16.4、Zig0.14.1；Node24.19.0、pnpm11.25.0 来自 bundled runtime。依赖锁文件齐全。统一入口为 python scripts/run.py <target>；Make 同样委托此入口，支持 PLAN、RUN、PROFILE 参数。
+
+本机数据库仅绑定 127.0.0.1:55432。中文路径 initdb 曾因非法 UTF8 失败，已改为 C:/Users/ROG/.cache/hostsec-* 本项目专用目录；未安装系统服务。连接配置位于 .local/runtime.json，随机开发账号位于 .local/dev-admin.json，均不可打印或打包。测试创建独立 UUID 数据库，完成后只删除自身测试库；备份还原不影响原数据库。
+
+平台：.venv/Scripts/python.exe scripts/run.py dev-start，地址 http://127.0.0.1:5173；dev-status 检查就绪，dev-stop 停止本项目 API/两个 Worker/Web，保留数据库。数据库停机命令 .venv/Scripts/python.exe scripts/localdb.py stop。PID 和开发日志位于 .local/dev，不是全局服务。凭据未配置时 analyzer 保留 provider_unconfigured 和规范化事实。
+
+核心复核：contracts-check、ci、web-e2e、replay-all、resilience、loadtest、experiment、evaluate、acceptance、evidence-bundle。命令、退出码、环境及源码摘要在 artifacts/<run_id>。较早记录以 environment_id 指向 S00 锁定报告，后续记录另保存每次 environment.json 和依赖锁摘要。失败修复包括 malformed JSON、迁移漂移、BPF 编译约束、ECharts core 类型引用，以及一次性故障测试受先前过期租约干扰的测试隔离问题。
+
+## 阻塞与最短恢复路线
+
+1. 真实 Linux 内核：WSL Ubuntu 实际启动返回4294967295，错误 HCS_E_HYPERV_NOT_INSTALLED。不得启用虚拟化、更改系统配置或安装全局服务。需使用已具备条件、获准访问的 x86_64 Linux 实验主机，锁定实际内核/BTF/tracefs/权限及挂点签名，依次运行 agent-build、doctor-live、live-process、live-file、live-tcp、live-ingest、live-detection。受保护 AGENT_CONFIG、LIVE_VIEW_TOKEN、LIVE_ADMIN_TOKEN 和 TLS 信任路径按 docs/operations.md 配置，记录真实原始事件引用，不回退合成数据。
+2. 真实模型：缺 MODEL_BASE_URL、MODEL_ID、MODEL_API_KEY，只记录变量名。配置后运行 live-model，验证真实模型自主选择工具、真实用量与审计、引用/预算/降级；不允许主机命令或规则修改工具。
+3. 全新部署：docker 可执行文件不存在；当前仅静态配置检查通过。需在已有 Docker 的受控本地实验环境执行 prepare_deploy、up、ready 检查和故障验收，保存实际镜像 digest；部署仅回环，无公网，不删除数据卷。
+4. 完整研究：当前33个案例全部用于开发，validation/test为空，共363次开发基线/消融/删减运行。开发 B1 宏F1=1.0000 不能推断真实检出率。需独立模板族划分、真实模型基线/消融、正常主机小时、人类语义复核和无Agent/仅采集/采集加规则三组 Linux 开销，保留原始分母及失败案例。
+
+## 明确的实现限制
+
+每分区超过10,000条事件时 detector 明确失败，尚无滚动检查点/自动保留策略；不能直接删除旧快照引用的事实。无启动 /proc 快照，已运行进程身份缺口必须保留；cwd 未采集，真实服务身份/内核线程组退出/非主线程 exec/路径 helper/短任务完整性仍需目标主机验证。文件生命周期默认 unconfirmed。IPv6/UDP、mmap/io_uring/readv/sendfile、FD/PTY 传播、HTTP请求归因和自动阻断不在当前 P0 覆盖内。
+
+继续工作时先复核实际资源，补齐已列阻塞；不得把 pending、EOF、open、路径或 PID 邻近关联升级为真实成功行为。所有外部验收未通过前，最终总状态保持 blocked。

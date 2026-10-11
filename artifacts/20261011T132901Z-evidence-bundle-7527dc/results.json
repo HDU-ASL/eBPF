@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "duration_seconds": 12.46799999999348,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/evidence_bundle.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\stdout.log",
+    "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\stderr.log"
+  ]
+}

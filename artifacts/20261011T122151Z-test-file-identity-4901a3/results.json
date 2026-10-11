@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "duration_seconds": 3.5,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_rules.py",
+        "-q"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "./internal/identity",
+        "./internal/normalize"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T122151Z-test-file-identity-4901a3\\stdout.log",
+    "artifacts\\20261011T122151Z-test-file-identity-4901a3\\stderr.log"
+  ]
+}

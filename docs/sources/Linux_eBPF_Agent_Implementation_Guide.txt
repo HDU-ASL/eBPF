@@ -1,0 +1,549 @@
+Linux 主机安全毕设开发 Agent 执行指南
+基于 eBPF 多源行为感知与大模型攻击链分析研究方案
+文档版本 1.0    用途 开发执行规范与验收任务书
+本指南以已完成的《面向Linux主机安全的eBPF多源行为感知与大模型攻击链分析方法研究》方案为依据，将研究思路转化为可交给开发 Agent 执行的工程任务。目标是交付一个可运行、可回放、可核验的本科毕设原型：真实采集进程执行、文件访问和TCP连接，检测四类可疑行为，使用大模型调用只读工具还原证据链，并在告警运维平台展示。
+本文件给出目标架构、需求编号、数据与接口契约、13个开发阶段、验收命令约定和可复制的 Agent 指令。文中的目录、命令、接口与测试是待实现的交付规范，不表示对应软件已经开发或测试通过。性能数值和实验规模是初始目标，最终结论必须来自实际结果。
+阅读顺序：开发 Agent 先阅读第1至第6章，建立接口和数据基础；实施具体模块时阅读第7至第9章；按照第10章的阶段任务推进，并以第11至第14章记录验收、实验与最终交付。给新 Agent 下达任务可直接使用第14章的启动和续接指令。
+1 执行角色与工作边界
+1 1 两类 Agent 的职责
+开发 Agent 是本指南的接收者，负责检查仓库、编写代码、运行测试、修复问题、整理文档与交付证据。系统内的大模型分析模块称为“分析 Worker”，只分析已有告警和限定证据，不负责修改代码、管理主机或执行响应操作。两个角色不得共享运行权限。
+默认工作量为一名本科生、约16周、1至3台实验主机。先完成单主机闭环，再验证多主机隔离。前端与后端可以并行开发，接口契约由主开发 Agent 统一维护。若使用多个开发 Agent，分别负责采集、服务端、前端与验证；同一数据库迁移和同一契约文件须由指定负责人整合。
+1 2 执行规则
+先阅读实际仓库中的有效说明和已有实现；存在代码时做增量修改，先检查工作区状态，不覆盖用户未提交的修改。
+将本指南转换为需求追踪表和阶段状态文件。每个阶段以真实命令、退出状态和证据文件判断结果，不以“代码已生成”作为完成标准。
+在现有授权范围内，完成可逆开发、构建、测试与修复后自动进入下一就绪阶段。只有缺少必要外部资源、存在无法推断的业务决策或需要未获授权的外部操作时，才集中提出明确问题。
+运行环境缺少BTF、挂点或权限时，继续完成不依赖真实内核的模块，同时把真实采集验收记为阻塞；不能用fixture替代真实通过记录。
+P0范围、证据语义与四类检测目标不能由开发 Agent 为了通过测试而降低。变更技术实现时记录ADR，并保留相同验收目标；扩大产品范围应先完成P0。
+不将模型密钥、真实凭据、完整敏感文件内容写入仓库、日志、截图或模型上下文。实验使用独立测试账号、模拟敏感文件与无害样本。
+公网发布、真实生产部署、向他人发送消息、删除用户数据和未授权的系统级变更不包含在本指南默认范围内。开发 Agent 应先准备具体配置、差异和验证结果，再报告实际需要的授权。
+1 3 P0 与增强项
+P0必须交付：进程生命周期与执行映像；文件打开结果和关注对象的成功同步读写；文件基础对象身份；TCP主动连接状态；事件可靠接入与健康指标；四类确定性检测；版本化证据快照；受限工具与模型解释；可操作的平台页面；回放、部署和实验脚本。
+P1优先增强：关注进程的标准输入输出与socket关系、有限FD继承、文件重命名与对象生命周期完善。反向Shell在P0验收为候选行为检测；只有实现相应FD证据后，才验收更强的标准流关系。
+不列入基础验收：完整容器适配、跨主机攻击因果链、IPv6与UDP全覆盖、内核失陷取证、io_uring与mmap全覆盖、pipe与PTY传播、无文件执行、自动阻断、企业级多租户、自训练大模型和开放式多智能体框架。
+2 目标架构与固定选型
+2 1 组件架构
+
+图1  组件部署与主要数据读写关系
+部署分为被监测主机与管理节点。主机运行eBPF程序、Go Agent及实验应用；管理节点运行API、检测Worker、分析Worker、PostgreSQL和Web界面。实验初期可以同机运行，但必须保留这两个逻辑边界。
+组件 | 实现与职责 | 输入输出边界
+内核探针 | C、Clang、CO-RE；有界采集和轻量对象关联 | 内核行为进入Ring buffer，输出版本化二进制记录
+主机Agent | Go、cilium/ebpf、bpf2go；解析、身份、脱敏、队列与上报 | 二进制记录转为统一事件，通过HTTPS发送
+接入API | Python、FastAPI、Pydantic；认证、校验、持久化与查询 | 接收批次；数据库提交成功后ACK
+检测Worker | Python；实体投影、图边、时间窗口和四类状态机 | 从待处理批次读取事件，产生告警与证据
+分析Worker | Python；快照、工具执行、模型适配、输出校验 | 消费持久任务，保存解释、引用与审计
+数据库 | PostgreSQL；SQLAlchemy与Alembic迁移 | 事件、实体、状态、任务和结果共用单一事实存储
+Web界面 | Vue 3、TypeScript、ECharts、Cytoscape.js | 通过API操作，显示证据和人工处理状态
+交付配置 | systemd、Docker Compose、Makefile与CI | Agent安装在主机；管理组件独立容器部署
+
+数据路径：采集记录→Agent本地队列→认证接入→事件与待处理任务共同提交→检测Worker生成实体和告警→快照任务冻结证据→分析Worker按需查询→结果校验→平台展示。界面查询始终通过API，不直接连接数据库。
+API、检测Worker和分析Worker可共用服务端代码仓库与镜像，通过不同启动入口运行；三者不能被实现成一个长期阻塞的HTTP请求。P0采用数据库任务表，不同时引入Kafka、Redis任务队列和图数据库。重型组件只在测出明确瓶颈后通过ADR引入。
+2 2 环境与版本策略
+建议基准候选为x86_64 Ubuntu 24.04 LTS虚拟机及具备BTF的6.8系列内核，Python 3.12和PostgreSQL 16。该候选仅用于收敛兼容范围；必须由S00记录实际发行版、完整内核构建、BTF文件哈希、挂点签名和加载结果，才能成为项目的已验证基准。[1][2]
+Go工具链、cilium/ebpf、Clang、FastAPI、SQLAlchemy、Node与前端依赖在S00选择相互兼容的具体版本并锁定。保存go.mod与go.sum、Python锁文件、pnpm-lock.yaml，以及镜像标签和可获得的digest；版本清单中不得写“latest”。模型记录提供商、准确模型标识、日期与推理参数；服务不提供固定模型快照时记录这一限制。
+使用.env.example说明配置项，实际密钥通过环境或本地未提交配置注入。Agent配置与服务端配置分开。默认管理服务仅供本地或实验网络访问；外部访问经TLS网关。Agent与API通信使用TLS验证及每主机独立凭据，主机身份由服务端凭据绑定。
+2 3 必须落盘的架构决策
+ADR | 决策内容 | 不可破坏的约束
+ADR-001 | 固定Linux基准与挂点覆盖矩阵 | 不把CO-RE等同于所有内核均可运行
+ADR-002 | C内核程序加Go加载器 | 内核侧不运行复杂规则、网络上报和大模型
+ADR-003 | PostgreSQL任务表与独立Worker | 重启可恢复；API ACK代表持久化成功
+ADR-004 | 进程、映像、文件和连接的身份规则 | 不仅用PID、路径或IP端口拼接历史
+ADR-005 | 事件结果语义与证据分级 | open不是read，pending不是established
+ADR-006 | 固定快照与只读模型工具 | 模型不能跨任务取证或创造已观测边
+ADR-007 | live与replay数据空间隔离 | 回放不能污染实时告警或冒充真实采集
+ADR-008 | 事件时间窗口与迟到修正 | 不以机器当前时间代替回放事件时间
+
+3 需求清单与完成条件
+3 1 功能需求
+需求编号与阶段 | 必须实现的行为 | 验收证据
+ENV-01 S00 | 输出内核、BTF、探针、权限及运行模式 | 环境报告明确可用和不支持项
+EVT-01 S01 | Go、Python和前端共用事件契约 | 同一组有效与无效样例跨语言验证一致
+ING-01 S02 | 主机鉴权、批次接入、幂等、持久化ACK | 重复上报不新增事件，数据库失败无成功ACK
+REP-01 S03 | 受控回放、独立数据空间、确定性时钟 | 同一输入得到相同规范化告警和图
+COL-P-01 S04 | exec、fork、exit与映像版本 | 短命进程、失败exec和PID复用不误关联
+COL-F-01 S05 | open结果、关注对象正数读写和对象身份 | 同路径不同对象不混淆，空读不称为已读取
+COL-N-01 S06 | 主动TCP连接及pending、建立、失败 | 连接归属可追溯，回调线程不冒充发起者
+REL-01 S06 | 有界落盘队列、重试与损失指标 | 断网恢复无重复，溢出显式记录
+DET-RS-01 S07 | 可疑反向Shell候选与证据分级 | 两类先后次序、失败连接及维护负例通过
+DET-SF-01 S07 | 敏感文件访问的尝试、打开与读取状态 | 正常认证/备份与操作语义边界通过
+DET-DX-01 S07 | 同对象写入与执行的疑似下载执行链 | 兄弟进程、脚本、同名不同对象与CI对照通过
+DET-WX-01 S07 | 实际Web worker派生的非预期命令执行 | 合法辅助进程不误判，不虚构HTTP入口
+GRA-01 S03 S07 | 带原始证据的实体关系图 | 每条观测边均有合法端点和事件引用
+SNP-01 S08 | 冻结事件、事实和图边的版本快照 | 同一快照在迟到事件后保持原内容
+JOB-01 S08 | 分析任务持久化、租约、取消、重试和幂等 | Worker崩溃恢复，旧租约不能覆盖新结果
+LLM-01 S09 | 模型自主选择至少一个只读取证工具 | 真实模型调用审计可对应到返回证据
+LLM-02 S09 | 结构化解释、引用校验与故障退化 | 越界与虚构引用被拒绝；失败仍保留规则告警
+UI-01 S10 | 主机、事件、规则、告警、图、分析和反馈 | 页面查询真实API；事实可跳转原始证据
+OPS-01 S11 | 构建、部署、升级记录、备份与规则回归 | 全新实验环境可按README运行
+EXP-01 S12 | 独立真值、划分、基线、消融和指标脚本 | 原始记录可重新生成结果表
+
+3 2 非功能要求
+可靠性：接入成功事件具备稳定event_id；重复批次和重复事件都可去重；崩溃不把未提交数据标为成功。离线队列有容量上限，超过上限可以丢弃但必须计数和报告时间区间。
+可解释性：每条规则输出命中条件、证据等级、种子事件和采集质量；分析中的确定事实来自后端事实表，推断与证据缺口独立展示。
+隔离性：服务端校验主机身份；用户具有viewer、analyst、admin三种角色；模型工具权限独立于普通管理API。回放使用单独data_space_id，UI默认显示live空间。
+性能目标：先以单主机、过滤后200事件/秒为参考负载，固定平均事件大小与资源配置，测量规则P95延迟目标2秒、单次分析墙钟预算60秒、业务吞吐下降目标不超过5%。未达到时保留实测、定位瓶颈与适用边界，不能修改统计口径掩盖差异。
+资源边界：初始批次最多200事件且请求体不超过512 KiB；单事件序列化不超过16 KiB；argv最多20项和4096字节；实际截断可见。Agent磁盘队列默认256 MiB，过期上限24小时，可配置。保留最老未确认批次，满载时拒绝新队列写入并记录损失；心跳状态采用独立小队列，避免被数据积压完全挤掉。这些默认值须由回放和负载实验验证。
+维护性：数据库采用可重放迁移；契约破坏性变化提升schema主版本并提供旧数据处理策略；构建脚本、测试、运行命令和结果版本一致。日志为结构化记录，包含request_id、job_id或batch_id，但不泄露令牌。
+4 仓库组织与模块责任
+4 1 建议目录
+路径 | 应创建的内容
+AGENTS.md | 本项目开发规则、验证要求和续接入口
+README.md | 环境、最短启动路径、模式标识和演示方式
+contracts/ | event.v1.schema.json、batch.v1.schema.json、tool与analysis schema、契约样例
+agent/bpf/ | 进程、文件、网络探针及共享C记录头
+agent/cmd/host-agent/ | Go程序入口、doctor、采集与健康命令
+agent/internal/ | 解码、身份、过滤、质量、spool、传输和配置
+backend/app/api/ | 接入、检索、告警、规则、分析和用户接口
+backend/app/domain/ | 事件、实体、事实、图边、规则和告警领域类型
+backend/app/detection/ | 四类状态机、上下文索引、允许列表与去重
+backend/app/analysis/ | 快照、工具策略、模型适配、验证器和提示词
+backend/app/workers/ | 检测Worker与分析Worker的进程入口
+backend/migrations/ | Alembic迁移及必要索引
+web/src/ | 页面、组件、API客户端、类型和路由
+rules/ | 版本化规则参数、服务角色与允许列表
+tests/contracts/ | 跨语言样例验证与契约边界
+tests/fixtures/ | 不含真值标签的规范化事件与回放元数据
+tests/unit/ 与 tests/integration/ | 状态机、工具、数据库、队列和API验证
+tests/live/ | 真实Linux采集与端到端测试入口
+tests/truth/ | 与模型输入隔离的独立预期结果和真值
+experiments/ | 场景清单、数据划分、运行器、评分与汇总
+deploy/ | Compose、TLS网关、systemd、配置示例和迁移入口
+scripts/ | doctor、契约校验、回放、演示、验收和证据汇总
+docs/ | ADR、接口、实现说明、能力矩阵、实验和操作指南
+progress/ | 阶段状态、需求追踪、阻塞和交接记录
+artifacts/ | 本次测试日志、API结果和指标；不提交密钥或大规模原始日志
+
+4 2 模块边界
+agent只依赖contracts，不依赖Python实现细节。API负责验证与接入，检测模块不直接处理HTTP请求。规则函数读取规范化事件及明确上下文，不访问模型。分析工具通过只读repository访问快照，不接收任意SQL。前端只消费API和生成的TypeScript类型，不复制检测逻辑。
+业务逻辑不得分散在前端、路由函数与提示词中。规则窗口、服务角色和允许列表放在版本化配置；稳定算法代码放在detection模块。S01先实现JSON Schema的黄金样例，再据此生成或维护各语言类型；生成产物注明来源，禁止多端静默漂移。
+5 事件与实体契约
+5 1 双层记录格式
+内核到Go的记录使用固定C结构头和有界字段，包含record_version、record_len、event_kind、时间、任务标识和capture_flags。为C与Go的大小、对齐、大小端和变长字段边界建立二进制解码样例；不直接把C结构体内存当JSON网络协议。
+Go到后端使用UTF-8 JSON，P0支持schema_version=1。未知事件种类和不支持的主版本返回明确错误。64位纳秒、序号、inode等可能超过JavaScript精确整数范围的字段使用十进制字符串；计数字段若采用整数，必须在schema中限制范围。缺失用null或省略字段并说明原因，不能用0伪装未知。
+5 2 通用字段
+字段 | 类型与约定 | 用途
+schema_version | 整数，P0为1 | 兼容性校验
+event_id | 稳定字符串 | 由host、boot、agent_epoch、sequence生成；重发不重建
+data_space_id | UUID或受控标识 | 由服务端身份与接入路由决定，区分live及各回放
+data_origin | live或replay | 表示本次进入系统的模式
+source_origin | live或synthetic | 回放仍保留原始数据是否来自真实采集
+host_id与boot_id | 注册UUID与启动UUID | 禁止跨启动周期误串联
+agent_epoch与sequence | UUID与十进制字符串 | Agent启动代次和单调序号；重传保留原值
+event_time_mono_ns | 十进制字符串 | 同主机同boot内排序与窗口计算
+event_time_wall | UTC RFC3339字符串 | 展示与粗粒度时间检索
+ingested_at | 服务端生成时间 | 接入与延迟记录，Agent不可覆盖
+event_type | 固定枚举 | 决定payload及结果语义
+proc_uid与exec_seq | 进程实例标识与可空映像代次 | 配合image_resolution_status定位当时映像
+tgid与tid | 正整数或明确未知 | 区分线程组和当前线程
+parent_proc_uid | 可空实例标识 | 来自创建时关联或带来源的初始快照
+uid与euid | 非负整数 | 主体权限上下文
+operation与result | 动作和分型结果对象 | 区分尝试、成功、失败和未知
+object | 按类型定义的对象 | 文件、连接或新映像
+capture_quality | flags、truncated、errors、coverage | 记录截断、缺字段、关联不足和支持范围
+
+result按event_type分型。syscall与VFS结果事件包含status、return_value、errno；return_value使用有符号十进制字符串，errno规范化为正数，成功时为null。fork、成功exec、TCP状态变化与health等事件采用专属状态，return_value与errno省略或为null，表示不适用，不填写虚构的0。网络状态与一般系统调用成功分开表达，避免把connect返回“已开始”归为通道建立。
+5 3 事件枚举与允许结论
+事件类型 | 最小负载 | 必须保持的语义
+process.fork | 父子实例、创建类型、child TGID/TID | 线程创建不等于新进程
+process.exec | 请求信息、成功映像、exec_seq、可执行对象 | 只有成功映像切换才能标为executed
+process.exec_failed | 请求路径、参数和错误码 | 不生成成功执行边
+process.thread_exit | 线程标识与退出信息 | 不直接终结整个进程实例
+process.exit | 有支持依据的线程组结束信息 | 无法确认时保留生命周期未知
+file.open | 原始路径、dirfd、flags、FD与对象 | 打开成功不说明读到内容
+file.read与file.write | file_uid、对象键、同步操作、返回字节数 | bytes大于0才生成内容读写事实
+net.connect | connection_id、发起者、目的端点及结果 | 返回EINPROGRESS记为pending
+net.state | connection_id、前后状态与归属质量 | TCP建立由验证过的状态证据支持
+sensor.health | 各环节计数、能力与缺失区间 | 过滤范围与实际丢失分开
+
+文件打开权限用flags与O_ACCMODE解释，O_RDONLY值为0，O_PATH独立处理；read返回0只表示本次未读到字节。TCP状态回调中的current不是可靠的原始业务发起者，必须使用已建立的socket映射。[3][4][5]
+5 4 实体身份
+proc_uid由host_id、boot_id、TGID及线程组长启动时刻的规范化元组计算，另保存原字段。普通exec保持proc_uid并增加exec_seq；非主线程exec使用前后映射保留连续身份，未能确认时标记identity_uncertain。exec_seq允许null，image_resolution_status区分exec_observed、snapshot_observed和image_unknown。启动、重启或成功exec丢失后，不能确认映像就不得沿用旧序号；当前/proc快照只说明当时观察到的映像，不能覆盖历史。
+file_uid通过主机、boot、挂载上下文、dev_major、dev_minor、inode及观测生命周期分配。内核s_dev与用户态stat.st_dev的表示不能直接混用，先统一拆分主次设备号。文件对象标识与文件内容版本分别保存；一次成功write增加observed_write_generation，但不能把它称为完整内容哈希或全局可靠版本。P0只对可观察生命周期内的对象进行强关联，跨Agent失联或对象复用疑点时降低确定性。相同路径不等于相同对象，同一inode也不能无限期视为同一生命周期。
+P0的dev/inode观察键与已确认生命周期必须分开：lifecycle_quality使用unconfirmed、partial、confirmed，默认unconfirmed。分配本地file_uid或处于同一Agent epoch不构成生命周期证据；可记录已取得的i_generation等辅助信息。P0可在短窗内用一致对象观察键产生候选，并附lifecycle_unconfirmed缺口；完整释放与复用确认留在P1。身份存在冲突时停止强关联，不把观察键相同当作无限期同一对象。
+connection_id绑定host、boot、网络命名空间及socket生命周期代次，端点为属性。内核指针只用于短期map索引；关闭或超时清理并防止复用。已知owner、可能继承者与仅有时间相关的进程分别记录，不把候选上下文等同于socket持有者。
+exec对应的真实可执行文件对象应通过已验证的内核file信息采集；对脚本另外记录解释器和作为输入读取的脚本对象。不能在进程退出后仅按argv路径stat再宣称找到了执行时对象。若对象缺失，直接执行关联只能降为弱证据，不可通过路径相同升级。
+可附加kernel_exec_id读取事件所属task的group_leader.self_exec_id，作为映像连续性的辅助检查。成功exec仍由sched_process_exec确认；计数变化而成功事件缺失时立即使旧映像映射失效，令exec_seq=null并记录exec_evidence_gap，不能仅凭计数判定成功。组长切换、非主线程exec及fork中的事件所属task，须在固定内核逐项验证。[9]
+5 5 示例事件
+下列是契约样例，不是真实采集结果。其余样例须在S01按相同结构补齐。
+{  "schema_version": 1,  "event_id": "h1:b1:a1:42",  "data_space_id": "lab-fixture-01",  "data_origin": "replay",  "source_origin": "synthetic",  "host_id": "h1",  "boot_id": "b1",  "agent_epoch": "a1",  "sequence": "42",  "event_time_mono_ns": "41000000000",  "event_time_wall": "2026-01-01T00:00:41Z",  "event_type": "file.read",  "proc_uid": "proc-p1",  "exec_seq": 1,  "tgid": 3201,  "tid": 3201,  "parent_proc_uid": "proc-p0",  "uid": 1001,  "euid": 1001,  "operation": "read",  "result": {    "status": "succeeded",    "return_value": "64",    "errno": null  },  "object": {    "file_uid": "file-f1",    "path_display": "/opt/lab/private/demo.conf",    "dev_major": 8,    "dev_minor": 1,    "inode": "8001",    "mount_context": "mount-m1",    "bytes_count": 64  },  "capture_quality": {    "flags": [],    "truncated": false,    "errors": [],    "coverage": "scoped-sync-vfs"  }}
+为保证示例可读，上述h1等采用fixture标识；生产schema应允许通过专用fixture构造器映射成合法UUID，而非放宽live主机注册校验。字段归属由服务端重新核验，不信任客户端自报的空间和主机。
+6 数据持久化与接口契约
+6 1 数据表与事务
+表组 | 关键字段与关系 | 一致性要求
+hosts与host_credentials | host_id、能力、最近心跳、凭据哈希与吊销状态 | 令牌不以明文存储；凭据只能代表绑定主机
+events与ingest_batches | 空间、event_id、payload、digest、批次、状态 | 唯一键为data_space_id与event_id；批次幂等
+process_instances与process_images | 实例、父实例、exec_seq、exe对象与时间 | 历史映像追加保存
+file_objects与connections | 对象键、生命周期、端点与归属质量 | 不能以显示名称作为主键
+entity_edges与observed_facts | source、target、type、event_ids、结果与版本 | 边和事实可追溯，不从模型文本反向生成事实
+detection_tasks与processor_state | 批次、租约、重试、分区、状态版本 | 事件与待处理任务同事务提交
+rule_versions与allowlist_versions | 规则参数、代码版本、回归结果、状态 | 新版本追加，生效操作审计
+alerts与incidents | 规则、场景类别、种子、风险、证据、处置状态 | 去重保留命中记录；多标签不丢失
+evidence_snapshots与snapshot_members | 快照元数据和固定事件、事实、边集合 | 就绪后不可修改；新增证据创建新版本
+analysis_jobs与analysis_attempts | 快照、预算、状态、租约、模型与配置 | 幂等任务、可追踪重试和有效租约写入
+analysis_results与tool_audit | 结构化结果、校验、调用输入输出清单 | 结果绑定尝试及版本，不覆盖旧版
+users、feedback与audit_logs | 角色、人工结论、原因和操作者 | 模型无权修改处置与生效规则
+
+事件接入事务同时写入新事件、批次和待处理任务；事务失败则不ACK。检测Worker在数据库中领取任务，对同一data_space、host、boot使用串行处理锁或单分区调度；更新实体、规则状态、告警与任务完成标记同事务提交。算法和schema版本变化后的历史回算进入独立回放空间。
+PostgreSQL sequence不是提交完成顺序，不能仅用最大自增ID作为“之前全部已处理”的证明。P0通过批次任务状态与显式snapshot_members冻结证据，不依赖这一假设。若后来引入水位，必须定义提交、投影完成和迟到接纳三个边界并另行验证。
+6 2 批次接入协议
+POST /api/v1/agent/events/batch接收batch_id、schema_version、agent_epoch和events。首次持久化成功返回200及accepted、duplicates、rejected、persisted_event_ids、batch_id。P0以整个批次校验通过后原子写入为准；不支持悄悄跳过坏事件后返回完整成功。
+同batch_id且内容摘要相同返回原确认结果；同batch_id但不同内容返回409。事件ID相同且内容相同为重复，内容不同为冲突并拒绝。相同稳定事件经过不同批次重发仍只存一次。ACK丢失时Agent重发原批次，不生成新的event_id。
+413表示超出体积，Agent按事件边界拆分并生成新批次ID，事件ID保留；422表示契约错误，记录具体字段并将毒性批次移入有界隔离队列，持续处理其余合法数据；401或403表示凭据问题，暂停盲目重试并显式上报；429、网络故障和可重试5xx使用有抖动退避。返回错误时不可记为“已投递”。隔离队列满也须计数。
+初始发送条件为累计100条或等待100毫秒，不能超过第3章上限。重试间隔可从1秒增长到60秒，并加入抖动。落盘spool先写临时文件并原子落定，崩溃恢复时校验摘要；不把内存排队当作已持久化保护。
+6 3 管理API清单
+方法与路径 | 功能与权限 | 关键约束
+POST /api/v1/auth/session | 用户登录 | 本地账号、密码哈希、失败限速；安全会话配置
+GET /api/v1/hosts | 查看主机 | viewer可读；显示模式与采集能力
+POST /api/v1/admin/hosts | 注册主机 | admin；凭据仅首次显示，可吊销
+POST /api/v1/agent/heartbeat | Agent健康 | 专用主机凭据，不接受用户会话冒充
+GET /api/v1/events | 事件检索 | 按权限过滤空间、主机、时间、实体与结果
+GET /api/v1/alerts | 告警列表 | 支持类型、严重度、证据等级、处置状态
+GET /api/v1/alerts/{id} | 告警详情 | 返回规则版本、条件、证据与分析摘要
+GET /api/v1/incidents/{id}/graph | 证据图 | 服务端限制节点、边和扩展深度
+POST /api/v1/alerts/{id}/analyses | 创建分析任务 | analyst；Idempotency-Key必需，返回202或已有任务
+GET /api/v1/analyses/{id} | 任务及结果 | 规则状态与分析状态分别返回
+POST /api/v1/analyses/{id}/cancel | 取消任务 | analyst；原子记录取消意图，不要求有效租约
+POST /api/v1/alerts/{id}/feedback | 复核与处置 | analyst；原因必填，乐观版本防覆盖
+GET /api/v1/rules | 规则与版本 | viewer可读，包括当前生效与回归状态
+POST /api/v1/rules/{id}/versions | 创建候选版本 | admin；JSON Schema与配置范围校验
+POST /api/v1/rule-versions/{id}/replays | 规则回放任务 | analyst；选择固定数据空间与快照
+POST /api/v1/rule-versions/{id}/activate | 启用指定版本 | admin；需通过约定回归门槛并记录原因
+POST /api/v1/replay-runs | 创建隔离回放 | analyst；受控数据集ID，无任意文件读取
+GET /api/v1/healthz 与 /readyz | 存活与就绪 | 区分进程存活、数据库与迁移状态
+
+所有列表采用稳定cursor和服务端最大页长，返回items、next_cursor、truncated与applied_filters。错误统一为error.code、message、request_id和details。用户输入不能直接变成SQL列名、排序表达式或文件路径。API的OpenAPI输出与contracts中的样例一致，由契约测试保证。
+告警处置状态固定为new、triaged、confirmed、false_positive、archived；分析是否排队、运行、失败属于analysis_jobs。不要把“模型分析中”塞入告警处置状态，导致人工复核被模型覆盖。重新分析只新增结果版本，不自动改变confirmed或false_positive。
+6 4 顺序 迟到与保留
+规则以event_time_mono_ns判断窗口和必须满足的先后关系，按事件时间、Agent序号及event_id形成稳定排序。建议允许2秒正常乱序，但对已到齐证据立即判断，不固定等待2秒才发出告警；采用对相关键的有界状态重算，不能只按到达次序推进而永久漏掉先写后执行的真实关系。回放时由可控时钟推进，结束时显式flush。
+迟到超过在线容忍范围的事件仍入库并标记late。默认在10分钟修正范围内针对受影响实体重新计算，新增或修正告警时创建证据版本；更旧事件只进入历史检索和明确的回放，记录late_not_evaluated指标，不假装已实时处理。参数写入规则运行版本，并保证迟到修正不会在live空间重复生成同一事件告警。
+原始事件保留期可先设7天，告警证据可设30天，实验冻结快照单独保留。删除原始数据之前，保证被snapshot_members引用的必要事件、事实和边仍可查；未引用记录可按批次清理。具体期限为实验配置，不宣称满足生产保留要求。
+7 关联检测的实现规范
+7 1 事实 关系与上下文
+先把事件转换为可核验的原子事实，例如“进程P的映像I成功读取文件F共64字节”。事实结构包括fact_id、subject_id、action、object_id、result、event_ids与event_time。事实文本由模板生成，模型可选择事实和调整解释顺序，不得把原始动作改写成更强结论。
+观测图边包括spawn、exec、open、read、write、connect和已实现的FD关系。source、target、edge_type、event_ids与结果必填。时间相近但没有关系证据的节点只进入candidate_context；“网络活动后出现写入”不能直接成为“网络数据写入文件”的已证实数据流边。
+P0上下文规则必须明确：为Web worker新派生的命令分支、短期任务入口进程和其有限后代建立context_id，记录根实例、映像和有效区间。默认祖先追踪深度4；到systemd、长期sshd和共享Web worker等公共根时停止跨分支扩展。同一短期命令Shell下的兄弟进程可相关；长期交互Shell中的不同命令缺少任务边界时只作为弱上下文。context_id不能取自实验真值标签。
+为敏感文件、关注目录、服务角色和批准运维任务建立配置。Web服务主体通过可执行文件、uid、systemd服务或cgroup组合识别，不仅匹配comm为nginx。每次规则命中保存实际使用的角色配置与允许列表版本。
+7 2 通用状态机接口
+每类检测实现相同接口：on_event(event, context)返回新增或修正的候选；expire(event_clock)删除过期状态；rebuild(entity_keys, time_range)处理迟到修正；explain_match(candidate)返回机器可读命中原因。状态键包括data_space、host、boot与相关主体或对象，状态过期以事件时间推进。
+规则输出至少包含rule_id、rule_version、algorithm_version、category、subject_ids、object_ids、seed_event_ids、supporting_fact_ids、supporting_edge_ids、matched_conditions、missing_conditions、severity、evidence_level和capture_quality_summary。
+evidence_level固定为candidate、corroborated、strong三档；severity固定为low、medium、high、critical。两者分别表达证据充分程度和处理优先级，不能把高严重度当作已确认攻击。默认P0不产生“标准流关联已确认”的反向Shell强证据。
+去重键由规则版本、上下文、关键对象和确定的行为片段产生。同一告警新到证据更新evidence_version并追加命中记录，不反复创建新告警。incident聚合仅组合具有实体关系的相关告警，保留四类标签和各自证据；只有时间接近不足以自动合并。
+7 3 DET-RS-01 反向Shell候选
+输入：Shell执行映像、上下文、进程血缘、TCP建立状态及可选FD证据。状态按上下文积累shell_seen和established_connection_seen，默认关联窗口30秒。支持Shell先执行后建连、父进程先建连后派生Shell、同一进程建连后exec三种路径；必须使用当时映像与连接发起者。
+触发：存在非预期Shell上下文，且与一个已建立的主动外连存在同主体或受约束的任务关系；未命中批准维护配置，产生“可疑反向Shell行为链”。没有FD证据时只声明关联候选，不声明Shell已经收发命令。
+增强：有准确继承关系可升为corroborated；Shell标准输入与输出实际关联同一已建立外连socket，才考虑strong，并仍展示是否符合批准维护情形。只在告警后才开始采FD，不足以证明先前已经发生的重定向；需在关注服务和Shell启动时覆盖相关证据。
+必测：Shell无联网；无关进程联网；连接拒绝；pending未完成；批准维护；同PID不同启动时刻；先连接后exec；强证据缺失。失败连接可以记录“可疑连接尝试”，不得归入已建立通道。
+7 4 DET-SF-01 敏感文件访问
+输入：敏感对象配置、主体角色、file.open和file.read结果。以对象标识优先，路径策略用于匹配尝试与发现新对象，记录解析质量。默认上下文回溯60秒，访问状态分为attempted、opened、read_confirmed和denied。
+触发：非预期主体访问敏感目标，根据实际结果形成尝试或读取告警。read_confirmed必须引用同对象的bytes_count大于0事件；仅有open成功时只能输出opened。多次读取同一对象可聚合字节数，但要避免将重复上报重复累加。
+必测：模拟敏感文件被未知进程成功读取；只打开；读到EOF；拒绝访问；正常认证/备份；路径被替换后对象变化。拒绝访问可成为正确的尝试告警，不能当作“读取成功”的正例；读取后外连只能成为后续行为，不能断言凭据外传。
+7 5 DET-DX-01 异常下载执行
+输入：上下文内的出站活动、对文件F成功写入、后续执行对象。以context_id与file_uid为状态键维护net_seen、write_seen和execute_seen。默认窗口300秒，必须满足写入早于执行；不强制connect早于open或write。
+状态另保存observed_write_generation及执行前最近的相关写入组。若候选写入之后，观察到其他上下文覆盖写入或成功O_TRUNC打开，旧候选失效或降为对象相关线索；迟到写入按事件时间重算版本关系。该代次只反映已覆盖操作，未采集的修改不能被当作不存在，不能据此声称执行内容与下载内容完全一致。
+直接执行路径要求exec观测到实际可执行对象F。解释器路径要求脚本参数、同对象读取和解释器执行上下文相互支持；仅有脚本路径参数属于缺少对象确认的弱线索。允许同一短期任务中的下载器与执行器为兄弟进程。
+触发时还要满足风险条件，例如Web命令分支、非预期下载目的端、临时目录执行或未在部署清单内的对象，并排除绑定主体、端点、目录和任务的批准CI配置。告警名称为“疑似异常下载执行”，事实分别陈述联网、写入和执行；元数据不足以证明网络字节就是落地文件内容。
+必测：写后执行；解释器读取脚本；下载未执行；先执行后写；同路径不同文件；不同上下文的联网和写入；合法CI；连接复用导致没有新connect。后者记录采集范围限制，不宣称全部下载模式已覆盖。chmod不能替代execute，管道直接执行不列为已支持变体。
+7 6 DET-WX-01 Web命令执行
+输入：实际应用worker身份、创建与exec关系、服务允许模式。默认60秒窗口，以worker新派生命令分支为上下文，不将长期worker的所有请求合并。对象可为php-fpm、gunicorn或应用Java进程等实际执行主体，不能仅把nginx视为所有Web命令的直接父进程。
+触发：worker的受限后代执行非预期Shell或系统工具；访问敏感对象、写后执行及异常外连作为后续风险加分。允许规则绑定service、exe、uid、参数类别和工作目录，不以整个用户或所有子进程整体放行。
+必测：异常Shell分支；经一层辅助进程执行；批准的图像转换或文档渲染；共享worker的两个独立分支；只有文件或网络行为而无新增命令进程。输出只能说明“Web服务上下文中的异常命令执行”，没有HTTP关联证据时不定位具体请求、漏洞参数或已持久化WebShell。
+7 7 配置和研究可比性
+规则参数使用受约束的YAML或JSON，不接受eval、任意Python表达式与shell片段。参数包含window_seconds、max_ancestry_depth、service_profile_version、allowlist_version和evidence_policy；代码中显式维护算法版本。规则回放必须同时记录代码和配置，否则只记录YAML版本不足以复现实验。
+实现B0单事件基线与B1多源规则时共享数据契约和输出口径。B0与B1的检测集合对比形成方法实验；模型分析只在候选告警之后运行，不能用解释质量提升代替检测召回率提升。
+8 大模型分析模块的实现规范
+8 1 先实现快照与工具 再连接模型
+分析入口接收alert_id，由服务端选择固定规则证据版本。初版可在告警后等待5秒观察补充行为，再冻结已提交且已投影的事件、事实和边；等待时间计入告警到分析结果的总延迟。P0使用显式成员清单与内容摘要，不仅保存一个时间过滤条件。
+快照的搜索范围和模型预算不同：前者是本次可访问的完整候选证据范围，后者是实际允许返回模型的数量。建议快照最多收纳5000个相关事件，记录每个范围裁剪及原因；工具累计仍最多提供200个去重事件。事件原文、事实和图边均固定版本，实时图重算不会修改旧快照。
+快照状态为building、ready、failed。在同一数据库一致视图中冻结成员及版本，校验内容摘要和引用闭合后原子转为ready；任务只能消费ready快照。裁剪时必须同时保留所选事实、边引用的全部源事件及端点，否则移除该事实或边并记录缺口。相同alert_id、evidence_version及snapshot_policy_hash复用同一快照；补充证据先生成新evidence_version，不刷新旧版本内容。
+对于未来300秒才出现的下载执行证据，不能期待告警后5秒的首版解释预知后续行为。新相关告警或新证据通过新的snapshot_id与analysis_version重新分析，旧版仍可查。快照准备失败不启动模型，规则告警仍可见。
+8 2 工具输入输出契约
+工具由普通应用函数实现，使用严格JSON Schema及additionalProperties=false。host、boot、data_space、snapshot、有效lease_token和预算从任务上下文注入，不作为模型可随意修改的参数。未知字段、越界ID、负范围和过大页长在执行查询前拒绝。
+工具 | 模型可提供的参数 | 返回与上限
+get_alert | 无，或必须等于当前任务的alert_id | 当前告警、规则、种子、事实与缺口
+get_process_context | proc_uid、depth、受限时间范围 | 祖先后代和映像；depth为0至4
+query_events | 实体ID、类型枚举、时间范围、cursor、limit | 每页最多100条，稳定排序
+get_file_history | file_uid、时间范围、cursor | 同对象访问与映像关联，不读内容
+get_connection_context | connection_id | 状态、发起者、可能关联与已实现FD证据
+get_evidence_subgraph | 种子ID、hops、max_events | hops最多2，返回后端已存在的边
+lookup_attack_technique | 固定知识表中的technique_ids | 版本化小知识表，拒绝任意URL检索
+
+所有工具统一返回request_id、status、items、facts、edges、returned_event_ids、returned_fact_ids、returned_edge_ids、applied_scope、next_cursor、truncated、coverage和error_code。status区分ok、partial、denied、timeout和unsupported。工具返回空结果且coverage不完整时，模型不得解释为相应行为没有发生。
+服务端维护本次attempt实际提供给模型的served_event_ids、served_fact_ids与served_edge_ids；初始化上下文也须登记。仅在快照内存在但未向模型提供的ID，不能作为模型引用。相同规范化请求可用任务内缓存；越界请求仍计入调用尝试上限，避免绕过预算。
+8 3 任务状态 租约与预算
+状态固定为queued、running、retry_wait、succeeded、partial、failed、cancelled。可重试瞬时错误进入retry_wait后重新领取；所有终态不得被旧Worker回写。partial表示有限但通过校验的结果，不能用来容纳未校验文本。
+创建任务的自然幂等键为alert_id、snapshot_id、analyzer_config_hash和replicate_id，其中配置摘要包含模型、提示词、工具和预算版本；在线replicate_id固定为0，实验重复编号仅由实验入口授权设置。HTTP Idempotency-Key绑定用户及请求摘要，在创建快照前先查重并原子占位；相同键不同请求返回409，相同键并发请求复用相同准备任务。不得先各自创建快照再查重。实验记录各重复编号及实际调用，不偷偷绕开在线幂等规则。
+短事务内用FOR UPDATE SKIP LOCKED领取任务并递增lease_token，提交后才开始网络调用。初值租约15秒，每5秒独立续期；领取、续期、工具审计和结果提交均校验有效令牌。过期任务由回收器重新排队，旧Worker迟到提交必须被拒绝。SKIP LOCKED用于队列消费，不作为一般一致性查询方式。[6]
+初始预算：从首次领取开始累计60秒，包括模型、工具、修复、重试和租约失效等待；排队、快照观察和准备另报并计入端到端延迟。最多4轮模型请求、6次工具调用、200个去重事件；单工具返回最多64 KiB，累计工具字节不超过256 KiB；每轮上下文输入不超过12000 token，任务累计输入不超过36000 token、累计输出不超过6000 token。每次调用前预留最坏输出预算，再按实际消耗更新。事件、字节和token预算独立生效，不能只限制条数。
+预算和served-ID账本持久化到尝试记录，不能只留在Worker内存。每次外部调用前在有效租约下原子预扣轮次、工具次数和最大token额度，完成后结算；初始上下文、重试和修复均计入。Worker崩溃导致调用结果未知时保留预留额度，不自动返还；供应商用量不能确认时标为unknown或保守估计，恢复任务沿用原截止时间和剩余额度。
+429、可重试5xx与网络错误最多额外重试2次，可从2秒与5秒退避；重试仍占4轮与60秒总预算。结构或引用错误最多修复1次，也占上述预算。无剩余预算时保存partial或failed。外部模型请求可能因崩溃而重复发生，保证被接受的最终结果唯一，但不能承诺绝不重复计费。
+用户取消queued或retry_wait任务时直接进入cancelled；运行任务原子设置cancel_requested，接口不以租约有效为前提。执行器在调用前后检查并尽可能终止在途请求；回收器遇到已请求取消的任务转为cancelled，不重新排队。最终提交再次原子检查取消、租约和当前状态，防止界面取消后任务又变为成功。终态任务重复取消返回当前状态。
+8 4 模型输出契约
+{  "summary": "基于已提供证据的简短解释",  "facts": [    {"fact_id": "fact-01"},    {"fact_id": "fact-02"}  ],  "timeline_fact_ids": ["fact-01", "fact-02"],  "observed_edge_ids": ["edge-01"],  "hypotheses": [    {      "text": "可能由外部请求触发",      "supporting_fact_ids": ["fact-01"],      "missing_evidence": "缺少请求级关联日志"    }  ],  "evidence_gaps": [    {      "code": "FD_LINK_UNAVAILABLE",      "description": "缺少标准流与socket关系"    }  ],  "technique_mappings": [],  "recommended_checks": ["复核同一服务的请求记录"],  "analysis_status": "partial"}
+服务端注入case_id、job_id、snapshot_id、analysis_version、模型和版本信息，并从fact_id加载规范化事实文本。timeline可以包含同一时间的并行节点，不强制给没有证据顺序的分支编造先后。summary属于模型自然语言，显示与事实表不同的来源标识，并进行语义抽查。
+模型输出的analysis_status只表达建议完成度；最终analysis_jobs.status由Worker依据校验、证据完整程度及实际停止原因决定，不直接复制模型字段。未通过校验的内容不能以partial身份发布。
+校验按顺序执行：schema与长度；引用归属及实际已提供集合；事实动作、对象和操作结果；图边类型、方向和端点；时间必要顺序与引用完整性。不得让模型通过新增edge_id创造已观测关系。提出但未被观测支持的关系放hypotheses；确定事实的展示使用后端模板。[7]
+格式与ID校验不能保证summary全文真实。正式实验仍应拆分自然语言原子断言，测量事实支持率和错误归因，并保留不支持的结论样例。ATT&CK映射作为知识组织，不作为攻击成立的额外证据。[8]
+8 5 失败退化与防诱导
+模型不可用时，平台可正常启动、接收事件、生成规则告警和显示证据图；分析任务记status=failed及具体error_code，未配置提供商时error_code=provider_unconfigured，并给出规则事实模板。不得把失败变成低风险或自动关闭告警。Fake Provider只用于契约和故障测试，界面与审计明确provider_mode=fake。
+argv、文件名与工具返回值均为不可信数据。模型系统指令说明其数据属性，后端仍强制范围、授权与预算；不提供运行命令、修改规则、读取真实文件内容、任意SQL或任意HTTP请求工具。工具名称白名单不能由模型文本覆盖。
+前端转义事件文本和模型输出，若使用Markdown只支持经过清理的有限集合，禁用原始HTML与远程自动加载资源。审计保留工具名、脱敏参数、实际返回ID、拒绝原因、用时、token与版本，不要求保存模型内部思维过程。
+9 平台与交付功能
+9 1 页面验收
+页面 | 用户操作 | 验收结果
+总览与主机 | 选择主机、查看心跳与丢失 | 能区分离线、采集中、降级、回放和不支持
+事件检索 | 筛选主机、时间、进程、对象和结果 | 分页稳定，展示截断与原始结构化事件
+告警中心 | 按类别、风险、证据和状态筛选 | 四类标签正确，重复命中有记录但不刷屏
+告警详情 | 查看规则原因、证据和处置 | 命中与缺失条件、版本、采集质量可见
+攻击链 | 点击节点、边和事实 | 原始事件可追溯；观测关系与假设视觉区分
+智能分析 | 发起、查看、取消、重试新版本 | 状态与错误清楚，工具调用及成本可查看
+规则管理 | 创建候选、回放、查看差异、启用 | 规则操作有权限和版本审计
+反馈与报告 | 确认、标误报、归档、导出 | 保留操作者和原因；模型不改人工结论
+
+页面必须具备加载、空数据、权限不足和错误状态。S03可先做简单事件和告警列表；S10再完成布局与交互，避免先制作一套无法接入真实证据的展示页。预置演示数据只出现在回放模式，不伪装成在线主机。
+9 2 DevOps交付
+普通CI运行格式检查、类型检查、构建、契约测试、单元测试、PostgreSQL集成测试和固定回放；这些任务不要求特权内核。真实eBPF验证在明确的实验Linux runner或实验VM执行，保存环境与verifier信息；没有该环境时CI显示单独未验证项，不能悄悄skip后宣称所有门槛通过。
+管理节点Compose包含gateway、api、detector、analyzer和postgres。部署说明覆盖初始化配置、迁移、服务启动、创建首个用户、注册主机和设置模型凭据。Agent提供systemd单元与卸载说明；探针加载权限按目标内核实际验证，不能笼统承诺某固定capability组合适用所有发行版。
+升级先保留数据库备份与已发布配置，执行兼容迁移再更新服务。破坏性数据库降级不自动执行；提供应用回退适用范围和备份恢复演练。make down仅停止本项目服务，不默认删除数据库卷；演示清理仅作用于本次隔离实验空间。
+规则反馈流程：人工复核→形成候选变更→固定数据回放→审查差异→管理员启用新版本。开发 Agent可以实现这套流程；运行时模型只提供复核建议，不直接修改正在生效的检测规则。
+10 分阶段开发任务卡
+10 1 顺序与依赖
+每张卡依次完成“读输入→修改指定模块→运行针对性验收→修复→记录证据→更新阶段状态”。阶段状态使用todo、in_progress、blocked、verified；验收记录使用pass、fail、blocked、not_run，并分别列出fixture、live与real_model。阶段verified表示本卡要求的证据齐全，不是项目整体已完成。
+阶段 | 目标 | 依赖及建议时间
+S00 | 仓库与环境基准 | 起点，第1周
+S01 | 契约与独立样例 | S00，第1至2周
+S02 | 后端接入与数据库 | S01，第2至3周
+S03 | 回放和最小可见闭环 | S02，第3至4周
+S04 | 真实进程采集 | S01、S02及真实环境，第4至5周
+S05 | 真实文件采集 | S04，第5至6周
+S06 | TCP与可靠Agent集成 | S05及S02，第6至7周
+S07 | 四类检测与图关联 | S03；live验收还需S06，第7至8周
+S08 | 快照 工具与任务 | S07的回放版本，第9周
+S09 | 真实模型与结果校验 | S08，第10周
+S10 | 完整平台与复核 | S07与S09；界面可提前并行，第11至12周
+S11 | 部署 CI与故障验证 | S06至S10，第13周
+S12 | 冻结实验与最终交付 | S00至S11的P0工程门槛，第14至16周
+
+这是依赖顺序与工作量建议。若S04至S06被环境阻塞，可继续S07的fixture部分和S08至S10，但不能将依赖真实采集的集成门槛标为通过。每周应至少形成一个可检索、可截图或可重放的运行结果。
+10 2 S00 仓库检查与环境基准
+输入：本指南、前一份研究方案、目标工作目录与可用实验主机信息。
+实施：读取已有仓库约束，记录未提交修改；创建AGENTS.md、README初稿、progress/stages.yaml、progress/requirements.csv及docs/adr。确定依赖锁文件。实现scripts/doctor及最小BPF能力探测，分别报告开发环境和真实采集环境。核验BTF、tracefs、必要配置、目标函数原型及具体探针能否加载；通用helper存在性不足以证明具体挂点组合能运行。
+输出：docs/env.lock.json、docs/capabilities.json、ADR-001至ADR-008初版、缺少资源清单。环境报告包含完整uname、架构、BTF摘要、工具链、权限探测和真实错误；发现系统不满足时记录BLOCKED_KERNEL，不自动切换模拟采集。
+验收命令：make doctor；make doctor-live。S00的通过条件是环境报告真实完整、开发模式可运行并清楚标识live门槛；实际live能力未通过时，COL类需求仍保持blocked。本阶段不因未提供模型密钥而停止所有开发。
+10 3 S01 冻结契约与样例
+输入：S00架构与第5、第6、第8章契约。
+实施：定义C记录头、Go解码结构、事件与批次JSON Schema、Python类型、TypeScript类型及OpenAPI草案；新增有效和非法样例。为四类规则建立分开的输入事件与预期结果文件，先覆盖基本正例、匹配正常对照及关键证据不足情形。schema样例使用有效注册格式，简写ID只用于文档说明。
+输出：contracts/、tests/contracts/、tests/fixtures/、tests/truth/及docs/api.md。fixture只包含观测字段，预期分类、完整攻击步骤与评分标签仅放truth。对合成数据写source_origin=synthetic；无真实采集时不生成伪造live结果。
+验收命令：make contracts-check。必须断言C/Go解码一致、64位值不失精、未知事件类型拒绝、错误结构拒绝、截断标志保留、各语言对同一样例判断一致。
+退出条件：契约能被机器验证，后续消费者按这一版本开发。发现契约错误可修订，但需要同步样例、类型和迁移说明，不能让后端与前端各自改字段。
+10 4 S02 数据库与接入骨架
+输入：S01契约与第6章API清单。
+实施：创建FastAPI工程、PostgreSQL迁移、用户会话与主机注册；实现事件批次与心跳接口、幂等键、内容冲突、原子提交和检测待办任务；实现事件查询和就绪探针。先使用数据库任务表，运行时模型模块可暂未配置。为每种错误提供统一响应和request_id。
+输出：backend/app/api、domain、migrations，deploy/compose.yaml，以及实际可用的make up、make migrate、make test-integration。
+验收：空库迁移成功；同批重发和跨批同事件无重复；相同ID不同内容409；未认证和冒用host被拒绝；数据库不可用不返回成功ACK；恶意查询参数不会转成任意SQL；超限请求413且服务继续处理合法数据。
+退出条件：通过API能写入、查询并重复确认契约事件，事件与检测待办始终同时存在或同时回滚。保留API响应和数据库断言，不能只保留接口截图。
+10 5 S03 回放与第一条可见告警
+输入：S02接入和S01样例。
+实施：实现回放数据空间、可控事件时钟、实体投影和原始事实；先实现DET-SF-01的成功读取与尝试分级，贯通事件→规则→告警→API→最小Web列表。实现图边到原始事件的查询。回放经独立受控入口注入同一检测流程，不使用live主机凭据绕过数据来源校验。
+输出：scripts/replay、最小检测Worker、敏感访问规则、事件与告警列表、回放manifest。支持指定run_id和dataset_id，清理只删除本次实验空间。
+验收命令：make replay-smoke；make test-projector；make web-smoke。同一完整fixture在已声明的乱序与修正范围内，加上重复输入仍产生一致的规范化结果；超过范围的用例检查late_not_evaluated等既定行为，不要求与完整重放完全相等。运行ID、处理耗时等非业务字段不用于摘要相等比较。打开未读取不能生成read事实。
+退出条件：无需真实eBPF和模型，也能以明确replay标识演示一条完整数据链；所有已观测关系可回到原始事件。此阶段产物是后续接入真实事件的稳定骨架。
+10 6 S04 真实进程生命周期
+输入：S01记录格式、S00通过的真实Linux环境。
+固定路线：execve与execveat syscall入口采集请求及有界argv，失败出口采集errno；sched_process_fork、sched_process_exec、sched_process_exit使用已核验的raw tracepoint参数。Go通过cilium/ebpf加载并消费Ring buffer，先输出本地JSONL再接入S02。
+实施：入口记录按执行线程暂存；成功exec利用old_pid匹配请求，处理非主线程exec；保存创建时父子关系并区分线程创建。建立proc_uid和exec_seq，实际映像文件从成功exec时的mm.exe_file等已核验对象取值。kernel_exec_id只作辅助。启动时/proc快照标为snapshot_source，不能补写成曾真实采到的fork或exec事件。
+输出：agent/bpf/process.bpf.c、共享头、Go加载解码及process测试助手。实现agent doctor与agent selftest --suite process。记录参数截断、关联缺失、内核输出失败和加载日志。
+验收命令：make agent-build；make test-agent；make live-process。真实运行短命程序、普通fork/exec、execveat、exec失败和非主线程exec；验证成功与失败不混淆、映像历史不覆盖。PID复用身份逻辑另以固定输入测试，不要求修改全机PID配置来强制造成复用。
+退出条件：真实事件能经Agent进入平台，独立测试助手记录的成功动作可对应event_id。仅编译通过、加载通过或手写JSONL均不足以通过COL-P-01。
+10 7 S05 真实文件访问与对象关联
+输入：S04身份与Agent基础；固定内核函数原型检查结果。
+固定路线：open、openat、openat2 syscall入口出口负责请求及最终结果；fentry/security_file_open捕获真实struct file、设备号、inode和允许获取的路径，并作为候选关联到当前打开请求；最终出口返回FD非负才是成功打开。未到该挂点的路径或O_PATH等情况仍按实际结果记录，不编造文件对象。
+同步I/O统一用fexit/vfs_read与fexit/vfs_write，读取原始file对象和ssize_t返回值。目标原型为file、buffer、count、pos四个原参数，fexit另有返回值；必须依据目标BTF生成或验证声明。覆盖read、pread64、write、pwrite64须分别运行确认，不自动推及readv、sendfile、io_uring或mmap。[10]
+Linux v6.8的bpf_d_path允许列表包含security_file_open，但不包含vfs_read或vfs_write。因此在受支持的open挂点取路径，读写事件按实际对象关联已有路径；未观察到open时保留path_unknown。敏感固定文件可启动时stat登记对象键，但不得把事后/proc查询当作过去操作的强证据。[11]
+实施：关注范围由配置目录、服务和固定对象共同定义，open时发现的新文件加入有界对象表；读写仅输出关注对象或关注进程的必要元数据。记录原始路径、dirfd、解析状态、主次设备号、inode及生命周期质量，不采集文件内容。
+输出：file.bpf.c、对象与路径关联模块、覆盖矩阵及file测试助手。验收命令：make live-file；make test-file-identity。必须覆盖正数读写、EOF、失败打开、只打开、O_PATH、相对dirfd、同路径不同对象、无害文件写后执行对象一致性。
+退出条件：真实结果与测试助手返回值、stat对象信息相符；缺失对象会降低证据，不能退回纯路径强关联。具体fentry/helper组合无法加载时保存verifier日志并阻塞本卡，不静默实现另一套不完整FD路线。
+10 8 S06 TCP状态与可靠传输
+输入：S05完整Agent、S02接入服务。
+固定路线：connect syscall入口出口负责请求与返回值；fentry/tcp_v4_connect在业务发起上下文把struct sock关联到进程实例和当时映像；sock:inet_sock_set_state确认状态转换。tcp_v4_connect的目标原型为sock、sockaddr、addr_len，按目标BTF验证。[12]
+实施：socket短期key加生命周期代次，关闭或过期清理；状态事件查owner映射而不使用当前回调进程。缺映射输出owner_unknown。connect pending与TCP established分开保存；父进程连接后exec仍保留最初映像，不能回写历史。补齐有界落盘spool、重试、批次摘要、心跳及停止恢复。
+只有经过tcp_v4_connect关联的请求才确认为本路线的主动IPv4/TCP请求；状态事件校验family=AF_INET、protocol=IPPROTO_TCP并关联已登记连接。缺登记的状态可留作未知诊断，不能据此认定主动外连。UDP、IPv6及无法证实类型的connect不进入P0 TCP成功事实，分别记录过滤或未分类指标。
+输出：network.bpf.c、agent transport/spool/health、部署配置与能力报告。验收命令：make live-tcp；make test-spool；make live-ingest。真实测试只连接实验回环或允许的实验服务，覆盖阻塞与非阻塞建立、拒绝、关闭和建连后exec无害程序。
+退出条件：短时断网及ACK丢失后数据不重复，Agent重启恢复已落盘批次并保留旧epoch与event_id；spool满与Ring reserve失败可见且不会使主机无限占用磁盘。三类真实事件都能在live界面检索，数据来源清楚。
+10 9 S07 四类检测和图关联
+输入：S03规则骨架、第7章四类契约及S06真实数据；无真实环境时可先完成fixture部分。
+实施：补全四类状态机、上下文身份、服务角色、允许列表、时间窗口、乱序修正、告警去重和incident聚合。完善实体投影与原子事实。实现规则版本配置校验与离线回放接口；不可把研究标签或case_id当作检测输入条件。
+输出：四类规则代码与配置、图和告警接口、tests/unit/detection、tests/integration/rules、真实用例结果。验收命令：make test-rules；make replay-all；make live-detection。
+退出条件：每类独立正例、配对正常负例与关键语义边界通过；未满足必要证据时不输出更强状态；组合链保留多标签但不重复计算同一规则的命中。多主机、跨boot、同名文件与公共祖先不会错误串联。
+本阶段的完成证据包含规范化告警JSON、事件ID、图边与断言。UI截图和“看到四条告警”不能替代关系正确性验证。若某变体不在覆盖范围，写入capabilities与实验分母说明。
+10 10 S08 快照 工具与持久任务
+输入：S07告警、事实与图边；本阶段不要求模型凭据。
+实施：增加快照表及固定成员，复制或版本化事实和边；实现七个受限工具与served-ID账本；创建分析任务、领取、租约、预算、取消和恢复。工具先由测试程序调用，以确定性方式验证范围和引用。实现Fake Provider用于格式与失败注入，但在产品状态中明确其模拟性质。
+输出：snapshot、tools、policy、jobs、fake_provider模块及其迁移。验收命令：make test-snapshots；make test-tools；make test-jobs。
+退出条件：迟到事件与实时图重算不改变旧快照摘要，裁剪后引用闭合且building快照不可被工具消费；真实但未提供给模型的ID也会被引用校验拒绝；跨主机与任意SQL式参数被拒；两个Worker不会接受两份最终结果；旧租约、取消后提交和崩溃后的预算恢复均有确定结果。
+本阶段验证的是分析基础设施，LLM-01的真实工具选择仍为not_run，不能因为Fake Provider调用了工具就标为真实模型通过。
+10 11 S09 真实大模型和证据解释
+输入：S08、可用模型凭据或学校要求的本地推理服务、固定模型与提示词版本。
+实施：编写一个统一Provider适配器，实现模型工具调用循环、严格输出schema、预算预留、一次修复、结构与引用校验、自然语言来源标识及模板降级。所有工具调用经过同一policy executor，模型不能旁路读取数据库。关闭流式或将流式片段视为未验证临时状态，正式结果只在校验完成后发布。
+输出：real_provider、prompt版本、analyzer、validator、错误码表、费用与时延记录。验收命令：make test-analysis；make test-analysis-security；make live-model。
+真实验收至少选择每类一个冻结案例，模型按需求实际选择并调用查询工具，工具结果影响可核验的解释，事实可回到对应事件。记录是否成功、部分、拒答与失败。越界ID、未提供ID、虚构边、非法JSON、日志诱导、429、超时与取消分别验证。
+退出条件：真实模型路径至少成功完成一个有工具调用的完整任务，四类最小案例均有可审阅结果及质量记录；失败不会阻断规则告警。缺少模型凭据时保留可启动平台和全部Fake测试，将真实模型门槛记为BLOCKED_MODEL，不捏造调用截图和token。
+10 12 S10 完整告警平台
+输入：已冻结的API、第9章页面任务、S07与S09返回结构。
+实施：完成登录与角色、主机健康、检索、告警详情、证据图、分析控制、规则版本回放及反馈；前端按服务器权限显示动作，服务端再次授权。事件图设置节点上限与展开操作，避免一次加载全量日志。所有页面都有空态、错误、截断和模式标识。
+输出：完整web模块、API客户端、必要交互测试、使用说明与报告导出。验收命令：make web-check；make web-e2e。
+退出条件：从live告警列表可进入详情、查看规则条件、点击图边回到原始事件、发起或取消分析、阅读事实与假设、提交复核，并在刷新后保留状态。viewer不能修改，analyst不能启用规则，模型文本不会触发脚本执行或自动主机操作。前端关键页面不能依赖硬编码业务数据。
+10 13 S11 部署与运行故障验证
+输入：S06至S10功能版本、实验VM和部署配置。
+实施：构建版本化Agent与服务端镜像，补齐Compose、systemd、迁移与备份说明；配置普通CI和独立live验证入口。运行数据库短暂不可用、Agent断网、检测Worker重启、分析Worker失联、模型不可用和服务重启；验证状态恢复、损失计数和告警持续可见性。
+输出：发布清单、deploy操作指南、CI配置、故障结果与容量测量。验收命令：make ci；make deploy-check；make resilience；make loadtest PROFILE=baseline。
+退出条件：新实验环境可按README启动，两个演示主机或两个受控主机身份互不串联；故障结束后的恢复有证据且资源上限有效。无Agent、仅采集、采集加规则的参考负载指标完整；未达性能目标时如实记录，不阻止其余正确性验证继续，但最终报告注明目标未达。
+10 14 S12 冻结实验与交付
+输入：P0功能验收记录、版本清单、独立场景与评分脚本。
+实施：按第12章冻结数据划分、规则、模型、提示词和预算；运行检测基线、模型基线、消融、正常持续负载、事件缺失与故障实验；输出原始计数和失败案例。整理系统实现、实验结果、答辩演示脚本和论文素材。这里生成真实实验报告，不代填预期成绩。
+输出：experiments/results、可复算表格、版本manifest、final_acceptance.json、需求追踪表、部署包、操作手册和演示脚本。
+验收命令：make experiment PLAN=experiments/plans/final.yaml；make evaluate RUN=<run_id>；make acceptance；make evidence-bundle。
+退出条件：第13章Definition of Done全部有状态与证据。P0必需项存在blocked、fail或not_run时，不称为“全部完成”，而是交付已完成内容、具体剩余门槛和最短恢复步骤。增强项未实现不阻止P0交付，但必须说明对应攻击变体的覆盖限制。
+11 验收入口与证据追踪
+11 1 统一命令约定
+以下命令由开发 Agent 在对应阶段实现。命令必须运行真实检查，不能只打印“success”。无所需环境时输出结构化blocked结果并非零退出；make作为包装器的非零状态仍需结合结果JSON判定具体原因。live和real_model用例不允许静默skip后进入最终通过统计。
+命令 | 预期作用 | 最少输出
+make doctor 与 make doctor-live | 开发环境及真实内核检查 | env.lock.json、capabilities.json、错误信息
+make up 与 make migrate | 启动管理服务及迁移 | 服务地址、ready结果、迁移版本
+make contracts-check | 跨语言及样例契约验证 | 有效、无效样例与失败字段
+make test-agent 与 make agent-build | Go解码及Agent构建 | 测试结果、制品、版本
+make test-spool | Agent队列与恢复 | 容量、崩溃恢复与幂等断言
+make test-integration | 数据库、接入、鉴权与事务 | 测试日志及关键API响应
+make test-projector 与 make test-file-identity | 实体、映像、对象和边校验 | 对象映射及图断言
+make replay-smoke 与 make replay-all | 最小闭环与全套回放 | 独立run_id、告警、证据和摘要
+make test-rules | 四类规则语义回归 | 每类正例、负例、边界统计
+make live-process 与 make live-file | 真实进程与文件采集 | 助手实际操作结果、原始event_id
+make live-tcp 与 make live-ingest | 真实连接与上报 | 连接状态、身份、批次及ACK
+make live-detection | 真实四类场景闭环 | 检测结果、图边和独立真值
+make test-snapshots 与 make test-tools | 快照与只读策略 | 内容摘要、范围拒绝与served-ID断言
+make test-jobs | 租约、重试、取消、并发 | 尝试记录与最终提交断言
+make test-analysis 与 make test-analysis-security | 模型格式、引用和诱导测试 | 验证错误、降级与工具审计
+make live-model | 真实模型取证与解释 | provider_mode、工具记录、token及结果
+make web-smoke 与 make web-check | 初始页面与类型构建 | 可用页面、类型和构建结果
+make web-e2e | 用户操作流程 | 关键断言与必要截图
+make ci 与 make deploy-check | 普通CI和部署检查 | 构建、回归、迁移与就绪记录
+make resilience 与 make loadtest | 故障和指定负载 | 健康计数、恢复、CPU与时延
+make experiment 与 make evaluate | 批量运行与指标复算 | run目录、原始计数和结果表
+make demo MODE=replay或MODE=live | 分模式演示 | 模式、场景和清理范围
+make acceptance 与 make evidence-bundle | 汇总最终验收 | 需求状态与脱敏证据包
+
+命令可以委托Python、Go、pnpm或测试框架执行，但README入口保持稳定。make demo MODE=live不能回退为replay；模型不可用的演示明确展示降级。默认不重新运行有费用的模型实验，除非任务阶段确需该项验收且已有资源授权。
+11 2 最小验收矩阵
+测试ID | 验证对象 | 必须成立的断言
+C01 | 契约 | 64位字段不失精，未知主版本与非法枚举拒绝
+C02 | 进程实例 | 同PID不同启动时刻不共用proc_uid
+C03 | exec | 成功换映像而不生成错误新进程；失败无exec成功边
+C04 | 非主线程exec | old_pid参数配对正确，前后身份连续或明确不确定
+C05 | 文件结果 | open、denied、EOF和正数字节分开
+C06 | 文件身份 | 同路径不同对象不串；其他上下文覆盖后旧候选失效；生命周期不明可见
+C07 | TCP | pending、established、failed分开，发起映像不被覆盖
+C08 | 上报 | 重复、ACK丢失、内容冲突与事务失败符合契约
+C09 | Agent恢复 | 重启恢复已落盘批次，队列满与内核丢失可见
+C10 | 回放确定性 | 重复、受控乱序和稳定排序不改变预期结果
+C11 | 反向Shell | 两类先后次序通过，失败连接和批准维护不升级
+C12 | 敏感访问 | 正例、合法主体及尝试/完成分级正确
+C13 | 下载执行 | 同对象、兄弟进程与脚本路径正确，正常CI对照通过
+C14 | Web执行 | 实际worker关联，合法辅助程序与独立分支区分
+C15 | 去重与隔离 | 同行为不重复计数，跨host、boot和空间不串联
+C16 | 快照 | 迟到入库和图重算后旧快照及引用保持一致
+C17 | 模型工具 | 跨范围、未提供ID、任意SQL与虚构边全部拒绝
+C18 | Worker并发 | 旧租约和重复执行不能覆盖有效最终结果
+C19 | 取消和超时 | 取消后不回写成功，所有循环预算有界
+C20 | 分析失败 | 429、非法JSON和模型不可用均保留规则告警
+C21 | 诱导与前端 | 日志指令不能增加权限；文本不能触发脚本或操作
+C22 | 人工反馈 | 角色授权、原因与版本完整；重分析不覆盖复核
+C23 | 完整演示 | 真实事件到告警、取证、解释和原始引用闭环
+C24 | 研究复算 | 冻结输入和manifest可生成同口径指标
+
+验收文件路径按层分配，避免只在实现函数旁镜像写一份相同逻辑。集成测试检查跨模块的不变量，例如“ACK成功后事件和待办同在”“取消后旧Worker不得发布”“引用ID存在仍须已经提供”。这些是需要真实验证的行为风险。
+11 3 需求追踪格式
+progress/requirements.csv至少包含requirement_id、test_ids、stage_id、verification_mode、command、expected、actual、status、evidence_paths、commit、environment_id和executed_at。一个需求可以对应多个测试，但fixture与live分别占行；失败和blocked不能被后面的fixture通过覆盖。
+每次验收创建artifacts/<run_id>/，保存manifest.json、results.json、必要日志、脱敏API响应及关联事件或快照ID。manifest含代码提交或源码摘要、契约、Agent、规则、服务角色、模型、提示词、工具、环境与数据集版本。模型密钥、用户密码、签名URL等不进入证据包。
+stage_id: S05status: in_progresscontract_version: 1requirements:  - COL-F-01verification:  fixture: pass  live: blocked  real_model: not_runevidence:  - artifacts/run-001/results.jsonblocker:  code: BLOCKED_KERNEL  detail: required fentry program could not attachnext_action: inspect verifier log on the locked Linux VM
+该记录仅展示格式，不是本项目已发生的测试结论。实际detail、路径和状态必须由真实执行产生。
+12 研究实验的执行步骤
+12 1 建立受控数据与真值
+先用少量fixture完成工程回归，再运行隔离实验主机上的独立行为助手。助手记录实际成功或失败的动作、进程标识、对象、时间和输出，形成G_full完整执行真值；根据采集能力与快照证据形成G_obs可观测真值。真值生成不得调用待测规则的分类结果。
+建议每类6个真实行为或上下文模板，每模板5次，共约120次正例，并配对约120次正常行为；再采8至24主机小时正常负载。工作量不足时先报告较小数据集与限制，不通过改IP、文件名或重复同一日志冒充不同模板。
+反向Shell验证使用固定输出、不能接受远程任意命令的连接或标准流模拟，P0测候选结构，P1再验证实际FD关系；文件实验使用模拟敏感文件；下载执行使用本地实验服务及无害样本；Web场景使用实验应用的受控进程派生。场景运行器限制主机、目录和目的端点，不生成面向外部目标的扫描或利用脚本。
+恶意性质与操作完成状态分别标注：被拒绝的敏感访问可为攻击尝试，不能把它写成已读取，也不能统一当作正常负例。开发集、验证集、测试集按模板族分割，例如每类3、1、2个模板；重复执行不跨集合。标签不出现在模型可见的文件名、进程参数或prompt中。
+12 2 冻结实验清单
+生成experiments/plans/final.yaml，记录案例列表、集合归属、模型配置、规则版本、观察截止、快照ID、预算、评价口径和随机种子。先在验证集选定窗口与允许配置，再冻结测试集。若测试后修改规则，另记新实验版本并明确比较关系，不能覆盖原失败结果。
+所有模型组使用同一种子告警、同一可访问快照及事件/token上限。先生成快照再启动不同方法，不让两个方法在变化中的实时日志上比较。数据缺失类型分别标记为未采集、实际丢失、窗口排除、工具未取回、截断和模型未利用。
+12 3 实施基线和消融
+组别 | 实现方式 | 比较目标
+B0 | 单事件或关键词规则 | 缺少上下文的检测结果
+B1 | 本系统实体与结果感知规则 | 多源关联对检测的增益
+B2 | B1加固定窗口的一次模型解释 | 基础解释能力
+B2G | B1加固定算法检索子图，再一次解释 | 控制证据检索本身的贡献
+B3 | B1加动态只读工具与证据约束 | 工具选择和约束对解释的贡献
+T0 | 与模型组相同证据的模板解释 | 区分模型生成与信息检索的价值
+
+检测消融至少分别去掉一个行为源、对象身份与操作结果；分析消融分别去掉动态工具、引用约束和缺口提示。保持其余条件一致，预算和实际消耗都报告。B1至B3共享候选时，不把解释改善写成新发现了原先未触发的攻击。
+12 4 评分与性能
+检测按“运行实例×行为类别”匹配，规则重复命中只算一次TP，单独报告重复率。输出各类TP、FP、FN、Precision、Recall、F1及宏平均，正常持续负载按每主机小时误报告警数计量。测规则延迟时从最后必要证据发生到平台可见，同时另报第一行为起始延迟与迟到修正延迟。
+模型对G_obs评估关键步骤与关联边Precision/Recall、必须满足的先后顺序、事实支持、引用有效性、无依据断言、错误归因、完整/部分/失败比例和工具成本；相对G_full另报端到端可见性。空输出不能靠“零错误”获得高分，必须同时计量覆盖与步骤召回。
+每个测试案例可重复生成3次以看波动，但这些是同一案例内重复，不是额外独立攻击样本；不同方法按案例配对，区间估计按案例或模板族聚合。自然语言断言用预先固定量表人工抽查或双人盲评，引用存在率不能替代语义支持率。
+性能比较无Agent、仅采集、采集加规则三组；报告事件率、字节大小、CPU、Agent RSS、内核map/buffer、业务吞吐、丢失、规则P50/P95和分析端到端耗时。内核reserve失败率仅对应过滤后的输出环节，主动过滤不算丢失。
+鲁棒性执行断连、重启、模型不可用、乱序与1%、5%、10%离线事件删减，并增加短时突发缺失。删减后既看原G_obs的恢复损失，也看剩余证据是否支持输出；不能同步缩小真值分母掩盖丢失影响。日志诱导实验分别报告模型试图越界、工具实际拒绝和解释被污染三种结果。
+12 5 形成论文素材
+运行结束后用make evaluate统一生成机器可读JSON或CSV，以及对应图表。每张图记录输入run_id与生成命令；结果表附样本数和原始计数。输出至少包含检测对比、链还原与事实支持、成本、开销、鲁棒性及失败案例。
+可支撑的贡献对应两条方法主线：实体与结果约束的多源关联；有限工具预算与证据约束的链分析。平台和可复现反馈流程作为系统实现贡献。不能把采用eBPF、接入现成模型或使用Vue本身宣称为首创。
+13 最终完成定义与演示
+13 1 Definition of Done
+DOC完成：README、架构ADR、能力矩阵、API与事件契约、操作说明、实验说明及需求追踪齐全，能指向真实运行证据。
+SENSOR完成：固定Linux主机上三类真实事件采集与关键结果语义通过；内核、映像、文件与TCP身份问题有明确处理和限制。
+PIPELINE完成：鉴权、持久化ACK、幂等、spool、健康、回放隔离与Worker恢复通过，损失可见。
+DETECTION完成：四类独立正例、正常对照和边界均按预期判定，候选和强证据不混淆，图边可追溯。
+ANALYSIS完成：真实模型具备可审计的工具选择，快照、范围、引用、租约、取消和预算验证通过；失败明确降级。
+UI完成：页面操作使用真实API，事实与假设分开，原始证据可查，人工复核与权限可验证。
+OPS完成：全新实验环境可部署，CI和真实采集检查分别运行，配置和制品可追踪，恢复说明经过演练。
+RESEARCH完成：数据划分与独立真值可查，基线和消融可复算，实测指标与失败样本完整，结论不超过已测范围。
+P0“完成”需以上必需项均有通过记录。工程目标未达到时单列达成情况与适用负载，不能写成已达到；某非必需增强项为not_run可接受，但需影响范围说明。最终任务状态由需求追踪汇总，不能只根据阶段文件最后一个标记决定。
+13 2 建议答辩演示路径
+1. 打开主机页，显示真实内核版本、Agent版本、live标识和健康指标。
+2. 运行一组正常配对行为，查看无异常告警或被允许规则合理解释的结果。
+3. 分别运行四类受控场景，验证独立触发，再运行组合场景展示多标签关联。
+4. 打开告警详情，展示规则条件、进程映像、同一文件对象、TCP结果与事件引用。
+5. 发起分析，展示真实工具调用、规范化事实、假设、缺口和版本；点击事实回到原始事件。
+6. 模拟模型不可用，展示规则告警与证据仍可用；恢复后创建新分析版本。
+7. 标记一条正常误报，查看审计记录，展示候选规则回放与版本差异。
+演示样例不得硬编码预期结论或伪造工具调用。综合场景不要求证明真实漏洞利用或任意远程控制；展示的攻击链必须与已采集的证据强度一致。
+13 3 最终交付包
+代码仓库应包含可构建源码、锁文件、必要迁移、规则、测试与部署配置。发布包包含Agent制品及版本、管理镜像或可重复构建说明、操作手册、脱敏验收证据和实验汇总；大型原始事件以清单和哈希定位到实验资料，不强塞Git。
+final_acceptance.json按需求记录pass、fail、blocked、not_run与证据路径，并给出未完成事项的实际原因、影响和下一动作。开发 Agent不得以“建议后续实现”结束一个本阶段已有条件实现的P0任务；环境阻塞项则明确列出恢复条件。
+14 可直接复制的开发 Agent 指令
+14 1 首次启动指令
+将本指南的纯文本版放入目标仓库docs/AGENT_IMPLEMENTATION_GUIDE.txt，或直接作为附件交给开发 Agent。再复制以下指令；已有仓库时以现有路径为工作目录，不要求重建项目。
+你是本项目的主开发 Agent。请依据附带的《Linux 主机安全毕设开发Agent 执行指南》实际完成代码、测试、部署配置与验收记录。目标：开发面向 Linux 的 eBPF 主机安全原型，采集进程执行、文件访问、TCP连接，检测反向Shell候选、敏感文件访问、疑似异常下载执行和Web命令执行；由独立分析Worker进行受限工具调用、证据链还原与解释，并提供告警运维平台。先读取仓库有效说明、现有实现和本指南，不覆盖未提交修改。采用指南固定架构与P0范围，创建需求追踪表、阶段状态和ADR。执行S00、S01，再按依赖推进S02至S12。每阶段必须写代码、运行验收、修复实际失败并保留证据；不要只交付计划或代码片段。严格区分开发Agent和运行时分析模型。模型不得执行主机命令、修改生效规则或关闭告警。事件结果、对象身份和快照边界按指南实现。不要用PID、路径、时间邻近或模型自由文本替代真实关联证据。将fixture、live和real_model验收分开。缺少BTF、挂点、权限或模型凭据时记录真实错误和BLOCKED状态，继续不依赖该资源的工作，不得静默回退模拟模式、伪造调用或宣称全部完成。每阶段结束更新progress/stages.yaml与progress/requirements.csv，报告改动、实际执行命令、结果、证据路径、剩余阻塞和下一步。在已有授权范围内自动进入下一就绪阶段，不逐阶段重复询问确认。超出授权或缺少必要外部资源时，先完成可独立工作，再集中说明所需的具体信息或授权及原因。现在从S00开始检查并实际执行。首次进展给出仓库现状、环境模式、首个可交付闭环和正在实施的任务，随后继续开发。
+14 2 限定单阶段指令
+继续本项目，当前只执行阶段S07及其必要修复。先读本指南第7章和第10章S07、阶段状态、需求追踪及现有代码。确认依赖后实现四类确定性检测、上下文约束、证据分级和去重。运行make test-rules与make replay-all；真实环境满足时再运行make live-detection。不得用fixture通过覆盖live未验证。通过后更新需求和证据记录，报告实际结果及未解决问题。本次范围停在S07，不启动有额外费用的正式模型实验。
+上例中的S07可替换为任一阶段，但对应章节、命令和退出条件须同步替换；不能只改编号后仍执行旧阶段任务。
+14 3 中断续接指令
+继续已有项目，不重新搭建。先读取AGENTS.md、本指南、progress/stages.yaml、progress/requirements.csv、progress/HANDOFF.md和最新ADR。检查工作区差异与实际文件，核对已有证据的代码和契约版本。选择第一个依赖已满足且未verified的任务，修复具体阻塞或继续实现。不要重复运行已经充分验证且未受变更影响的检查；变更影响的契约、身份、规则或权限路径必须重新验证。维护live、fixture与real_model独立状态。无法使用外部资源时记录明确阻塞，继续独立任务，不修改P0验收口径。
+14 4 阶段汇报模板
+阶段与需求：Sxx；requirement IDs改动：模块、行为和关键文件实际验证：命令、退出状态、pass/fail/blocked/not_run验证模式：fixture / live / real_model证据：run_id、日志、API结果、原始事件或快照版本：代码、契约、内核、Agent、规则、模型与提示词发现问题：实际错误、影响范围和最小复现剩余工作：下一就绪任务与具体动作需要用户提供：仅列真正缺少且无法推断的资源或决策
+14 5 交接文件模板
+progress/HANDOFF.md应记录当前阶段、已验证需求、正在编辑文件、未提交修改、启动方式、最后成功命令、失败复现、环境边界和下一步。对已启动的后台进程记录用途与停止方法，对受保护配置只写位置和变量名，不写值。
+新的开发 Agent必须读取实际文件核对交接内容；不能因为交接文本写“完成”，就跳过缺少证据的P0验收。这样可以在更换模型、会话中断或多人协作后保持连续推进。
+15 依据与使用说明
+本指南中的阶段、命令、字段命名、预算、部署布局与验收矩阵是本项目的设计约定。原研究方案继续作为研究背景、创新点与论文结构的依据；本指南作为开发执行入口。若学院要求或实验环境变化，应更新ADR、契约、测试和进度，而不是只修改叙述。
+以下为关键技术语义与实现路线的主要依据。版本特定的内核事实以列出的v6.8源码为参考，实际开发以锁定目标内核BTF、发行版补丁和真实加载测试为准。引用不代表本文所设计的整个平台已经实现或取得性能结果。
+[1] cilium/ebpf. Go eBPF documentation 与 portable eBPF guide. https://ebpf-go.dev/ ; https://ebpf-go.dev/guides/portable-ebpf/
+[2] Linux Kernel Documentation. libbpf overview 与 BPF ring buffer. https://docs.kernel.org/bpf/libbpf/libbpf_overview.html ; https://docs.kernel.org/bpf/ringbuf.html
+[3] Linux man-pages. open(2). https://man7.org/linux/man-pages/man2/open.2.html
+[4] Linux man-pages. read(2) 与 write(2). https://man7.org/linux/man-pages/man2/read.2.html ; https://man7.org/linux/man-pages/man2/write.2.html
+[5] Linux man-pages. connect(2). https://man7.org/linux/man-pages/man2/connect.2.html
+[6] PostgreSQL 16 Documentation. SELECT 与 SKIP LOCKED. https://www.postgresql.org/docs/16/sql-select.html
+[7] OWASP. AI Agent Security Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
+[8] MITRE ATT&CK. Unix Shell T1059.004 与 Ingress Tool Transfer T1105. https://attack.mitre.org/techniques/T1059/004/ ; https://attack.mitre.org/techniques/T1105/
+[9] Linux v6.8 source. fs/exec.c、kernel/fork.c与include/linux/sched.h. https://github.com/torvalds/linux/blob/v6.8/fs/exec.c ; https://github.com/torvalds/linux/blob/v6.8/kernel/fork.c ; https://github.com/torvalds/linux/blob/v6.8/include/linux/sched.h
+[10] Linux v6.8 source. fs/read_write.c. https://github.com/torvalds/linux/blob/v6.8/fs/read_write.c
+[11] Linux v6.8 source. kernel/trace/bpf_trace.c与security/security.c. https://github.com/torvalds/linux/blob/v6.8/kernel/trace/bpf_trace.c ; https://github.com/torvalds/linux/blob/v6.8/security/security.c
+[12] Linux v6.8 source. net/ipv4/tcp_ipv4.c. https://github.com/torvalds/linux/blob/v6.8/net/ipv4/tcp_ipv4.c
+[13] Yao等. ReAct Reasoning and Acting in Language Models. https://arxiv.org/abs/2210.03629
+[14] Debenedetti等. AgentDojo A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. https://arxiv.org/abs/2406.13352
+[15] 项目基础文档. 《面向Linux主机安全的eBPF多源行为感知与大模型攻击链分析方法研究》本科毕业设计研究方案与论文大纲，本会话已完成版本。

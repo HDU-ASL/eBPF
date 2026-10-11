@@ -1,0 +1,77 @@
+{
+  "run_id": "20261011T123308Z-experiment-17c44a",
+  "mode": "fixture",
+  "source_origin": "synthetic",
+  "source_sha256": "174aa7ec3bc1dd7477ffee9d554d027373688dd8a485d2c20d7c4974ded13ae4",
+  "dataset_sha256": "193b0cdf16a7b79311b5f114708d1198ba59d040f09add3b182c51c1595e39b7",
+  "truth_sha256": "e982baf0c5ba2fa27d7ac092a0d4f944efb028bad93506761d429f195b36bd78",
+  "rule_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+  "plan": {
+    "version": "fixture-study-v1",
+    "mode": "fixture",
+    "dataset": "tests/fixtures/catalog.json",
+    "truth": "tests/truth/fixture.v1.json",
+    "splits": {
+      "development": "all 33 engineering cases",
+      "validation": [],
+      "test": []
+    },
+    "split_reason": "All cases were used during development; no retrospective held-out claim.",
+    "seed": 20261011,
+    "repetitions": 1,
+    "groups": [
+      "B0",
+      "B1",
+      "T0"
+    ],
+    "blocked_groups": [
+      "B2",
+      "B2G",
+      "B3",
+      "no_dynamic_tools",
+      "no_reference_constraint",
+      "no_gap_prompt"
+    ],
+    "ablations": [
+      "no_process",
+      "no_file",
+      "no_network",
+      "path_proxy",
+      "ignore_result"
+    ],
+    "deletion_percent": [
+      1,
+      5,
+      10
+    ],
+    "burst_deletion": "middle contiguous 25 percent, at least one event",
+    "denominator": "original run-instance by category truth is retained after deletion",
+    "model_limits": {
+      "rounds": 4,
+      "tools": 6,
+      "events": 200,
+      "input_tokens": 36000,
+      "output_tokens": 6000,
+      "seconds": 60
+    },
+    "real_research": "blocked pending Linux behaviors, independent template-family splits, model and normal host-hours"
+  },
+  "plan_sha256": "3934ccfd85afa29811654affe287110ebf68166855e22d209c4aeb1aedf46a57",
+  "categories": [
+    "reverse_shell",
+    "sensitive_file",
+    "download_execute",
+    "web_command"
+  ],
+  "case_count": 33,
+  "real_model": {
+    "status": "blocked",
+    "missing_variables": [
+      "MODEL_BASE_URL",
+      "MODEL_ID",
+      "MODEL_API_KEY"
+    ]
+  },
+  "normal_host_hours": null,
+  "held_out_cases": 0
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "20261011T132654Z-dev-start-8f6fb4",
+  "executed_at": "2026-10-11T13:27:02.435643+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "cb40650652f18bbf483e90b960a96e6715b40a1293e3fd0e59c443379860ca84",
+  "source_sha256_after": "cb40650652f18bbf483e90b960a96e6715b40a1293e3fd0e59c443379860ca84",
+  "source_changed_during_run": false,
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "dev-start",
+  "environment_snapshot": "environment.json",
+  "environment_sha256": "a4cc52778965be5cc1c09a704067b5667b66fb4aad3eba4bae88457db8aae921"
+}

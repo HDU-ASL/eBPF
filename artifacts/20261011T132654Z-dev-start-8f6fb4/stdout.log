@@ -1,0 +1,1 @@
+{"url": "http://127.0.0.1:5173", "credentials_file": ".local/dev-admin.json", "processes": [{"name": "api", "pid": 131620}, {"name": "detector", "pid": 155848}, {"name": "analyzer", "pid": 159128}, {"name": "web", "pid": 157860}], "binding": "loopback only", "model": "unconfigured unless environment provides resources"}

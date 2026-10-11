@@ -1,0 +1,18 @@
+{
+  "status": "blocked",
+  "duration_seconds": 0.32800000000861473,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/live.py",
+        "live-ingest"
+      ],
+      "exit_code": 3
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T122507Z-live-ingest-191560\\stdout.log",
+    "artifacts\\20261011T122507Z-live-ingest-191560\\stderr.log"
+  ]
+}

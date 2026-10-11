@@ -1,0 +1,1 @@
+package github.com/cilium/ebpf/cmd/bpf2go: build constraints exclude all Go files in C:\Users\ROG\go\pkg\mod\github.com\cilium\ebpf@v0.19.0\cmd\bpf2go

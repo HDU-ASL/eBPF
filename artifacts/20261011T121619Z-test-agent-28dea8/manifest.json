@@ -1,0 +1,18 @@
+{
+  "run_id": "20261011T121619Z-test-agent-28dea8",
+  "executed_at": "2026-10-11T12:16:24.382049+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "e306bff7805e175f7803fe210bfddeac9e8ef4e0177329146eb05ad1be3e06eb",
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "test-agent"
+}

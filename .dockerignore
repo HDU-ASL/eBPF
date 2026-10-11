@@ -1,0 +1,10 @@
+.git
+.venv
+.tools
+.local
+artifacts
+web/node_modules
+web/dist
+__pycache__
+**/__pycache__
+experiments/results

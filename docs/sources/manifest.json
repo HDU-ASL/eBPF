@@ -1,0 +1,14 @@
+[
+  {
+    "source": "C:\\Users\\ROG\\Downloads\\Linux_eBPF_Agent_Implementation_Guide.docx",
+    "sha256": "2aea2a3330756a8e0a504eb22f9f693dde5f41b19cdfbe7f18a32bf31afc1c58",
+    "extracted": "docs\\sources\\Linux_eBPF_Agent_Implementation_Guide.txt",
+    "lines": 549
+  },
+  {
+    "source": "C:\\Users\\ROG\\Downloads\\Linux_eBPF_Graduation_Design_Plan.docx",
+    "sha256": "0e2732e11407d676ae1567ad823ffa4dbf65362628eec4ec71af1ce883a544a4",
+    "extracted": "docs\\sources\\Linux_eBPF_Graduation_Design_Plan.txt",
+    "lines": 343
+  }
+]

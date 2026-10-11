@@ -1,0 +1,10 @@
+{
+  "static_configuration": "pass",
+  "TLS": "required",
+  "database": "internal",
+  "images": "version tags; runtime digests pending actual pull",
+  "systemd": "configuration only, not installed",
+  "status": "blocked",
+  "code": "BLOCKED_CONTAINER_RUNTIME",
+  "detail": "docker executable not found; Compose build/start/fresh environment deployment unverified"
+}

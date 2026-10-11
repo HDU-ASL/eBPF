@@ -1,0 +1,18 @@
+{
+  "run_id": "20261011T123308Z-experiment-17c44a",
+  "executed_at": "2026-10-11T12:33:09.072491+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "174aa7ec3bc1dd7477ffee9d554d027373688dd8a485d2c20d7c4974ded13ae4",
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "experiment"
+}

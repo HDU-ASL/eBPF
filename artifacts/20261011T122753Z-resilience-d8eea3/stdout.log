@@ -1,0 +1,33 @@
+F...                                                                     [100%]
+================================== FAILURES ===================================
+_______________ test_real_connection_refusal_then_api_recovery ________________
+
+client = <starlette.testclient.TestClient object at 0x000001C45946FD70>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '639e205e-f910-4c48-a1b...ion': 'Bearer [REDACTED]'}, 'analyst_id': '4ac9cfac-7388-4233-b2f0-b8e29336df8a', ...}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C4593F0D10>
+
+    def test_real_connection_refusal_then_api_recovery(client,actors,monkeypatch):
+        from backend.app.api import main
+        bad=create_engine(engine.url.set(port=9),connect_args={"connect_timeout":1})
+        data=Stream(host=actors["host_id"]);data.exec();payload=batch(data.events)
+        with monkeypatch.context() as patch:
+            patch.setattr(main,"Session",sessionmaker(bad))
+            response=client.post("/api/v1/agent/events/batch",json=payload,headers=actors["host"])
+            assert response.status_code==503 and "persisted_event_ids" not in response.text
+        bad.dispose()
+>       assert client.post("/api/v1/agent/events/batch",json=payload,headers=actors["host"]).status_code==200
+E       AssertionError: assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+E        +    where <Response [403 Forbidden]> = post('/api/v1/agent/events/batch', json={'agent_epoch': '33333333-3333-4333-8333-333333333333', 'batch_id': '1ecfe44f-9036-4185-b903-2b67b62148ed', 'events': ...-scoped-sync-vfs', 'errors': [], 'flags': [], 'truncated': False}, 'data_origin': 'replay', ...}], 'schema_version': 1}, headers={'Authorization': 'Bearer [REDACTED]'})
+E        +      where post = <starlette.testclient.TestClient object at 0x000001C45946FD70>.post
+
+tests\integration\test_resilience.py:26: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_resilience.py::test_real_connection_refusal_then_api_recovery
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_resilience.py::test_real_connection_refusal_then_api_recovery
+1 failed, 3 passed, 1 warning in 7.02s

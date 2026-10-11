@@ -1,0 +1,98 @@
+[
+  {
+    "space": "replay-r-ec0f65eaa75944a5a99e0b62543423f7",
+    "run_id": "r-ec0f65eaa75944a5a99e0b62543423f7",
+    "dataset_id": "d-c9ff178dcb17",
+    "mode": "replay",
+    "source_origin": "synthetic",
+    "event_count": 2,
+    "alerts": [
+      {
+        "id": "alert-3d232705d32945e0effc483b9de627a2",
+        "scope": [
+          "replay-r-ec0f65eaa75944a5a99e0b62543423f7",
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222"
+        ],
+        "rule_id": "DET-SF-01",
+        "category": "sensitive_file",
+        "severity": "high",
+        "context_id": "process:p1",
+        "object_ids": [
+          "f1"
+        ],
+        "subject_ids": [
+          "p1"
+        ],
+        "access_state": "read_confirmed",
+        "rule_version": "1.0.0",
+        "evidence_level": "candidate",
+        "seed_event_ids": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+        ],
+        "algorithm_version": "1.0.0",
+        "allowlist_version": "1.0.0",
+        "event_time_mono_ns": "2000000000",
+        "matched_conditions": [
+          "sensitive_target",
+          "unexpected_subject",
+          "read_confirmed"
+        ],
+        "missing_conditions": [
+          "lifecycle_unconfirmed"
+        ],
+        "supporting_edge_ids": [
+          "edge-f4b5ea8cbf562b3a021ab4a805510050"
+        ],
+        "supporting_fact_ids": [
+          "fact-f4b5ea8cbf562b3a021ab4a805510050"
+        ],
+        "capture_quality_summary": [
+          {
+            "flags": [],
+            "errors": [],
+            "coverage": "synthetic-scoped-sync-vfs",
+            "truncated": false
+          }
+        ],
+        "service_profile_version": "1.0.0"
+      }
+    ],
+    "edges": [
+      {
+        "result": {
+          "status": "executed"
+        },
+        "source": "entity-91eb4977a703cd33cbec14a41e833579",
+        "target": "entity-4caef851a8a7b3c5459bb26d4c0c723e",
+        "edge_id": "edge-6ee846257d88641e39a744be02f10937",
+        "version": 1,
+        "edge_type": "exec",
+        "event_ids": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+        ],
+        "event_time_mono_ns": "1000000000"
+      },
+      {
+        "result": {
+          "errno": null,
+          "status": "succeeded",
+          "return_value": "64"
+        },
+        "source": "entity-4caef851a8a7b3c5459bb26d4c0c723e",
+        "target": "entity-6f20f75c6fff6d08676a8908ecd22423",
+        "edge_id": "edge-f4b5ea8cbf562b3a021ab4a805510050",
+        "version": 1,
+        "edge_type": "read",
+        "event_ids": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+        ],
+        "event_time_mono_ns": "2000000000"
+      }
+    ],
+    "event_ids": [
+      "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+      "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+    ]
+  }
+]

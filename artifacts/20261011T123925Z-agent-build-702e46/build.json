@@ -1,0 +1,11 @@
+{
+  "artifacts": {
+    "host-agent-linux-amd64": "b92c95c7d33b2d19c2fca6c7f1eb69eb618d3721cb3ec1e158259afacb263e9b",
+    "host-agent-windows-amd64.exe": "a073e8c2ade31b10faf59f16ac01820af925859fbf023369c2da213f24da4ae6",
+    "sensor_bpfel.o": "b80193160f88f71bc51723c9969b2e11682cf2e5225418d6dfa2cd3946379db1"
+  },
+  "kernel_verification": "not_run",
+  "go": "1.24.7",
+  "cilium_ebpf": "0.19.0",
+  "compiler": "Zig 0.14.1"
+}

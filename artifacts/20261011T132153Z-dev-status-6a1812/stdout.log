@@ -1,0 +1,1 @@
+{"ready": 200, "processes": [{"name": "api", "pid": 151108}, {"name": "detector", "pid": 151228}, {"name": "analyzer", "pid": 153596}, {"name": "web", "pid": 143804}]}

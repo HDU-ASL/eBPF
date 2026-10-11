@@ -1,0 +1,17 @@
+{
+  "status": "blocked",
+  "duration_seconds": 1.062000000005355,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/deploy_check.py"
+      ],
+      "exit_code": 3
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T131949Z-deploy-check-3e7309\\stdout.log",
+    "artifacts\\20261011T131949Z-deploy-check-3e7309\\stderr.log"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "20261011T122553Z-web-e2e-c71dfd",
+  "executed_at": "2026-10-11T12:26:03.505832+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "e5214cb392dd4121cf94eaccf911404eb3819b0cca33c75d06b952cbd888ced2",
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "web-e2e"
+}

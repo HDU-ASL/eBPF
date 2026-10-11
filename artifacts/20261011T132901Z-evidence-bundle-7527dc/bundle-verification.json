@@ -1,0 +1,10 @@
+{
+  "CRC": "pass",
+  "files": 699,
+  "delivery_included": true,
+  "protected_values_absent": true,
+  "protected_paths_excluded": true,
+  "source_matches_final_ci": true,
+  "sha256": "0c835737174ec11d337678c8445b728f9e79f608fa239abdcaf105867555cd5f",
+  "P0_complete": false
+}

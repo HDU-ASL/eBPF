@@ -1,0 +1,21 @@
+name: explicit-live-lab
+on: workflow_dispatch
+jobs:
+  qualified-linux:
+    runs-on: [self-hosted, linux, x64, hostsec-lab]
+    env:
+      AGENT_CONFIG: ${{ vars.AGENT_CONFIG }}
+      LIVE_VIEW_TOKEN: ${{ secrets.LIVE_VIEW_TOKEN }}
+      LIVE_ADMIN_TOKEN: ${{ secrets.LIVE_ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/run.py agent-build
+      - run: python scripts/run.py doctor-live
+      - run: python scripts/run.py live-process
+      - run: python scripts/run.py live-file
+      - run: python scripts/run.py live-tcp
+      - run: python scripts/run.py live-ingest
+      - run: python scripts/run.py live-detection
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: actual-live-evidence, path: artifacts/}

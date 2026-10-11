@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "duration_seconds": 2.4839999999967404,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "./internal/spool",
+        "./internal/transport"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261011T120005Z-test-spool-5d4b9c\\stdout.log",
+    "artifacts\\20261011T120005Z-test-spool-5d4b9c\\stderr.log"
+  ]
+}
