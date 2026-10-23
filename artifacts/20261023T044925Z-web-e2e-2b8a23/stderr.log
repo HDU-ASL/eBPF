@@ -1,0 +1,85 @@
+Traceback (most recent call last):
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: null value in column "batch_key" of relation "detection_tasks" violates not-null constraint
+DETAIL:  Failing row contains (browser-blocked-fixture, null, blocked, [], {"boot": "browser-fixture-boot", "host": "browser-fixture-host",..., 5, 0, detector_processing_failed).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\scripts\web_e2e.py", line 36, in <module>
+    with Session.begin() as s:
+         ^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1816, in _maker_context_manager
+    with self.begin():
+         ^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\util.py", line 147, in __exit__
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\util.py", line 145, in __exit__
+    self.commit()
+  File "<string>", line 2, in commit
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) null value in column "batch_key" of relation "detection_tasks" violates not-null constraint
+DETAIL:  Failing row contains (browser-blocked-fixture, null, blocked, [], {"boot": "browser-fixture-boot", "host": "browser-fixture-host",..., 5, 0, detector_processing_failed).
+[SQL: INSERT INTO detection_tasks (id, batch_key, status, attempts, retry_after, error_code, event_ids, partition) VALUES (%(id)s::VARCHAR, %(batch_key)s::VARCHAR, %(status)s::VARCHAR, %(attempts)s::INTEGER, %(retry_after)s, %(error_code)s::VARCHAR, %(event_ids)s::JSONB, %(partition)s::JSONB)]
+[parameters: {'id': 'browser-blocked-fixture', 'batch_key': None, 'status': 'blocked', 'attempts': 5, 'retry_after': 0, 'error_code': 'detector_processing_failed', 'event_ids': Jsonb([]), 'partition': Jsonb({'space': 'replay-930b73b8451447dea ... (116 chars))}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)

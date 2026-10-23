@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\±œ“µ…Ëº∆\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/integration/test_resilience.py",
+    "-k",
+    "upgrade_0001",
+    "-q",
+    "--tb=short"
+  ],
+  "source_sha256": "96896b399be6c9f3744772be572f3929b67417e053512ead6d14b85ae950d929",
+  "source_scope": [
+    "backend",
+    "tests/integration"
+  ],
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "secret_variable_names": []
+  },
+  "verification_mode": "fixture"
+}

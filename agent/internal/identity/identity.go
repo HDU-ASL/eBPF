@@ -31,6 +31,12 @@ type Image struct {
 type Images struct{ Values map[string]Image }
 
 func NewImages() *Images { return &Images{Values: map[string]Image{}} }
+func (i *Images) Invalidate(uid string) {
+	if v, ok := i.Values[uid]; ok {
+		v.Known = false
+		i.Values[uid] = v
+	}
+}
 func (i *Images) ObserveExec(uid string, kernel uint32) uint32 {
 	if _, ok := i.Values[uid]; !ok && len(i.Values) >= 8192 {
 		return 0

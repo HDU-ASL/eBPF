@@ -86,7 +86,7 @@ def health():
 def ready():
     with engine.connect() as c:
         revision = c.execute(text("SELECT version_num FROM alembic_version")).scalar()
-        if revision != "0001":
+        if revision != "0002":
             raise HTTPException(503, "migration_required")
     return {"status": "ready", "migration": revision}
 
@@ -211,6 +211,40 @@ def hosts(request: Request, cursor: str | None = None, limit: int = 50):
         user(request, s)
         rows, paging = paged(s, select(Host), Host, cursor, limit, {})
         return {"items": [{"id": h.id, "name": h.name, "last_seen": str(h.last_seen), "mode": h.heartbeat.get("mode", "unsupported"), "status": "offline" if time.time_ns() - int(h.last_seen) > 30 * 10**9 else "degraded" if h.heartbeat.get("missing_intervals") else "collecting", "health": h.heartbeat} for h in rows], **paging}
+
+
+@app.get("/api/v1/detection-tasks")
+def detection_tasks(request: Request, space: str = "live", host_id: str | None = None, status: str | None = None, cursor: str | None = None, limit: int = 50):
+    if status and status not in ["queued", "retry_wait", "blocked", "succeeded"]:
+        raise HTTPException(422, "detection_task_status_invalid")
+    filters = {"space": space, "host_id": host_id, "status": status}
+    with Session() as s:
+        user(request, s, "admin")
+        q = select(DetectionTask).where(DetectionTask.partition["space"].as_string() == space)
+        if host_id:
+            q = q.where(DetectionTask.partition["host"].as_string() == host_id)
+        if status:
+            q = q.where(DetectionTask.status == status)
+        rows, paging = paged(s, q, DetectionTask, cursor, limit, filters)
+        return {"items": [{"id": row.id, "partition": row.partition, "status": row.status, "attempts": row.attempts, "retry_after": str(row.retry_after), "error_code": row.error_code, "event_count": len(row.event_ids)} for row in rows], **paging}
+
+
+@app.post("/api/v1/detection-tasks/{task_id}/retry")
+async def retry_detection_task(task_id: str, request: Request):
+    body = await request.json()
+    reason = body.get("reason")
+    if set(body) != {"reason"} or not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 2048:
+        raise HTTPException(422, "retry_reason_required")
+    with Session.begin() as s:
+        actor = user(request, s, "admin")
+        row = s.scalar(select(DetectionTask).where(DetectionTask.id == task_id).with_for_update())
+        if not row:
+            raise HTTPException(404, "detection_task_not_found")
+        if row.status not in ["blocked", "retry_wait"]:
+            raise HTTPException(409, "detection_task_not_retryable")
+        s.add(AuditLog(user_id=actor.id, action="retry_detection_task", payload={"task_id": row.id, "partition": row.partition, "prior_status": row.status, "prior_error_code": row.error_code, "prior_attempts": row.attempts, "reason": reason.strip()}))
+        row.status = "queued"; row.attempts = 0; row.retry_after = 0; row.error_code = None
+        return {"id": row.id, "status": row.status}
 
 
 @app.get("/api/v1/events")

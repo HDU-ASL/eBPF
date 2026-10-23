@@ -1,0 +1,17 @@
+{
+  "status": "fail",
+  "duration_seconds": 59.95299999997951,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/web_e2e.py"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261023T045228Z-web-e2e-2d8bbd\\stdout.log",
+    "artifacts\\20261023T045228Z-web-e2e-2d8bbd\\stderr.log"
+  ]
+}

@@ -12,10 +12,11 @@ POLICY_HASH=hashlib.sha256(canonical(POLICY)).hexdigest()
 
 def freeze(s,alert):
     lock(s,"detector:"+":".join([alert.space,alert.host_id,alert.boot_id]))
+    s.refresh(alert)
     old=s.scalar(select(Snapshot).where(Snapshot.alert_id==alert.id,Snapshot.evidence_version==alert.evidence_version,Snapshot.policy_hash==POLICY_HASH))
     if old:return old
     rows=list(s.scalars(select(EventRow).where(EventRow.space==alert.space,EventRow.host_id==alert.host_id,EventRow.boot_id==alert.boot_id).order_by(EventRow.mono_ns,EventRow.sequence,EventRow.event_id)))
-    projected={eid for task in s.scalars(select(DetectionTask).where(DetectionTask.status=="succeeded")) if task.partition=={"space":alert.space,"host":alert.host_id,"boot":alert.boot_id} for eid in task.event_ids}
+    projected={eid for task in s.scalars(select(DetectionTask).where(DetectionTask.status=="succeeded",DetectionTask.partition=={"space":alert.space,"host":alert.host_id,"boot":alert.boot_id})) for eid in task.event_ids}
     if not set(alert.payload["seed_event_ids"])<=projected:
         raise HTTPException(409,"projection_not_ready")
     all_edges=[r.payload for r in s.scalars(select(Edge).where(Edge.space==alert.space)) if set(r.payload["event_ids"])<=projected]

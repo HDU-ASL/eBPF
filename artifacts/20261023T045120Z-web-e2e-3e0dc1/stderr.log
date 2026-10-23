@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\scripts\web_e2e.py", line 45, in <module>
+    job_id=create_job(s,alert_id,"browser-fixture",uuid.uuid4().hex,config)["id"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\backend\app\analysis\jobs.py", line 36, in create_job
+    snapshot=freeze(s,alert)
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\ROG\Documents\ChatGPT\毕业设计\backend\app\analysis\snapshots.py", line 21, in freeze
+    raise HTTPException(409,"projection_not_ready")
+fastapi.exceptions.HTTPException: 409: projection_not_ready

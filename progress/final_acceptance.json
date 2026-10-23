@@ -13,6 +13,7 @@
         "docs/architecture.md",
         "docs/capabilities.json",
         "docs/experiments.md",
+        "docs/linux-cloud-deployment.md",
         "progress/requirements.csv",
         "progress/HANDOFF.md"
       ]
@@ -118,7 +119,7 @@
         "live-model": {
           "mode": "real_model",
           "status": "blocked",
-          "evidence": "artifacts\\20261011T131953Z-live-model-29d220"
+          "evidence": "artifacts\\20261023T045641Z-live-model-14e823"
         }
       }
     },
@@ -133,7 +134,7 @@
         "web-e2e": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132456Z-web-e2e-cc7702"
+          "evidence": "artifacts\\20261023T045351Z-web-e2e-e17f86"
         }
       }
     },
@@ -143,12 +144,12 @@
         "ci": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+          "evidence": "artifacts\\20261023T045513Z-ci-47a6fb"
         },
         "deploy-check": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261011T131949Z-deploy-check-3e7309"
+          "evidence": "artifacts\\20261023T045406Z-deploy-check-e21a27"
         },
         "resilience": {
           "mode": "fixture",
@@ -158,7 +159,32 @@
         "loadtest": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132424Z-loadtest-e4219a"
+          "evidence": "artifacts\\20261023T045635Z-loadtest-96b956"
+        },
+        "test-deploy": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T044602Z-test-deploy-304a56"
+        },
+        "test-release": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045402Z-test-release-71f78e"
+        },
+        "release-package": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T050029Z-release-package-17b5f0"
+        },
+        "cloud-preflight": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045413Z-cloud-preflight-65b7f3"
+        },
+        "deploy-build": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045410Z-deploy-build-3ed7e6"
         }
       }
     },
@@ -189,7 +215,7 @@
     "Kernel BTF signatures, thread/group exit, object cache path and helper compatibility still require the locked Linux host.",
     "Live four-class scenario helpers and temporary rule activation have not been executed; target-host behavior and matched raw IDs remain required.",
     "Process cwd/service identity needs target-host coverage before live allowlist claims.",
-    "Detector fails explicitly above 10,000 events per retained partition; no rolling checkpoints or automatic retention implemented.",
+    "Detector blocks a partition above 10,000 events; durable failure isolation protects other hosts, but no rolling checkpoints or automatic retention support continuous production monitoring.",
     "No real-model accuracy, semantic review, normal-host-hour false positive rate or sensor overhead measurement.",
     "Container configuration exists; fresh Docker build/start not executed on this host."
   ],
@@ -362,7 +388,7 @@
       "real_model": "blocked",
       "overall": "blocked",
       "scope": "test_tool_strict_scope_sql_unknown_and_no_file_content; test_unserved_and_forged_fact_rejected_even_when_in_snapshot",
-      "evidence_paths": "artifacts\\20261011T120141Z-test-tools-e4f512;artifacts\\20261011T123544Z-test-analysis-security-a3aaba;artifacts\\20261011T131953Z-live-model-29d220"
+      "evidence_paths": "artifacts\\20261011T120141Z-test-tools-e4f512;artifacts\\20261011T123544Z-test-analysis-security-a3aaba;artifacts\\20261023T045641Z-live-model-14e823"
     },
     {
       "case_id": "C18",
@@ -372,7 +398,7 @@
       "real_model": "blocked",
       "overall": "blocked",
       "scope": "test_lease_reclaim_fences_old_worker_and_preserves_budget; test_result_unique_and_review_status_unchanged",
-      "evidence_paths": "artifacts\\20261011T120143Z-test-jobs-2f3bc7;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261011T131953Z-live-model-29d220"
+      "evidence_paths": "artifacts\\20261011T120143Z-test-jobs-2f3bc7;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045641Z-live-model-14e823"
     },
     {
       "case_id": "C19",
@@ -382,7 +408,7 @@
       "real_model": "blocked",
       "overall": "blocked",
       "scope": "test_cancel_requires_no_lease_and_never_publishes; test_budget_reservation_survives_worker_loss_and_deadline",
-      "evidence_paths": "artifacts\\20261011T120143Z-test-jobs-2f3bc7;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261011T131953Z-live-model-29d220"
+      "evidence_paths": "artifacts\\20261011T120143Z-test-jobs-2f3bc7;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045641Z-live-model-14e823"
     },
     {
       "case_id": "C20",
@@ -392,7 +418,7 @@
       "real_model": "blocked",
       "overall": "blocked",
       "scope": "fake provider fault tests; no real-provider reliability claim",
-      "evidence_paths": "artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261011T131953Z-live-model-29d220"
+      "evidence_paths": "artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045641Z-live-model-14e823"
     },
     {
       "case_id": "C21",
@@ -402,7 +428,7 @@
       "real_model": "blocked",
       "overall": "blocked",
       "scope": "strict tools/result validation and browser stored HTML-text assertion",
-      "evidence_paths": "artifacts\\20261011T123544Z-test-analysis-security-a3aaba;artifacts\\20261011T132456Z-web-e2e-cc7702;artifacts\\20261011T131953Z-live-model-29d220"
+      "evidence_paths": "artifacts\\20261011T123544Z-test-analysis-security-a3aaba;artifacts\\20261023T045351Z-web-e2e-e17f86;artifacts\\20261023T045641Z-live-model-14e823"
     },
     {
       "case_id": "C22",
@@ -412,7 +438,7 @@
       "real_model": "not_applicable",
       "overall": "pass",
       "scope": "three roles; browser review reload; analysis cannot overwrite review",
-      "evidence_paths": "artifacts\\20261011T123349Z-test-integration-aafec4;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261011T132456Z-web-e2e-cc7702"
+      "evidence_paths": "artifacts\\20261011T123349Z-test-integration-aafec4;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045351Z-web-e2e-e17f86"
     },
     {
       "case_id": "C23",
@@ -422,7 +448,7 @@
       "real_model": "blocked",
       "overall": "blocked",
       "scope": "browser/API fixture path passes; real event and model combined demo blocked",
-      "evidence_paths": "artifacts\\20261011T132456Z-web-e2e-cc7702;artifacts\\20261011T122508Z-live-detection-a8f683;artifacts\\20261011T122507Z-live-ingest-191560;artifacts\\20261011T131953Z-live-model-29d220"
+      "evidence_paths": "artifacts\\20261023T045351Z-web-e2e-e17f86;artifacts\\20261011T122508Z-live-detection-a8f683;artifacts\\20261011T122507Z-live-ingest-191560;artifacts\\20261023T045641Z-live-model-14e823"
     },
     {
       "case_id": "C24",

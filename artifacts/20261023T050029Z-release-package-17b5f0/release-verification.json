@@ -1,0 +1,33 @@
+{
+  "archive": "hostsec-0.1.0-linux-amd64.tar.gz",
+  "sha256": "eec47cdd83e47bb0a9c0d62c287d24201a36fe692a822864fbc06555fcf2a986",
+  "size_bytes": 7170810,
+  "members": 231,
+  "checksums": "pass",
+  "ELF_and_permissions": "pass",
+  "protected_values_absent": true,
+  "source_matches_final_ci": true,
+  "extracted_release_cli": "pass",
+  "packaged_live_assets_paths": "pass",
+  "target_kernel_execution": "not_run",
+  "smoke_environment": "Windows; native Linux binaries not executed",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.local\\release-validation\\20261023T050029Z-release-package-17b5f0\\hostsec-0.1.0-linux-amd64\\scripts\\cloud_preflight.py",
+        "--role",
+        "agent"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.local\\release-validation\\20261023T050029Z-release-package-17b5f0\\hostsec-0.1.0-linux-amd64\\scripts\\cloud_agent.py",
+        "--help"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

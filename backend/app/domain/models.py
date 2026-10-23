@@ -81,8 +81,12 @@ class DetectionTask(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     batch_key: Mapped[str] = mapped_column(ForeignKey("ingest_batches.id"), unique=True)
     status: Mapped[str] = mapped_column(String(20), default="queued")
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    retry_after: Mapped[int] = mapped_column(Numeric(20, 0), default=0, server_default="0")
+    error_code: Mapped[str | None] = mapped_column(String(100))
     event_ids: Mapped[list] = mapped_column(J)
     partition: Mapped[dict] = mapped_column(J)
+    __table_args__ = (Index("ix_detection_tasks_ready", "status", "retry_after", "id"),)
 
 
 class ProcessorState(Base):

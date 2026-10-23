@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "mode": "fixture",
+  "scope": "independent backend audit; isolated actual PostgreSQL test database"
+}

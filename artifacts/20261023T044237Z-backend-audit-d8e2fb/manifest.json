@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\±œ“µ…Ëº∆\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/integration/test_detector_queue.py",
+    "tests/integration/test_analysis.py",
+    "tests/integration/test_resilience.py",
+    "tests/integration/test_ingest.py",
+    "-q",
+    "--tb=short"
+  ],
+  "source_sha256": "4122db1c70d897e0dddd13d9aa952594ffcd80f0705cf4003c5d1a2eb2c7544a",
+  "source_scope": [
+    "backend",
+    "tests/integration",
+    "tests/unit"
+  ],
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "secret_variable_names": []
+  },
+  "verification_mode": "fixture"
+}

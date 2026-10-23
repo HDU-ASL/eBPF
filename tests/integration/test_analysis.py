@@ -3,6 +3,7 @@ import hashlib
 import json
 import time
 import uuid
+import threading
 from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi import HTTPException
@@ -85,6 +86,42 @@ def test_snapshot_immutable_after_late_event(alert):
         nodes={n["id"] for n in snap.content["entities"]}
         assert all(set(f["event_ids"])<=ids for f in snap.content["facts"])
         assert all(e["source"] in nodes and e["target"] in nodes and set(e["event_ids"])<=ids for e in snap.content["edges"])
+
+
+def test_snapshot_refreshes_alert_version_after_partition_lock(alert):
+    with Session.begin() as stale:
+        row=stale.get(Alert,alert)
+        previous=row.evidence_version
+        with Session.begin() as writer:writer.get(Alert,alert).evidence_version+=1
+        snapshot=freeze(stale,row)
+        assert snapshot.evidence_version==previous+1
+        assert snapshot.content["alert"]["evidence_version"]==previous+1
+
+
+def test_analysis_creation_uses_same_lock_order_as_detector(alert,monkeypatch):
+    from backend.app.analysis import jobs
+    from backend.app.security import lock
+    entered=threading.Event()
+    original=jobs.lock
+    def traced(s,key):
+        if key.startswith("detector:"):entered.set()
+        return original(s,key)
+    monkeypatch.setattr(jobs,"lock",traced)
+    locker=Session();transaction=locker.begin()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        try:
+            row=locker.get(Alert,alert)
+            lock(locker,"detector:"+":".join([row.space,row.host_id,row.boot_id]))
+            def create():
+                with Session.begin() as s:return create_job(s,alert,"concurrent-worker",uuid.uuid4().hex)
+            future=pool.submit(create)
+            assert entered.wait(3)
+            # A creator waiting on the partition must not already own this row:
+            # a detector holding that partition needs the alert to commit.
+            assert locker.scalar(select(Alert).where(Alert.id==alert).with_for_update(nowait=True))
+        finally:
+            transaction.rollback();locker.close()
+        assert future.result(timeout=5)["id"]
 
 
 def test_idempotency_before_snapshot_and_concurrent_requests(alert):

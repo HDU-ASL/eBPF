@@ -1,0 +1,464 @@
+{
+  "definition_of_done_version": "guide-v1.0-section-13",
+  "overall": "blocked",
+  "P0_complete": false,
+  "groups": {
+    "DOC": {
+      "status": "pass",
+      "files": [
+        "README.md",
+        "docs/api.md",
+        "docs/openapi.json",
+        "docs/operations.md",
+        "docs/architecture.md",
+        "docs/capabilities.json",
+        "docs/experiments.md",
+        "docs/linux-cloud-deployment.md",
+        "progress/requirements.csv",
+        "progress/HANDOFF.md"
+      ]
+    },
+    "SENSOR": {
+      "status": "blocked",
+      "targets": {
+        "live-process": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122505Z-live-process-886c8b"
+        },
+        "live-file": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122506Z-live-file-a3963c"
+        },
+        "live-tcp": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122507Z-live-tcp-152d77"
+        }
+      }
+    },
+    "PIPELINE": {
+      "status": "blocked",
+      "targets": {
+        "test-integration": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123349Z-test-integration-aafec4"
+        },
+        "test-agent": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T130645Z-test-agent-0d7d3b"
+        },
+        "test-spool": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120005Z-test-spool-5d4b9c"
+        },
+        "resilience": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T122828Z-resilience-2f8669"
+        },
+        "live-ingest": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122507Z-live-ingest-191560"
+        }
+      }
+    },
+    "DETECTION": {
+      "status": "blocked",
+      "targets": {
+        "test-rules": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T121625Z-test-rules-f72326"
+        },
+        "replay-all": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120144Z-replay-all-d3bdc9"
+        },
+        "live-detection": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts\\20261011T122508Z-live-detection-a8f683"
+        }
+      }
+    },
+    "ANALYSIS": {
+      "status": "blocked",
+      "targets": {
+        "test-snapshots": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120139Z-test-snapshots-c33224"
+        },
+        "test-tools": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120141Z-test-tools-e4f512"
+        },
+        "test-jobs": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T120143Z-test-jobs-2f3bc7"
+        },
+        "test-analysis": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123534Z-test-analysis-f3dc08"
+        },
+        "test-analysis-security": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T123544Z-test-analysis-security-a3aaba"
+        },
+        "live-model": {
+          "mode": "real_model",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045641Z-live-model-14e823"
+        }
+      }
+    },
+    "UI": {
+      "status": "pass",
+      "targets": {
+        "web-check": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T131304Z-web-check-ba7690"
+        },
+        "web-e2e": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045351Z-web-e2e-e17f86"
+        }
+      }
+    },
+    "OPS": {
+      "status": "blocked",
+      "targets": {
+        "ci": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045513Z-ci-47a6fb"
+        },
+        "deploy-check": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045406Z-deploy-check-e21a27"
+        },
+        "resilience": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T122828Z-resilience-2f8669"
+        },
+        "loadtest": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045635Z-loadtest-96b956"
+        },
+        "test-deploy": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T044602Z-test-deploy-304a56"
+        },
+        "test-release": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045402Z-test-release-71f78e"
+        },
+        "release-package": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045724Z-release-package-6df3a2"
+        },
+        "cloud-preflight": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045413Z-cloud-preflight-65b7f3"
+        },
+        "deploy-build": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045410Z-deploy-build-3ed7e6"
+        }
+      }
+    },
+    "RESEARCH": {
+      "status": "blocked",
+      "targets": {
+        "experiment": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132525Z-experiment-49be9a"
+        },
+        "evaluate": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261011T132541Z-evaluate-d54d5a"
+        }
+      },
+      "reason": "33 developmental synthetic cases only; independent live template splits, normal host-hours, model baselines and three Linux performance groups unverified"
+    }
+  },
+  "verification_modes": {
+    "fixture": "see target-specific executions; CI covers engineering invariants",
+    "live": "blocked: Windows and WSL HCS_E_HYPERV_NOT_INSTALLED",
+    "real_model": "blocked: MODEL_BASE_URL, MODEL_ID, MODEL_API_KEY absent"
+  },
+  "known_implementation_limits": [
+    "No actual kernel verifier/load/attach or behavior qualification.",
+    "Kernel BTF signatures, thread/group exit, object cache path and helper compatibility still require the locked Linux host.",
+    "Live four-class scenario helpers and temporary rule activation have not been executed; target-host behavior and matched raw IDs remain required.",
+    "Process cwd/service identity needs target-host coverage before live allowlist claims.",
+    "Detector blocks a partition above 10,000 events; durable failure isolation protects other hosts, but no rolling checkpoints or automatic retention support continuous production monitoring.",
+    "No real-model accuracy, semantic review, normal-host-hour false positive rate or sensor overhead measurement.",
+    "Container configuration exists; fresh Docker build/start not executed on this host."
+  ],
+  "cases": [
+    {
+      "case_id": "C01",
+      "description": "64位契约、非法版本与枚举",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "tests/contracts/test_contracts.py; Go record and TypeScript/AJV golden cases",
+      "evidence_paths": "artifacts\\20261011T130607Z-contracts-check-d325a8"
+    },
+    {
+      "case_id": "C02",
+      "description": "PID复用与进程实例",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "identity.TestPIDReuseAndBoot",
+      "evidence_paths": "artifacts\\20261011T130645Z-test-agent-0d7d3b;artifacts\\20261011T122505Z-live-process-886c8b"
+    },
+    {
+      "case_id": "C03",
+      "description": "成功及失败exec与映像历史",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "normalize.TestExecAndFailedDoesNotAdvance; test_open_eof_and_failed_exec_no_content_or_exec_edges",
+      "evidence_paths": "artifacts\\20261011T130645Z-test-agent-0d7d3b;artifacts\\20261011T055858Z-test-projector-36a5ac;artifacts\\20261011T122505Z-live-process-886c8b"
+    },
+    {
+      "case_id": "C04",
+      "description": "非主线程exec连续性",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "normalize.TestNonleaderExecAliasPersistsForFutureEvents; actual kernel continuity unqualified",
+      "evidence_paths": "artifacts\\20261011T130645Z-test-agent-0d7d3b;artifacts\\20261011T122505Z-live-process-886c8b"
+    },
+    {
+      "case_id": "C05",
+      "description": "open/denied/EOF/正数字节",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "normalize.TestO_RDONLYAndEOF; independent fixture truth",
+      "evidence_paths": "artifacts\\20261011T130607Z-contracts-check-d325a8;artifacts\\20261011T130645Z-test-agent-0d7d3b;artifacts\\20261011T055858Z-test-projector-36a5ac;artifacts\\20261011T122506Z-live-file-a3963c"
+    },
+    {
+      "case_id": "C06",
+      "description": "文件对象与候选上下文",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "identity.TestObjectAndSocketGenerations; unconfirmed lifecycle remains visible",
+      "evidence_paths": "artifacts\\20261011T122151Z-test-file-identity-4901a3;artifacts\\20261011T122506Z-live-file-a3963c"
+    },
+    {
+      "case_id": "C07",
+      "description": "TCP结果及发起映像",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "unknown callback ownership diagnostic; independent pending/failure/exec fixtures",
+      "evidence_paths": "artifacts\\20261011T130645Z-test-agent-0d7d3b;artifacts\\20261011T055858Z-test-projector-36a5ac;artifacts\\20261011T122507Z-live-tcp-152d77"
+    },
+    {
+      "case_id": "C08",
+      "description": "原子ACK、重复、冲突及失败",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "test_ack_atomic_dedupe_and_conflicts; test_commit_failure_has_no_success_ack; TestACKLossRetryStableIDs",
+      "evidence_paths": "artifacts\\20261011T123349Z-test-integration-aafec4;artifacts\\20261011T120005Z-test-spool-5d4b9c;artifacts\\20261011T122507Z-live-ingest-191560"
+    },
+    {
+      "case_id": "C09",
+      "description": "落盘恢复、队列满及丢失",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "spool.TestCrashRecoveryAndOverflow; actual kernel loss still requires live",
+      "evidence_paths": "artifacts\\20261011T120005Z-test-spool-5d4b9c;artifacts\\20261011T122507Z-live-ingest-191560"
+    },
+    {
+      "case_id": "C10",
+      "description": "重复与乱序回放确定性",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "test_out_of_order_late_rebuild_dedupe_and_image_history; controlled replay isolation",
+      "evidence_paths": "artifacts\\20261011T121625Z-test-rules-f72326;artifacts\\20261011T120144Z-replay-all-d3bdc9"
+    },
+    {
+      "case_id": "C11",
+      "description": "反向Shell候选与对照",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "independent RS order/failure/maintenance fixtures",
+      "evidence_paths": "artifacts\\20261011T121625Z-test-rules-f72326;artifacts\\20261011T120144Z-replay-all-d3bdc9;artifacts\\20261011T122508Z-live-detection-a8f683"
+    },
+    {
+      "case_id": "C12",
+      "description": "敏感访问分级与合法主体",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "independent SF open/read/eof/denied/allowlist fixtures",
+      "evidence_paths": "artifacts\\20261011T121625Z-test-rules-f72326;artifacts\\20261011T120144Z-replay-all-d3bdc9;artifacts\\20261011T122508Z-live-detection-a8f683"
+    },
+    {
+      "case_id": "C13",
+      "description": "同对象下载执行与正常CI",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "independent DX object/sibling/script/overwrite/CI fixtures",
+      "evidence_paths": "artifacts\\20261011T121625Z-test-rules-f72326;artifacts\\20261011T120144Z-replay-all-d3bdc9;artifacts\\20261011T122508Z-live-detection-a8f683"
+    },
+    {
+      "case_id": "C14",
+      "description": "实际worker关联与独立分支",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "independent WX worker/allowed helper/sibling fixtures",
+      "evidence_paths": "artifacts\\20261011T121625Z-test-rules-f72326;artifacts\\20261011T120144Z-replay-all-d3bdc9;artifacts\\20261011T122508Z-live-detection-a8f683"
+    },
+    {
+      "case_id": "C15",
+      "description": "行为去重与host/boot/space隔离",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "test_cross_host_boot_space_never_join; incident/replay and credential scopes",
+      "evidence_paths": "artifacts\\20261011T123349Z-test-integration-aafec4;artifacts\\20261011T121625Z-test-rules-f72326;artifacts\\20261011T122507Z-live-ingest-191560"
+    },
+    {
+      "case_id": "C16",
+      "description": "不可变快照及迟到重算",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "test_snapshot_immutable_after_late_event; test_building_snapshot_not_consumed",
+      "evidence_paths": "artifacts\\20261011T120139Z-test-snapshots-c33224"
+    },
+    {
+      "case_id": "C17",
+      "description": "工具范围、已提供ID及边校验",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "blocked",
+      "overall": "blocked",
+      "scope": "test_tool_strict_scope_sql_unknown_and_no_file_content; test_unserved_and_forged_fact_rejected_even_when_in_snapshot",
+      "evidence_paths": "artifacts\\20261011T120141Z-test-tools-e4f512;artifacts\\20261011T123544Z-test-analysis-security-a3aaba;artifacts\\20261023T045641Z-live-model-14e823"
+    },
+    {
+      "case_id": "C18",
+      "description": "租约并发与唯一发布",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "blocked",
+      "overall": "blocked",
+      "scope": "test_lease_reclaim_fences_old_worker_and_preserves_budget; test_result_unique_and_review_status_unchanged",
+      "evidence_paths": "artifacts\\20261011T120143Z-test-jobs-2f3bc7;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045641Z-live-model-14e823"
+    },
+    {
+      "case_id": "C19",
+      "description": "取消、超时及持久预算",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "blocked",
+      "overall": "blocked",
+      "scope": "test_cancel_requires_no_lease_and_never_publishes; test_budget_reservation_survives_worker_loss_and_deadline",
+      "evidence_paths": "artifacts\\20261011T120143Z-test-jobs-2f3bc7;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045641Z-live-model-14e823"
+    },
+    {
+      "case_id": "C20",
+      "description": "429、非法JSON及不可用降级",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "blocked",
+      "overall": "blocked",
+      "scope": "fake provider fault tests; no real-provider reliability claim",
+      "evidence_paths": "artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045641Z-live-model-14e823"
+    },
+    {
+      "case_id": "C21",
+      "description": "模型越权及前端文本不执行",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "blocked",
+      "overall": "blocked",
+      "scope": "strict tools/result validation and browser stored HTML-text assertion",
+      "evidence_paths": "artifacts\\20261011T123544Z-test-analysis-security-a3aaba;artifacts\\20261023T045351Z-web-e2e-e17f86;artifacts\\20261023T045641Z-live-model-14e823"
+    },
+    {
+      "case_id": "C22",
+      "description": "角色、理由、复核版本持久化",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "three roles; browser review reload; analysis cannot overwrite review",
+      "evidence_paths": "artifacts\\20261011T123349Z-test-integration-aafec4;artifacts\\20261011T123534Z-test-analysis-f3dc08;artifacts\\20261023T045351Z-web-e2e-e17f86"
+    },
+    {
+      "case_id": "C23",
+      "description": "真实事件至模型解释完整闭环",
+      "fixture": "pass",
+      "live": "blocked",
+      "real_model": "blocked",
+      "overall": "blocked",
+      "scope": "browser/API fixture path passes; real event and model combined demo blocked",
+      "evidence_paths": "artifacts\\20261023T045351Z-web-e2e-e17f86;artifacts\\20261011T122508Z-live-detection-a8f683;artifacts\\20261011T122507Z-live-ingest-191560;artifacts\\20261023T045641Z-live-model-14e823"
+    },
+    {
+      "case_id": "C24",
+      "description": "研究冻结输入与同口径复算",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "developmental fixture reproduction only; complete research requires independent real runs",
+      "evidence_paths": "artifacts\\20261011T132525Z-experiment-49be9a;artifacts\\20261011T132541Z-evaluate-d54d5a"
+    }
+  ]
+}

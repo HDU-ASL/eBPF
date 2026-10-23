@@ -62,3 +62,9 @@ def lock(session, key):
     from sqlalchemy import text
     number = int(hashlib.sha256(key.encode()).hexdigest()[:15], 16)
     session.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": number})
+
+
+def try_lock(session, key):
+    from sqlalchemy import text
+    number = int(hashlib.sha256(key.encode()).hexdigest()[:15], 16)
+    return bool(session.scalar(text("SELECT pg_try_advisory_xact_lock(:key)"), {"key": number}))

@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"hostsec/agent/internal/collector"
@@ -50,7 +51,9 @@ func main() {
 			os.Exit(3)
 		}
 	case "run":
-		run()
+		if err := run(); err != nil {
+			fatal(err)
+		}
 	case "selftest":
 		if runtime.GOOS != "linux" {
 			fmt.Fprintln(os.Stderr, "BLOCKED_KERNEL: selftest requires Linux")
@@ -84,34 +87,34 @@ func main() {
 		os.Exit(2)
 	}
 }
-func run() {
+func run() error {
 	fs := flag.NewFlagSet("run", flag.ExitOnError)
 	configPath := fs.String("config", "/etc/host-agent/config.json", "protected configuration")
 	output := fs.String("jsonl", "", "optional local live JSONL evidence")
 	_ = fs.Parse(os.Args[2:])
 	data, err := os.ReadFile(*configPath)
 	if err != nil {
-		fatal(err)
+		return err
 	}
-	var cfg normalize.Config
-	if err = json.Unmarshal(data, &cfg); err != nil {
-		fatal(err)
+	cfg, err := normalize.LoadConfig(data)
+	if err != nil {
+		return err
 	}
 	token, err := os.ReadFile(cfg.TokenFile)
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	c, err := transport.New(cfg.APIURL, strings.TrimSpace(string(token)))
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	q, err := spool.Open(cfg.SpoolDir, 256<<20, 24*time.Hour)
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	boot, err := os.ReadFile("/proc/sys/kernel/random/boot_id")
 	if err != nil {
-		fatal(fmt.Errorf("BLOCKED_KERNEL: %w", err))
+		return fmt.Errorf("BLOCKED_KERNEL: %w", err)
 	}
 	n := normalize.New(cfg.HostID, strings.TrimSpace(string(boot)), uuid())
 	n.Profiles = cfg.ServiceProfiles
@@ -121,19 +124,25 @@ func run() {
 	if *output != "" {
 		log, err = os.OpenFile(*output, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
 		if err != nil {
-			fatal(err)
+			return err
 		}
 		defer log.Close()
 	}
 	events := make(chan json.RawMessage, 512)
+	collected := make(chan error, 1)
 	go func() {
-		err := collector.Run(cfg.BPFObject, cfg.FocusUID, func(r record.Raw) error {
+		defer close(events)
+		err := collector.RunContext(ctx, cfg.BPFObject, cfg.FocusUID, func(r record.Raw) error {
 			event, err := n.Event(r)
 			if err != nil {
+				q.RecordLoss("normalization_error")
 				return err
 			}
 			if log != nil {
-				_, _ = log.Write(append(event, '\n'))
+				if _, err := log.Write(append(event, '\n')); err != nil {
+					q.RecordLoss("local_evidence_write_failed")
+					return err
+				}
 			}
 			select {
 			case events <- event:
@@ -143,16 +152,16 @@ func run() {
 				return nil
 			}
 		}, q.Kernel)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			cancel()
+		if errors.Is(err, context.Canceled) {
+			// Already decoded events are drained below. The remaining kernel
+			// buffer was not acknowledged and its unknown extent stays explicit.
+			q.RecordLoss("collector_cancelled_kernel_buffer_unread")
+		} else if err != nil {
+			q.RecordLoss("collector_failed")
 		}
-		close(events)
+		collected <- err
+		cancel()
 	}()
-	ticker := time.NewTicker(100 * time.Millisecond)
-	defer ticker.Stop()
-	pending := []json.RawMessage{}
-	pendingBytes := 0
 	go func() {
 		backoff := time.Second
 		for {
@@ -172,6 +181,9 @@ func run() {
 			if failed {
 				if backoff < 30*time.Second {
 					backoff *= 2
+					if backoff > 30*time.Second {
+						backoff = 30 * time.Second
+					}
 				}
 			} else {
 				backoff = time.Second
@@ -191,15 +203,35 @@ func run() {
 			}
 		}
 	}()
+	// Cancellation stops the ring reader; drain all already decoded events until
+	// the collector closes the channel, then persist the final batch before exit.
+	persistErr := persistBatches(events, n.Epoch, q, 100*time.Millisecond)
+	collectorErr := <-collected
+	if errors.Is(collectorErr, context.Canceled) {
+		collectorErr = nil
+	}
+	return errors.Join(persistErr, collectorErr)
+}
+
+func persistBatches(events <-chan json.RawMessage, epoch string, q *spool.Queue, interval time.Duration) error {
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	pending := []json.RawMessage{}
+	pendingBytes := 0
+	var firstErr error
 	flush := func() {
 		if len(pending) == 0 {
 			return
 		}
 		id := uuid()
-		batch := map[string]interface{}{"batch_id": id, "schema_version": 1, "agent_epoch": n.Epoch, "events": pending}
+		batch := map[string]interface{}{"batch_id": id, "schema_version": 1, "agent_epoch": epoch, "events": pending}
 		data, _ := json.Marshal(batch)
 		if err := q.Put(id, data); err != nil {
+			q.RecordLoss("spool_persistence_failed")
 			fmt.Fprintln(os.Stderr, "spool persistence failed:", err)
+			if firstErr == nil {
+				firstErr = err
+			}
 		}
 		pending = nil
 		pendingBytes = 0
@@ -209,7 +241,7 @@ func run() {
 		case event, ok := <-events:
 			if !ok {
 				flush()
-				return
+				return firstErr
 			}
 			if pendingBytes+len(event) > 480*1024 {
 				flush()
@@ -221,9 +253,6 @@ func run() {
 			}
 		case <-ticker.C:
 			flush()
-		case <-ctx.Done():
-			flush()
-			return
 		}
 	}
 }

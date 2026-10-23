@@ -1,0 +1,101 @@
+"""Build a reproducible Linux VM release, excluding workstation state and secrets."""
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import os
+import struct
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = "hostsec-0.1.0-linux-amd64"
+FOLDERS = ["agent", "backend", "contracts", "deploy", "rules", "scripts", "tests", "web", "docs", "progress", "experiments"]
+EXCLUDED = {".git", ".local", ".tools", ".venv", "node_modules", "__pycache__", "dist", "bin", "results", ".pytest_cache"}
+
+
+def elf(path, machine):
+    data = path.read_bytes()
+    if len(data) < 64 or data[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", data, 18)[0] != machine:
+        raise ValueError("unexpected ELF architecture: " + path.name)
+    return data
+
+
+def payloads(root):
+    files = {}
+    for folder in FOLDERS:
+        for path in sorted((root / folder).rglob("*")):
+            relative = path.relative_to(root)
+            if any(part in EXCLUDED for part in relative.parts) or not path.is_file():
+                continue
+            if path.is_symlink():
+                raise ValueError("symlink not allowed in release: " + relative.as_posix())
+            if path.suffix in [".exe", ".pdb", ".o", ".zip", ".dump", ".pyc", ".key", ".pem", ".p12", ".pfx"] or relative.as_posix() == "docs/env.lock.json":
+                continue
+            if path.name.startswith(".env") and path.name != ".env.example":
+                continue
+            files[relative.as_posix()] = (path.read_bytes(), 0o644)
+    for name in ["README.md", "AGENTS.md", "Makefile", ".dockerignore", ".gitignore"]:
+        if (root / name).is_file():
+            files[name] = ((root / name).read_bytes(), 0o644)
+    return files
+
+
+def package(root, build, output):
+    files = payloads(root)
+    required = {"host-agent": ("host-agent-linux-amd64", 62, 0o755),
+                "sensor_bpfel.o": ("sensor_bpfel.o", 247, 0o644),
+                "live-helper-linux-amd64": ("live-helper-linux-amd64", 62, 0o755)}
+    build_manifest = json.loads((build / "build.json").read_text(encoding="utf-8"))
+    for destination, (name, machine, mode) in required.items():
+        path = build / name
+        data = elf(path, machine)
+        digest = hashlib.sha256(data).hexdigest()
+        if build_manifest["artifacts"].get(name) != digest:
+            raise ValueError("artifact does not match build manifest: " + name)
+        files[destination] = (data, mode)
+    tree = hashlib.sha256()
+    for name, (data, _) in sorted(files.items()):
+        tree.update(name.encode());tree.update(data)
+    metadata = {"release": PREFIX, "version": "0.1.0", "architecture": "linux-amd64", "payload_sha256": tree.hexdigest(), "build": build_manifest,
+                "qualification": {"package": "validated", "kernel_load_attach": "not_run", "live_behavior": "not_run", "real_model": "not_run", "fresh_container_deployment": "not_run"},
+                "requires": ["target Linux BTF and exact hook compatibility", "privileged native Agent on owned VM", "existing local Docker Compose for manager", "operator-provided private connectivity"],
+                "files": {name: {"sha256": hashlib.sha256(data).hexdigest(), "mode": oct(mode)} for name, (data, mode) in sorted(files.items())}}
+    files["release.json"] = (json.dumps(metadata, ensure_ascii=False, indent=2).encode(), 0o644)
+    sums = "".join(hashlib.sha256(data).hexdigest() + "  " + name + "\n" for name, (data, _) in sorted(files.items()))
+    files["SHA256SUMS"] = (sums.encode(), 0o644)
+    output.mkdir(parents=True, exist_ok=True)
+    archive = output / (PREFIX + ".tar.gz")
+    # Stable ordering, owners, timestamps and gzip header make identical inputs reproducible.
+    with archive.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as compressed:
+        with tarfile.open(fileobj=compressed, mode="w", format=tarfile.PAX_FORMAT) as tar:
+            for name, (data, mode) in sorted(files.items()):
+                member = tarfile.TarInfo(PREFIX + "/" + name)
+                member.size, member.mode, member.mtime = len(data), mode, 0
+                member.uid = member.gid = 0
+                tar.addfile(member, io.BytesIO(data))
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    (output / (archive.name + ".sha256")).write_text(digest + "  " + archive.name + "\n", encoding="utf-8")
+    (output / "release-manifest.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    result = {"archive": archive.name, "sha256": digest, "files": len(files), "architecture": "linux-amd64", "P0_complete": False, "contains_credentials": False, "runtime_qualification": "not_run"}
+    (output / "release-package.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build-dir", type=Path, default=Path(os.environ.get("EVIDENCE_DIR", ROOT / ".local")))
+    parser.add_argument("--output", type=Path, default=Path(os.environ.get("EVIDENCE_DIR", ROOT / ".local/release")))
+    args = parser.parse_args()
+    try:
+        result = package(ROOT, args.build_dir, args.output)
+    except (OSError, ValueError, KeyError) as error:
+        print(json.dumps({"status": "fail", "error_type": type(error).__name__, "detail": str(error)}))
+        return 1
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

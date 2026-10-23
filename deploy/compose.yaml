@@ -18,7 +18,7 @@ x-backend: &backend
     COOKIE_SECURE: 'true'
 services:
   postgres:
-    image: postgres:16.4-bookworm
+    image: postgres:16.4-bookworm@sha256:e62fbf9d3e2b49816a32c400ed2dba83e3b361e6833e624024309c35d334b412
     environment: {POSTGRES_DB: hostsec, POSTGRES_USER: hostsec, POSTGRES_PASSWORD_FILE: /run/secrets/db_password}
     secrets: [db_password]
     volumes: [pgdata:/var/lib/postgresql/data]
@@ -61,7 +61,17 @@ services:
   web:
     image: hostsec-web:0.1.0
     build: {context: .., dockerfile: deploy/web.Dockerfile}
-    ports: [127.0.0.1:8443:443]
+    ports: [127.0.0.1:8443:8443]
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: '101:101'
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck: {test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/readyz'], interval: 5s, timeout: 3s, retries: 10}
     secrets: [tls_cert, tls_key]
     depends_on: {api: {condition: service_healthy}}
     mem_limit: 256m

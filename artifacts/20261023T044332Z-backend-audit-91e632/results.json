@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "mode": "fixture",
+  "scope": "unit and integration; isolated actual PostgreSQL test database"
+}

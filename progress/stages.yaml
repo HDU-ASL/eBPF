@@ -21,23 +21,25 @@
         "doctor": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T123936Z-doctor-805263"
+          "evidence": "artifacts\\20261023T044055Z-doctor-7a913b"
         },
         "doctor-live": {
           "mode": "live",
           "status": "blocked",
-          "evidence": "artifacts\\20261011T053743Z-doctor-live-431a96"
+          "evidence": "artifacts\\20261023T044108Z-doctor-live-417e59"
         }
       },
       "evidence": [
         "artifacts\\20261011T053742Z-doctor-5e094b\\results.json",
         "artifacts\\20261011T053743Z-doctor-live-431a96\\results.json",
-        "artifacts\\20261011T123936Z-doctor-805263\\results.json"
+        "artifacts\\20261011T123936Z-doctor-805263\\results.json",
+        "artifacts\\20261023T044055Z-doctor-7a913b\\results.json",
+        "artifacts\\20261023T044108Z-doctor-live-417e59\\results.json"
       ],
-      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "next_action": "next ready dependency",
       "blocker": {
         "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261011T053743Z-doctor-live-431a96\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261023T044108Z-doctor-live-417e59\\stdout.log"
       },
       "changed_files": [
         "scripts/doctor.py",
@@ -95,7 +97,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -141,7 +143,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -201,7 +203,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -269,14 +271,15 @@
         "agent/internal/normalize/normalize.go",
         "scripts/agent_build.py",
         "scripts/live.py",
-        "tests/live/helper.c"
+        "tests/live/helper.c",
+        "agent/internal/collector/signatures_test.go"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -331,7 +334,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -389,14 +392,15 @@
         "agent/internal/transport/transport.go",
         "agent/cmd/host-agent/main.go",
         "agent/bpf/sensor.bpf.c",
-        "scripts/live.py"
+        "scripts/live.py",
+        "agent/internal/normalize/normalize.go"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -465,7 +469,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -524,7 +528,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -563,7 +567,7 @@
         "live-model": {
           "mode": "real_model",
           "status": "blocked",
-          "evidence": "artifacts\\20261011T131953Z-live-model-29d220"
+          "evidence": "artifacts\\20261023T045641Z-live-model-14e823"
         }
       },
       "evidence": [
@@ -574,12 +578,13 @@
         "artifacts\\20261011T121628Z-test-analysis-caa024\\results.json",
         "artifacts\\20261011T123534Z-test-analysis-f3dc08\\results.json",
         "artifacts\\20261011T123544Z-test-analysis-security-a3aaba\\results.json",
-        "artifacts\\20261011T131953Z-live-model-29d220\\results.json"
+        "artifacts\\20261011T131953Z-live-model-29d220\\results.json",
+        "artifacts\\20261023T045641Z-live-model-14e823\\results.json"
       ],
-      "next_action": "Configure the three missing MODEL_* variables securely and run live-model.",
+      "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "BLOCKED_MODEL",
-        "detail": "See actual command error in artifacts\\20261011T131953Z-live-model-29d220\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261023T045641Z-live-model-14e823\\stdout.log"
       },
       "changed_files": [
         "backend/app/analysis/provider.py",
@@ -595,7 +600,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -627,7 +632,7 @@
         "web-e2e": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132456Z-web-e2e-cc7702"
+          "evidence": "artifacts\\20261023T045351Z-web-e2e-e17f86"
         }
       },
       "evidence": [
@@ -642,7 +647,11 @@
         "artifacts\\20261011T131208Z-web-e2e-85f90a\\results.json",
         "artifacts\\20261011T131304Z-web-check-ba7690\\results.json",
         "artifacts\\20261011T131914Z-web-e2e-a22213\\results.json",
-        "artifacts\\20261011T132456Z-web-e2e-cc7702\\results.json"
+        "artifacts\\20261011T132456Z-web-e2e-cc7702\\results.json",
+        "artifacts\\20261023T044925Z-web-e2e-2b8a23\\results.json",
+        "artifacts\\20261023T045120Z-web-e2e-3e0dc1\\results.json",
+        "artifacts\\20261023T045228Z-web-e2e-2d8bbd\\results.json",
+        "artifacts\\20261023T045351Z-web-e2e-e17f86\\results.json"
       ],
       "next_action": "next ready dependency",
       "changed_files": [
@@ -658,7 +667,7 @@
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -671,13 +680,20 @@
         "S10"
       ],
       "requirements": [
-        "OPS-01"
+        "OPS-01",
+        "CLOUD-01",
+        "REL-PKG-01"
       ],
       "targets": [
         "ci",
         "deploy-check",
         "resilience",
-        "loadtest"
+        "loadtest",
+        "test-deploy",
+        "test-release",
+        "release-package",
+        "cloud-preflight",
+        "deploy-build"
       ],
       "status": "blocked",
       "contract_version": 1,
@@ -695,17 +711,42 @@
         "deploy-check": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261011T131949Z-deploy-check-3e7309"
+          "evidence": "artifacts\\20261023T045406Z-deploy-check-e21a27"
         },
         "loadtest": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132424Z-loadtest-e4219a"
+          "evidence": "artifacts\\20261023T045635Z-loadtest-96b956"
         },
         "ci": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+          "evidence": "artifacts\\20261023T045513Z-ci-47a6fb"
+        },
+        "test-release": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T045402Z-test-release-71f78e"
+        },
+        "test-deploy": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T044602Z-test-deploy-304a56"
+        },
+        "deploy-build": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045410Z-deploy-build-3ed7e6"
+        },
+        "cloud-preflight": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261023T045413Z-cloud-preflight-65b7f3"
+        },
+        "release-package": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261023T050029Z-release-package-17b5f0"
         }
       },
       "evidence": [
@@ -721,12 +762,23 @@
         "artifacts\\20261011T131949Z-deploy-check-3e7309\\results.json",
         "artifacts\\20261011T132030Z-loadtest-0b11be\\results.json",
         "artifacts\\20261011T132310Z-ci-ca937b\\results.json",
-        "artifacts\\20261011T132424Z-loadtest-e4219a\\results.json"
+        "artifacts\\20261011T132424Z-loadtest-e4219a\\results.json",
+        "artifacts\\20261023T044558Z-test-release-a3803e\\results.json",
+        "artifacts\\20261023T044602Z-test-deploy-304a56\\results.json",
+        "artifacts\\20261023T044709Z-ci-7e4214\\results.json",
+        "artifacts\\20261023T045402Z-test-release-71f78e\\results.json",
+        "artifacts\\20261023T045406Z-deploy-check-e21a27\\results.json",
+        "artifacts\\20261023T045410Z-deploy-build-3ed7e6\\results.json",
+        "artifacts\\20261023T045413Z-cloud-preflight-65b7f3\\results.json",
+        "artifacts\\20261023T045635Z-loadtest-96b956\\results.json",
+        "artifacts\\20261023T045513Z-ci-47a6fb\\results.json",
+        "artifacts\\20261023T045724Z-release-package-6df3a2\\results.json",
+        "artifacts\\20261023T050029Z-release-package-17b5f0\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
-        "code": "BLOCKED_DEPLOYMENT",
-        "detail": "See actual command error in artifacts\\20261011T131949Z-deploy-check-3e7309\\stdout.log"
+        "code": "P0_GATES_INCOMPLETE",
+        "detail": "See actual command error in artifacts\\20261023T045413Z-cloud-preflight-65b7f3\\stdout.log"
       },
       "changed_files": [
         "deploy/compose.yaml",
@@ -738,14 +790,27 @@
         "tests/integration/test_resilience.py",
         "experiments/loadtest.py",
         "docs/operations.md",
-        ".github/workflows/live.yml"
+        ".github/workflows/live.yml",
+        "backend/migrations/versions/0002_detection_retry.py",
+        "backend/migrations/schema0002.sql",
+        "backend/app/workers/detector.py",
+        "scripts/cloud_preflight.py",
+        "scripts/cloud_agent.py",
+        "scripts/package_release.py",
+        "scripts/runtime_layout.py",
+        "tests/release/test_release.py",
+        "tests/integration/test_detector_queue.py",
+        "deploy/images.lock.json",
+        ".github/workflows/release-package.yml",
+        "docs/linux-cloud-deployment.md",
+        "docs/functional-completeness.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts\\20261011T132310Z-ci-ca937b"
+        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
       }
     },
     {
@@ -783,7 +848,7 @@
         "acceptance": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261011T132545Z-acceptance-322bcf"
+          "evidence": "artifacts\\20261023T050214Z-acceptance-be265c"
         },
         "evidence-bundle": {
           "mode": "fixture",
@@ -801,12 +866,14 @@
         "artifacts\\20261011T132541Z-evaluate-d54d5a\\results.json",
         "artifacts\\20261011T132545Z-acceptance-322bcf\\results.json",
         "artifacts\\20261011T132726Z-evidence-bundle-832eaf\\results.json",
-        "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\results.json"
+        "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\results.json",
+        "artifacts\\20261023T045936Z-acceptance-6b005d\\results.json",
+        "artifacts\\20261023T050214Z-acceptance-be265c\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "P0_GATES_INCOMPLETE",
-        "detail": "See actual command error in artifacts\\20261011T132545Z-acceptance-322bcf\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261023T050214Z-acceptance-be265c\\stdout.log"
       },
       "changed_files": [
         "experiments/plans/final.yaml",

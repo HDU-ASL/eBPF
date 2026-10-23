@@ -1,0 +1,22 @@
+{
+  "run_id": "20261023T045724Z-release-package-6df3a2",
+  "executed_at": "2026-10-23T04:57:34.424945+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "07ab094df644b0fd5cb98ff94e63fdf2d0c4282091300bf6c3da98e5b8cc28a7",
+  "source_sha256_after": "07ab094df644b0fd5cb98ff94e63fdf2d0c4282091300bf6c3da98e5b8cc28a7",
+  "source_changed_during_run": false,
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "release-package",
+  "environment_snapshot": "environment.json",
+  "environment_sha256": "a4cc52778965be5cc1c09a704067b5667b66fb4aad3eba4bae88457db8aae921"
+}

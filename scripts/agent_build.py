@@ -33,5 +33,7 @@ for target in (["windows","linux"] if os.name=="nt" else ["linux"]):
 import shutil,hashlib
 shutil.copy2(ROOT/".local/sensor_bpfel.o",out/"sensor_bpfel.o")
 files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file() and p.suffix not in [".log",".json"]}
-(out/"build.json").write_text(json.dumps({"artifacts":files,"kernel_verification":"not_run","go":"1.24.7","cilium_ebpf":"0.19.0","compiler":"Zig 0.14.1" if os.name=="nt" else "target clang"},indent=2))
+compiler_command=[str(ROOT/".tools/zig-x86_64-windows-0.14.1/zig.exe"),"version"] if os.name=="nt" else [os.getenv("BPF_CC","clang"),"--version"]
+toolchain={"go":subprocess.check_output([go,"version"],env=env,text=True).strip(),"compiler":subprocess.check_output(compiler_command,text=True).strip()[:2048]}
+(out/"build.json").write_text(json.dumps({"artifacts":files,"kernel_verification":"not_run","go":"1.24.7","cilium_ebpf":"0.19.0","compiler":"Zig 0.14.1" if os.name=="nt" else "target clang","actual_toolchain":toolchain},indent=2))
 print(json.dumps({"compiled":files,"kernel_verification":"not_run"}))

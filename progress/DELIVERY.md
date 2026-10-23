@@ -1,5 +1,7 @@
 # 本轮交付记录
 
+2026-10-23续接：Linux云主机发布与功能修复见[最新云端交付](CLOUD_DELIVERY.md)、[功能复核](../docs/functional-completeness.md)和[部署指南](../docs/linux-cloud-deployment.md)。以下保留2026-10-11首次实现记录；总P0仍blocked，最新测试和发布包以stages.yaml为准。
+
 2026-10-11。实际推进 S00–S12；总状态 **blocked，P0_complete=false**。没有覆盖用户实现或未提交修改。首次实现验收时尚无Git提交，使用运行源码SHA256定位版本；后续Git版本以提交历史为准。用户指定远端为 https://github.com/WhisperAutumn/eBPF.git 。
 
 ## Definition of Done

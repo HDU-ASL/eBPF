@@ -6,6 +6,8 @@
 
 原始 Word 文档只读，提取文本与 SHA256 位于 docs/sources。progress 记录实际阶段状态；artifacts 记录实际运行证据。合成样例明确 source_origin=synthetic、data_origin=replay。
 
+2026-10-23续接：已补Linux云主机预检、可重复tar发布包、原生Agent退出/身份/HTTPS约束、检测任务持久退避与admin恢复、0001→0002保留数据迁移、非root容器secret/TLS路径。云主机部署按[Linux云端指南](docs/linux-cloud-deployment.md)；`python scripts/run.py release-package`实际构建并打包Linux amd64 Agent/BPF及管理端源码，`deploy-build`构建管理镜像。暂无Linux云主机和Docker环境，真实云端部署保持未验证。**10,000事件分区上限意味着当前仅适合受控短期试验，不支持长期生产持续检测。**
+
 本机直接启动：`.venv/Scripts/python.exe scripts/run.py dev-start`。平台在 http://127.0.0.1:5173，只绑定回环。首次随机账号保存在受保护 `.local/dev-admin.json`，不进入日志或提交。`dev-status` 检查就绪，`dev-stop` 只停止本项目进程，数据库保留。本机已有 `.venv`、固定 `.tools`、数据库和前端依赖；克隆到新环境时按下列步骤准备。
 
 ```text

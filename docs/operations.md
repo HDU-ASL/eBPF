@@ -12,7 +12,9 @@ Linux Agent：锁定 x86_64、BTF、tracefs 及具体 kernel 版本；`python sc
 
 Agent spool：256 MiB、TTL24h，保留旧未确认批次，满时拒绝新批次并累计缺失区间；health有独立16 KiB槽，隔离队列≤主队列1/8。ACK丢失重新确认相同不可变批次；413有界拆批保留 event_id，401/403暂停事件发送，422/409隔离，网络错误指数退避。重启读取落盘旧epoch，不给旧事件重新编号。kernel reserve、过滤、map错误、owner缺失/过期分别计数。
 
-检测 Worker 异常事务回滚后保留 queued，重启后领取；超过10,000事件分区明确失败，需要后续滚动检查点设计，不能在已冻结快照仍引用事件时直接删除事实。analyzer首领用原始60秒截止，预算未知用量保守保留，旧租约/取消/超时拒绝发布。
+检测 Worker 异常事务回滚后独立保存retry_wait和有界退避，5次失败后blocked；容量超限立即blocked，其他主机仍可处理。admin在“检测队列”查看失败，说明理由后重试并留审计。迁移0002保留已有事件/事实/任务，升级前先备份；readyz要求0002。超过10,000事件分区需要后续滚动检查点设计，不能删除旧快照引用的事实来绕开。analyzer沿用原始60秒截止，预算未知用量保守保留，旧租约/取消/超时拒绝发布。
+
+普通Linux云主机的发布包、私网/SSH隧道、secret权限、Agent-only路线和分项验收见[Linux云主机部署指南](linux-cloud-deployment.md)，完整性边界见[功能复核](functional-completeness.md)。本轮没有安装系统服务、创建云资源或部署公网。
 
 备份示例：使用 PostgreSQL16 `pg_dump -Fc --no-owner --no-acl`，凭据仅通过 PGPASSWORD 或受保护 pgpass；备份可能包含口令摘要和会话哈希，不进入公开证据。还原到新建的独立数据库，用 `pg_restore --no-owner --no-acl`，核对迁移、事实行数与快照引用，再决定切换连接。resilience 已实际 dump/restore 一次测试数据库并验证行数；不清空原数据库。
 

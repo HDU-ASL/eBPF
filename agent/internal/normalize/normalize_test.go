@@ -124,3 +124,50 @@ func TestUnknownStateIsDiagnosticAndHasNoCallbackOwner(t *testing.T) {
 		t.Fatal("unknown callback incorrectly promoted")
 	}
 }
+
+func TestUncertainExecDoesNotBecomeKnownOnLaterIO(t *testing.T) {
+	n := norm()
+	r := raw(2)
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.KernelExecID++
+	r.Flags = 4 | 32
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Flags, r.Return = 7, 0, 1
+	data, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var event map[string]interface{}
+	_ = json.Unmarshal(data, &event)
+	if event["exec_seq"] != nil || event["image_resolution_status"] != "image_unknown" {
+		t.Fatal("later I/O manufactured a resolved image after an uncertain exec")
+	}
+}
+
+func TestRepeatedNonleaderExecKeepsOriginalProcessInstance(t *testing.T) {
+	n := norm()
+	r := raw(2)
+	r.OldPID, r.Aux0, r.Aux1 = 3202, 1111, 3201
+	first, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var initial map[string]interface{}
+	_ = json.Unmarshal(first, &initial)
+	r.Aux0 = r.LeaderStartNS
+	r.LeaderStartNS++
+	r.KernelExecID++
+	next, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var later map[string]interface{}
+	_ = json.Unmarshal(next, &later)
+	if initial["proc_uid"] != later["proc_uid"] || later["exec_seq"].(float64) != 2 {
+		t.Fatal("second thread exec abandoned the original process instance")
+	}
+}

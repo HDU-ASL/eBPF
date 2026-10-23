@@ -1,0 +1,66 @@
+{
+  "status": "blocked",
+  "role": "all",
+  "checks": [
+    {
+      "name": "linux",
+      "status": "blocked",
+      "detail": "Linux VM required; no virtualization or system settings are changed"
+    },
+    {
+      "name": "architecture",
+      "status": "pass",
+      "detail": "This release contains Linux amd64 binaries; ARM64 is unqualified"
+    },
+    {
+      "name": "btf",
+      "status": "blocked",
+      "detail": "Readable target BTF at /sys/kernel/btf/vmlinux"
+    },
+    {
+      "name": "tracefs",
+      "status": "blocked",
+      "detail": "Existing tracefs events required; this command does not mount tracefs"
+    },
+    {
+      "name": "agent_privileges",
+      "status": "blocked",
+      "detail": "Current reference route uses root on the monitored VM; no automatic capability changes"
+    },
+    {
+      "name": "agent_binary",
+      "status": "pass",
+      "detail": "Packaged or locally built host-agent required"
+    },
+    {
+      "name": "bpf_object",
+      "status": "pass",
+      "detail": "Packaged or locally built sensor_bpfel.o required"
+    },
+    {
+      "name": "docker_cli",
+      "status": "blocked",
+      "detail": "Existing Docker Engine and Compose required; this command installs nothing"
+    },
+    {
+      "name": "local_docker_endpoint",
+      "status": "pass",
+      "detail": "Use the VM's local Docker context; inherited remote contexts are rejected"
+    },
+    {
+      "name": "openssl",
+      "status": "pass",
+      "detail": "openssl is required to generate the localhost experiment certificate"
+    }
+  ],
+  "environment": {
+    "system": "Windows",
+    "machine": "amd64",
+    "kernel": "11"
+  },
+  "qualification": "prerequisites_only",
+  "live_behavior": "not_run",
+  "real_model": "not_run",
+  "candidate_baseline": "x86_64 Ubuntu 24.04 / Linux 6.8; every target must pass exact BTF, load/attach and behavior checks",
+  "network_scope": "loopback or operator-provided private SSH tunnel; no public deployment"
+}

@@ -11,13 +11,14 @@ missing=[key for key in ["AGENT_CONFIG"] if not os.getenv(key)]
 if target in ["live-ingest","live-detection","demo"]:missing +=[key for key in ["LIVE_VIEW_TOKEN"] if not os.getenv(key)]
 if target=="live-detection" and not os.getenv("LIVE_ADMIN_TOKEN"):missing.append("LIVE_ADMIN_TOKEN")
 if missing:print(json.dumps({"status":"blocked","code":"BLOCKED_LIVE_CONFIGURATION","missing_variables":missing}));raise SystemExit(3)
-cfg=json.loads(Path(os.environ["AGENT_CONFIG"]).read_text());agent=ROOT/"agent/bin/host-agent"
+cfg=json.loads(Path(os.environ["AGENT_CONFIG"]).read_text(encoding="utf-8"))
 from urllib.parse import urlparse
 endpoint=urlparse(cfg["api_url"])
 if endpoint.hostname not in ["localhost","127.0.0.1","::1"]:raise RuntimeError("Live helpers only authorize this loopback lab endpoint")
-p=subprocess.run(["cc","-O2","-pthread","tests/live/helper.c","-o",str(out/"helper")],cwd=ROOT,capture_output=True,text=True)
-(out/"helper-build.log").write_text(p.stdout+p.stderr)
-if p.returncode:raise SystemExit(p.returncode)
+from scripts.runtime_layout import live_assets
+try:agent,helper=live_assets(ROOT,out)
+except FileNotFoundError:
+    print(json.dumps({"status":"blocked","code":"BLOCKED_LIVE_ASSETS","detail":"Agent/helper missing; use release-package or build locally with a C compiler"}));raise SystemExit(3)
 import copy,shutil,uuid
 original_rules=[];candidate_ids=[];client=None
 restored=False

@@ -1,0 +1,9 @@
+{
+  "archive": "hostsec-0.1.0-linux-amd64.tar.gz",
+  "sha256": "eec47cdd83e47bb0a9c0d62c287d24201a36fe692a822864fbc06555fcf2a986",
+  "files": 231,
+  "architecture": "linux-amd64",
+  "P0_complete": false,
+  "contains_credentials": false,
+  "runtime_qualification": "not_run"
+}

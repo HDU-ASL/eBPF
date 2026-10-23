@@ -1,0 +1,18 @@
+......................F..........                                        [100%]
+================================== FAILURES ===================================
+_________ test_detector_failure_rollback_and_separate_process_restart _________
+tests\integration\test_resilience.py:40: in test_detector_failure_rollback_and_separate_process_restart
+    assert task.status=="retry_wait" and task.attempts==1 and task.error_code=="detector_processing_failed"
+E   AssertionError: assert ('queued' == 'retry_wait'
+E     
+E     - retry_wait
+E     + queued)
+============================== warnings summary ===============================
+tests/integration/test_detector_queue.py::test_queue_status_and_retry_require_admin_reason_and_preserve_raw
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_resilience.py::test_detector_failure_rollback_and_separate_process_restart
+1 failed, 32 passed, 1 warning in 16.14s

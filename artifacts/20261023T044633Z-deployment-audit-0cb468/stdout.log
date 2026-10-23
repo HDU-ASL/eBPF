@@ -1,0 +1,3 @@
+..............                                                           [100%]
+14 passed in 0.95s
+{"configuration_regression": "pass", "TLS": "required, localhost certificate verified by up", "database": "internal, persistent volume", "images": "base manifest indexes locked; actual build image IDs/digests captured by build/up", "systemd": "configuration only, not installed", "fresh_docker_deployment": "not_run", "live_sensor": "not_qualified", "real_model": "not_qualified", "status": "blocked", "code": "BLOCKED_CONTAINER_RUNTIME", "detail": "docker executable not found; fresh Docker build/start unverified"}

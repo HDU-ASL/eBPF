@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 	"sync"
 	"time"
 )
@@ -24,10 +25,17 @@ type Client struct {
 
 func New(base, token string) (*Client, error) {
 	u, err := url.Parse(base)
-	if err != nil || u.Scheme != "https" || u.Host == "" {
-		return nil, errors.New("TLS HTTPS endpoint required")
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || strings.Contains(base, "#") || (u.Path != "" && u.Path != "/") || u.RawPath != "" {
+		return nil, errors.New("HTTPS origin without credentials, path, query or fragment required")
 	}
-	return &Client{HTTP: &http.Client{Timeout: 10 * time.Second}, BaseURL: base, Token: token}, nil
+	if strings.TrimSpace(token) == "" || strings.ContainsAny(token, "\r\n") {
+		return nil, errors.New("nonempty host credential required")
+	}
+	return &Client{HTTP: &http.Client{Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error {
+		// Host credentials are scoped to the configured origin. A deployment
+		// redirect must be fixed in configuration rather than forwarded a token.
+		return http.ErrUseLastResponse
+	}}, BaseURL: strings.TrimSuffix(base, "/"), Token: token}, nil
 }
 func (c *Client) Send(ctx context.Context, q *spool.Queue, e spool.Envelope) error {
 	c.mu.Lock()

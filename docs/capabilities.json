@@ -48,7 +48,9 @@
     "BPF_ELF": "20 programs, BTF present, parsed by cilium/ebpf 0.19.0",
     "Linux_link": "amd64 cross build only",
     "kernel_verifier": "not_run",
-    "live_scenario_helpers": "source and Linux cross compilation only"
+    "live_scenario_helpers": "source and Linux cross compilation only",
+    "agent_shutdown": "decoded userspace queue and tail batch persisted; unread kernel buffer loss remains unknown",
+    "database_migration": "0001 to 0002 preserves raw events, normalized facts and queued tasks"
   },
   "limits": {
     "detector_partition_events": 10000,
@@ -58,5 +60,15 @@
     "cwd": "unknown in live collector",
     "service_role": "configured exact executable plus uid; target-host validation pending",
     "live_coverage": "no actual behavior qualified"
+  },
+  "cloud_vm": {
+    "target": "ordinary Linux x86_64 VM",
+    "candidate": "Ubuntu 24.04 / Linux 6.8 / BTF",
+    "actual_linux_host": "unavailable",
+    "cloud_deployment": "not_run",
+    "package": "native Agent/BPF/helper and management build sources; no offline images",
+    "runtime_preflight": "scripts/cloud_preflight.py",
+    "deployment_guide": "docs/linux-cloud-deployment.md",
+    "continuous_production_monitoring": "unsupported: retained partition limited to 10000 events"
   }
 }

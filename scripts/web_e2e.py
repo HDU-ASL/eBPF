@@ -18,7 +18,7 @@ try:
     from alembic.config import Config
     command.upgrade(Config(str(ROOT/"backend/alembic.ini")),"head")
     from backend.app.db import Session
-    from backend.app.domain.models import User,RuleVersion,Alert
+    from backend.app.domain.models import User,RuleVersion,Alert,DetectionTask
     from backend.app.security import hash_password
     from backend.app.detection.config import DEFAULT
     from backend.app.replay import replay_dataset
@@ -48,6 +48,9 @@ try:
                 content=json.loads(response["message"]["content"]);content["summary"]='<img src=x onerror="window.__injected=1">';response["message"]["content"]=json.dumps(content)
             return response
     run_claim(item,provider=UntrustedText())
+    with Session.begin() as s:
+        existing=s.query(DetectionTask).filter(DetectionTask.partition["space"].as_string()==replay["space"]).first()
+        existing.id="browser-blocked-fixture";existing.status="blocked";existing.attempts=5;existing.error_code="detector_processing_failed"
     env=os.environ.copy();env["E2E_CREDENTIALS"]=json.dumps(credentials);env["E2E_SPACE"]=replay["space"]
     env["PLAYWRIGHT_BROWSERS_PATH"]=str(ROOT/".local/playwright")
     for name,args in [("api",[sys.executable,"-m","uvicorn","backend.app.api.main:app","--host","127.0.0.1","--port","8000"]),("web",[sys.executable,"scripts/tool.py","web","dev"])]:

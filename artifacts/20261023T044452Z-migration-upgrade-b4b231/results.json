@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "mode": "fixture",
+  "scope": "existing 0001 queue/raw event/observed fact migration to 0002"
+}

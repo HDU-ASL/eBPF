@@ -1,0 +1,22 @@
+{
+  "run_id": "20261023T045413Z-cloud-preflight-65b7f3",
+  "executed_at": "2026-10-23T04:54:14.819664+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "44b7703c16910969e179e95d92d640ea4d468996ccc2a9555c2ef9a682b85306",
+  "source_sha256_after": "44b7703c16910969e179e95d92d640ea4d468996ccc2a9555c2ef9a682b85306",
+  "source_changed_during_run": false,
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "cloud-preflight",
+  "environment_snapshot": "environment.json",
+  "environment_sha256": "a4cc52778965be5cc1c09a704067b5667b66fb4aad3eba4bae88457db8aae921"
+}

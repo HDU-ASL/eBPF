@@ -1,0 +1,45 @@
+{
+  "verification_mode": "fixture",
+  "target": "linux-agent-audit",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/agent_build.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "status": "pass",
+  "kernel_verification": "not_run",
+  "agent_source_sha256": "4ae001fc25568807c3c05897beddceb12175128ef676e2c70122b6fd15f5969c",
+  "agent_source_sha256_after": "4ae001fc25568807c3c05897beddceb12175128ef676e2c70122b6fd15f5969c",
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "variables_present": []
+  },
+  "duration_seconds": 50.68700000003446
+}

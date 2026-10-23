@@ -1,5 +1,21 @@
 # 续接交接
 
+## 2026-10-23 Linux云主机续接
+
+用户确认目标为普通Linux云主机（ECS/EC2等），暂无现成主机，要求先完善、检查与打包，之后自行部署。本轮从干净d0591ee继续，未连接云资源、未安装全局服务、未部署公网。具体步骤见docs/linux-cloud-deployment.md；功能范围见docs/functional-completeness.md；新增ADR-012。
+
+已修复：Agent退出排空用户态队列/尾批、完整BTF原型校验、uncertain exec及连续非主线程exec身份、显式focus_uid、严格HTTPS及禁止重定向；detector坏任务持久退避/5次后blocked/忙分区跳过、管理员查询和带理由重试；快照partition→alert统一锁序；新增0002保留数据迁移；容器普通用户secret读取、非root Nginx/TLS/只读根、Linux wheel/C++依赖、镜像摘要锁定和实际build/up探测。平台增加仅admin的检测队列及恢复操作，退出清除一次性凭据。
+
+最终CI证据artifacts/20261023T045513Z-ci-47a6fb：219项Python测试通过、Go测试/契约/全部构建通过，源码运行前后摘要相同。浏览器artifacts/20261023T045351Z-web-e2e-e17f86通过三角色、原始引用、分析取消、复核持久化、HTML文本不执行、队列重试与角色切换。发布测试12项、部署回归16项；旧0001实例升级0002保留事件/事实/任务已实际通过独立PG测试。更早失败保留，部分为新浏览器故障fixture设置错误，已修复并复验。
+
+新入口：test-release、test-deploy、release-package、deploy-build、cloud-preflight；全部通过run.py/Make委托。release-package实际构建并输出可重复Linux amd64 tar、SHA256SUMS、ELF架构与制品摘要，含原生Agent/BPF/无害助手和管理端源码，不含凭据、工作站环境或离线Docker镜像。live脚本现在优先使用包内原生文件，目标VM无需临时安装C编译器。最终包路径和摘要见S11最新release-package及其release-package.json。
+
+真实状态仍blocked：本机WSL HCS_E_HYPERV_NOT_INSTALLED、无Docker、无MODEL_BASE_URL/MODEL_ID/MODEL_API_KEY；用户当前无云主机。不要用交叉编译、基础镜像可拉取、Linux wheel解析或预检来代替实际Linux载入/挂载、行为或fresh Docker首启。CI手动linux-release-package工作流已经配置，本轮未在GitHub触发或验证。
+
+每host/boot/space的10,000事件上限仍存在；容量超限会blocked但不再饿死其他主机。按200事件/秒约50秒达到该规模，发布包仅适合受控短期试验，不能宣称长期生产云端防护。后续最高优先级是持久增量投影/滚动检查点和安全保留，再进行真实内核/性能/模型/独立研究验收。现有main开发数据库未被本轮测试迁移或清理，测试均自建UUID库；用户启动dev或管理端时需正式upgrade到0002。
+
+以下为首次实现的历史交接；新状态以本节和最新progress记录为准。
+
 2026-10-11。用户授权本轮按执行指南 v1.0 从 S00 推进至 S12，包括实际开发、测试、部署配置和验收记录。初始仓库只有 .git，master 尚无提交；本轮文件均为新增，没有覆盖用户未提交代码。首次实现验收时尚无 Git 提交，运行版本使用源码 SHA256 标识。随后用户授权上传到 https://github.com/WhisperAutumn/eBPF.git；Git版本和推送状态以 git log、远端引用为准。构建二进制与ZIP保留本地，源码、制品摘要、验收日志和实验记录纳入Git。
 
 先读本文件、progress/final_acceptance.json、progress/acceptance_cases.csv、requirements.csv 中每个 target/mode 的最新记录、docs/adr，再核对实际文件及 git status。历史失败不能删除，fixture、live、real_model 不互相替代。

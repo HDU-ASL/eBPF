@@ -50,8 +50,9 @@ def report(live=False):
         out["tracefs"] = Path("/sys/kernel/tracing/events").exists()
         out["probes"].append(invoke(["bpftool", "feature", "probe", "kernel"]))
         # Specific program load/attach, not helper inventory, is the live gate.
-        probe = ROOT / "agent/bin/host-agent"
-        out["probes"].append(invoke([str(probe), "doctor", "--load","--object",str(ROOT/".local/sensor_bpfel.o")]))
+        probe = ROOT / "host-agent" if (ROOT/"host-agent").exists() else ROOT / "agent/bin/host-agent"
+        obj = ROOT / "sensor_bpfel.o" if (ROOT/"sensor_bpfel.o").exists() else ROOT / ".local/sensor_bpfel.o"
+        out["probes"].append(invoke([str(probe), "doctor", "--load","--object",str(obj)]))
         if out["btf_sha256"] and out["tracefs"] and out["probes"][-1]["exit_code"] == 0:
             out["live_status"] = "pass"
             out["mode"] = "live"

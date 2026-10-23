@@ -1,0 +1,51 @@
+{
+  "run_id": "20261023T044633Z-deployment-audit-0cb468",
+  "target": "deployment-audit",
+  "verification_mode": "fixture",
+  "source_sha256": "fc295a132fcd75637a062f4c86f600b2040391cda29ab8257fc7709c14a1cbcd",
+  "source_scope": "deploy, tests/deployment and three owned scripts",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/deploy_check.py"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "download",
+        "--only-binary=:all:",
+        "--platform",
+        "manylinux_2_28_x86_64",
+        "--platform",
+        "manylinux_2_17_x86_64",
+        "--platform",
+        "manylinux2014_x86_64",
+        "--python-version",
+        "312",
+        "--implementation",
+        "cp",
+        "--abi",
+        "cp312",
+        "--dest",
+        ".local\\deploy-wheelhouse",
+        "-r",
+        "backend/requirements.lock"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "status": "blocked",
+  "additional_evidence": [
+    "linux-wheel-resolution.json",
+    "registry-manifest-lock.json"
+  ]
+}

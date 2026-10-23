@@ -15,6 +15,8 @@ agent/internal/collector/*_bpfel.go
 agent/internal/collector/*_bpfel.o
 agent/bpf/vmlinux.h
 artifacts/**/*.zip
+artifacts/**/*.tar.gz
+artifacts/**/*.pdb
 artifacts/**/*.exe
 artifacts/**/*.o
 artifacts/**/host-agent-*-amd64

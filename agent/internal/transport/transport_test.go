@@ -90,3 +90,51 @@ func Test413SplitPreservesEvents(t *testing.T) {
 		t.Fatal("event identity changed")
 	}
 }
+
+func TestRejectAmbiguousEndpointAndEmptyCredentials(t *testing.T) {
+	for _, endpoint := range []string{
+		"https://user:secret@host.invalid", "https://host.invalid/?key=secret",
+		"https://host.invalid/?", "https://host.invalid/#other", "https://host.invalid/#", "https://host.invalid/prefix",
+	} {
+		if _, err := New(endpoint, "host-test-token"); err == nil {
+			t.Fatalf("accepted ambiguous credential endpoint %q", endpoint)
+		}
+	}
+	if _, err := New("https://host.invalid", " \n "); err == nil {
+		t.Fatal("empty credential accepted")
+	}
+	c, err := New("https://host.invalid/", "host-test-token")
+	if err != nil || c.BaseURL != "https://host.invalid" {
+		t.Fatal("root slash not normalized")
+	}
+}
+
+func TestRedirectCannotForwardHostCredential(t *testing.T) {
+	redirected := false
+	destination := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		redirected = true
+		w.WriteHeader(200)
+	}))
+	defer destination.Close()
+	origin := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Location", destination.URL)
+		w.WriteHeader(http.StatusTemporaryRedirect)
+	}))
+	defer origin.Close()
+	c, err := New(origin.URL, "host-test-token")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Keep the production redirect policy while trusting the test TLS server.
+	c.HTTP.Transport = origin.Client().Transport
+	q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
+	_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"}]}`))
+	items, _ := q.List()
+	if err := c.Send(context.Background(), q, items[0]); err == nil {
+		t.Fatal("deployment redirect was treated as an ACK")
+	}
+	items, _ = q.List()
+	if redirected || len(items) != 1 {
+		t.Fatal("redirect received credentials or removed unacked evidence")
+	}
+}

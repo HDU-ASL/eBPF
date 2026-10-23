@@ -27,8 +27,12 @@ def create_job(s,alert_id,user_id,key,config=None):
         if old.digest!=request_digest:raise HTTPException(409,"idempotency_content_conflict")
         return {"id":old.job_id,"existing":True}
     s.add(Idempotency(id=identity,digest=request_digest,job_id=None));s.flush()
-    alert=s.scalar(select(Alert).where(Alert.id==alert_id).with_for_update())
+    alert=s.get(Alert,alert_id)
     if not alert:raise HTTPException(404,"alert_not_found")
+    # The projector takes the partition lock before touching alerts. Preserve
+    # that order here: alert-row -> partition would deadlock with a rebuild.
+    lock(s,"detector:"+":".join([alert.space,alert.host_id,alert.boot_id]))
+    alert=s.scalar(select(Alert).where(Alert.id==alert_id).with_for_update().execution_options(populate_existing=True))
     snapshot=freeze(s,alert)
     config_hash=hashlib.sha256(canonical(config)).hexdigest()
     natural=": ".join([alert_id,snapshot.id,config_hash,"0"])

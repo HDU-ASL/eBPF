@@ -89,8 +89,17 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 	}
 	if r.Kind == 2 && r.OldPID != 0 && r.OldPID != r.TGID {
 		if r.Aux0 != 0 && r.Aux1 != 0 {
-			uid = identity.Process(n.Host, n.Boot, uint32(r.Aux1), r.Aux0)
-			n.Aliases[physical] = uid
+			previous := identity.Process(n.Host, n.Boot, uint32(r.Aux1), r.Aux0)
+			uid = previous
+			if alias, ok := n.Aliases[previous]; ok {
+				uid = alias
+			}
+			if _, exists := n.Aliases[physical]; exists || len(n.Aliases) < 8192 {
+				n.Aliases[physical] = uid
+			} else {
+				uid = physical
+				r.Flags |= 4 | 32
+			}
 		} else {
 			r.Flags |= 4
 		}
@@ -159,8 +168,15 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 			kind = "process.exec_failed"
 			syscall()
 		} else {
-			v := n.Images.ObserveExec(uid, r.KernelExecID)
-			if r.Flags&4 == 0 && v != 0 {
+			var v uint32
+			if r.Flags&4 == 0 {
+				v = n.Images.ObserveExec(uid, r.KernelExecID)
+			} else {
+				// An uncertain exec has no resolved image in the backend. Never
+				// let later I/O resolve to an image this event did not establish.
+				n.Images.Invalidate(uid)
+			}
+			if v != 0 {
 				e["exec_seq"] = v
 				e["image_resolution_status"] = "exec_observed"
 			} else {
