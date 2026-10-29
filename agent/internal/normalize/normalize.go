@@ -108,7 +108,12 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 		n.ClockOffset = time.Now().UnixNano() - int64(r.MonoNS)
 		n.ClockReady = true
 	}
-	seq := n.Images.Resolve(uid, r.KernelExecID)
+	var seq *uint32
+	if r.Kind == 9 || r.Kind == 10 {
+		seq = n.Images.Lookup(uid, r.KernelExecID)
+	} else {
+		seq = n.Images.Resolve(uid, r.KernelExecID)
+	}
 	flags := []string{}
 	for bit, name := range map[uint32]string{1: "truncated", 2: "path_unknown", 4: "identity_uncertain", 8: "owner_unknown", 16: "object_unknown", 32: "exec_evidence_gap"} {
 		if r.Flags&bit != 0 {
@@ -277,6 +282,14 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 			ownerUID = owner["proc"]
 			ownerSeq = owner["seq"]
 			quality = "initiation_mapping"
+			// C network records carry the socket initiator, including its old
+			// kernel exec ID. Resolve this event to that recorded image without
+			// changing the task's current image after a later exec.
+			e["exec_seq"] = ownerSeq
+			e["image_resolution_status"] = "image_unknown"
+			if value, ok := ownerSeq.(*uint32); ok && value != nil {
+				e["image_resolution_status"] = "exec_observed"
+			}
 		}
 		ip := make([]byte, 4)
 		binary.LittleEndian.PutUint32(ip, uint32(r.Aux1))
@@ -290,6 +303,8 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 			syscall()
 			if r.Return == -115 {
 				result["status"] = "pending"
+			} else if r.Return < 0 {
+				delete(n.Owners, conn)
 			}
 		} else {
 			kind = "net.state"

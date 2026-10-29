@@ -1,0 +1,18 @@
+{
+  "status": "fail",
+  "duration_seconds": 2.139999999955762,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/replay.py",
+        "--all"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261029T072609Z-replay-all-9f799b\\stdout.log",
+    "artifacts\\20261029T072609Z-replay-all-9f799b\\stderr.log"
+  ]
+}

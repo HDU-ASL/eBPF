@@ -12,6 +12,8 @@ import httpx
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.docker_scope import inspect_local_docker
 
 
 def write_result(result):
@@ -96,6 +98,10 @@ def main(arguments=None):
     docker = shutil.which("docker")
     if not docker:
         write_result({"status": "blocked", "code": "BLOCKED_CONTAINER_RUNTIME", "detail": "docker executable not found"})
+        return 3
+    scope = inspect_local_docker(docker)
+    if scope["status"] != "pass":
+        write_result(scope)
         return 3
     try:
         daemon = subprocess.run([docker, "info", "--format", "{{.ServerVersion}}"], capture_output=True, text=True, timeout=30)

@@ -1,0 +1,46 @@
+.....................................FF.                                 [100%]
+================================== FAILURES ===================================
+_______ test_web_worker_identity_is_resolved_at_branch_creation[False] ________
+
+worker_at_fork = False
+
+    @pytest.mark.parametrize("worker_at_fork", [False, True])
+    def test_web_worker_identity_is_resolved_at_branch_creation(worker_at_fork):
+        s = Stream()
+        worker = {"exe": "/usr/bin/gunicorn", "service": "web"}
+        ordinary = {"exe": "/usr/bin/python3", "service": None}
+        s.exec("parent", when=1, **(worker if worker_at_fork else ordinary))
+        fork = s.fork("parent", "child", when=2)
+        s.exec("parent", seq=2, when=3, **(ordinary if worker_at_fork else worker))
+        child = s.exec("child", when=4)
+        result = RuleEngine().rebuild(events=s.events)
+        alerts = [a for a in result["alerts"] if a["category"] == "web_command"]
+>       assert bool(alerts) is worker_at_fork
+E       AssertionError: assert True is False
+E        +  where True = bool([{'access_state': None, 'algorithm_version': '1.0.0', 'allowlist_version': '1.0.0', 'capture_quality_summary': [{'cove..., 'truncated': False}, {'coverage': 'synthetic-scoped-sync-vfs', 'errors': [], 'flags': [], 'truncated': False}], ...}])
+
+tests\unit\test_rules.py:74: AssertionError
+________ test_web_worker_identity_is_resolved_at_branch_creation[True] ________
+
+worker_at_fork = True
+
+    @pytest.mark.parametrize("worker_at_fork", [False, True])
+    def test_web_worker_identity_is_resolved_at_branch_creation(worker_at_fork):
+        s = Stream()
+        worker = {"exe": "/usr/bin/gunicorn", "service": "web"}
+        ordinary = {"exe": "/usr/bin/python3", "service": None}
+        s.exec("parent", when=1, **(worker if worker_at_fork else ordinary))
+        fork = s.fork("parent", "child", when=2)
+        s.exec("parent", seq=2, when=3, **(ordinary if worker_at_fork else worker))
+        child = s.exec("child", when=4)
+        result = RuleEngine().rebuild(events=s.events)
+        alerts = [a for a in result["alerts"] if a["category"] == "web_command"]
+>       assert bool(alerts) is worker_at_fork
+E       assert False is True
+E        +  where False = bool([])
+
+tests\unit\test_rules.py:74: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_web_worker_identity_is_resolved_at_branch_creation[False]
+FAILED tests/unit/test_rules.py::test_web_worker_identity_is_resolved_at_branch_creation[True]
+2 failed, 38 passed in 0.39s

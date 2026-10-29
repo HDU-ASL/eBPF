@@ -91,6 +91,8 @@ def cancel(s,job_id):
 
 def reserve(s,job_id,token,kind,input_tokens=0,output_tokens=0,now=None):
     job=check(s,job_id,token,now);b=dict(job.budget);limits=job.config["limits"]
+    if kind not in ["rounds","tools"] or any(type(v) is not int or v<0 for v in [input_tokens,output_tokens]):
+        raise HTTPException(409,"budget_reservation_invalid")
     b[kind]+=1
     if b[kind]>limits[kind]:raise HTTPException(409,"budget_"+kind+"_exhausted")
     if kind=="rounds":
@@ -102,7 +104,10 @@ def reserve(s,job_id,token,kind,input_tokens=0,output_tokens=0,now=None):
 
 def settle(s,job_id,token,reserved_input,reserved_output,actual_input,actual_output,now=None):
     job=check(s,job_id,token,now);b=dict(job.budget)
+    if any(type(v) is not int or v<0 for v in [reserved_input,reserved_output]):raise HTTPException(409,"budget_reservation_invalid")
+    if any(v is not None and (type(v) is not int or v<0) for v in [actual_input,actual_output]):raise HTTPException(409,"provider_usage_invalid")
     if actual_input is not None and actual_output is not None:
+        if b["unknown_reservations"]<1 or b["input_tokens"]<reserved_input or b["output_tokens"]<reserved_output:raise HTTPException(409,"budget_reservation_invalid")
         if actual_input>reserved_input or actual_output>reserved_output:raise HTTPException(409,"provider_usage_over_reserved")
         b["input_tokens"]-=reserved_input-actual_input;b["output_tokens"]-=reserved_output-actual_output;b["unknown_reservations"]-=1
     job.budget=b

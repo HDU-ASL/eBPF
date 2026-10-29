@@ -14,7 +14,7 @@ import pytest
 import yaml
 
 from deploy import entry
-from scripts import compose, deploy_check, prepare_deploy
+from scripts import compose, deploy_check, prepare_deploy, docker_scope
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = yaml.safe_load((ROOT / "deploy/compose.yaml").read_text(encoding="utf-8"))
@@ -260,6 +260,7 @@ def test_existing_stack_check_can_pass_without_creating_secrets_or_claiming_fres
     monkeypatch.setenv("EVIDENCE_DIR", str(output))
     monkeypatch.setattr(deploy_check, "ROOT", tmp_path)
     monkeypatch.setattr(deploy_check.shutil, "which", lambda name: "docker")
+    monkeypatch.setattr(deploy_check, "inspect_local_docker", lambda docker: {"status": "pass"})
     calls = []
     def run(command, **kwargs):
         calls.append(command)
@@ -273,3 +274,44 @@ def test_existing_stack_check_can_pass_without_creating_secrets_or_claiming_fres
     assert result["existing_management_stack"] == "pass"
     assert result["fresh_docker_deployment"].startswith("unverified")
     assert all("scripts/prepare_deploy.py" not in command and "up" not in command for command in calls)
+
+
+@pytest.mark.parametrize("environment", [
+    {"DOCKER_HOST": "ssh://operator@private-manager"},
+    {"DOCKER_HOST": "tcp://127.0.0.1:2375"},
+    {"DOCKER_HOST": "npipe:////other-computer/pipe/docker_engine"},
+    {"DOCKER_CONTEXT": "production"},
+])
+def test_docker_remote_environment_is_rejected_before_any_command(environment):
+    result = docker_scope.inspect_local_docker("docker", environment=environment, run=lambda *a, **kw: pytest.fail("no Docker command is allowed"))
+    assert result["code"] == "BLOCKED_NONLOCAL_DOCKER"
+    assert "operator@" not in json.dumps(result)
+
+
+def test_docker_active_context_endpoint_is_checked_before_daemon_access():
+    responses = iter([SimpleNamespace(returncode=0, stdout="default\n"), SimpleNamespace(returncode=0, stdout='"tcp://private-manager:2376"')])
+    commands = []
+    def run(command, **kwargs):
+        commands.append(command)
+        return next(responses)
+    result = docker_scope.inspect_local_docker("docker", environment={}, run=run)
+    assert result["code"] == "BLOCKED_NONLOCAL_DOCKER"
+    assert all(command[1] == "context" for command in commands)
+
+
+@pytest.mark.parametrize("endpoint", ["unix:///var/run/docker.sock", "npipe:////./pipe/docker_engine"])
+def test_docker_local_socket_can_pass_without_querying_daemon(endpoint):
+    responses = iter([SimpleNamespace(returncode=0, stdout="default\n"), SimpleNamespace(returncode=0, stdout=json.dumps(endpoint))])
+    result = docker_scope.inspect_local_docker("docker", environment={}, run=lambda *a, **kw: next(responses))
+    assert result["status"] == "pass"
+
+
+@pytest.mark.parametrize("action", ["up", "down", "build"])
+def test_lifecycle_remote_context_never_reaches_daemon_or_changes_data(monkeypatch, action):
+    monkeypatch.setenv("DOCKER_HOST", "ssh://operator@private-manager")
+    monkeypatch.setattr(compose.shutil, "which", lambda name: "docker")
+    monkeypatch.setattr(compose.subprocess, "run", lambda *a, **kw: pytest.fail("must not contact Docker or prepare files"))
+    evidence = []
+    monkeypatch.setattr(compose, "write_result", evidence.append)
+    assert compose.main([action]) == 3
+    assert evidence[0]["code"] == "BLOCKED_NONLOCAL_DOCKER"

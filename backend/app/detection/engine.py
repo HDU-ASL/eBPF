@@ -31,8 +31,14 @@ class Context:
         rows = [e for e in self.images[proc] if int(e["event_time_mono_ns"]) <= time]
         return rows[-1] if rows else None
 
-    def web(self, proc, time):
-        e = self.image(proc, time)
+    def image_at_event(self, event):
+        if event["exec_seq"] is None:
+            return None
+        rows = [e for e in self.images[event["proc_uid"]]
+                if e["exec_seq"] == event["exec_seq"] and order(e) <= order(event)]
+        return rows[-1] if rows else None
+
+    def web(self, e):
         return bool(e and any(e["object"]["exe_path"] == p["exe"] and e["uid"] == p["uid"] and e["object"]["service"] == p["service"] for p in self.config["web_services"]))
 
     def branch(self, proc, time):
@@ -44,11 +50,13 @@ class Context:
                 break
             evidence.append(f["event_id"])
             parent = self.parents[current]
-            if self.web(parent, time):
+            # Service identity belongs to the image that created this branch.
+            # A later exec in the parent must neither invent nor erase it.
+            parent_image = self.image_at_event(f)
+            if self.web(parent_image):
                 if time - int(f["event_time_mono_ns"]) <= self.config["windows"]["web_command"] * 10**9:
-                    return current, parent, evidence
+                    return current, parent, evidence + [parent_image["event_id"]]
                 break
-            parent_image = self.image(parent, time)
             if parent_image and parent_image["object"]["exe_path"] in self.config["public_roots"]:
                 break
             current = parent
@@ -91,12 +99,12 @@ class Context:
             current = parent
         return False
 
-    def allowed(self, category, proc, time, obj=None, net=None, service_proc=None):
-        e = self.image(proc, time)
+    def allowed(self, category, proc, time, obj=None, net=None, service_image=None, image_event=None):
+        e = image_event if image_event is not None else self.image(proc, time)
         if not e:
             return False
         image = e["object"]
-        role = self.image(service_proc, time)["object"].get("service") if service_proc and self.image(service_proc, time) else image.get("service")
+        role = service_image["object"].get("service") if service_image else image.get("service")
         for a in self.config["allowlists"]:
             if a["category"] != category or role != a["service"] or e["uid"] != a["uid"]:
                 continue
@@ -236,7 +244,8 @@ class RuleEngine:
             if not branch:
                 continue
             root, worker, relations = branch
-            if ctx.allowed("web_command", e["proc_uid"], t(e), service_proc=worker):
+            if ctx.allowed("web_command", e["proc_uid"], t(e),
+                           service_image=ctx.image_at_event(ctx.forks[root]), image_event=e):
                 continue
             # All unexpected command images in new branches are reviewed, not worker itself.
             emit("web_command", e["proc_uid"], [], [e["event_id"]]+relations, ["actual_worker_identity", "new_spawned_branch", "unexpected_command"], ["HTTP_ENTRY_UNOBSERVED", "persistent_webshell_unproven"], fragment=root)

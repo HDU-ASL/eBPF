@@ -3,9 +3,14 @@ package transport
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"hostsec/agent/internal/spool"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -19,7 +24,7 @@ func TestACKLossRetryStableIDs(t *testing.T) {
 			w.WriteHeader(503)
 			return
 		}
-		_, _ = w.Write([]byte(`{"batch_id":"b1","rejected":0,"persisted_event_ids":["e1"]}`))
+		_, _ = w.Write([]byte(`{"batch_id":"b1","accepted":1,"duplicates":0,"rejected":0,"persisted_event_ids":["e1"]}`))
 	}))
 	defer server.Close()
 	q, _ := spool.Open(t.TempDir(), 100000, time.Hour)
@@ -40,6 +45,122 @@ func TestACKLossRetryStableIDs(t *testing.T) {
 	items, _ = q.List()
 	if len(items) != 0 {
 		t.Fatal("not removed after commit ACK")
+	}
+}
+
+type responseTransport func(*http.Request) (*http.Response, error)
+
+func (f responseTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+	return f(request)
+}
+
+type unreadableBody struct{}
+
+func (unreadableBody) Read([]byte) (int, error) { return 0, errors.New("response body read failed") }
+func (unreadableBody) Close() error             { return nil }
+
+func TestErrorResponseBodyCannotBypassStatusHandling(t *testing.T) {
+	for _, status := range []int{401, 403, 413, 422} {
+		for _, broken := range []bool{false, true} {
+			t.Run(http.StatusText(status)+map[bool]string{true: "-read-error", false: "-large-body"}[broken], func(t *testing.T) {
+				q, err := spool.Open(t.TempDir(), 10000, time.Hour)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"},{"event_id":"e2"}]}`)); err != nil {
+					t.Fatal(err)
+				}
+				c, err := New("https://host.invalid", "test-host-token")
+				if err != nil {
+					t.Fatal(err)
+				}
+				c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+					var body io.ReadCloser = io.NopCloser(strings.NewReader(strings.Repeat("x", 65537)))
+					if broken {
+						body = unreadableBody{}
+					}
+					return &http.Response{StatusCode: status, Header: http.Header{}, Body: body}, nil
+				})
+				items, _ := q.List()
+				err = c.Send(context.Background(), q, items[0])
+				items, _ = q.List()
+				switch status {
+				case 401, 403:
+					if err == nil || !c.Paused || len(items) != 1 {
+						t.Fatal("credential failure did not pause while preserving evidence")
+					}
+				case 413:
+					if err != nil || len(items) != 2 {
+						t.Fatalf("413 did not split by event boundary: %v", err)
+					}
+				case 422:
+					_, retained := os.Stat(filepath.Join(q.Dir, "quarantine", "b1.json"))
+					if err != nil || len(items) != 0 || retained != nil {
+						t.Fatal("422 did not retain poison batch in quarantine")
+					}
+				}
+			})
+		}
+	}
+}
+
+func TestMalformedACKNeverDeletesPersistedBatch(t *testing.T) {
+	for _, ack := range []string{
+		`{"batch_id":"b1","accepted":1,"duplicates":0,"persisted_event_ids":["e1"]}`,
+		`{"batch_id":"b1","accepted":1,"duplicates":0,"rejected":null,"persisted_event_ids":["e1"]}`,
+		`{"batch_id":"b1","duplicates":0,"rejected":0,"persisted_event_ids":["e1"]}`,
+		`{"batch_id":"b1","accepted":1,"rejected":0,"persisted_event_ids":["e1"]}`,
+		`{"batch_id":"b1","accepted":0,"duplicates":0,"rejected":0,"persisted_event_ids":["e1"]}`,
+		`{"batch_id":"b1","accepted":1,"duplicates":0,"rejected":0,"persisted_event_ids":["e1","extra"]}`,
+	} {
+		q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
+		_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"}]}`))
+		c, _ := New("https://host.invalid", "test-host-token")
+		c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+			return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(ack))}, nil
+		})
+		items, _ := q.List()
+		if err := c.Send(context.Background(), q, items[0]); err == nil {
+			t.Fatalf("invalid ACK accepted: %s", ack)
+		}
+		items, _ = q.List()
+		if len(items) != 1 {
+			t.Fatal("invalid ACK removed unconfirmed evidence")
+		}
+	}
+}
+
+func TestCommittedDuplicateACKStillConfirmsDelivery(t *testing.T) {
+	q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
+	_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"}]}`))
+	c, _ := New("https://host.invalid", "test-host-token")
+	c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(`{"batch_id":"b1","accepted":0,"duplicates":1,"rejected":0,"persisted_event_ids":["e1"]}`))}, nil
+	})
+	items, _ := q.List()
+	if err := c.Send(context.Background(), q, items[0]); err != nil {
+		t.Fatal(err)
+	}
+	items, _ = q.List()
+	if len(items) != 0 {
+		t.Fatal("fully committed duplicate remained unacknowledged")
+	}
+}
+
+func TestACKCannotRepeatOneIDInsteadOfAnother(t *testing.T) {
+	q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
+	_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"},{"event_id":"e2"}]}`))
+	c, _ := New("https://host.invalid", "test-host-token")
+	c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(`{"batch_id":"b1","accepted":2,"duplicates":0,"rejected":0,"persisted_event_ids":["e1","e1"]}`))}, nil
+	})
+	items, _ := q.List()
+	if err := c.Send(context.Background(), q, items[0]); err == nil {
+		t.Fatal("repeated ACK ID hid a missing event")
+	}
+	items, _ = q.List()
+	if len(items) != 1 {
+		t.Fatal("incomplete ACK deleted evidence")
 	}
 }
 func TestCredentialsPauseAndNoPlainHTTP(t *testing.T) {

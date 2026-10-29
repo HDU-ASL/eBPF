@@ -6,9 +6,12 @@ import os
 import platform
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.docker_scope import inspect_local_docker
 
 
 def command(args):
@@ -54,19 +57,15 @@ def inspect(role="all", root=ROOT, load_probes=False):
     if role in ["manager", "all"]:
         docker = shutil.which("docker")
         check("docker_cli", bool(docker), "Existing Docker Engine and Compose required; this command installs nothing")
-        # Avoid accidentally operating on a remote context inherited from a workstation.
-        local_endpoint = not os.getenv("DOCKER_HOST") or os.environ["DOCKER_HOST"].startswith("unix://")
-        check("local_docker_endpoint", local_endpoint and os.getenv("DOCKER_CONTEXT", "default") == "default", "Use the VM's local Docker context; inherited remote contexts are rejected")
-        if docker and local_endpoint and os.getenv("DOCKER_CONTEXT", "default") == "default":
-            context = command([docker, "context", "show"])
-            local_context = context.get("version") == "default"
-            check("docker_context", local_context, "The active context must be default before querying the local daemon")
-            if local_context:
-                server = command([docker, "version", "--format", "{{.Server.Version}}"])
-                compose = command([docker, "compose", "version", "--short"])
-                evidence.update(docker=server, compose=compose)
-                check("docker_daemon", server["exit_code"] == 0, "Local Docker daemon must be usable")
-                check("compose", compose["exit_code"] == 0, "Docker Compose plugin must be installed")
+        scope = inspect_local_docker(docker) if docker else {"status": "blocked", "code": "BLOCKED_CONTAINER_RUNTIME"}
+        check("local_docker_endpoint", scope["status"] == "pass", "Default context and local Unix/named-pipe endpoint required; inherited remote contexts are rejected")
+        evidence["docker_scope"] = scope
+        if docker and scope["status"] == "pass":
+            server = command([docker, "version", "--format", "{{.Server.Version}}"])
+            compose = command([docker, "compose", "version", "--short"])
+            evidence.update(docker=server, compose=compose)
+            check("docker_daemon", server["exit_code"] == 0, "Local Docker daemon must be usable")
+            check("compose", compose["exit_code"] == 0, "Docker Compose plugin must be installed")
         check("openssl", bool(shutil.which("openssl")), "openssl is required to generate the localhost experiment certificate")
     return {"status": "pass" if all(c["status"] == "pass" for c in checks) else "blocked",
             "role": role, "checks": checks, "environment": evidence,

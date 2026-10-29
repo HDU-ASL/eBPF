@@ -55,16 +55,18 @@ func (c *Client) Send(ctx context.Context, q *spool.Queue, e spool.Envelope) err
 		return err
 	}
 	defer resp.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
-	if err != nil || len(body) > 65536 {
-		return errors.New("oversize ACK")
-	}
 	switch resp.StatusCode {
 	case 200:
+		body, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
+		if err != nil || len(body) > 65536 {
+			return errors.New("invalid or oversize ACK body")
+		}
 		var ack struct {
-			BatchID  string   `json:"batch_id"`
-			IDs      []string `json:"persisted_event_ids"`
-			Rejected int      `json:"rejected"`
+			BatchID    string   `json:"batch_id"`
+			IDs        []string `json:"persisted_event_ids"`
+			Accepted   *int     `json:"accepted"`
+			Duplicates *int     `json:"duplicates"`
+			Rejected   *int     `json:"rejected"`
 		}
 		var batch struct {
 			BatchID string `json:"batch_id"`
@@ -72,17 +74,23 @@ func (c *Client) Send(ctx context.Context, q *spool.Queue, e spool.Envelope) err
 				ID string `json:"event_id"`
 			} `json:"events"`
 		}
-		if json.Unmarshal(body, &ack) != nil || json.Unmarshal(e.Payload, &batch) != nil || ack.BatchID != batch.BatchID || ack.Rejected != 0 {
+		if json.Unmarshal(body, &ack) != nil || json.Unmarshal(e.Payload, &batch) != nil || batch.BatchID != e.ID || ack.BatchID != batch.BatchID ||
+			ack.Accepted == nil || ack.Duplicates == nil || ack.Rejected == nil || *ack.Accepted < 0 || *ack.Duplicates < 0 || *ack.Rejected != 0 ||
+			len(batch.Events) == 0 || *ack.Accepted+*ack.Duplicates != len(batch.Events) || len(ack.IDs) != len(batch.Events) {
 			return errors.New("invalid ACK")
 		}
-		seen := map[string]bool{}
-		for _, id := range ack.IDs {
-			seen[id] = true
-		}
+		expected := map[string]int{}
 		for _, event := range batch.Events {
-			if !seen[event.ID] {
-				return errors.New("ACK missing persisted event")
+			if event.ID == "" {
+				return errors.New("invalid batch event ID")
 			}
+			expected[event.ID]++
+		}
+		for _, id := range ack.IDs {
+			if expected[id] == 0 {
+				return errors.New("ACK persisted event IDs differ from batch")
+			}
+			expected[id]--
 		}
 		return q.Ack(e.ID)
 	case 401, 403:

@@ -26,7 +26,7 @@
         "doctor-live": {
           "mode": "live",
           "status": "blocked",
-          "evidence": "artifacts\\20261023T044108Z-doctor-live-417e59"
+          "evidence": "artifacts\\20261029T072350Z-doctor-live-7dc2f8"
         }
       },
       "evidence": [
@@ -34,12 +34,13 @@
         "artifacts\\20261011T053743Z-doctor-live-431a96\\results.json",
         "artifacts\\20261011T123936Z-doctor-805263\\results.json",
         "artifacts\\20261023T044055Z-doctor-7a913b\\results.json",
-        "artifacts\\20261023T044108Z-doctor-live-417e59\\results.json"
+        "artifacts\\20261023T044108Z-doctor-live-417e59\\results.json",
+        "artifacts\\20261029T072350Z-doctor-live-7dc2f8\\results.json"
       ],
       "next_action": "next ready dependency",
       "blocker": {
         "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261023T044108Z-doctor-live-417e59\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261029T072350Z-doctor-live-7dc2f8\\stdout.log"
       },
       "changed_files": [
         "scripts/doctor.py",
@@ -176,7 +177,7 @@
         "test-projector": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T055858Z-test-projector-36a5ac"
+          "evidence": "artifacts\\20261029T073431Z-test-projector-c1f832"
         },
         "web-smoke": {
           "mode": "fixture",
@@ -187,23 +188,29 @@
       "evidence": [
         "artifacts\\20261011T055858Z-replay-smoke-94f9b8\\results.json",
         "artifacts\\20261011T055858Z-test-projector-36a5ac\\results.json",
-        "artifacts\\20261011T115144Z-web-smoke-9dec30\\results.json"
+        "artifacts\\20261011T115144Z-web-smoke-9dec30\\results.json",
+        "artifacts\\20261029T070058Z-test-projector-24c902\\results.json",
+        "artifacts\\20261029T073431Z-test-projector-c1f832\\results.json"
       ],
-      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "next_action": "next ready dependency",
       "changed_files": [
         "backend/app/replay.py",
         "backend/app/domain/projector.py",
         "scripts/replay.py",
         "tests/fixtures/catalog.json",
         "tests/truth/fixture.v1.json",
-        "tests/unit/test_rules.py"
+        "tests/unit/test_rules.py",
+        "scripts/isolation.py",
+        "scripts/targets.py",
+        "tests/integration/test_replay_cli.py",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -232,7 +239,7 @@
         "test-agent": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T130645Z-test-agent-0d7d3b"
+          "evidence": "artifacts\\20261029T072229Z-test-agent-6b1a07"
         },
         "agent-build": {
           "mode": "fixture",
@@ -257,9 +264,10 @@
         "artifacts\\20261011T125858Z-agent-build-b49805\\results.json",
         "artifacts\\20261011T125957Z-agent-build-ff4f9a\\results.json",
         "artifacts\\20261011T130416Z-test-agent-8e79da\\results.json",
-        "artifacts\\20261011T130645Z-test-agent-0d7d3b\\results.json"
+        "artifacts\\20261011T130645Z-test-agent-0d7d3b\\results.json",
+        "artifacts\\20261029T072229Z-test-agent-6b1a07\\results.json"
       ],
-      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "BLOCKED_KERNEL",
         "detail": "See actual command error in artifacts\\20261011T122505Z-live-process-886c8b\\stdout.log"
@@ -272,14 +280,16 @@
         "scripts/agent_build.py",
         "scripts/live.py",
         "tests/live/helper.c",
-        "agent/internal/collector/signatures_test.go"
+        "agent/internal/collector/signatures_test.go",
+        "agent/internal/normalize/normalize_test.go",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -363,7 +373,7 @@
         "test-spool": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T120005Z-test-spool-5d4b9c"
+          "evidence": "artifacts\\20261029T073436Z-test-spool-51a98f"
         },
         "live-tcp": {
           "mode": "live",
@@ -380,9 +390,10 @@
         "artifacts\\20261011T115447Z-test-spool-faf242\\results.json",
         "artifacts\\20261011T120005Z-test-spool-5d4b9c\\results.json",
         "artifacts\\20261011T122507Z-live-tcp-152d77\\results.json",
-        "artifacts\\20261011T122507Z-live-ingest-191560\\results.json"
+        "artifacts\\20261011T122507Z-live-ingest-191560\\results.json",
+        "artifacts\\20261029T073436Z-test-spool-51a98f\\results.json"
       ],
-      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "BLOCKED_KERNEL",
         "detail": "See actual command error in artifacts\\20261011T122507Z-live-ingest-191560\\stdout.log"
@@ -393,14 +404,19 @@
         "agent/cmd/host-agent/main.go",
         "agent/bpf/sensor.bpf.c",
         "scripts/live.py",
-        "agent/internal/normalize/normalize.go"
+        "agent/internal/normalize/normalize.go",
+        "agent/internal/identity/identity.go",
+        "agent/internal/normalize/normalize_test.go",
+        "agent/internal/spool/spool_test.go",
+        "agent/internal/transport/transport_test.go",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -431,12 +447,12 @@
         "test-rules": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T121625Z-test-rules-f72326"
+          "evidence": "artifacts\\20261029T072050Z-test-rules-f9c06c"
         },
         "replay-all": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T120144Z-replay-all-d3bdc9"
+          "evidence": "artifacts\\20261029T072741Z-replay-all-80f01a"
         },
         "live-detection": {
           "mode": "live",
@@ -448,9 +464,14 @@
         "artifacts\\20261011T055859Z-test-rules-eded06\\results.json",
         "artifacts\\20261011T120144Z-replay-all-d3bdc9\\results.json",
         "artifacts\\20261011T121625Z-test-rules-f72326\\results.json",
-        "artifacts\\20261011T122508Z-live-detection-a8f683\\results.json"
+        "artifacts\\20261011T122508Z-live-detection-a8f683\\results.json",
+        "artifacts\\20261029T070210Z-test-rules-f06a29\\results.json",
+        "artifacts\\20261029T070245Z-test-rules-25ee54\\results.json",
+        "artifacts\\20261029T072050Z-test-rules-f9c06c\\results.json",
+        "artifacts\\20261029T072609Z-replay-all-9f799b\\results.json",
+        "artifacts\\20261029T072741Z-replay-all-80f01a\\results.json"
       ],
-      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
+      "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "BLOCKED_KERNEL",
         "detail": "See actual command error in artifacts\\20261011T122508Z-live-detection-a8f683\\stdout.log"
@@ -462,14 +483,16 @@
         "backend/app/workers/detector.py",
         "tests/unit/test_rules.py",
         "tests/integration/test_detection.py",
-        "rules/default.v1.json"
+        "rules/default.v1.json",
+        "tests/integration/test_detector_queue.py",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -497,38 +520,42 @@
         "test-snapshots": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T120139Z-test-snapshots-c33224"
+          "evidence": "artifacts\\20261029T073457Z-test-snapshots-f5bca9"
         },
         "test-tools": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T120141Z-test-tools-e4f512"
+          "evidence": "artifacts\\20261029T073503Z-test-tools-8e931b"
         },
         "test-jobs": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T120143Z-test-jobs-2f3bc7"
+          "evidence": "artifacts\\20261029T073509Z-test-jobs-198600"
         }
       },
       "evidence": [
         "artifacts\\20261011T120139Z-test-snapshots-c33224\\results.json",
         "artifacts\\20261011T120141Z-test-tools-e4f512\\results.json",
-        "artifacts\\20261011T120143Z-test-jobs-2f3bc7\\results.json"
+        "artifacts\\20261011T120143Z-test-jobs-2f3bc7\\results.json",
+        "artifacts\\20261029T073457Z-test-snapshots-f5bca9\\results.json",
+        "artifacts\\20261029T073503Z-test-tools-8e931b\\results.json",
+        "artifacts\\20261029T073509Z-test-jobs-198600\\results.json"
       ],
-      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "next_action": "next ready dependency",
       "changed_files": [
         "backend/app/analysis/snapshots.py",
         "backend/app/analysis/tools.py",
         "backend/app/analysis/jobs.py",
         "contracts/tools.v1.schema.json",
-        "tests/integration/test_analysis.py"
+        "tests/integration/test_analysis.py",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -557,7 +584,7 @@
         "test-analysis": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T123534Z-test-analysis-f3dc08"
+          "evidence": "artifacts\\20261029T072913Z-test-analysis-e6e8bd"
         },
         "test-analysis-security": {
           "mode": "fixture",
@@ -567,7 +594,7 @@
         "live-model": {
           "mode": "real_model",
           "status": "blocked",
-          "evidence": "artifacts\\20261023T045641Z-live-model-14e823"
+          "evidence": "artifacts\\20261029T072513Z-live-model-68c3bf"
         }
       },
       "evidence": [
@@ -579,12 +606,15 @@
         "artifacts\\20261011T123534Z-test-analysis-f3dc08\\results.json",
         "artifacts\\20261011T123544Z-test-analysis-security-a3aaba\\results.json",
         "artifacts\\20261011T131953Z-live-model-29d220\\results.json",
-        "artifacts\\20261023T045641Z-live-model-14e823\\results.json"
+        "artifacts\\20261023T045641Z-live-model-14e823\\results.json",
+        "artifacts\\20261029T071511Z-test-analysis-9fed6a\\results.json",
+        "artifacts\\20261029T072513Z-live-model-68c3bf\\results.json",
+        "artifacts\\20261029T072913Z-test-analysis-e6e8bd\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "BLOCKED_MODEL",
-        "detail": "See actual command error in artifacts\\20261023T045641Z-live-model-14e823\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261029T072513Z-live-model-68c3bf\\stdout.log"
       },
       "changed_files": [
         "backend/app/analysis/provider.py",
@@ -593,14 +623,15 @@
         "backend/app/workers/analyzer.py",
         "tests/integration/test_analysis.py",
         "scripts/live_model.py",
-        "contracts/analysis.v1.schema.json"
+        "contracts/analysis.v1.schema.json",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -632,7 +663,7 @@
         "web-e2e": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T045351Z-web-e2e-e17f86"
+          "evidence": "artifacts\\20261029T073219Z-web-e2e-d6cc0f"
         }
       },
       "evidence": [
@@ -651,7 +682,8 @@
         "artifacts\\20261023T044925Z-web-e2e-2b8a23\\results.json",
         "artifacts\\20261023T045120Z-web-e2e-3e0dc1\\results.json",
         "artifacts\\20261023T045228Z-web-e2e-2d8bbd\\results.json",
-        "artifacts\\20261023T045351Z-web-e2e-e17f86\\results.json"
+        "artifacts\\20261023T045351Z-web-e2e-e17f86\\results.json",
+        "artifacts\\20261029T073219Z-web-e2e-d6cc0f\\results.json"
       ],
       "next_action": "next ready dependency",
       "changed_files": [
@@ -711,42 +743,42 @@
         "deploy-check": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261023T045406Z-deploy-check-e21a27"
+          "evidence": "artifacts\\20261029T072436Z-deploy-check-acfdbd"
         },
         "loadtest": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T045635Z-loadtest-96b956"
+          "evidence": "artifacts\\20261029T073304Z-loadtest-a5ed4f"
         },
         "ci": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T045513Z-ci-47a6fb"
+          "evidence": "artifacts\\20261029T073040Z-ci-9bcf50"
         },
         "test-release": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T045402Z-test-release-71f78e"
+          "evidence": "artifacts\\20261029T071902Z-test-release-04bd2a"
         },
         "test-deploy": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T044602Z-test-deploy-304a56"
+          "evidence": "artifacts\\20261029T072011Z-test-deploy-2e85db"
         },
         "deploy-build": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261023T045410Z-deploy-build-3ed7e6"
+          "evidence": "artifacts\\20261029T073440Z-deploy-build-b9ff26"
         },
         "cloud-preflight": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261023T045413Z-cloud-preflight-65b7f3"
+          "evidence": "artifacts\\20261029T072508Z-cloud-preflight-c344b1"
         },
         "release-package": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T050029Z-release-package-17b5f0"
+          "evidence": "artifacts\\20261029T074824Z-release-package-fc705d"
         }
       },
       "evidence": [
@@ -773,12 +805,20 @@
         "artifacts\\20261023T045635Z-loadtest-96b956\\results.json",
         "artifacts\\20261023T045513Z-ci-47a6fb\\results.json",
         "artifacts\\20261023T045724Z-release-package-6df3a2\\results.json",
-        "artifacts\\20261023T050029Z-release-package-17b5f0\\results.json"
+        "artifacts\\20261023T050029Z-release-package-17b5f0\\results.json",
+        "artifacts\\20261029T071902Z-test-release-04bd2a\\results.json",
+        "artifacts\\20261029T072011Z-test-deploy-2e85db\\results.json",
+        "artifacts\\20261029T072436Z-deploy-check-acfdbd\\results.json",
+        "artifacts\\20261029T072508Z-cloud-preflight-c344b1\\results.json",
+        "artifacts\\20261029T073040Z-ci-9bcf50\\results.json",
+        "artifacts\\20261029T073304Z-loadtest-a5ed4f\\results.json",
+        "artifacts\\20261029T073440Z-deploy-build-b9ff26\\results.json",
+        "artifacts\\20261029T074824Z-release-package-fc705d\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "P0_GATES_INCOMPLETE",
-        "detail": "See actual command error in artifacts\\20261023T045413Z-cloud-preflight-65b7f3\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261029T073440Z-deploy-build-b9ff26\\stdout.log"
       },
       "changed_files": [
         "deploy/compose.yaml",
@@ -803,14 +843,21 @@
         "deploy/images.lock.json",
         ".github/workflows/release-package.yml",
         "docs/linux-cloud-deployment.md",
-        "docs/functional-completeness.md"
+        "docs/functional-completeness.md",
+        "scripts/archive_safety.py",
+        "scripts/docker_scope.py",
+        "scripts/compose.py",
+        "scripts/prepare_deploy.py",
+        "tests/deployment/test_configuration.py",
+        "tests/release/test_archive_safety.py",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
       "last_engineering_regression": {
         "mode": "fixture",
         "status": "pass",
-        "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
       }
     },
     {
@@ -848,12 +895,12 @@
         "acceptance": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261023T050214Z-acceptance-be265c"
+          "evidence": "artifacts\\20261029T075121Z-acceptance-545cdc"
         },
         "evidence-bundle": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132901Z-evidence-bundle-7527dc"
+          "evidence": "artifacts\\20261029T074903Z-evidence-bundle-10647b"
         }
       },
       "evidence": [
@@ -868,12 +915,15 @@
         "artifacts\\20261011T132726Z-evidence-bundle-832eaf\\results.json",
         "artifacts\\20261011T132901Z-evidence-bundle-7527dc\\results.json",
         "artifacts\\20261023T045936Z-acceptance-6b005d\\results.json",
-        "artifacts\\20261023T050214Z-acceptance-be265c\\results.json"
+        "artifacts\\20261023T050214Z-acceptance-be265c\\results.json",
+        "artifacts\\20261029T074749Z-acceptance-0227e2\\results.json",
+        "artifacts\\20261029T074903Z-evidence-bundle-10647b\\results.json",
+        "artifacts\\20261029T075121Z-acceptance-545cdc\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "P0_GATES_INCOMPLETE",
-        "detail": "See actual command error in artifacts\\20261023T050214Z-acceptance-be265c\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261029T075121Z-acceptance-545cdc\\stdout.log"
       },
       "changed_files": [
         "experiments/plans/final.yaml",
@@ -883,10 +933,18 @@
         "scripts/evidence_bundle.py",
         "docs/experiments.md",
         "docs/demo.md",
-        "progress/HANDOFF.md"
+        "progress/HANDOFF.md",
+        "scripts/archive_safety.py",
+        "progress/REVIEW_20261029.md",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits"
+      "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
+      "last_engineering_regression": {
+        "mode": "fixture",
+        "status": "pass",
+        "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
+      }
     }
   ]
 }

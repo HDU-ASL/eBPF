@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "duration_seconds": 9.625,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/agent_build.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/package_release.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261029T074824Z-release-package-fc705d\\stdout.log",
+    "artifacts\\20261029T074824Z-release-package-fc705d\\stderr.log"
+  ]
+}

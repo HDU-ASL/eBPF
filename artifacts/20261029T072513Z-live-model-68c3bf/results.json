@@ -1,0 +1,17 @@
+{
+  "status": "blocked",
+  "duration_seconds": 1.2350000000442378,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/live_model.py"
+      ],
+      "exit_code": 3
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261029T072513Z-live-model-68c3bf\\stdout.log",
+    "artifacts\\20261029T072513Z-live-model-68c3bf\\stderr.log"
+  ]
+}

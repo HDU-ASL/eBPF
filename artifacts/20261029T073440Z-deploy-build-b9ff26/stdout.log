@@ -1,0 +1,1 @@
+{"status": "blocked", "code": "BLOCKED_CONTAINER_RUNTIME", "detail": "docker executable not found"}

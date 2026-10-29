@@ -1,5 +1,19 @@
 # 续接交接
 
+## 2026-10-29 正确性与资源边界复核
+
+本轮用户要求继续优化项目、检查问题，从干净 Git b652cf2 开始。改动清单及失败到成功的证据见 progress/REVIEW_20261029.md，边界决定见 ADR-013。验收源码 SHA256 为 28cf7eae646ba82deb09bf27711742caaa33658ee785d2e98da9a3ef09817b44；CI 和浏览器运行前后相同。
+
+已修复：Agent 错误响应按状态处理、完整 ACK 校验、损坏旧 spool 不能冒充幂等成功；历史 TCP 发起映像不影响当前映像、失败连接释放 owner 且 pending/代次隔离保留。检测队列可越过 100 个忙任务；Web 分支按 fork 的实际 exec_seq 和完整事件序绑定 worker 映像，未知映像不继承旧服务，必要 worker exec 加入种子。
+
+分析侧修复稳定 entity ID 查询、EOF 对象历史、快照摘要和种子容量、最终工具响应字节计量、非法用量与不完整用量预留、非对象 JSON 一次修复。模型 HTTP 复用后台事件循环，调用方按任务剩余期限返回；OS DNS 最多两个槽且无等待队列，饱和明确失败。Python 无法强停 OS 解析，槽占用和正常进程退出可能等待 OS 返回，不能声称解析已取消或真实模型已验证。
+
+部署与发布增加本机 Docker context 校验、拒绝符号链接/Windows junction、递归私有文件排除、输出路径保护及配置先校验后写入。验收回放首次因现有开发库仍为 0001 而失败，事务已回滚；现已改 replay-smoke/all 使用一次性数据库，demo 和平台回放仍持久化。现有应用库未迁移、清空或删除。
+
+最终 CI artifacts/20261029T073040Z-ci-9bcf50：271 项 Python、Go、115 个跨语言契约样例和全部构建通过。浏览器 artifacts/20261029T073219Z-web-e2e-d6cc0f 通过；规则/队列 51 项、分析 39 项、发布 24 项、部署配置 26 项通过；全部 33 个开发案例在隔离库回放。短时 600 构造事件约 449.6 事件/秒、检测批次 p95 104.6 ms，仅为 TestClient/PG fixture，不是持续 Linux 性能。新发布包及总验收以 S11/S12 最新记录为准。
+
+外部门槛已复查：doctor-live 仍为 HCS_E_HYPERV_NOT_INSTALLED，Docker 缺失，MODEL_BASE_URL/MODEL_ID/MODEL_API_KEY 缺失；live、real_model 和完整 P0 保持 blocked。10,000 事件/分区硬上限与增量检查点/安全保留缺口仍在，不能长期生产监测。下一步优先解决这项容量问题，再在获准的固定 Linux 主机做加载、挂点、实际行为、Docker 首启、真实模型及独立研究实验。没有启用虚拟化、修改全局设置、安装服务或部署公网。
+
 ## 2026-10-23 Linux云主机续接
 
 用户确认目标为普通Linux云主机（ECS/EC2等），暂无现成主机，要求先完善、检查与打包，之后自行部署。本轮从干净d0591ee继续，未连接云资源、未安装全局服务、未部署公网。具体步骤见docs/linux-cloud-deployment.md；功能范围见docs/functional-completeness.md；新增ADR-012。

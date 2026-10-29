@@ -7,7 +7,7 @@ from backend.app.db import Session
 from backend.app.domain.contracts import canonical
 from backend.app.domain.models import AnalysisJob,AnalysisAttempt,Snapshot
 from backend.app.analysis.jobs import claim,check,renew,reserve,settle,finish,fail_without_lease
-from backend.app.analysis.tools import execute,SCHEMAS
+from backend.app.analysis.tools import execute,SCHEMAS,require_snapshot
 from backend.app.analysis.provider import RealProvider,ProviderError,strict_tools
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -29,6 +29,7 @@ def run_claim(item,provider=None):
         if provider.mode!=item["config"]["provider_mode"]:raise ProviderError("provider_mode_mismatch")
         with Session() as s:
             snapshot=s.get(Snapshot,s.get(AnalysisJob,job_id).snapshot_id)
+            require_snapshot(snapshot)
             initial={"alert":snapshot.content["alert"],"coverage":snapshot.content["coverage"],"instruction":"Choose read-only tools; no facts have yet been served."}
         messages=[{"role":"system","content":PROMPT},{"role":"user","content":json.dumps(initial,ensure_ascii=False)}]
         tool_selected=False
@@ -52,7 +53,8 @@ def run_claim(item,provider=None):
                 usage=response["usage"]
                 settle(s,job_id,token,estimate,1500,usage.get("prompt_tokens"),usage.get("completion_tokens"))
                 attempt=s.get(AnalysisAttempt,f"{job_id}:{token}")
-                attempt.usage={**attempt.usage,"provider_mode":provider.mode,"last_usage":usage,"usage_known":bool(usage),"model":item["config"]["model"],"temperature":item["config"]["temperature"]}
+                known=all(type(usage.get(key)) is int and usage[key]>=0 for key in ["prompt_tokens","completion_tokens"])
+                attempt.usage={**attempt.usage,"provider_mode":provider.mode,"last_usage":usage,"usage_known":known,"model":item["config"]["model"],"temperature":item["config"]["temperature"]}
             message=response["message"]
             # Never persist unvalidated fragments or internal reasoning.
             calls=message.get("tool_calls") or []
@@ -65,20 +67,21 @@ def run_claim(item,provider=None):
                         if not isinstance(args,dict):raise ValueError()
                         optional=set(SCHEMAS.get(name,{}).get("properties",{}))-set(SCHEMAS.get(name,{}).get("required",[]))
                         args={k:v for k,v in args.items() if v is not None or k not in optional}
-                    except ValueError:args={"invalid_json":True}
+                    except (ValueError,TypeError):args={"invalid_json":True}
                     with Session.begin() as s:out=execute(s,job_id,token,name,args)
-                    messages.append({"role":"tool","tool_call_id":call.get("id","invalid"),"content":json.dumps(out,ensure_ascii=False)})
+                    messages.append({"role":"tool","tool_call_id":call.get("id","invalid"),"content":canonical(out).decode("utf-8")})
                     if out["status"] in ["ok","partial"]:tool_selected=True
                 continue
             try:
                 result=json.loads(message.get("content") or "")
+                if not isinstance(result,dict):raise HTTPException(422,"analysis_schema_invalid")
                 if not tool_selected:raise HTTPException(422,"tool_choice_required")
                 with Session.begin() as s:
                     job=check(s,job_id,token)
                     state="partial" if result.get("evidence_gaps") or result.get("hypotheses") or not result.get("facts") else "succeeded"
                     finish(s,job_id,token,state,result)
                 return
-            except (ValueError,HTTPException) as e:
+            except (ValueError,TypeError,HTTPException) as e:
                 with Session.begin() as s:
                     job=check(s,job_id,token);b=dict(job.budget)
                     if b["repairs"]>=1:raise ProviderError("analysis_validation_failed")

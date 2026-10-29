@@ -6,10 +6,13 @@ import io
 import json
 import os
 import struct
+import sys
 import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.archive_safety import public_content, public_filename, reject_links, reject_output_links, source_files
 PREFIX = "hostsec-0.1.0-linux-amd64"
 FOLDERS = ["agent", "backend", "contracts", "deploy", "rules", "scripts", "tests", "web", "docs", "progress", "experiments"]
 EXCLUDED = {".git", ".local", ".tools", ".venv", "node_modules", "__pycache__", "dist", "bin", "results", ".pytest_cache"}
@@ -23,26 +26,28 @@ def elf(path, machine):
 
 
 def payloads(root):
+    root = Path(root)
     files = {}
-    for folder in FOLDERS:
-        for path in sorted((root / folder).rglob("*")):
-            relative = path.relative_to(root)
-            if any(part in EXCLUDED for part in relative.parts) or not path.is_file():
-                continue
-            if path.is_symlink():
-                raise ValueError("symlink not allowed in release: " + relative.as_posix())
-            if path.suffix in [".exe", ".pdb", ".o", ".zip", ".dump", ".pyc", ".key", ".pem", ".p12", ".pfx"] or relative.as_posix() == "docs/env.lock.json":
-                continue
-            if path.name.startswith(".env") and path.name != ".env.example":
-                continue
-            files[relative.as_posix()] = (path.read_bytes(), 0o644)
+    for path in source_files(root, FOLDERS, EXCLUDED):
+        relative = path.relative_to(root)
+        if not public_filename(path) or path.suffix.casefold() in [".exe", ".pdb", ".o", ".zip", ".log", ".gz", ".tgz", ".tar"] or relative.as_posix() == "docs/env.lock.json":
+            continue
+        data = path.read_bytes()
+        public_content(relative.as_posix(), data)
+        files[relative.as_posix()] = (data, 0o644)
     for name in ["README.md", "AGENTS.md", "Makefile", ".dockerignore", ".gitignore"]:
+        reject_links(root / name, root)
         if (root / name).is_file():
-            files[name] = ((root / name).read_bytes(), 0o644)
+            data = (root / name).read_bytes()
+            public_content(name, data)
+            files[name] = (data, 0o644)
     return files
 
 
 def package(root, build, output):
+    root, build, output = Path(root), Path(build), Path(output)
+    for path in [output, output / (PREFIX + ".tar.gz"), output / (PREFIX + ".tar.gz.sha256"), output / "release-manifest.json", output / "release-package.json"]:
+        reject_output_links(path)
     files = payloads(root)
     required = {"host-agent": ("host-agent-linux-amd64", 62, 0o755),
                 "sensor_bpfel.o": ("sensor_bpfel.o", 247, 0o644),

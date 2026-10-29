@@ -57,23 +57,39 @@ def record_failure(task_id,exc):
 def process_one():
     now=time.time_ns()
     with Session() as s:
-        candidates=list(s.scalars(ready_query(now).with_only_columns(DetectionTask.id).order_by(DetectionTask.id).limit(100)))
-    for task_id in candidates:
-        selected=False
-        try:
-            # Busy partitions must not occupy every worker while another host
-            # has ready work. Each unsuccessful lock probe releases its row.
-            with Session.begin() as s:
-                task=s.scalar(ready_query(now).where(DetectionTask.id==task_id).with_for_update(skip_locked=True))
-                if not task:continue
-                selected=True
-                scope=task.partition
-                if not try_lock(s,"detector:"+":".join([scope["space"],scope["host"],scope["boot"]])):continue
-                return process_task(s,task)
-        except Exception as exc:
-            if not selected:raise
-            record_failure(task_id,exc)
-            return True
+        upper=s.scalar(ready_query(now).with_only_columns(DetectionTask.id).order_by(DetectionTask.id.desc()).limit(1))
+    after=None
+    busy=set()
+    while upper is not None:
+        # Keyset pages bound memory without treating the first busy page as an
+        # empty queue. Fix the identifier range for this poll; UUID ordering is
+        # deliberately not treated as an enqueue-time watermark.
+        with Session() as s:
+            query=ready_query(now).with_only_columns(DetectionTask.id).where(DetectionTask.id<=upper)
+            if after is not None:query=query.where(DetectionTask.id>after)
+            candidates=list(s.scalars(query.order_by(DetectionTask.id).limit(100)))
+        if not candidates:break
+        for task_id in candidates:
+            selected=False
+            try:
+                # Each unsuccessful lock probe releases its row. Remember busy
+                # partitions during this call to avoid probing every batch.
+                with Session.begin() as s:
+                    task=s.scalar(ready_query(now).where(DetectionTask.id==task_id).with_for_update(skip_locked=True))
+                    if not task:continue
+                    selected=True
+                    scope=task.partition
+                    key=(scope["space"],scope["host"],scope["boot"])
+                    if key in busy:continue
+                    if not try_lock(s,"detector:"+":".join(key)):
+                        busy.add(key)
+                        continue
+                    return process_task(s,task)
+            except Exception as exc:
+                if not selected:raise
+                record_failure(task_id,exc)
+                return True
+        after=candidates[-1]
     return False
 
 

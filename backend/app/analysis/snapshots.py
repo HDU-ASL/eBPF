@@ -31,6 +31,7 @@ def freeze(s,alert):
     trimmed=len(related)>POLICY["max_events"]
     # Always retain seeds; remaining selection is stable and recorded.
     seeds=[r for r in related if r.event_id in alert.payload["seed_event_ids"]]
+    if len(seeds)>POLICY["max_events"]:raise HTTPException(409,"snapshot_seed_capacity_exceeded")
     others=[r for r in related if r not in seeds]
     selected=seeds+others[:POLICY["max_events"]-len(seeds)]
     selected.sort(key=lambda r:(int(r.mono_ns),int(r.sequence),r.event_id))

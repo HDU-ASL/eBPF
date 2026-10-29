@@ -1,0 +1,22 @@
+{
+  "run_id": "20261029T070210Z-test-rules-f06a29",
+  "executed_at": "2026-10-29T07:02:19.149839+00:00",
+  "environment_id": "windows-local-01",
+  "source_sha256": "5a249733d26cc894e10823a44210c93254ddfe97fa4fb2170a80d93b338d4069",
+  "source_sha256_after": "c27c556b4a16b8a87246a52f65c5d82208c67ae7408754516105b1d04dbd520a",
+  "source_changed_during_run": true,
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "rule_version": "1.0.0",
+  "algorithm_version": "1.0.0",
+  "service_profile_version": "1.0.0",
+  "model": "unconfigured",
+  "provider_mode": "no-real-model",
+  "prompt_version": "1",
+  "tool_version": "1",
+  "dataset_version": "fixture-v1",
+  "verification_mode": "fixture",
+  "target": "test-rules",
+  "environment_snapshot": "environment.json",
+  "environment_sha256": "a4cc52778965be5cc1c09a704067b5667b66fb4aad3eba4bae88457db8aae921"
+}

@@ -171,3 +171,98 @@ func TestRepeatedNonleaderExecKeepsOriginalProcessInstance(t *testing.T) {
 		t.Fatal("second thread exec abandoned the original process instance")
 	}
 }
+
+func TestHistoricalSocketOwnerDoesNotInvalidateCurrentExec(t *testing.T) {
+	n := norm()
+	r := raw(2)
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Return, r.Port, r.SocketKey, r.SocketGeneration = 9, -115, 443, 99, 100
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Return, r.KernelExecID = 2, 0, 2
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.KernelExecID, r.Return = 10, 1, (2<<16)|1
+	data, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var event map[string]interface{}
+	_ = json.Unmarshal(data, &event)
+	if event["exec_seq"] != float64(1) || event["object"].(map[string]interface{})["owner_exec_seq"] != float64(1) {
+		t.Fatal("connection was reassigned to a later exec or lost its initiating image")
+	}
+	r.Kind, r.KernelExecID, r.Return = 7, 2, 1
+	data, err = n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = json.Unmarshal(data, &event)
+	if event["exec_seq"] != float64(2) || event["image_resolution_status"] != "exec_observed" {
+		t.Fatal("historical connection state invalidated the new executable image")
+	}
+}
+
+func TestFailedConnectsCannotExhaustOwnerMappings(t *testing.T) {
+	n := norm()
+	r := raw(2)
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Return, r.Port, r.SocketKey = 9, -111, 443, 99
+	for i := uint64(1); i <= 4097; i++ {
+		r.SocketGeneration = i
+		if _, err := n.Event(r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if len(n.Owners) != 0 {
+		t.Fatal("failed connections leaked permanent owner slots")
+	}
+	r.Return, r.SocketGeneration = -115, 5000
+	data, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var event map[string]interface{}
+	_ = json.Unmarshal(data, &event)
+	if event["object"].(map[string]interface{})["owner_exec_seq"] != float64(1) {
+		t.Fatal("failed connection history prevented a valid pending connection from retaining its owner")
+	}
+	if len(n.Owners) != 1 || event["result"].(map[string]interface{})["status"] != "pending" {
+		t.Fatal("EINPROGRESS was reclaimed as a failed connection")
+	}
+	// A recycled socket address gets a distinct generation. Closing the older
+	// instance cannot remove the new pending instance or transfer its owner.
+	r.SocketGeneration = 6000
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.SocketGeneration, r.Return = 10, 5000, (1<<16)|7
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	if len(n.Owners) != 1 {
+		t.Fatal("old close removed a reused socket generation")
+	}
+	r.SocketGeneration, r.Return = 6000, (2<<16)|1
+	data, err = n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = json.Unmarshal(data, &event)
+	if event["object"].(map[string]interface{})["owner_exec_seq"] != float64(1) || event["result"].(map[string]interface{})["status"] != "established" {
+		t.Fatal("new socket generation lost its owner or established state")
+	}
+	r.Return = (1 << 16) | 7
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	if len(n.Owners) != 0 {
+		t.Fatal("closed socket generation retained its owner")
+	}
+}

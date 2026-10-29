@@ -2,21 +2,32 @@
 import argparse
 import json
 import os
+import sys
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.archive_safety import linked
+
+
+def reject_linked_ancestors(path):
+    for current in [path, *path.parents]:
+        if linked(current):
+            raise ValueError("linked Agent state/configuration paths rejected")
 
 
 def configure(host_id, api_url, token_file, output, root=ROOT, service_exe=None, service_uid=None, service_name=None):
+    root = Path(root).resolve()
     host_id = str(uuid.UUID(host_id))
     url = urlsplit(api_url)
     if not api_url.startswith("https://") or any(c.isspace() or ord(c) < 32 for c in api_url) or url.scheme != "https" or not url.hostname or url.username is not None or url.password is not None or "?" in api_url or "#" in api_url or url.path not in ["", "/"]:
         raise ValueError("HTTPS root endpoint without credentials, query or fragment required")
     # Force port validation before creating any files.
-    _ = url.port
-    token_file, output = Path(token_file).resolve(), Path(output).resolve()
+    if url.port is not None and url.port == 0:
+        raise ValueError("HTTPS root endpoint must use a nonzero port")
+    token_file, output = Path(token_file).resolve(), Path(output).absolute()
     if not token_file.is_file() or token_file.stat().st_size == 0:
         raise ValueError("existing nonempty protected token file required")
     if os.name == "posix" and token_file.stat().st_mode & 0o077:
@@ -29,18 +40,23 @@ def configure(host_id, api_url, token_file, output, root=ROOT, service_exe=None,
             raise ValueError("absolute executable, valid dedicated uid and nonempty service name required")
         profile = [{"exe": service_exe, "uid": service_uid, "service": service_name}]
     private = root / ".local"
-    private.mkdir(parents=True, exist_ok=True, mode=0o700)
-    private.chmod(0o700)
     state = private / "agent"
-    state.mkdir(parents=True, exist_ok=True, mode=0o700)
-    state.chmod(0o700)
     spool = state / "spool"
-    spool.mkdir(exist_ok=True, mode=0o700)
+    for path in [private, state, spool, output]:
+        reject_linked_ancestors(path)
+    if output.exists():
+        raise FileExistsError("Agent configuration already exists")
     binary_object = root / "sensor_bpfel.o"
     if not binary_object.exists():
         binary_object = root / ".local/sensor_bpfel.o"
     if not binary_object.is_file():
         raise ValueError("packaged or built BPF object required")
+    reject_linked_ancestors(binary_object)
+    # Complete validation before creating/chmod'ing any state directories.
+    for path in [private, state, spool]:
+        path.mkdir(parents=True, exist_ok=True, mode=0o700)
+        if os.name == "posix":
+            path.chmod(0o700)
     config = {"host_id": host_id, "api_url": api_url.rstrip("/"), "token_file": str(token_file),
               "spool_dir": str(spool), "bpf_object": str(binary_object.resolve()),
               "focus_uid": 4294967295, "service_profiles": profile}

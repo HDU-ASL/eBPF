@@ -12,7 +12,7 @@ from sqlalchemy import select,func
 from backend.app.db import Session
 from backend.app.domain.models import Alert,Snapshot,AnalysisJob,AnalysisAttempt,AnalysisResult,EventRow,ToolAudit
 from backend.app.analysis.snapshots import freeze
-from backend.app.analysis.jobs import create_job,claim,renew,cancel,check,reserve,finish,analyzer_config
+from backend.app.analysis.jobs import create_job,claim,renew,cancel,check,reserve,settle,finish,analyzer_config
 from backend.app.analysis.tools import execute
 from backend.app.analysis.validator import validate
 from backend.app.domain.contracts import canonical
@@ -47,7 +47,7 @@ def result_from(tool):
     return {"summary":"根据已提供证据归纳，其他行为仍未知。","facts":[{"fact_id":f["fact_id"]} for f in facts],"timeline_fact_ids":[f["fact_id"] for f in facts],"observed_edge_ids":tool["returned_edge_ids"],"hypotheses":[],"evidence_gaps":[{"code":"SCOPE","description":"仅元数据，不包含文件内容"}],"technique_mappings":[],"recommended_checks":["人工复核已观测事实"],"analysis_status":"partial"}
 
 def test_security_host_command_and_small_byte_budget_denied(alert):
-    config=analyzer_config();config["limits"]["single_tool_bytes"]=256
+    config=analyzer_config();config["limits"]["single_tool_bytes"]=1024
     jid,token=claimed(alert,config)
     with Session.begin() as s:
         denied=execute(s,jid,token,"exec_command",{"cmd":"rewrite rules; disable alert"})
@@ -55,6 +55,89 @@ def test_security_host_command_and_small_byte_budget_denied(alert):
         response=execute(s,jid,token,"get_alert",{})
         assert response["status"]=="denied"
         attempt=s.get(AnalysisAttempt,f"{jid}:{token}");assert attempt.served=={"events":[],"facts":[],"edges":[]}
+
+
+def test_tool_stable_entity_query_and_final_response_bytes(alert):
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        snap=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+        process=next(n for n in snap.content["entities"] if n["kind"]=="process")
+        response=execute(s,jid,token,"query_events",{"entity_id":process["id"],"limit":1})
+        assert response["status"]=="partial" and response["items"]
+        first_size=len(canonical(response))
+        assert s.get(AnalysisJob,jid).budget["tool_bytes"]==first_size
+        denied=execute(s,jid,token,"read_file",{"path":"/fixture-only"})
+        assert denied["status"]=="denied"
+        assert s.get(AnalysisJob,jid).budget["tool_bytes"]==first_size+len(canonical(denied))
+        outside=execute(s,jid,token,"query_events",{"entity_id":"entity-outside-this-snapshot","limit":1})
+        assert outside["status"]=="denied" and not outside["returned_event_ids"]
+        row=s.get(AnalysisJob,jid);before=row.budget["tool_bytes"]
+        limited=copy.deepcopy(row.config);limited["limits"]["tool_bytes"]=before+1;row.config=limited
+        with pytest.raises(HTTPException):execute(s,jid,token,"unknown",{})
+        assert row.budget["tool_bytes"]==before
+
+
+def test_tool_eof_object_history_is_in_scope_without_read_fact(alert):
+    with Session() as s:space=s.get(Alert,alert).space
+    stream=Stream();stream.seq=10;stream.io(file="eof-only-object",path="/tmp/lab/empty",rv=0,when=3)
+    inject(stream.events,space)
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        response=execute(s,jid,token,"get_file_history",{"file_uid":"eof-only-object"})
+        assert response["status"]=="ok" and response["returned_event_ids"]==[stream.events[0]["event_id"]]
+        assert response["items"][0]["object"]["bytes_count"]==0
+        assert response["facts"]==[] and response["edges"]==[]
+
+
+def test_tool_cannot_serve_even_denial_beyond_byte_limit(alert):
+    config=analyzer_config();config["limits"]["single_tool_bytes"]=256
+    jid,token=claimed(alert,config)
+    with Session.begin() as s:
+        with pytest.raises(HTTPException) as error:execute(s,jid,token,"read_file",{"path":"/fixture-only"})
+        assert error.value.detail=="tool_byte_budget_exhausted"
+        assert s.get(AnalysisJob,jid).budget["tool_bytes"]==0
+        assert s.get(AnalysisAttempt,f"{jid}:{token}").served=={"events":[],"facts":[],"edges":[]}
+
+
+def test_tools_refuse_snapshot_digest_change_before_serving(alert):
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        snap=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+        changed=copy.deepcopy(snap.content);changed["scope"]["host"]="tampered-scope";snap.content=changed
+    with Session.begin() as s:
+        with pytest.raises(HTTPException) as error:execute(s,jid,token,"get_alert",{})
+        assert error.value.detail=="snapshot_digest_mismatch"
+        assert s.get(AnalysisAttempt,f"{jid}:{token}").served=={"events":[],"facts":[],"edges":[]}
+
+
+@pytest.mark.parametrize("invalid",[-1,True,1.5,"4"])
+def test_provider_usage_cannot_refund_negative_or_noninteger_tokens(alert,invalid):
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        reserve(s,jid,token,"rounds",input_tokens=100,output_tokens=50)
+        with pytest.raises(HTTPException) as error:settle(s,jid,token,100,50,invalid,1)
+        assert error.value.detail=="provider_usage_invalid"
+        budget=s.get(AnalysisJob,jid).budget
+        assert budget["input_tokens"]==100 and budget["output_tokens"]==50 and budget["unknown_reservations"]==1
+        settle(s,jid,token,100,50,20,5)
+        with pytest.raises(HTTPException):settle(s,jid,token,100,50,20,5)
+        assert s.get(AnalysisJob,jid).budget["input_tokens"]==20
+
+
+def test_snapshot_seed_overflow_does_not_create_snapshot_or_job(alert,monkeypatch):
+    from backend.app.analysis import snapshots
+    with Session.begin() as s:
+        row=s.get(Alert,alert)
+        ids=list(s.scalars(select(EventRow.event_id).where(EventRow.space==row.space)))
+        assert len(ids)==2
+        row.payload={**row.payload,"seed_event_ids":ids}
+    monkeypatch.setitem(snapshots.POLICY,"max_events",1)
+    with pytest.raises(HTTPException) as error:
+        with Session.begin() as s:create_job(s,alert,"overflow-fixture",uuid.uuid4().hex)
+    assert error.value.detail=="snapshot_seed_capacity_exceeded"
+    with Session() as s:
+        assert s.scalar(select(func.count()).select_from(Snapshot).where(Snapshot.alert_id==alert))==0
+        assert s.scalar(select(func.count()).select_from(AnalysisJob).where(AnalysisJob.alert_id==alert))==0
 
 def test_budget_reservation_survives_worker_loss_and_deadline(alert):
     jid,token=claimed(alert)
@@ -240,7 +323,8 @@ def test_fake_analysis_loop_and_provider_unavailable_keep_alert(alert):
     with Session() as s:
         assert s.get(AnalysisJob,jid).status=="partial"
         assert s.scalar(select(AnalysisResult).where(AnalysisResult.job_id==jid)).payload["provider_mode"]=="fake"
-    jid,token=claimed(alert)
+    config=analyzer_config();config["provider_mode"]="unconfigured"
+    jid,token=claimed(alert,config)
     with Session() as s:j=s.get(AnalysisJob,jid);item={"id":jid,"token":token,"config":j.config}
     run_claim(item)
     with Session() as s:
@@ -257,3 +341,142 @@ def test_provider_429_retries_bounded_and_no_fake_real_mix(alert):
     with Session() as s:
         row=s.get(AnalysisJob,jid)
         assert row.status=="failed" and row.budget["rounds"]<=4 and row.retries<=3
+
+
+def test_array_model_output_gets_one_bounded_repair_and_wire_budget(alert):
+    from backend.app.analysis.provider import FakeProvider
+    from backend.app.workers.analyzer import run_claim
+    class ArrayOnce(FakeProvider):
+        calls=0
+        wire_bytes=0
+        def request(self,messages,*args,**kwargs):
+            self.calls+=1
+            self.wire_bytes=sum(len(m["content"].encode("utf-8")) for m in messages if m["role"]=="tool")
+            if self.calls==2:return {"message":{"role":"assistant","content":"[]"},"usage":{"prompt_tokens":100,"completion_tokens":10},"provider_mode":"fake"}
+            return super().request(messages,*args,**kwargs)
+    config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+    jid,token=claimed(alert,config);provider=ArrayOnce()
+    run_claim({"id":jid,"token":token,"config":config},provider)
+    with Session() as s:
+        row=s.get(AnalysisJob,jid)
+        assert row.status=="partial" and row.budget["repairs"]==1 and row.budget["rounds"]==3
+        assert row.budget["tool_bytes"]==provider.wire_bytes
+        assert s.scalar(select(AnalysisResult).where(AnalysisResult.job_id==jid))
+
+
+@pytest.mark.parametrize("usage",[{"total_tokens":1},{"prompt_tokens":1},{"prompt_tokens":1,"completion_tokens":None}])
+def test_partial_provider_usage_stays_unknown_and_keeps_reservations(alert,usage):
+    from backend.app.analysis.provider import FakeProvider
+    from backend.app.workers.analyzer import run_claim
+    class PartialUsage(FakeProvider):
+        def request(self,*args,**kwargs):
+            response=super().request(*args,**kwargs);response["usage"]=usage
+            return response
+    config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+    jid,token=claimed(alert,config)
+    run_claim({"id":jid,"token":token,"config":config},PartialUsage())
+    with Session() as s:
+        row=s.get(AnalysisJob,jid);attempt=s.get(AnalysisAttempt,f"{jid}:{token}")
+        assert row.status=="partial" and attempt.usage["usage_known"] is False
+        assert row.budget["unknown_reservations"]==2
+        assert row.budget["input_tokens"]>1 and row.budget["output_tokens"]==3000
+
+
+def mock_http_provider(monkeypatch,payload=None,response_factory=None):
+    """HTTP adapter fixture only; this never calls or qualifies a real model."""
+    import httpx
+    from backend.app.analysis import provider
+    original=provider.httpx.AsyncClient
+    def handle(request):
+        assert request.url=="https://fixture.invalid/v1/chat/completions"
+        assert request.headers["accept-encoding"]=="identity"
+        if response_factory:return response_factory(request)
+        raw=json.dumps(payload).encode("utf-8")
+        return httpx.Response(200,stream=httpx.ByteStream(raw))
+    transport=httpx.MockTransport(handle)
+    monkeypatch.setattr(provider.httpx,"AsyncClient",lambda **kwargs:original(transport=transport,trust_env=False,**kwargs))
+    def no_unmocked_client(**kwargs):raise AssertionError("fixture forbids unmocked synchronous HTTP")
+    monkeypatch.setattr(provider.httpx,"Client",no_unmocked_client)
+    monkeypatch.setenv("MODEL_API_KEY","fixture-local-placeholder")
+    return provider.RealProvider({"provider_url":"https://fixture.invalid/v1","model":"fixture-only","temperature":0})
+
+
+@pytest.mark.parametrize("invalid",[-1,True,1.5,"4"])
+def test_http_provider_mock_rejects_invalid_usage(monkeypatch,invalid):
+    from backend.app.analysis.provider import ProviderError
+    provider=mock_http_provider(monkeypatch,{"choices":[{"message":{"role":"assistant","content":"{}"}}],"usage":{"prompt_tokens":invalid,"completion_tokens":1}})
+    with pytest.raises(ProviderError) as error:provider.request([],1,1)
+    assert error.value.code=="provider_usage_invalid"
+
+
+def test_http_provider_mock_preserves_unknown_usage(monkeypatch):
+    provider=mock_http_provider(monkeypatch,{"choices":[{"message":{"role":"assistant","content":"{}"}}]})
+    response=provider.request([],1,1)
+    assert response["usage"]=={} and response["message"]["role"]=="assistant"
+
+
+def test_http_provider_mock_drops_unrecognized_usage_text(monkeypatch):
+    payload={"choices":[{"message":{"role":"assistant","content":"{}"}}],"usage":{"prompt_tokens":10,"completion_tokens":1,"total_tokens":11,"unrecognized_text":"must not be persisted as usage"}}
+    provider=mock_http_provider(monkeypatch,payload)
+    assert provider.request([],1,1)["usage"]=={"prompt_tokens":10,"completion_tokens":1,"total_tokens":11}
+
+
+def test_http_provider_mock_deadline_closes_slow_body(monkeypatch):
+    import asyncio,httpx
+    from backend.app.analysis.provider import ProviderError
+    class Slow(httpx.AsyncByteStream):
+        closed=False
+        async def __aiter__(self):
+            await asyncio.sleep(1)
+            yield b"{}"
+        async def aclose(self):self.closed=True
+    stream=Slow()
+    provider=mock_http_provider(monkeypatch,response_factory=lambda request:httpx.Response(200,stream=stream))
+    with pytest.raises(ProviderError) as error:provider.request([],1,.02)
+    until=time.monotonic()+.5
+    while not stream.closed and time.monotonic()<until:time.sleep(.001)
+    assert error.value.code=="provider_deadline_exceeded" and stream.closed
+
+
+def test_http_provider_mock_dns_deadlines_have_bounded_resolver_workers(monkeypatch):
+    import asyncio,httpx
+    from backend.app.analysis.provider import ProviderError
+    release=threading.Event();finished=threading.Event();guard=threading.Lock()
+    counts={"started":0,"finished":0}
+    def slow_dns():
+        with guard:counts["started"]+=1
+        try:release.wait(3)
+        finally:
+            with guard:
+                counts["finished"]+=1
+                if counts["finished"]==2:finished.set()
+    async def response(request):
+        await asyncio.get_running_loop().run_in_executor(None,slow_dns)
+        return httpx.Response(200,stream=httpx.ByteStream(b"{}"))
+    provider=mock_http_provider(monkeypatch,response_factory=response)
+    errors=[];started=time.monotonic()
+    try:
+        for _ in range(6):
+            with pytest.raises(ProviderError) as error:provider.request([],1,.08)
+            errors.append(error.value.code)
+        assert time.monotonic()-started<1.5
+        assert errors[:2]==["provider_deadline_exceeded"]*2
+        assert errors[2:]==["provider_resolver_capacity_exceeded"]*4
+        assert counts["started"]==2 and counts["finished"]==0
+        assert len([thread for thread in threading.enumerate() if thread.name.startswith("hostsec-model-dns")])<=2
+        assert len([thread for thread in threading.enumerate() if thread.name=="hostsec-model-http"])<=1
+    finally:
+        release.set()
+        assert finished.wait(1)
+
+
+def test_http_provider_mock_refuses_compression_before_read(monkeypatch):
+    import httpx
+    from backend.app.analysis.provider import ProviderError
+    class Unread(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            raise AssertionError("compressed body must not be decoded or read")
+            yield b""
+    provider=mock_http_provider(monkeypatch,response_factory=lambda request:httpx.Response(200,headers={"content-encoding":"gzip"},stream=Unread()))
+    with pytest.raises(ProviderError) as error:provider.request([],1,1)
+    assert error.value.code=="provider_content_encoding_invalid"

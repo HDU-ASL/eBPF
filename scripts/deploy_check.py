@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 import httpx
 from scripts import compose
+from scripts.docker_scope import inspect_local_docker
 
 
 def main():
@@ -25,6 +26,12 @@ def main():
             results.update(status="blocked", code="BLOCKED_CONTAINER_RUNTIME", detail="docker executable not found; fresh Docker build/start unverified")
             exit_code = 3
         else:
+            scope = inspect_local_docker(docker)
+            if scope["status"] != "pass":
+                results.update(scope)
+                (out / "deployment-results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+                print(json.dumps(results))
+                return 3
             # Checking an existing stack is read-only; creation belongs to up.
             if not all((ROOT / ".local/deploy" / name).is_file() for name in ["db_password", "admin_password", "model_key", "localhost.crt", "localhost.key"]):
                 results.update(status="blocked", code="DEPLOYMENT_START_REQUIRED", detail="Deployment configuration/secrets are absent; run up in the authorized environment")

@@ -57,3 +57,51 @@ func TestExpirationIsExplicit(t *testing.T) {
 		t.Fatal("expiration hidden")
 	}
 }
+
+func TestRetryPutCannotClaimCorruptExistingBatchIsDurable(t *testing.T) {
+	for _, damage := range []string{"payload", "id", "created"} {
+		t.Run(damage, func(t *testing.T) {
+			q, err := Open(t.TempDir(), 10000, time.Hour)
+			if err != nil {
+				t.Fatal(err)
+			}
+			payload := []byte(`{"batch_id":"old","events":[{"event_id":"e1"}]}`)
+			if err := q.Put("old", payload); err != nil {
+				t.Fatal(err)
+			}
+			path := filepath.Join(q.Dir, "old.json")
+			data, _ := os.ReadFile(path)
+			var item Envelope
+			if err := json.Unmarshal(data, &item); err != nil {
+				t.Fatal(err)
+			}
+			switch damage {
+			case "payload":
+				item.Payload = json.RawMessage(`{"corrupt":true}`)
+			case "id":
+				item.ID = "other"
+			case "created":
+				item.Created = 0
+			}
+			data, _ = json.Marshal(item)
+			if err := os.WriteFile(path, data, 0600); err != nil {
+				t.Fatal(err)
+			}
+			if err := q.Put("old", payload); err == nil {
+				t.Fatal("corrupt prior batch reported as safely persisted")
+			}
+			after, _ := os.ReadFile(path)
+			if string(data) != string(after) {
+				t.Fatal("retry silently overwrote original evidence")
+			}
+			items, err := q.List()
+			if err != nil || len(items) != 0 || q.Metrics.Corrupt != 1 || q.Metrics.Expired != 0 {
+				t.Fatal("damaged envelope was not classified as corruption")
+			}
+			retained, err := os.ReadFile(filepath.Join(q.Dir, "quarantine", "old.json"))
+			if err != nil || string(retained) != string(data) {
+				t.Fatal("corrupt original was not retained for inspection")
+			}
+		})
+	}
+}

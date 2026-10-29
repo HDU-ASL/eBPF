@@ -20,6 +20,8 @@ python scripts/run.py deploy-build
 
 `release-package`先重新构建Agent，再生成 `artifacts/<run_id>/hostsec-0.1.0-linux-amd64.tar.gz`、同名`.sha256`、`release-manifest.json`。`deploy-build`仅构建本地管理端镜像，记录实际镜像ID/RepoDigests，不启动服务、不创建凭据、不推送注册表。缺Docker返回blocked3。GitHub手动工作流 `linux-release-package` 可在Ubuntu上执行这条构建链；本轮未运行该远端工作流。
 
+构建、启动、停止和部署检查均先核验 `default` Docker context 的本机 Unix socket 或 named pipe；继承的远程 `DOCKER_HOST`、非默认 `DOCKER_CONTEXT` 或实际远程 endpoint 会返回 blocked，不操作该 daemon，也不自动切换全局 context。请在部署 VM 上确认命令所用的本机 Docker 配置。
+
 把tar包及校验文件通过已有的私密传输通道送到VM。下面命令在你选择的目录解包，不安装系统服务：
 
 ```sh
@@ -68,6 +70,8 @@ sudo env SSL_CERT_FILE="$PWD/.local/deploy/localhost.crt" \
 ```
 
 配置脚本不读/复制/打印令牌值，不覆盖已有配置，默认显式采集全部UID（focus_uid=4294967295），spool写到本项目`.local/agent/spool`。Agent严格检查配置、HTTPS根地址和BTF原型，拒绝重定向；遇不兼容挂点直接报错，不能降级成fixture。
+
+配置脚本先校验端点、服务资料、BPF 对象和状态路径，再创建目录；链接目录或 Windows junction 会被拒绝。发布和证据包同样拒绝链接源和链接输出，递归排除私有状态、密钥及数据库文件。配置失败时保留现有配置与外部路径。
 
 若被监测VM与管理VM分开，可在被监测VM建立已有授权的SSH隧道：`ssh -N -L 127.0.0.1:18443:127.0.0.1:8443 manager-alias`。配置API为`https://localhost:18443`，将管理节点的公共CA证书通过可信通道传来并设SSL_CERT_FILE。这里传的是公共证书，不传管理节点TLS私钥。当前包不提供公网监听或防火墙修改脚本。
 

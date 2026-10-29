@@ -1,0 +1,54 @@
+{
+  "verification_mode": "fixture",
+  "baseline_commit": "b652cf2b38727d85882e74357ec56c4ebedbcb6a",
+  "agent_source_sha256": "74dec780a5913a05a7a6edfa0fd7e0701670759cad4abad83d34594da7574e27",
+  "checks": [
+    {
+      "name": "baseline",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\go\\bin\\go.exe",
+        "test",
+        "-count=1",
+        "./internal/transport",
+        "./internal/spool",
+        "./internal/normalize"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.local\\agent-baseline-e795abae",
+      "exit_code": 1
+    },
+    {
+      "name": "fixed",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "-count=1",
+        "./internal/transport",
+        "./internal/spool",
+        "./internal/normalize"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1",
+      "exit_code": 0
+    },
+    {
+      "name": "vet",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "vet",
+        "./..."
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1",
+      "exit_code": 0
+    }
+  ],
+  "expected_baseline_regressions": true,
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "kernel_verification": "not_run"
+}

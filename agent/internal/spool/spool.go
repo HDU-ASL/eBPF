@@ -57,6 +57,9 @@ func Open(dir string, limit int64, ttl time.Duration) (*Queue, error) {
 	return q, nil
 }
 func sum(payload []byte) string { v := sha256.Sum256(payload); return hex.EncodeToString(v[:]) }
+func validEnvelope(e Envelope, id string) bool {
+	return id != "" && !strings.ContainsAny(id, "/\\.") && e.ID == id && e.Created > 0 && e.SHA256 == sum(e.Payload)
+}
 func atomic(path string, data []byte) error {
 	tmp := path + ".tmp"
 	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0600)
@@ -108,10 +111,15 @@ func (q *Queue) Put(id string, payload []byte) error {
 	path := filepath.Join(q.Dir, id+".json")
 	if old, err := os.ReadFile(path); err == nil {
 		var e Envelope
-		if json.Unmarshal(old, &e) == nil && e.SHA256 == sum(payload) {
+		if json.Unmarshal(old, &e) != nil || !validEnvelope(e, id) {
+			return errors.New("existing spool batch is corrupt")
+		}
+		if e.SHA256 == sum(payload) {
 			return nil
 		}
 		return errors.New("batch content conflict")
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
 	}
 	e := Envelope{ID: id, Created: time.Now().UnixNano(), SHA256: sum(payload), Payload: payload}
 	data, err := json.Marshal(e)
@@ -140,7 +148,7 @@ func (q *Queue) List() ([]Envelope, error) {
 		path := filepath.Join(q.Dir, entry.Name())
 		data, err := os.ReadFile(path)
 		var e Envelope
-		if err != nil || json.Unmarshal(data, &e) != nil || e.SHA256 != sum(e.Payload) || entry.Name() != e.ID+".json" {
+		if err != nil || json.Unmarshal(data, &e) != nil || !validEnvelope(e, strings.TrimSuffix(entry.Name(), ".json")) {
 			q.Metrics.Corrupt++
 			q.loss("spool_digest_failure")
 			if q.usage(filepath.Join(q.Dir, "quarantine"))+int64(len(data)) > q.Limit/8 {

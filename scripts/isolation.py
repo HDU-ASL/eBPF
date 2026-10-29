@@ -8,7 +8,7 @@ from sqlalchemy.engine import make_url
 ROOT=Path(__file__).resolve().parents[1]
 @contextmanager
 def isolated_database(prefix="hostsec_experiment_"):
-    source=os.getenv("TEST_DATABASE_URL") or json.loads((ROOT/".local/runtime.json").read_text())["database_url"]
+    source=os.getenv("TEST_DATABASE_URL") or os.getenv("DATABASE_URL") or json.loads((ROOT/".local/runtime.json").read_text())["database_url"]
     url=make_url(source)
     if url.host not in ["localhost","127.0.0.1","postgres"]:raise RuntimeError("isolated local database required")
     maintenance=url.set(drivername="postgresql",database="postgres").render_as_string(hide_password=False)

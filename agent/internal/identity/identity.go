@@ -60,3 +60,14 @@ func (i *Images) Resolve(uid string, kernel uint32) *uint32 {
 	seq := v.Sequence
 	return &seq
 }
+
+// Lookup does not invalidate the current image when the record describes the
+// historical initiator of a socket rather than the currently executing task.
+func (i *Images) Lookup(uid string, kernel uint32) *uint32 {
+	v, ok := i.Values[uid]
+	if !ok || !v.Known || v.KernelID != kernel {
+		return nil
+	}
+	seq := v.Sequence
+	return &seq
+}

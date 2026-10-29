@@ -93,6 +93,37 @@ def test_busy_partition_lock_does_not_block_another_host():
     detector.drain()
 
 
+def test_more_than_one_candidate_page_of_busy_tasks_does_not_starve_another_host():
+    busy = Stream(); busy.exec()
+    space = "replay-" + uuid.uuid4().hex
+    task_ids = []
+    with Session.begin() as s:
+        for index in range(101):
+            request = batch(busy.events, space=space)
+            ingest(s, request, space, replay=True)
+            task = s.scalar(select(DetectionTask).where(DetectionTask.batch_key == space + ":" + request["batch_id"]))
+            task.id = f"{index:08d}-" + uuid.uuid4().hex[:27]
+            task_ids.append(task.id)
+    good = Stream(); good.exec(); good.io()
+    good_id, good_space = enqueue(good, "99999999")
+    locker = Session(); transaction = locker.begin()
+    try:
+        lock(locker, "detector:" + ":".join([space, busy.host, busy.boot]))
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            future = pool.submit(detector.process_one)
+            try:
+                assert future.result(timeout=5)
+            finally:
+                transaction.rollback()
+    finally:
+        locker.close()
+    with Session() as s:
+        assert all(s.get(DetectionTask, task_id).status == "queued" for task_id in task_ids)
+        assert s.get(DetectionTask, good_id).status == "succeeded"
+        assert s.scalar(select(Alert).where(Alert.space == good_space))
+    detector.drain()
+
+
 def test_queue_status_and_retry_require_admin_reason_and_preserve_raw(client,actors):
     stream=Stream();stream.exec()
     task_id,space=enqueue(stream)

@@ -8,13 +8,16 @@ import secrets
 import shutil
 import ssl
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.archive_safety import linked
 
 
 def private_directory(path):
-    if path.is_symlink():
+    if linked(path):
         raise ValueError("deployment_directory_symlink_rejected")
     path.mkdir(parents=True, exist_ok=True)
     if os.name == "posix":
@@ -28,7 +31,7 @@ def prepare(root=ROOT, openssl=None):
     private_directory(out)
     for name in ["db_password", "admin_password", "model_key"]:
         path = out / name
-        if path.is_symlink():
+        if linked(path):
             raise ValueError("deployment_secret_symlink_rejected")
         if not path.exists():
             try:
@@ -42,7 +45,7 @@ def prepare(root=ROOT, openssl=None):
             path.chmod(0o444)
 
     cert, key = out / "localhost.crt", out / "localhost.key"
-    if cert.is_symlink() or key.is_symlink():
+    if linked(cert) or linked(key):
         raise ValueError("deployment_tls_symlink_rejected")
     if cert.exists() != key.exists():
         raise ValueError("deployment_tls_pair_incomplete_existing_files_preserved")

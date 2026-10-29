@@ -58,3 +58,51 @@ def test_every_edge_has_endpoints_and_raw_reference():
     for edge in graph["edges"]:
         assert edge["source"] in nodes and edge["target"] in nodes
         assert set(edge["event_ids"]) <= ids
+
+
+@pytest.mark.parametrize("worker_at_fork", [False, True])
+def test_web_worker_identity_is_resolved_at_branch_creation(worker_at_fork):
+    s = Stream()
+    worker = {"exe": "/usr/bin/gunicorn", "service": "web"}
+    ordinary = {"exe": "/usr/bin/python3", "service": None}
+    parent_image = s.exec("parent", when=1, **(worker if worker_at_fork else ordinary))
+    fork = s.fork("parent", "child", when=2)
+    s.exec("parent", seq=2, when=3, **(ordinary if worker_at_fork else worker))
+    child = s.exec("child", when=4)
+    result = RuleEngine().rebuild(events=s.events)
+    alerts = [a for a in result["alerts"] if a["category"] == "web_command"]
+    assert bool(alerts) is worker_at_fork
+    if alerts:
+        assert set(alerts[0]["seed_event_ids"]) == {parent_image["event_id"], fork["event_id"], child["event_id"]}
+
+
+def test_web_helper_allowlist_keeps_service_identity_from_fork():
+    s = Stream()
+    s.exec("worker", exe="/usr/bin/gunicorn", service="web", when=1)
+    s.fork("worker", "helper", when=2)
+    s.exec("worker", exe="/usr/bin/python3", seq=2, when=3)
+    s.exec("helper", exe="/usr/bin/convert", cwd="/opt/app",
+           args=["convert", "input.png", "output.png"], when=4)
+    assert not any(a["category"] == "web_command" for a in RuleEngine().rebuild(events=s.events)["alerts"])
+
+
+@pytest.mark.parametrize("fork_seq", [None, 2])
+def test_web_worker_image_gap_does_not_reuse_old_service(fork_seq):
+    s = Stream()
+    s.exec("parent", exe="/usr/bin/gunicorn", service="web", when=1)
+    fork = s.fork("parent", "child", when=2)
+    fork["exec_seq"] = fork_seq
+    fork["image_resolution_status"] = "image_unknown" if fork_seq is None else "exec_observed"
+    s.exec("child", when=3)
+    assert not any(a["category"] == "web_command" for a in RuleEngine().rebuild(events=s.events)["alerts"])
+
+
+def test_web_fork_and_later_exec_at_same_time_keep_event_order():
+    s = Stream()
+    worker = s.exec("parent", exe="/usr/bin/gunicorn", service="web", when=1)
+    fork = s.fork("parent", "child", when=2)
+    s.exec("parent", exe="/usr/bin/python3", seq=2, when=2)
+    child = s.exec("child", when=3)
+    alerts = [a for a in RuleEngine().rebuild(events=s.events)["alerts"] if a["category"] == "web_command"]
+    assert len(alerts) == 1
+    assert set(alerts[0]["seed_event_ids"]) == {worker["event_id"], fork["event_id"], child["event_id"]}

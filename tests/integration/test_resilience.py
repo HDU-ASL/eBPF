@@ -9,7 +9,7 @@ from backend.app.db import Session,engine
 from backend.app.domain.models import DetectionTask,Alert,EventRow,AnalysisJob,Snapshot
 from backend.app.ingest import ingest
 from backend.app.workers import detector
-from backend.app.analysis.jobs import create_job,claim
+from backend.app.analysis.jobs import create_job,claim,analyzer_config
 from tests.factory import Stream,batch
 from tests.integration.test_analysis import alert
 ROOT=Path(__file__).resolve().parents[2]
@@ -52,7 +52,8 @@ def test_detector_failure_rollback_and_separate_process_restart(monkeypatch):
 
 def test_analyzer_process_failure_preserves_alert_and_snapshot(alert):
     with Session.begin() as s:
-        jid=create_job(s,alert,"resilience",uuid.uuid4().hex)["id"]
+        config=analyzer_config();config["provider_mode"]="unconfigured"
+        jid=create_job(s,alert,"resilience",uuid.uuid4().hex,config)["id"]
         # Lease tests intentionally leave abandoned running attempts in this
         # disposable database. Keep this one-shot worker scenario independent
         # of whether those earlier leases expired during a slower CI run.
