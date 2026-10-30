@@ -2,9 +2,201 @@ package normalize
 
 import (
 	"encoding/json"
+	"fmt"
 	"hostsec/agent/internal/record"
+	"strings"
 	"testing"
+	"unicode/utf8"
 )
+
+func TestArbitraryLinuxArgvCannotStopNormalization(t *testing.T) {
+	for _, args := range [][]string{
+		{"/bin/program", string([]byte{0xff, 0xfe, 'x'})},
+		{"/bin/program", strings.Repeat(string([]byte{0xff}), 255), strings.Repeat("x", 255)},
+	} {
+		r := raw(2)
+		r.Argc = uint16(len(args))
+		copy(r.Argv[:], strings.Join(args, "\x00")+"\x00")
+		data, err := norm().Event(r)
+		if err != nil {
+			t.Fatalf("valid Linux argument bytes stopped the collector: %v", err)
+		}
+		var event map[string]interface{}
+		_ = json.Unmarshal(data, &event)
+		o := event["object"].(map[string]interface{})
+		for _, value := range o["argv"].([]interface{}) {
+			if !utf8.ValidString(value.(string)) {
+				t.Fatal("argument was not normalized to UTF-8")
+			}
+		}
+		if len(event["capture_quality"].(map[string]interface{})["errors"].([]interface{})) == 0 {
+			t.Fatal("invalid UTF-8 replacement was hidden")
+		}
+	}
+}
+
+func TestRedactionExpansionRespectsArgvByteBudget(t *testing.T) {
+	args := []string{"x", "--token", "z"}
+	for i := 0; i < 14; i++ {
+		args = append(args, strings.Repeat("a", 255))
+	}
+	args = append(args, strings.Repeat("b", 243), strings.Repeat("c", 255))
+	r := raw(2)
+	r.Argc = uint16(len(args))
+	encoded := strings.Join(args, "\x00") + "\x00"
+	if len(encoded) != 4096 {
+		t.Fatalf("invalid boundary fixture: %d", len(encoded))
+	}
+	copy(r.Argv[:], encoded)
+	data, err := norm().Event(r)
+	if err != nil {
+		t.Fatalf("redaction made a valid capture fail its contract: %v", err)
+	}
+	var event map[string]interface{}
+	_ = json.Unmarshal(data, &event)
+	o := event["object"].(map[string]interface{})
+	if o["argv_bytes"].(float64) > 4096 || o["argv_truncated"] != true || event["capture_quality"].(map[string]interface{})["truncated"] != true {
+		t.Fatal("expanded arguments exceeded the budget or hid truncation")
+	}
+	if o["argv"].([]interface{})[2] != "[REDACTED]" {
+		t.Fatal("byte budgeting restored a secret")
+	}
+}
+
+func TestSeparatedAPIKeyIsRedactedLikeEqualsForm(t *testing.T) {
+	r := raw(2)
+	r.Argc = 3
+	copy(r.Argv[:], "program\x00--api-key\x00fixture-secret-canary\x00")
+	data, err := norm().Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(data), "fixture-secret-canary") {
+		t.Fatal("space-separated API key was persisted")
+	}
+}
+
+func TestJSONEscapingCannotStopExecCollection(t *testing.T) {
+	r := raw(2)
+	args := []string{"program"}
+	for i := 0; i < 15; i++ {
+		args = append(args, strings.Repeat("\x01", 255))
+	}
+	r.Argc = uint16(len(args))
+	copy(r.Argv[:], strings.Join(args, "\x00")+"\x00")
+	data, err := norm().Event(r)
+	if err != nil {
+		t.Fatalf("JSON expansion of legal Linux argv stopped collection: %v", err)
+	}
+	var event map[string]interface{}
+	_ = json.Unmarshal(data, &event)
+	if len(data) > 16384 || event["object"].(map[string]interface{})["argv_truncated"] != true || event["capture_quality"].(map[string]interface{})["truncated"] != true {
+		t.Fatal("serialized event budget or truncation provenance is missing")
+	}
+}
+
+func TestChildParentReferenceUsesConfirmedExecAlias(t *testing.T) {
+	n := norm()
+	r := raw(2)
+	r.OldPID, r.Aux0, r.Aux1 = 3202, 1111, 3201
+	data, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var parent map[string]interface{}
+	_ = json.Unmarshal(data, &parent)
+	r = raw(2)
+	r.TGID = 5000
+	r.TID = 5000
+	r.LeaderStartNS = 6000
+	r.ParentTGID, r.ParentStartNS = 3201, 1234
+	data, err = n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var child map[string]interface{}
+	_ = json.Unmarshal(data, &child)
+	if child["parent_proc_uid"] != parent["proc_uid"] {
+		t.Fatal("child references a second, unconfirmed parent identity after thread exec")
+	}
+}
+
+func TestGroupExitReleasesImageCapacityWithoutForgettingSocketOwner(t *testing.T) {
+	n := norm()
+	r := raw(2)
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 8191; i++ {
+		n.Images.ObserveExec(fmt.Sprintf("other-%d", i), 1)
+	}
+	r.Kind, r.Return, r.Port, r.SocketKey, r.SocketGeneration = 9, -115, 443, 99, 100
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Aux1 = 5, 1
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Return = 10, (1<<16)|7
+	data, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var closed map[string]interface{}
+	_ = json.Unmarshal(data, &closed)
+	if closed["object"].(map[string]interface{})["owner_exec_seq"] != float64(1) {
+		t.Fatal("process exit forgot an active socket's initiating image")
+	}
+	r = raw(2)
+	r.TGID = 3202
+	r.TID = 3202
+	r.LeaderStartNS = 1235
+	data, err = n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var next map[string]interface{}
+	_ = json.Unmarshal(data, &next)
+	if next["exec_seq"] != float64(1) {
+		t.Fatal("exited process permanently occupied an image cache slot")
+	}
+}
+
+func TestFullPathCacheStillRefreshesKnownObjectAndPreservesRawUnknown(t *testing.T) {
+	n := norm()
+	r := raw(6)
+	r.Return = 3
+	r.Inode = 42
+	r.MountID = 1
+	copy(r.Path[:], "/tmp/public")
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 4095; i++ {
+		n.Paths[fmt.Sprintf("other-%d", i)] = "/tmp/other"
+	}
+	r.Path = [256]byte{}
+	copy(r.Path[:], "/opt/lab/private/demo.conf")
+	if _, err := n.Event(r); err != nil {
+		t.Fatal(err)
+	}
+	r.Kind, r.Return, r.Flags = 7, 64, 2
+	r.Path = [256]byte{}
+	data, err := n.Event(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var event map[string]interface{}
+	_ = json.Unmarshal(data, &event)
+	o := event["object"].(map[string]interface{})
+	if o["path_display"] != "/opt/lab/private/demo.conf" || o["path_raw"] != nil || o["path_resolution"] != "path_unknown" {
+		t.Fatal("full cache retained a stale path or pretended a historical display path was newly captured")
+	}
+	if len(n.Paths) != 4096 {
+		t.Fatal("refreshing an existing object removed the cache bound")
+	}
+}
 
 func norm() *Normalizer {
 	return New("11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333")

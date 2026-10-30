@@ -12,30 +12,31 @@ if target in ["live-ingest","live-detection","demo"]:missing +=[key for key in [
 if target=="live-detection" and not os.getenv("LIVE_ADMIN_TOKEN"):missing.append("LIVE_ADMIN_TOKEN")
 if missing:print(json.dumps({"status":"blocked","code":"BLOCKED_LIVE_CONFIGURATION","missing_variables":missing}));raise SystemExit(3)
 cfg=json.loads(Path(os.environ["AGENT_CONFIG"]).read_text(encoding="utf-8"))
-from urllib.parse import urlparse
-endpoint=urlparse(cfg["api_url"])
+from scripts.cloud_agent import validate_api_url
+from scripts.live_http import loopback_client,capture_alerts,observed_alerts
+endpoint=validate_api_url(cfg["api_url"])
 if endpoint.hostname not in ["localhost","127.0.0.1","::1"]:raise RuntimeError("Live helpers only authorize this loopback lab endpoint")
 from scripts.runtime_layout import live_assets
 try:agent,helper=live_assets(ROOT,out)
 except FileNotFoundError:
     print(json.dumps({"status":"blocked","code":"BLOCKED_LIVE_ASSETS","detail":"Agent/helper missing; use release-package or build locally with a C compiler"}));raise SystemExit(3)
 import copy,shutil,uuid
-original_rules=[];candidate_ids=[];client=None
+original_rules=[];candidate_ids=[];client=None;rule_session=None;rule_versions=set();captured_alerts=[]
 restored=False
 def restore_rules():
     global restored
-    if client and not restored:
-        for original in original_rules:
-            response=client.post("/api/v1/rule-versions/"+original["id"]+"/replays");response.raise_for_status()
-            response=client.post("/api/v1/rule-versions/"+original["id"]+"/activate",json={"reason":"restore pre-acceptance active version"});response.raise_for_status()
+    if rule_session and not restored:
+        result=rule_session.restore()
         restored=True
+        if result["status"]!="restored":raise RuntimeError("Live rule restoration incomplete; preserve rule-versions.json and operator changes")
 import atexit
 atexit.register(restore_rules)
 if target=="live-detection":
     import httpx
-    client=httpx.Client(base_url=cfg["api_url"],headers={"Authorization":"Bearer "+os.environ["LIVE_ADMIN_TOKEN"]},timeout=30)
-    response=client.get("/api/v1/rules");response.raise_for_status();original_rules=[r for r in response.json()["items"] if r["active"]]
-    if len(original_rules)!=4:raise RuntimeError("four active lab rules required")
+    from scripts.live_rules import LiveRuleSession
+    client=loopback_client(cfg["api_url"],os.environ["LIVE_ADMIN_TOKEN"])
+    rule_session=LiveRuleSession(client,out/"rule-versions.json")
+    original_rules=rule_session.begin()
     import secrets
     worker=out/secrets.token_hex(6);shutil.copy2(out/"helper",worker);worker.chmod(0o700)
     file_folder=out/"objects-file";file_folder.mkdir(exist_ok=True)
@@ -45,11 +46,9 @@ if target=="live-detection":
     os.environ["AGENT_CONFIG"]=str(config_path)
     for rule in original_rules:
         config=copy.deepcopy(rule["config"]);config["version"]="live-"+uuid.uuid4().hex[:12]
+        rule_versions.add(config["version"])
         config["sensitive_paths"].append(str(file_folder/"item"));config["web_services"].append({"exe":str(worker),"uid":os.getuid(),"service":"lab-web-live"})
-        response=client.post("/api/v1/rules/"+rule["rule_id"]+"/versions",json=config);response.raise_for_status();candidate=response.json()["id"];candidate_ids.append(candidate)
-        response=client.post("/api/v1/rule-versions/"+candidate+"/replays");response.raise_for_status();assert response.json()["status"]=="pass"
-        response=client.post("/api/v1/rule-versions/"+candidate+"/activate",json={"reason":"isolated loopback live acceptance with recorded temporary object and worker scope"});response.raise_for_status()
-    (out/"rule-versions.json").write_text(json.dumps({"temporary":candidate_ids,"previous":[r["id"] for r in original_rules]}))
+        candidate_ids.append(rule_session.activate(rule,config))
 raw=out/"events.jsonl";log=(out/"agent.log").open("w")
 process=subprocess.Popen([str(agent),"run","--config",os.environ["AGENT_CONFIG"],"--jsonl",str(raw)],stdout=log,stderr=log,cwd=ROOT)
 try:
@@ -65,9 +64,9 @@ try:
     (out/"helper-truth.json").write_text(json.dumps(truth,indent=2));time.sleep(3)
     if target=="live-detection":
         for _ in range(30):
-            response=client.get("/api/v1/alerts",params={"host_id":cfg["host_id"],"limit":100});response.raise_for_status()
-            current=[a for a in response.json()["items"] if a["rule_version"].startswith("live-")]
-            if {"reverse_shell","sensitive_file","download_execute","web_command"}<={a["category"] for a in current}:break
+            captured_alerts=capture_alerts(client,cfg["host_id"],rule_versions)
+            (out/"live-alerts-captured.json").write_text(json.dumps({"rule_versions":sorted(rule_versions),"captured_before_rule_restoration":True,"alerts":captured_alerts},indent=2),encoding="utf-8")
+            if {"reverse_shell","sensitive_file","download_execute","web_command"}<={a["category"] for a in captured_alerts}:break
             time.sleep(.5)
         else:raise RuntimeError("live scenario detection timeout; preserve actual observations")
 finally:
@@ -96,14 +95,12 @@ if "file" in suites:
 if "tcp" in suites:
     assert {"pending","established","failed","closed"}<={e["result"]["status"] for e in observed if e["event_type"].startswith("net.")}
 if target in ["live-ingest","live-detection","demo"]:
-    import httpx
-    for event in observed:
-        response=httpx.get(cfg["api_url"]+"/api/v1/events",params={"event_id":event["event_id"]},headers={"Authorization":"Bearer "+os.environ["LIVE_VIEW_TOKEN"]},timeout=10)
-        response.raise_for_status();assert response.json()["items"]
+    with loopback_client(cfg["api_url"],os.environ["LIVE_VIEW_TOKEN"],timeout=10) as viewer:
+        for event in observed:
+            response=viewer.get("/api/v1/events",params={"space":"live","event_id":event["event_id"]})
+            response.raise_for_status();assert response.json()["items"]
 if target=="live-detection":
-    import httpx
-    response=httpx.get(cfg["api_url"]+"/api/v1/alerts",params={"host_id":cfg["host_id"],"limit":100},headers={"Authorization":"Bearer "+os.environ["LIVE_VIEW_TOKEN"]},timeout=10)
-    response.raise_for_status();alerts=[a for a in response.json()["items"] if a["rule_version"].startswith("live-") and set(a["seed_event_ids"])<={e["event_id"] for e in observed}]
+    alerts=observed_alerts(captured_alerts,rule_versions,{e["event_id"] for e in observed})
     expected={"reverse_shell","sensitive_file","download_execute","web_command"}
     assert expected<={a["category"] for a in alerts},"actual live four-class evidence incomplete"
     (out/"live-alerts.json").write_text(json.dumps(alerts,indent=2))

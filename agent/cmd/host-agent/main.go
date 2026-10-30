@@ -192,10 +192,15 @@ func run() error {
 	}()
 	go func() {
 		for {
+			q.Transport(c.Metrics())
 			m := q.Snapshot()
-			body, _ := json.Marshal(map[string]interface{}{"mode": "live", "agent_version": version, "capabilities": []string{"process", "sync-vfs", "active-ipv4-tcp", "lifecycle-unconfirmed"}, "counters": m, "missing_intervals": m.Missing})
-			_ = q.Health(body)
-			_ = c.Heartbeat(ctx, body)
+			body, err := heartbeatPayload(m)
+			if err == nil {
+				_ = q.Health(body)
+				_ = c.Heartbeat(ctx, body)
+			} else {
+				fmt.Fprintln(os.Stderr, "health encoding failed:", err)
+			}
 			select {
 			case <-ctx.Done():
 				return

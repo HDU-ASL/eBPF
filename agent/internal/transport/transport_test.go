@@ -2,7 +2,6 @@ package transport
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"hostsec/agent/internal/spool"
 	"io"
@@ -74,7 +73,13 @@ func TestErrorResponseBodyCannotBypassStatusHandling(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+				c.HTTP.Transport = responseTransport(func(request *http.Request) (*http.Response, error) {
+					if status == 413 {
+						id, ids := splitRequest(request)
+						if len(ids) == 1 {
+							return splitACK(id, ids), nil
+						}
+					}
 					var body io.ReadCloser = io.NopCloser(strings.NewReader(strings.Repeat("x", 65537)))
 					if broken {
 						body = unreadableBody{}
@@ -90,7 +95,7 @@ func TestErrorResponseBodyCannotBypassStatusHandling(t *testing.T) {
 						t.Fatal("credential failure did not pause while preserving evidence")
 					}
 				case 413:
-					if err != nil || len(items) != 2 {
+					if err != nil || len(items) != 0 {
 						t.Fatalf("413 did not split by event boundary: %v", err)
 					}
 				case 422:
@@ -183,31 +188,73 @@ func TestCredentialsPauseAndNoPlainHTTP(t *testing.T) {
 		t.Fatal("auth lost data")
 	}
 }
+
+func TestHeartbeatRejectionPausesBothCredentialRoutes(t *testing.T) {
+	for _, status := range []int{401, 403} {
+		c, _ := New("https://host.invalid", "test-host-token")
+		calls := 0
+		c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+			calls++
+			return &http.Response{StatusCode: status, Header: http.Header{}, Body: unreadableBody{}}, nil
+		})
+		if err := c.Heartbeat(context.Background(), []byte(`{"mode":"live"}`)); err == nil {
+			t.Fatal("credential rejection was ignored")
+		}
+		if !c.Paused {
+			t.Fatal("heartbeat rejection did not pause host credential")
+		}
+		_ = c.Heartbeat(context.Background(), []byte(`{"mode":"live"}`))
+		q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
+		_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"}]}`))
+		items, _ := q.List()
+		_ = c.Send(context.Background(), q, items[0])
+		if calls != 1 {
+			t.Fatal("a rejected credential was retried on a second route")
+		}
+		items, _ = q.List()
+		if len(items) != 1 {
+			t.Fatal("pause discarded unconfirmed evidence")
+		}
+	}
+}
+
+func TestBatchCredentialPausePreventsHeartbeatRetries(t *testing.T) {
+	c, _ := New("https://host.invalid", "test-host-token")
+	calls := 0
+	c.HTTP.Transport = responseTransport(func(*http.Request) (*http.Response, error) {
+		calls++
+		return &http.Response{StatusCode: 403, Header: http.Header{}, Body: unreadableBody{}}, nil
+	})
+	q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
+	_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"}]}`))
+	items, _ := q.List()
+	_ = c.Send(context.Background(), q, items[0])
+	_ = c.Heartbeat(context.Background(), []byte(`{"mode":"live"}`))
+	if calls != 1 {
+		t.Fatal("paused event upload kept blindly sending heartbeat credentials")
+	}
+}
 func Test413SplitPreservesEvents(t *testing.T) {
 	q, _ := spool.Open(t.TempDir(), 10000, time.Hour)
 	_ = q.Put("b1", []byte(`{"batch_id":"b1","events":[{"event_id":"e1"},{"event_id":"e2"}]}`))
 	items, _ := q.List()
-	c := &Client{}
-	if err := c.Split(q, items[0]); err != nil {
+	c, _ := New("https://host.invalid", "test-token")
+	ids := map[string]bool{}
+	c.HTTP.Transport = responseTransport(func(request *http.Request) (*http.Response, error) {
+		id, part := splitRequest(request)
+		if len(part) > 1 {
+			return splitStatus(413), nil
+		}
+		for _, eventID := range part {
+			ids[eventID] = true
+		}
+		return splitACK(id, part), nil
+	})
+	if err := c.Send(context.Background(), q, items[0]); err != nil {
 		t.Fatal(err)
 	}
 	items, _ = q.List()
-	if len(items) != 2 {
-		t.Fatal("not split")
-	}
-	ids := map[string]bool{}
-	for _, item := range items {
-		var b struct {
-			Events []struct {
-				ID string `json:"event_id"`
-			} `json:"events"`
-		}
-		_ = json.Unmarshal(item.Payload, &b)
-		for _, e := range b.Events {
-			ids[e.ID] = true
-		}
-	}
-	if !ids["e1"] || !ids["e2"] {
+	if len(items) != 0 || !ids["e1"] || !ids["e2"] {
 		t.Fatal("event identity changed")
 	}
 }

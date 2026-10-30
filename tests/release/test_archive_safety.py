@@ -63,6 +63,18 @@ def test_failed_secret_validation_preserves_previous_completed_bundle(tmp_path):
     assert not list(out.glob(".hostsec-delivery-*.zip"))
 
 
+def test_invalid_acceptance_metadata_does_not_replace_an_existing_bundle(tmp_path):
+    root, out = tmp_path / "project", tmp_path / "output"
+    (root / "progress").mkdir(parents=True)
+    (root / "progress/final_acceptance.json").write_text("{incomplete", encoding="utf-8")
+    out.mkdir()
+    previous = out / "hostsec-delivery.zip"
+    previous.write_bytes(b"existing-completed-delivery")
+    with pytest.raises(ValueError):
+        evidence_bundle.bundle(root, out)
+    assert previous.read_bytes() == b"existing-completed-delivery"
+
+
 def test_release_rejects_private_key_content_in_unexpected_text_file(tmp_path):
     (tmp_path / "backend").mkdir()
     (tmp_path / "backend/credentials.txt").write_text("-----BEGIN " + "PRIVATE KEY-----\nprivate-canary-value\n", encoding="utf-8")

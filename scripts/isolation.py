@@ -6,11 +6,28 @@ import psycopg
 from psycopg import sql
 from sqlalchemy.engine import make_url
 ROOT=Path(__file__).resolve().parents[1]
+PG_ROUTING_ENV=("PGHOSTADDR","PGSERVICE","PGSERVICEFILE","PGSYSCONFDIR")
+
+
+def reject_routing_environment(environment=None):
+    environment=os.environ if environment is None else environment
+    present=[name for name in PG_ROUTING_ENV if name in environment]
+    if present:
+        raise RuntimeError("database_routing_environment_rejected:"+",".join(present))
+
+
+def validated_local_database_url(source):
+    reject_routing_environment()
+    url=make_url(source)
+    if url.drivername!="postgresql+psycopg" or url.query or url.host not in ["localhost","127.0.0.1","postgres"]:
+        raise RuntimeError("isolated_local_database_url_required_without_query")
+    return url
+
+
 @contextmanager
 def isolated_database(prefix="hostsec_experiment_"):
     source=os.getenv("TEST_DATABASE_URL") or os.getenv("DATABASE_URL") or json.loads((ROOT/".local/runtime.json").read_text())["database_url"]
-    url=make_url(source)
-    if url.host not in ["localhost","127.0.0.1","postgres"]:raise RuntimeError("isolated local database required")
+    url=validated_local_database_url(source)
     maintenance=url.set(drivername="postgresql",database="postgres").render_as_string(hide_password=False)
     name=prefix+uuid.uuid4().hex;old=os.getenv("DATABASE_URL")
     with psycopg.connect(maintenance,autocommit=True) as c:c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))

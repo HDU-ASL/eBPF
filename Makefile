@@ -11,6 +11,6 @@ down:
 dev-start dev-stop dev-status:
 	$(PYTHON) scripts/run.py $@
 
-.PHONY: release-package cloud-preflight test-release test-deploy deploy-build
-release-package cloud-preflight test-release test-deploy deploy-build:
+.PHONY: release-package cloud-preflight test-release test-deploy deploy-build soak live-rule-recovery
+release-package cloud-preflight test-release test-deploy deploy-build soak live-rule-recovery:
 	$(PYTHON) scripts/run.py $@ $(ARGS)

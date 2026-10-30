@@ -50,16 +50,21 @@
     "kernel_verifier": "not_run",
     "live_scenario_helpers": "source and Linux cross compilation only",
     "agent_shutdown": "decoded userspace queue and tail batch persisted; unread kernel buffer loss remains unknown",
-    "database_migration": "0001 to 0002 preserves raw events, normalized facts and queued tasks"
+    "database_migration": "0001 to 0002 preserves raw events, normalized facts and queued tasks",
+    "image_identity": "space/host/boot/proc_uid/agent_epoch/exec_seq; stable hashed image UID",
+    "alert_corrections": "matched/invalidated, evidence fingerprint and immutable history; fixture validation",
+    "endurance": "See progress/session_20261030.json and final soak/fuzz reports; mixed-source review run is not final-version Linux performance"
   },
   "limits": {
     "detector_partition_events": 10000,
     "snapshot_events": 5000,
     "retention": "not implemented",
     "startup_proc_snapshot": "not implemented; initial unknown image is preserved",
-    "cwd": "unknown in live collector",
+    "cwd": "unknown in live collector; cwd-bound backup/CI allowlists cannot be claimed live",
     "service_role": "configured exact executable plus uid; target-host validation pending",
-    "live_coverage": "no actual behavior qualified"
+    "live_coverage": "no actual behavior qualified",
+    "short_task_boundary": "not implemented in live Agent; always false; sibling task-bound DX currently fixture-only",
+    "historical_sensor_health": "not frozen; policy v2 explicitly records sensor coverage unknown"
   },
   "cloud_vm": {
     "target": "ordinary Linux x86_64 VM",

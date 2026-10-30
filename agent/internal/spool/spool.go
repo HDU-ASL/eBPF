@@ -22,11 +22,21 @@ type Envelope struct {
 }
 type Metrics struct {
 	Kernel             map[string]uint64        `json:"kernel"`
+	Transport          map[string]uint64        `json:"transport,omitempty"`
 	Overflow           uint64                   `json:"spool_overflow"`
 	Expired            uint64                   `json:"spool_expired"`
 	Corrupt            uint64                   `json:"spool_corrupt"`
 	QuarantineOverflow uint64                   `json:"quarantine_overflow"`
 	Missing            []map[string]interface{} `json:"missing_intervals"`
+	LossConditions     map[string]uint64        `json:"loss_condition_counts,omitempty"`
+	LossCountStarted   string                   `json:"loss_count_started_at,omitempty"`
+}
+
+func (q *Queue) Transport(values map[string]uint64) {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	q.Metrics.Transport = values
+	_ = q.persist()
 }
 
 func (q *Queue) Kernel(values map[string]uint64) {
@@ -66,6 +76,7 @@ func atomic(path string, data []byte) error {
 	if err != nil {
 		return err
 	}
+	defer os.Remove(tmp)
 	if _, err = f.Write(data); err == nil {
 		err = f.Sync()
 	}
@@ -83,6 +94,11 @@ func (q *Queue) persist() error {
 	return atomic(filepath.Join(q.Dir, "metrics.json"), data)
 }
 func (q *Queue) loss(kind string) {
+	if q.Metrics.LossConditions == nil {
+		q.Metrics.LossConditions = map[string]uint64{}
+		q.Metrics.LossCountStarted = time.Now().UTC().Format(time.RFC3339Nano)
+	}
+	q.Metrics.LossConditions[kind]++
 	q.Metrics.Missing = append(q.Metrics.Missing, map[string]interface{}{"observed_at_unix_ns": time.Now().UnixNano(), "reason": kind})
 	if len(q.Metrics.Missing) > 100 {
 		q.Metrics.Missing = q.Metrics.Missing[len(q.Metrics.Missing)-100:]
@@ -93,7 +109,7 @@ func (q *Queue) usage(dir string) int64 {
 	var total int64
 	entries, _ := os.ReadDir(dir)
 	for _, entry := range entries {
-		if strings.HasSuffix(entry.Name(), ".json") && entry.Name() != "metrics.json" {
+		if (strings.HasSuffix(entry.Name(), ".json") || strings.HasSuffix(entry.Name(), ".json.tmp")) && entry.Name() != "metrics.json" && entry.Name() != "metrics.json.tmp" {
 			info, err := entry.Info()
 			if err == nil {
 				total += info.Size()
@@ -180,15 +196,37 @@ func (q *Queue) Ack(id string) error {
 	return os.Remove(filepath.Join(q.Dir, id+".json"))
 }
 func (q *Queue) Quarantine(e Envelope) error {
+	return q.QuarantineReport(e, nil)
+}
+
+// Rejection metadata contains status codes and evidence IDs, never an
+// untrusted HTTP error body. It shares the bounded quarantine capacity.
+func (q *Queue) QuarantineReport(e Envelope, report []byte) error {
 	q.mu.Lock()
 	defer q.mu.Unlock()
+	if !validEnvelope(e, e.ID) {
+		return errors.New("invalid quarantine envelope")
+	}
+	if len(report) > 65536 || (len(report) > 0 && !json.Valid(report)) {
+		return errors.New("invalid quarantine report")
+	}
 	dir := filepath.Join(q.Dir, "quarantine")
 	data, _ := json.Marshal(e)
-	if q.usage(dir)+int64(len(data)) > q.Limit/8 {
+	reportPath := filepath.Join(dir, e.ID+".rejection.json")
+	var oldReportSize int64
+	if stat, err := os.Stat(reportPath); err == nil {
+		oldReportSize = stat.Size()
+	}
+	if q.usage(dir)-oldReportSize+int64(len(data)+len(report)) > q.Limit/8 {
 		q.Metrics.QuarantineOverflow++
 		q.loss("quarantine_full")
 		_ = os.Remove(filepath.Join(q.Dir, e.ID+".json"))
 		return errors.New("quarantine full")
+	}
+	if len(report) > 0 {
+		if err := atomic(reportPath, report); err != nil {
+			return err
+		}
 	}
 	return os.Rename(filepath.Join(q.Dir, e.ID+".json"), filepath.Join(dir, e.ID+".json"))
 }
@@ -205,6 +243,12 @@ func (q *Queue) Snapshot() Metrics {
 	defer q.mu.Unlock()
 	m := q.Metrics
 	m.Missing = append([]map[string]interface{}{}, m.Missing...)
+	if m.LossConditions != nil {
+		m.LossConditions = make(map[string]uint64, len(q.Metrics.LossConditions))
+		for kind, count := range q.Metrics.LossConditions {
+			m.LossConditions[kind] = count
+		}
+	}
 	return m
 }
 func (q *Queue) RecordLoss(kind string) { q.mu.Lock(); defer q.mu.Unlock(); q.loss(kind) }

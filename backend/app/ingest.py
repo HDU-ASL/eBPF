@@ -1,6 +1,7 @@
 import hashlib
+import time
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, func
 
 from backend.app.domain.contracts import canonical, validate_batch
 from backend.app.domain.models import IngestBatch, EventRow, DetectionTask
@@ -47,7 +48,12 @@ def ingest(session, batch, space, registered_host=None, replay=False):
             fresh.append(event["event_id"])
         accepted.append(event["event_id"])
     ack = {"batch_id": batch["batch_id"], "accepted": len(fresh), "duplicates": duplicates, "rejected": 0, "persisted_event_ids": accepted}
-    session.add(IngestBatch(id=batch_key, batch_id=batch["batch_id"], space=space, digest=batch_digest, ack=ack))
+    # The host admission lock is held through COMMIT. A strictly increasing
+    # logical receive timestamp orders fresh batches even if wall time moves
+    # backwards. It never proves that a detector task has finished projection.
+    latest = session.scalar(select(func.max(IngestBatch.created_at)).join(DetectionTask, DetectionTask.batch_key == IngestBatch.id).where(IngestBatch.space == space, DetectionTask.partition["host"].as_string() == host))
+    admission_time = max(time.time_ns(), int(latest or 0) + 1)
+    session.add(IngestBatch(id=batch_key, batch_id=batch["batch_id"], space=space, digest=batch_digest, ack=ack, created_at=admission_time))
     session.flush()
     session.add(DetectionTask(batch_key=batch_key, event_ids=fresh, partition={"space": space, "host": host, "boot": boot}))
     session.flush()

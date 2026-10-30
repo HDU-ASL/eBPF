@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 LOCAL = ROOT / ".local"
@@ -30,6 +31,8 @@ def run(args):
 
 
 def start():
+    from scripts.isolation import reject_routing_environment
+    reject_routing_environment()
     LOCAL.mkdir(exist_ok=True)
     CACHE.mkdir(parents=True, exist_ok=True)
     if not BIN.exists():
@@ -43,9 +46,11 @@ def start():
     os.environ["PGPASSWORD"] = password
     if not DATA.exists():
         pw = CACHE / "initdb.pw"
-        pw.write_text(password, encoding="utf-8")
-        run([str(BIN / "initdb.exe"), "-D", str(DATA), "-U", "hostsec", "--pwfile", str(pw), "--auth-host=scram-sha-256", "--auth-local=trust", "--encoding=UTF8", "--locale=C"])
-        pw.unlink()
+        try:
+            pw.write_text(password, encoding="utf-8")
+            run([str(BIN / "initdb.exe"), "-D", str(DATA), "-U", "hostsec", "--pwfile", str(pw), "--auth-host=scram-sha-256", "--auth-local=trust", "--encoding=UTF8", "--locale=C"])
+        finally:
+            pw.unlink(missing_ok=True)
         with (DATA / "postgresql.conf").open("a", encoding="utf-8") as f:
             f.write(f"\nlisten_addresses='127.0.0.1'\nport={PORT}\nmax_connections=40\nshared_buffers='64MB'\n")
     if subprocess.run([str(BIN / "pg_ctl.exe"), "-D", str(DATA), "status"], capture_output=True).returncode:

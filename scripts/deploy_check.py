@@ -32,13 +32,19 @@ def main():
                 (out / "deployment-results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
                 print(json.dumps(results))
                 return 3
+            project = compose.inspect_project(docker)
+            if project["status"] != "pass":
+                results.update(project)
+                (out / "deployment-results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+                print(json.dumps(results))
+                return 3
             # Checking an existing stack is read-only; creation belongs to up.
             if not all((ROOT / ".local/deploy" / name).is_file() for name in ["db_password", "admin_password", "model_key", "localhost.crt", "localhost.key"]):
                 results.update(status="blocked", code="DEPLOYMENT_START_REQUIRED", detail="Deployment configuration/secrets are absent; run up in the authorized environment")
                 exit_code = 3
             else:
                 try:
-                    configured = subprocess.run([docker, "compose", "-f", "deploy/compose.yaml", "config", "--quiet"], cwd=ROOT, capture_output=True, text=True, timeout=30)
+                    configured = subprocess.run([*compose.compose_command(docker), "config", "--quiet"], cwd=ROOT, capture_output=True, text=True, timeout=30)
                     daemon = subprocess.run([docker, "info", "--format", "{{.ServerVersion}}"], capture_output=True, text=True, timeout=30)
                 except (OSError, subprocess.TimeoutExpired):
                     configured = daemon = None

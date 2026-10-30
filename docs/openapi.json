@@ -657,6 +657,16 @@
             }
           },
           {
+            "name": "match_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "matched",
+              "title": "Match Status"
+            }
+          },
+          {
             "name": "cursor",
             "in": "query",
             "required": false,

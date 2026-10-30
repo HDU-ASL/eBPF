@@ -6,7 +6,7 @@ from backend.app.domain.projector import stable,order
 from backend.app.domain.contracts import canonical
 from backend.app.security import lock
 
-POLICY={"version":1,"max_events":5000,"graph_hops":2,"observation_delay_seconds":0,"projection_completed_required":True}
+POLICY={"version":2,"max_events":5000,"graph_hops":2,"observation_delay_seconds":0,"projection_completed_required":True}
 POLICY_HASH=hashlib.sha256(canonical(POLICY)).hexdigest()
 
 
@@ -41,7 +41,14 @@ def freeze(s,alert):
     nodes={n for e in edges for n in [e["source"],e["target"]]}|{n for f in facts for n in [f["subject_id"],f["object_id"]]}
     entities=[n.payload for n in s.scalars(select(Entity).where(Entity.id.in_(nodes)))]
     if nodes!={n["id"] for n in entities}:raise HTTPException(409,"snapshot_reference_not_closed")
-    content={"scope":{"space":alert.space,"host":alert.host_id,"boot":alert.boot_id},"alert":alert.payload|{"alert_id":alert.id,"evidence_version":alert.evidence_version},"events":[r.payload for r in selected],"facts":sorted(facts,key=lambda f:f["fact_id"]),"edges":sorted(edges,key=lambda e:e["edge_id"]),"entities":sorted(entities,key=lambda n:n["id"]),"policy":POLICY,"coverage":{"truncated":trimmed,"projection_only":True,"event_count":len(selected),"gaps":["snapshot_max_events"] if trimmed else []}}
+    origins=sorted({r.payload["source_origin"] for r in selected})
+    live_scope=alert.space=="live" or any(r.payload["data_origin"]=="live" for r in selected)
+    live_source=live_scope or "live" in origins
+    gaps=(["snapshot_max_events"] if trimmed else [])+(["sensor_coverage_unqualified"] if live_source else [])
+    # Projection completion proves which persisted events entered this graph.
+    # The current heartbeat cannot establish sensor health at the alert time.
+    coverage={"truncated":trimmed,"projection_only":True,"event_count":len(selected),"source_origins":origins,"sensor_coverage":"unknown_not_historically_frozen","evidence_scope":"live_scope" if live_scope else "synthetic_scope" if origins==["synthetic"] else "replay_scope","live_qualification":"not_live_qualification","gaps":gaps}
+    content={"scope":{"space":alert.space,"host":alert.host_id,"boot":alert.boot_id},"alert":alert.payload|{"alert_id":alert.id,"evidence_version":alert.evidence_version},"events":[r.payload for r in selected],"facts":sorted(facts,key=lambda f:f["fact_id"]),"edges":sorted(edges,key=lambda e:e["edge_id"]),"entities":sorted(entities,key=lambda n:n["id"]),"policy":POLICY,"coverage":coverage}
     digest=hashlib.sha256(canonical(content)).hexdigest()
     key=stable("snapshot",[alert.id,alert.evidence_version,POLICY_HASH])
     row=Snapshot(id=key,alert_id=alert.id,evidence_version=alert.evidence_version,policy_hash=POLICY_HASH,status="ready",digest=digest,content=content)

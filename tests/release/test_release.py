@@ -21,7 +21,9 @@ def build(tmp_path):
     files = {"host-agent-linux-amd64": elf(62), "sensor_bpfel.o": elf(247), "live-helper-linux-amd64": elf(62)}
     for name, data in files.items():
         (out / name).write_bytes(data)
-    (out / "build.json").write_text(json.dumps({"artifacts": {n: hashlib.sha256(d).hexdigest() for n, d in files.items()}, "kernel_verification": "not_run"}))
+    from scripts.run import source_digest
+    source = source_digest(tmp_path / "project")
+    (out / "build.json").write_text(json.dumps({"artifacts": {n: hashlib.sha256(d).hexdigest() for n, d in files.items()}, "source_sha256": source, "source_sha256_after": source, "source_changed_during_build": False, "kernel_verification": "not_run"}))
     return out
 
 
@@ -59,6 +61,36 @@ def test_release_rejects_wrong_architecture_and_tampered_artifact(tmp_path):
     (compiled / "host-agent-linux-amd64").write_bytes(elf(62) + b"changed")
     with pytest.raises(ValueError, match="build manifest"):
         package_release.package(root, compiled, tmp_path / "out")
+
+
+def test_release_rejects_binary_build_from_a_different_source_tree(tmp_path):
+    root = tmp_path / "project"
+    (root / "agent").mkdir(parents=True)
+    source = root / "agent/version.go"
+    source.write_text("package main // original", encoding="utf-8")
+    compiled = build(tmp_path)
+    source.write_text("package main // changed after build", encoding="utf-8")
+    with pytest.raises(ValueError, match="build source identity"):
+        package_release.package(root, compiled, tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+
+
+def test_tar_write_failure_preserves_previous_completed_release(tmp_path, monkeypatch):
+    root = tmp_path / "project"
+    root.mkdir()
+    compiled = build(tmp_path)
+    out = tmp_path / "out"
+    out.mkdir()
+    archive = out / (package_release.PREFIX + ".tar.gz")
+    previous = b"previous-completed-release"
+    archive.write_bytes(previous)
+    def fail(*args, **kwargs):
+        raise OSError("controlled write failure")
+    monkeypatch.setattr(package_release.tarfile.TarFile, "addfile", fail)
+    with pytest.raises(OSError, match="controlled write failure"):
+        package_release.package(root, compiled, out)
+    assert archive.read_bytes() == previous
+    assert not list(out.glob(".hostsec-release-*.tar.gz"))
 
 
 def test_preflight_does_not_promote_workstation_to_live(monkeypatch, tmp_path):
@@ -108,6 +140,42 @@ def test_config_rejects_the_same_ambiguous_endpoints_as_agent(tmp_path, endpoint
     with pytest.raises(ValueError, match="HTTPS root"):
         cloud_agent.configure("11111111-1111-4111-8111-111111111111", endpoint, tmp_path / "absent-token", tmp_path / "config.json", root=tmp_path)
     assert not (tmp_path / "config.json").exists()
+
+
+@pytest.mark.parametrize("exe,uid,service", [
+    ("/usr/bin/python3", 1001, "x" * 257),
+    ("/usr/bin/python3", 1001, "服" * 257),
+    ("/usr/bin/python3", 1001, "\ud800"),
+    ("/usr/bin/python3", 1001, "web\x00hidden"),
+    ("/usr/bin/python3", 1001, " \t"),
+    ("/usr/bin/python3", True, "web"),
+    ("/usr/bin/python3", 1.0, "web"),
+    ("/usr/bin/python3", 4294967295, "web"),
+    ("/usr/bin/python3", None, "web"),
+    ("/usr/bin/python3", -1, "web"),
+    ("/", 1001, "web"),
+    ("/usr/..", 1001, "web"),
+    ("usr/bin/python3", 1001, "web"),
+    ("/" + "x" * 4096, 1001, "web"),
+    ("/bin/\ud800", 1001, "web"),
+    ("/bin/python\x00hidden", 1001, "web"),
+])
+def test_config_rejects_invalid_service_profile_before_state_creation(tmp_path, exe, uid, service):
+    token = tmp_path / "token"
+    token.write_text("private-canary-token")
+    token.chmod(0o600)
+    config = tmp_path / ".local/agent/config.json"
+    with pytest.raises(ValueError, match="service"):
+        cloud_agent.configure("11111111-1111-4111-8111-111111111111", "https://localhost:8443", token, config,
+                              root=tmp_path, service_exe=exe, service_uid=uid, service_name=service)
+    assert not (tmp_path / ".local").exists()
+
+
+def test_service_profile_unicode_limit_counts_characters_and_preserves_label():
+    name = "服" * 256
+    assert cloud_agent.service_profile("/usr/bin/python3", 4294967294, name) == [
+        {"exe": "/usr/bin/python3", "uid": 4294967294, "service": name}]
+    assert cloud_agent.service_profile(None, None, None) == []
 
 
 def test_load_probe_keeps_bounded_actual_error_evidence(monkeypatch):

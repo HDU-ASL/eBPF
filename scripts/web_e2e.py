@@ -3,11 +3,12 @@ import json,os,secrets,subprocess,sys,time,uuid
 from pathlib import Path
 import httpx,psycopg
 from psycopg import sql
-from sqlalchemy.engine import make_url
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.isolation import validated_local_database_url
 out=Path(os.environ.get("EVIDENCE_DIR",ROOT/".local/web-e2e"));out.mkdir(parents=True,exist_ok=True)
 source=os.getenv("TEST_DATABASE_URL") or json.loads((ROOT/".local/runtime.json").read_text())["database_url"]
-url=make_url(source);db="hostsec_e2e_"+uuid.uuid4().hex
+url=validated_local_database_url(source);db="hostsec_e2e_"+uuid.uuid4().hex
 maintenance=url.set(drivername="postgresql",database="postgres").render_as_string(hide_password=False)
 with psycopg.connect(maintenance,autocommit=True) as c:c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db)))
 os.environ["DATABASE_URL"]=url.set(database=db).render_as_string(hide_password=False)
@@ -51,7 +52,28 @@ try:
     with Session.begin() as s:
         existing=s.query(DetectionTask).filter(DetectionTask.partition["space"].as_string()==replay["space"]).first()
         existing.id="browser-blocked-fixture";existing.status="blocked";existing.attempts=5;existing.error_code="detector_processing_failed"
-    env=os.environ.copy();env["E2E_CREDENTIALS"]=json.dumps(credentials);env["E2E_SPACE"]=replay["space"]
+    # Separate history case: freeze a DX match before late foreign overwrite.
+    # The original browser fixture remains a single reviewed sensitive alert.
+    from tests.factory import Stream, batch, fileobj
+    from backend.app.ingest import ingest
+    correction_space="replay-correction-"+uuid.uuid4().hex
+    correction=Stream();correction.exec(exe="/usr/bin/python3",task=True,when=1);correction.net(when=2)
+    correction.io("write",path="/tmp/lab/item",inode="8001",when=3)
+    correction.exec(exe="/tmp/lab/item",file=fileobj("f1","/tmp/lab/item","8001"),seq=2,when=5)
+    with Session.begin() as s:ingest(s,batch(correction.events,space=correction_space),correction_space,replay=True)
+    drain()
+    with Session.begin() as s:
+        old=s.query(Alert).filter_by(space=correction_space,category="download_execute").one()
+        create_job(s,old.id,"browser-correction",uuid.uuid4().hex,config)
+    correction.io("write",proc="foreign",path="/tmp/lab/item",inode="8001",when=4)
+    with Session.begin() as s:ingest(s,batch([correction.events[-1]],space=correction_space),correction_space,replay=True)
+    drain()
+    race_space="replay-selection-"+uuid.uuid4().hex
+    race=Stream();race.exec("first",exe="/usr/bin/cat",when=1);race.io(proc="first",file="first-file",when=2)
+    race.exec("second",exe="/usr/bin/cat",when=3);race.io(proc="second",file="second-file",when=4)
+    with Session.begin() as s:ingest(s,batch(race.events,space=race_space),race_space,replay=True)
+    drain()
+    env=os.environ.copy();env["E2E_CREDENTIALS"]=json.dumps(credentials);env["E2E_SPACE"]=replay["space"];env["E2E_CORRECTION_SPACE"]=correction_space;env["E2E_RACE_SPACE"]=race_space
     env["PLAYWRIGHT_BROWSERS_PATH"]=str(ROOT/".local/playwright")
     for name,args in [("api",[sys.executable,"-m","uvicorn","backend.app.api.main:app","--host","127.0.0.1","--port","8000"]),("web",[sys.executable,"scripts/tool.py","web","dev"])]:
         log=(out/(name+".log")).open("w",encoding="utf-8");logs.append(log)

@@ -4,6 +4,9 @@ import subprocess
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.run import source_digest
+source_before=source_digest(ROOT)
 env=os.environ.copy();env["GOTOOLCHAIN"]="local"
 out=Path(env.get("EVIDENCE_DIR",ROOT/".local"));out.mkdir(exist_ok=True)
 p=subprocess.run([sys.executable,"scripts/bpf_build.py"],cwd=ROOT)
@@ -35,5 +38,7 @@ shutil.copy2(ROOT/".local/sensor_bpfel.o",out/"sensor_bpfel.o")
 files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file() and p.suffix not in [".log",".json"]}
 compiler_command=[str(ROOT/".tools/zig-x86_64-windows-0.14.1/zig.exe"),"version"] if os.name=="nt" else [os.getenv("BPF_CC","clang"),"--version"]
 toolchain={"go":subprocess.check_output([go,"version"],env=env,text=True).strip(),"compiler":subprocess.check_output(compiler_command,text=True).strip()[:2048]}
-(out/"build.json").write_text(json.dumps({"artifacts":files,"kernel_verification":"not_run","go":"1.24.7","cilium_ebpf":"0.19.0","compiler":"Zig 0.14.1" if os.name=="nt" else "target clang","actual_toolchain":toolchain},indent=2))
+generated={str(path.relative_to(ROOT).as_posix()):hashlib.sha256(path.read_bytes()).hexdigest() for path in (ROOT/"agent/internal/collector").glob("*_bpfel.*") if path.is_file() and path.suffix in [".go",".o"]}
+source_after=source_digest(ROOT)
+(out/"build.json").write_text(json.dumps({"artifacts":files,"generated_bpf2go_artifacts":generated,"source_sha256":source_before,"source_sha256_after":source_after,"source_changed_during_build":source_before!=source_after,"kernel_verification":"not_run","go":"1.24.7","cilium_ebpf":"0.19.0","compiler":"Zig 0.14.1" if os.name=="nt" else "target clang","actual_toolchain":toolchain},indent=2))
 print(json.dumps({"compiled":files,"kernel_verification":"not_run"}))

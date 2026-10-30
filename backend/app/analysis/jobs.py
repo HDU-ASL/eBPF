@@ -33,6 +33,7 @@ def create_job(s,alert_id,user_id,key,config=None):
     # that order here: alert-row -> partition would deadlock with a rebuild.
     lock(s,"detector:"+":".join([alert.space,alert.host_id,alert.boot_id]))
     alert=s.scalar(select(Alert).where(Alert.id==alert_id).with_for_update().execution_options(populate_existing=True))
+    if alert.payload.get("match_status","matched")!="matched":raise HTTPException(409,"alert_evidence_invalidated")
     snapshot=freeze(s,alert)
     config_hash=hashlib.sha256(canonical(config)).hexdigest()
     natural=": ".join([alert_id,snapshot.id,config_hash,"0"])
@@ -120,12 +121,19 @@ def finish(s,job_id,token,status,result=None,error=None,now=None):
     if result is not None:
         from backend.app.analysis.validator import validate
         validated=validate(s,job_id,token,result)
+        validated["model_analysis_status"]=validated["analysis_status"]
+        validated["analysis_status"]=status
         s.add(AnalysisResult(id=f"{job_id}:1",job_id=job_id,attempt_id=f"{job_id}:{token}",payload=validated))
     job.status=status;job.error_code=error
     return {"id":job_id,"status":status}
 
 
-def fail_without_lease(s,job_id,token,error):
+def fail_without_lease(s,job_id,token,error,now=None):
+    now=time.time_ns() if now is None else now
     job=s.scalar(select(AnalysisJob).where(AnalysisJob.id==job_id).with_for_update())
     if job and job.status=="running" and job.lease_token==token:
-        job.status="cancelled" if job.cancel_requested else "failed";job.error_code=error
+        if job.cancel_requested:job.status="cancelled";job.error_code=error
+        elif int(job.deadline)<=now:job.status="failed";job.error_code="deadline_exceeded"
+        elif int(job.lease_until)>now:job.status="failed";job.error_code=error
+        # An expired owner cannot turn a recoverable task into a terminal
+        # failure. The queue reclaimer retains its deadline and reservations.

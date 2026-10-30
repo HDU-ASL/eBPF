@@ -60,6 +60,128 @@ def test_every_edge_has_endpoints_and_raw_reference():
         assert set(edge["event_ids"]) <= ids
 
 
+def test_exec_keeps_both_instance_image_and_executable_object_relations():
+    stream = Stream()
+    event = stream.exec(file=fileobj("exe-object", "/bin/sh", "9001"))
+    graph = project(stream.events)
+    nodes = {node["id"]: node for node in graph["entities"]}
+    pairs = {(nodes[edge["source"]]["kind"], nodes[edge["target"]]["kind"]) for edge in graph["edges"]}
+    assert pairs == {("process", "image"), ("image", "file")}
+    assert len(graph["facts"]) == 2 and len(graph["edges"]) == 2
+    assert all(edge["event_ids"] == [event["event_id"]] for edge in graph["edges"])
+
+
+@pytest.mark.parametrize("kind", ["exec", "read", "write", "fork"])
+def test_valid_missing_process_identity_does_not_break_partition(kind):
+    from backend.app.domain.contracts import validate_event
+    stream = Stream()
+    event = stream.exec() if kind == "exec" else stream.fork("p1", "child") if kind == "fork" else stream.io(kind)
+    event.update(proc_uid=None, exec_seq=None, image_resolution_status="image_unknown")
+    validate_event(event)
+    result = RuleEngine().rebuild(events=stream.events)
+    assert result["alerts"] == []
+    assert result["facts"] == []
+
+
+def test_unknown_callback_process_keeps_known_connection_initiator_relation():
+    from backend.app.domain.contracts import validate_event
+    stream = Stream()
+    stream.exec(when=1)
+    event = stream.net(when=2)
+    event.update(proc_uid=None, exec_seq=None, image_resolution_status="image_unknown")
+    validate_event(event)
+    result = RuleEngine().rebuild(events=stream.events)
+    assert any(row["category"] == "reverse_shell" for row in result["alerts"])
+    connect = [edge for edge in result["edges"] if edge["edge_type"] == "connect"]
+    assert len(connect) == 1 and connect[0]["event_ids"] == [event["event_id"]]
+    nodes = {node["id"]: node for node in result["entities"]}
+    assert nodes[connect[0]["source"]]["proc_uid"] == "p1"
+    assert all(node["entity_uid"] is not None for node in nodes.values())
+
+
+@pytest.mark.parametrize("new_exec_observed", [False, True])
+def test_agent_restart_scopes_image_sequence_and_backup_exemption(new_exec_observed):
+    from backend.app.domain.contracts import validate_event
+    stream = Stream()
+    stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+    epoch = "44444444-4444-4444-8444-444444444444"
+    if new_exec_observed:
+        stream.exec(exe="/bin/sh", when=2, seq=1)
+    stream.io(when=3, seq=1)
+    new_events = stream.events[1:]
+    for sequence, event in enumerate(new_events, 1):
+        event.update(agent_epoch=epoch, sequence=str(sequence), event_id=f"{stream.host}:{stream.boot}:{epoch}:{sequence}")
+        validate_event(event)
+    result = RuleEngine().rebuild(events=stream.events)
+    assert any(row["category"] == "sensitive_file" for row in result["alerts"])
+    images = [node for node in result["entities"] if node["kind"] == "image"]
+    assert len(images) == 2 and {node["agent_epoch"] for node in images} == {stream.events[0]["agent_epoch"], epoch}
+    old = next(node for node in images if node["agent_epoch"] != epoch)
+    assert old["exe_path"] == "/usr/sbin/lab-backup"
+
+
+def test_denied_paths_without_object_identity_do_not_overwrite_each_other():
+    from backend.app.domain.contracts import validate_event
+    stream = Stream()
+    stream.exec(exe="/usr/bin/cat", when=1)
+    attempted = []
+    for when, path in [(2, "/opt/lab/private/demo.conf"), (3, "/opt/lab/private/other.conf")]:
+        event = stream.io("open", path=path, rv=-13, when=when)
+        for field in ["file_uid", "dev_major", "dev_minor", "inode", "mount_context"]:
+            event["object"][field] = None
+        validate_event(event)
+        attempted.append(event["event_id"])
+    config = copy.deepcopy(DEFAULT)
+    config["sensitive_paths"].append("/opt/lab/private/other.conf")
+    alerts = RuleEngine(config).rebuild(events=stream.events)["alerts"]
+    assert len(alerts) == 2 and len({row["id"] for row in alerts}) == 2
+    assert set(attempted) <= {event_id for row in alerts for event_id in row["seed_event_ids"]}
+    assert all(row["access_state"] == "denied" for row in alerts)
+
+
+def test_incomplete_file_identity_does_not_merge_reads_by_path():
+    stream = Stream()
+    stream.exec(exe="/usr/bin/cat", when=1)
+    for file_uid, when in [("first-object", 2), ("second-object", 3)]:
+        event = stream.io(file=file_uid, when=when)
+        event["object"]["inode"] = None
+    alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+    assert len(alerts) == 2
+    assert {tuple(row["object_ids"]) for row in alerts} == {("first-object",), ("second-object",)}
+
+
+@pytest.mark.parametrize("uid,euid", [(1002, 1002), (1001, 0), (1001, None)])
+def test_file_allowlist_uses_operation_identity_after_in_process_credential_change(uid, euid):
+    stream = Stream()
+    stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+    event = stream.io(when=2)
+    event.update(uid=uid, euid=euid)
+    assert any(row["category"] == "sensitive_file" for row in RuleEngine().rebuild(events=stream.events)["alerts"])
+
+
+@pytest.mark.parametrize("fork_uid", [1001, 1002])
+def test_web_service_uid_is_the_worker_identity_at_fork(fork_uid):
+    stream = Stream()
+    stream.exec("worker", exe="/usr/bin/gunicorn", service="web", when=1)
+    fork = stream.fork("worker", "child", when=2)
+    fork.update(uid=fork_uid, euid=fork_uid)
+    stream.exec("child", when=3)
+    alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+    assert any(row["category"] == "web_command" for row in alerts) is (fork_uid == 1001)
+
+
+@pytest.mark.parametrize("exe,service", [("/usr/sbin/sshd", None), ("/usr/bin/gunicorn", "web")])
+def test_public_root_connection_is_not_borrowed_by_spawned_shell(exe, service):
+    stream = Stream()
+    stream.exec("public", exe=exe, service=service, when=1)
+    stream.net("public", when=2)
+    stream.fork("public", "child", when=3)
+    stream.exec("child", when=4)
+    alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+    assert not any(row["category"] == "reverse_shell" for row in alerts)
+    assert any(row["category"] == "web_command" for row in alerts) is (service == "web")
+
+
 @pytest.mark.parametrize("worker_at_fork", [False, True])
 def test_web_worker_identity_is_resolved_at_branch_creation(worker_at_fork):
     s = Stream()
@@ -106,3 +228,49 @@ def test_web_fork_and_later_exec_at_same_time_keep_event_order():
     alerts = [a for a in RuleEngine().rebuild(events=s.events)["alerts"] if a["category"] == "web_command"]
     assert len(alerts) == 1
     assert set(alerts[0]["seed_event_ids"]) == {worker["event_id"], fork["event_id"], child["event_id"]}
+
+
+@pytest.mark.parametrize("read_seq", [None, 2])
+def test_unknown_or_unseen_image_cannot_borrow_backup_allowlist(read_seq):
+    stream = Stream()
+    stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+    event = stream.io(seq=read_seq, when=2)
+    if read_seq is None:
+        event["image_resolution_status"] = "image_unknown"
+    alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+    assert [row["category"] for row in alerts] == ["sensitive_file"]
+
+
+def test_later_maintenance_image_does_not_allowlist_earlier_shell():
+    stream = Stream()
+    old = stream.exec(when=1)
+    stream.exec(seq=2, service="maintenance", cwd="/opt/maintenance", when=2)
+    stream.net(port=45679, owner_seq=1, when=3)
+    alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+    reverse = [row for row in alerts if row["category"] == "reverse_shell"]
+    assert len(reverse) == 1 and old["event_id"] in reverse[0]["seed_event_ids"]
+
+
+@pytest.mark.parametrize("public_at_fork", [False, True])
+def test_task_branches_keep_public_root_boundary_from_fork_image(public_at_fork):
+    from backend.app.detection.engine import Context
+    stream = Stream()
+    stream.exec("parent", exe="/usr/sbin/sshd" if public_at_fork else "/usr/bin/python3", task=not public_at_fork, when=1)
+    stream.fork("parent", "left", when=2)
+    stream.fork("parent", "right", when=3)
+    stream.exec("parent", exe="/usr/bin/python3" if public_at_fork else "/usr/sbin/sshd", task=public_at_fork, seq=2, when=4)
+    context = Context(stream.events, DEFAULT)
+    assert (context.key("left", 5 * 10**9) == context.key("right", 5 * 10**9)) is (not public_at_fork)
+
+
+@pytest.mark.parametrize("read_when,foreign_write", [(305.1, False), (7, True)])
+def test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read(read_when, foreign_write):
+    stream = Stream()
+    stream.exec(exe="/usr/bin/python3", task=True, when=1)
+    stream.net(when=2)
+    stream.io("write", file="script", path="/tmp/lab/a.py", inode="8001", when=3)
+    stream.exec(exe="/usr/bin/python3", args=["/usr/bin/python3", "/tmp/lab/a.py"], seq=2, when=5)
+    if foreign_write:
+        stream.io("write", proc="foreign", file="script", path="/tmp/lab/a.py", inode="8001", when=6)
+    stream.io("read", file="script", path="/tmp/lab/a.py", inode="8001", seq=2, when=read_when)
+    assert not any(row["category"] == "download_execute" for row in RuleEngine().rebuild(events=stream.events)["alerts"])

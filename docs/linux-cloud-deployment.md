@@ -20,7 +20,11 @@ python scripts/run.py deploy-build
 
 `release-package`先重新构建Agent，再生成 `artifacts/<run_id>/hostsec-0.1.0-linux-amd64.tar.gz`、同名`.sha256`、`release-manifest.json`。`deploy-build`仅构建本地管理端镜像，记录实际镜像ID/RepoDigests，不启动服务、不创建凭据、不推送注册表。缺Docker返回blocked3。GitHub手动工作流 `linux-release-package` 可在Ubuntu上执行这条构建链；本轮未运行该远端工作流。
 
+`build.json`记录构建前后源码摘要和bpf2go生成物摘要。打包要求构建源码与当前源码一致；缺来源、构建期间变化或旧构建配新源码都会拒绝，需要重新执行`release-package`。tar先在临时文件中完成并同步，再替换目标文件，构建失败保留此前完整包。工程回归及其源码版本以`progress`最新记录为准。
+
 构建、启动、停止和部署检查均先核验 `default` Docker context 的本机 Unix socket 或 named pipe；继承的远程 `DOCKER_HOST`、非默认 `DOCKER_CONTEXT` 或实际远程 endpoint 会返回 blocked，不操作该 daemon，也不自动切换全局 context。请在部署 VM 上确认命令所用的本机 Docker 配置。
+
+Compose命令显式固定配置中的项目名，继承的`COMPOSE_PROJECT_NAME`不能改变目标。启动、停止与检查会核对已有容器的工作目录和配置文件标签；同名栈来自另一份checkout时拒绝接管。迁移到新路径前先安排备份与有计划的切换，不通过改环境变量让当前脚本接管另一套栈。
 
 把tar包及校验文件通过已有的私密传输通道送到VM。下面命令在你选择的目录解包，不安装系统服务：
 
@@ -44,6 +48,8 @@ python3 -m venv .venv
 ```
 
 `up`在`.local/deploy`生成实验用30天localhost证书及随机口令，启动迁移和管理栈，实际验证TLS信任、前端、数据库就绪、未登录请求401、必要容器状态，并记录镜像ID/RepoDigests。已有数据库不删除；`0001`升级`0002`保留事实、事件与任务。应先备份现有数据库，再在测试实例检查升级；已有数据卷不构成“全新部署成功”的证据。
+
+若发现已保留的PostgreSQL卷而本目录缺少原`db_password`或`admin_password`，启动会blocked且不生成替代口令。PostgreSQL已有数据目录不会因新的`POSTGRES_PASSWORD_FILE`自动改密；应从受保护备份恢复与该卷配套的原凭据，再启动。当前仍未执行真实fresh Docker首启。
 
 默认Web只绑定VM的 **127.0.0.1:8443**，PostgreSQL不对外发布端口。通过你已有的SSH配置访问，例如在自己的电脑上运行：
 
@@ -77,6 +83,10 @@ sudo env SSL_CERT_FILE="$PWD/.local/deploy/localhost.crt" \
 
 Web执行规则需明确服务身份，可给配置脚本同时指定`--service-exe`、`--service-uid`、`--service-name`。填真实执行映像路径，解释器服务可能是`/usr/bin/python3.12`而不是gunicorn脚本；使用专用UID避免把同UID的其他Python任务当同一服务。这里只是声明规则所需角色，不产生HTTP请求归因。服务应在采集启动后运行；启动前已存在进程的映像/cwd快照覆盖仍有限。
 
+Agent示例的`service_profiles`默认留空。实际服务的`exe`、`uid`、`service`必须同时与生效规则`web_services`中的三元组一致；`cloud_agent.py`只生成Agent配置，不修改后端规则。先按实际身份建立候选规则、运行固定回放并通过激活门槛，再采集该服务；`rules/default.v1.json`中的身份用于fixture参考，不能当作对任意云服务的自动发现。缺少对应配置时不触发WX，不能据此认定内核挂点失败。
+
+当前Agent的`cwd`未采集、始终为null，`task_boundary`也始终为false；依赖cwd的维护允许条目和跨进程任务边界，只能保留为fixture规则验证，不能称为真实采集覆盖。冻结模型快照尚未纳入告警窗口内的历史sensor丢失区间；本地或主机当前健康计数不能证明该窗口完整。
+
 ## 4. 分项验收
 
 Agent-only VM的配置工具只需系统Python3。行为验收还需要项目虚拟环境和`backend/requirements.lock`依赖，按第2节前两行准备即可，不要求安装Docker。发布包已有无害助手，live脚本优先使用它，不要求VM上安装C编译器。
@@ -94,6 +104,20 @@ export AGENT_CONFIG="$PWD/.local/agent/config.json"
 
 Agent-only VM改用实际传来的公共CA路径。LIVE_VIEW_TOKEN/LIVE_ADMIN_TOKEN仅从受保护环境提供，实际值不写命令行或证据；用`sudo`启动验收shell时明确保留这些变量和SSL_CERT_FILE/AGENT_CONFIG，不能假设默认sudo会传递它们。模型条件具备时另跑`live-model`。live脚本当前按实验回环端点设计，跨VM通过本机SSH隧道连接。
 
+`live-model`只计入本轮取得新claim的real attempt、同一attempt返回证据ID的只读工具及其发布结果。命中自然键的旧终态结果或另一worker已claim时明确blocked，不以旧成功证明当前凭据或网络可用；失败且未记录响应时网络调用状态为unknown。模型门槛回归使用注入runner，当前真实模型验证仍未完成。
+
+Live验收HTTP客户端显式排除环境代理，同时用SSL上下文保留`SSL_CERT_FILE`信任。`live-detection`分页读取规则，临时激活前后将原版本、候选ID和状态同步到本次`rule-versions.json`；激活及恢复使用`expected_active_version_id`比较交换。管理员期间启用新版本时保留其变更，并把无法完整恢复的状态写入checkpoint。告警仅按本轮确切配置版本集合在恢复前捕获，结束后再核对其种子均来自本轮原始事件，保存捕获副本；不把旧run的`live-*`告警算作本次通过。
+
+若中断后需恢复，保留原失败checkpoint，使用已授权的本机/SSH隧道和相同CA信任执行：
+
+```sh
+.venv/bin/python scripts/run.py live-rule-recovery \
+  --checkpoint artifacts/<original-run-id>/rule-versions.json \
+  --api-url https://localhost:8443
+```
+
+`LIVE_ADMIN_TOKEN`仍只从环境读取。恢复只处理仍为记录中临时ID的版本，冲突不覆盖管理员版本；新恢复结果写入新run目录，原checkpoint不改写。上述规则控制目前只有mock工程回归，真实live仍未验证。
+
 验收必须核对短进程、成功/失败exec、非主线程exec、open/EOF/正数字节、同路径不同对象、TCP pending/established、主机/boot/空间隔离和原始事件ID。每条命令都经`python scripts/run.py <target>`或Make同入口记录命令、退出码、源码与环境摘要。
 
 管理页新增“检测队列”（仅admin）：显示queued/retry_wait/blocked、尝试次数、错误和分区，填写理由后可重新排队并留审计。不能靠反复重试绕过容量上限。detector现在对异常任务持久退避，5次失败后blocked；忙分区和坏主机不阻塞其他主机。
@@ -103,5 +127,7 @@ Agent-only VM改用实际传来的公共CA路径。LIVE_VIEW_TOKEN/LIVE_ADMIN_TO
 当前每host/boot/space保留分区**最多10,000事件**，还没有滚动检查点/保留策略；达到上限会明确blocked，后续原始事件仍可入库但该分区检测停止。按200事件/秒持续运行，一个新分区约50秒便达到该规模，因此现阶段适合受控短期试验，不能作为长期生产云主机防护上线。不要删除冻结快照仍引用的事实来绕开限制，也不要把回放切空间当live恢复措施。
 
 SIGINT/SIGTERM会关闭ring reader、排空已解码队列并落盘尾批；退出时尚留在内核buffer的数量仍标为未知缺口。spool容量256MiB、TTL24小时；网络中断/ACK丢失保留原批次重试。模型失败不影响规则告警与人工复核。systemd配置仅为可选模板，本轮没有安装服务。
+
+收到413时，原始父批继续保留在spool作为恢复依据，派生请求使用确定性子批ID及原event_id，沿用父批创建时间；部分子批已ACK后重启可幂等重试。只有全部确认才删除父批；存在409/422或单事件仍413时，父批与有界结构化拒绝报告一同隔离，报告区分已确认ID和实际拒绝范围，不保存不可信错误正文。401/403会在当前Agent进程内同时暂停事件与心跳HTTP，采集仍受spool容量限制；修复受保护token文件后重启Agent再尝试。`metrics.json`中的transport暂停/重试值及loss条件计数用于排障，不能把未知内核缺口解释为精确丢失事件数。
 
 `python scripts/run.py down`停止管理栈并保留数据库卷；先正常停止Agent，再备份数据库与spool。部署证书、主机令牌、用户会话和数据库备份都不进入发布包。完整生产能力还需长期保留/增量检测、目标内核真实行为、参考负载与业务影响、真实模型及独立研究验收。当前总体P0状态仍blocked。

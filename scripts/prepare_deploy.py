@@ -39,7 +39,7 @@ def prepare(root=ROOT, openssl=None):
                     stream.write(secrets.token_urlsafe(32) if name != "model_key" else "")
             except FileExistsError:
                 pass
-        if name != "model_key" and not path.read_text(encoding="utf-8").strip():
+        if name != "model_key" and not path.read_bytes().decode("utf-8").rstrip("\n"):
             raise ValueError("deployment_required_secret_empty")
         if os.name == "posix":
             path.chmod(0o444)

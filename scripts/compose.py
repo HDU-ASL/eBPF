@@ -1,6 +1,7 @@
 """Local-only Compose lifecycle; record actual runtime qualification separately."""
 import json
 import os
+import re
 import shutil
 import ssl
 import subprocess
@@ -14,6 +15,62 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.docker_scope import inspect_local_docker
+from scripts.archive_safety import linked, reject_links
+
+
+def project_settings():
+    config_file = ROOT / "deploy/compose.yaml"
+    reject_links(config_file, ROOT)
+    config = yaml.safe_load(config_file.read_text(encoding="utf-8"))
+    name = config.get("name")
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name):
+        raise ValueError("deployment_project_name_invalid")
+    volume = config.get("volumes", {}).get("pgdata") or {}
+    volume_name = volume.get("name", name + "_pgdata")
+    if not isinstance(volume_name, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", volume_name):
+        raise ValueError("deployment_volume_name_invalid")
+    return name, config_file.resolve(), volume_name
+
+
+def compose_command(docker):
+    name, config_file, _ = project_settings()
+    # -p outranks inherited COMPOSE_PROJECT_NAME and values loaded from .env.
+    return [docker, "compose", "--project-name", name, "-f", str(config_file)]
+
+
+def inspect_project(docker, for_start=False):
+    """Read ownership before mutations; never adopt another checkout's stack."""
+    try:
+        name, config_file, volume_name = project_settings()
+        containers = subprocess.run([docker, "ps", "--all", "--quiet", "--filter", "label=com.docker.compose.project=" + name], check=True, capture_output=True, text=True, timeout=20)
+        identifiers = containers.stdout.split()
+        if any(not re.fullmatch(r"[a-f0-9]{12,64}", value) for value in identifiers):
+            raise ValueError("container_inventory_invalid")
+        if identifiers:
+            inspected = subprocess.run([docker, "container", "inspect", "--format", "{{json .Config.Labels}}", *identifiers], check=True, capture_output=True, text=True, timeout=20)
+            labels = [json.loads(line) for line in inspected.stdout.splitlines() if line.strip()]
+            if len(labels) != len(identifiers):
+                raise ValueError("container_ownership_inventory_incomplete")
+            for row in labels:
+                if not isinstance(row, dict) or row.get("com.docker.compose.project") != name or Path(row.get("com.docker.compose.project.working_dir", "")).resolve() != config_file.parent or Path(row.get("com.docker.compose.project.config_files", "")).resolve() != config_file:
+                    return {"status": "blocked", "code": "BLOCKED_DEPLOYMENT_PROJECT_OWNERSHIP", "detail": "Existing Compose project belongs to another checkout or lacks ownership labels; no containers or volumes were changed", "project": name}
+        result = {"status": "pass", "project": name, "owned_container_count": len(identifiers), "existing_data_volume": "not_checked"}
+        if for_start:
+            volumes = subprocess.run([docker, "volume", "ls", "--quiet", "--filter", "name=" + volume_name], check=True, capture_output=True, text=True, timeout=20)
+            exists = volume_name in volumes.stdout.splitlines()
+            result["existing_data_volume"] = exists
+            if exists:
+                missing = []
+                for filename in ["db_password", "admin_password"]:
+                    path = ROOT / ".local/deploy" / filename
+                    reject_links(path, ROOT)
+                    if linked(path) or not path.is_file() or not path.read_bytes().decode("utf-8").rstrip("\n"):
+                        missing.append(filename)
+                if missing:
+                    return {"status": "blocked", "code": "BLOCKED_EXISTING_DATABASE_CREDENTIALS", "detail": "A retained PostgreSQL volume exists; restore its protected credentials before startup. New passwords were not generated and the volume was not changed", "missing_secret_files": missing, "project": name}
+        return result
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
+        return {"status": "blocked", "code": "BLOCKED_DEPLOYMENT_PROJECT_INSPECTION", "error_type": type(error).__name__}
 
 
 def write_result(result):
@@ -24,7 +81,7 @@ def write_result(result):
 
 
 def runtime_inventory(docker):
-    command = [docker, "compose", "-f", "deploy/compose.yaml"]
+    command = compose_command(docker)
     containers = subprocess.run([*command, "ps", "--all", "--format", "json"], cwd=ROOT, check=True, capture_output=True, text=True)
     rows = json.loads(containers.stdout) if containers.stdout.strip().startswith("[") else [json.loads(line) for line in containers.stdout.splitlines() if line.strip()]
     # Compose versions may change columns. Retain only known non-secret fields.
@@ -112,7 +169,11 @@ def main(arguments=None):
         return 3
     if arguments == ["build"]:
         return build_images(docker)
-    command = [docker, "compose", "-f", "deploy/compose.yaml"]
+    project = inspect_project(docker, for_start=arguments == ["up"])
+    if project["status"] != "pass":
+        write_result(project)
+        return 3
+    command = compose_command(docker)
     if arguments == ["down"]:
         # stop retains containers, credentials and the PostgreSQL data volume.
         return subprocess.run([*command, "stop"], cwd=ROOT).returncode
@@ -122,7 +183,7 @@ def main(arguments=None):
     started = subprocess.run([*command, "up", "-d", "--build"], cwd=ROOT)
     if started.returncode:
         return started.returncode
-    result = {"status": "fail", "scope": "local_management_stack_only", "fresh_volume": "not_assumed; existing data is retained", "url": "https://localhost:8443", "live_sensor": "not_qualified", "real_model": "not_qualified"}
+    result = {"status": "fail", "scope": "local_management_stack_only", "project": project["project"], "existing_data_volume_before_start": project["existing_data_volume"], "fresh_volume": "not_assumed; existing data is retained", "url": "https://localhost:8443", "live_sensor": "not_qualified", "real_model": "not_qualified"}
     for _ in range(30):
         try:
             result["probes"] = probe_endpoint()

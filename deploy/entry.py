@@ -6,13 +6,22 @@ from pathlib import Path
 from urllib.parse import quote
 
 
+def read_secret(path):
+    # PostgreSQL's Docker file_env uses shell command substitution: trailing LF
+    # bytes are removed, while spaces and CR are part of the actual password.
+    value = Path(path).read_bytes().decode("utf-8").rstrip("\n")
+    if "\0" in value:
+        raise ValueError("secret_contains_nul")
+    return value
+
+
 def configure_environment(environment):
     for name in ["MODEL_API_KEY", "ADMIN_PASSWORD"]:
         path = environment.get(name + "_FILE")
         if path:
-            environment[name] = Path(path).read_text(encoding="utf-8").strip()
+            environment[name] = read_secret(path)
     if environment.get("DB_PASSWORD_FILE"):
-        password = Path(environment["DB_PASSWORD_FILE"]).read_text(encoding="utf-8").strip()
+        password = read_secret(environment["DB_PASSWORD_FILE"])
         if not password:
             raise ValueError("database_password_missing")
         environment["DATABASE_URL"] = "postgresql+psycopg://hostsec:" + quote(password, safe="") + "@postgres:5432/hostsec"

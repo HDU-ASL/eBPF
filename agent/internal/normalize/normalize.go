@@ -1,7 +1,6 @@
 package normalize
 
 import (
-	"bytes"
 	"encoding/binary"
 	"encoding/json"
 	"fmt"
@@ -10,7 +9,6 @@ import (
 	"hostsec/agent/internal/record"
 	"net"
 	"strconv"
-	"strings"
 	"time"
 )
 
@@ -45,6 +43,13 @@ func New(host, boot, epoch string) *Normalizer {
 }
 func u(v uint64) string             { return strconv.FormatUint(v, 10) }
 func ptr(v interface{}) interface{} { return v }
+func (n *Normalizer) processUID(tgid uint32, start uint64) string {
+	physical := identity.Process(n.Host, n.Boot, tgid, start)
+	if alias, ok := n.Aliases[physical]; ok {
+		return alias
+	}
+	return physical
+}
 func (n *Normalizer) File(r record.Raw) map[string]interface{} {
 	var uid interface{}
 	var inode, mount interface{}
@@ -57,6 +62,10 @@ func (n *Normalizer) File(r record.Raw) map[string]interface{} {
 		minor = r.DevMinor
 	}
 	path := record.CString(r.Path[:])
+	var rawPath interface{}
+	if path != "" {
+		rawPath = path
+	}
 	resolution := "kernel_open"
 	if uid == nil {
 		resolution = "raw_only"
@@ -65,12 +74,13 @@ func (n *Normalizer) File(r record.Raw) map[string]interface{} {
 		resolution = "raw_only"
 	}
 	if r.Kind == 6 && path != "" && uid != nil && r.Flags&2 == 0 {
-		if len(n.Paths) < 4096 {
+		if _, known := n.Paths[uid.(string)]; known || len(n.Paths) < 4096 {
 			n.Paths[uid.(string)] = path
 		}
 	}
 	if path == "" && uid != nil {
 		path = n.Paths[uid.(string)]
+		resolution = "path_unknown"
 	}
 	var display interface{}
 	if path != "" {
@@ -78,7 +88,7 @@ func (n *Normalizer) File(r record.Raw) map[string]interface{} {
 	} else {
 		resolution = "path_unknown"
 	}
-	return map[string]interface{}{"file_uid": uid, "path_raw": display, "path_display": display, "path_resolution": resolution, "dev_major": major, "dev_minor": minor, "inode": inode, "mount_context": mount, "lifecycle_quality": "unconfirmed", "i_generation": nil, "observed_write_generation": uint32(0)}
+	return map[string]interface{}{"file_uid": uid, "path_raw": rawPath, "path_display": display, "path_resolution": resolution, "dev_major": major, "dev_minor": minor, "inode": inode, "mount_context": mount, "lifecycle_quality": "unconfirmed", "i_generation": nil, "observed_write_generation": uint32(0)}
 }
 func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 	n.Seq++
@@ -126,7 +136,7 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 	}
 	var parent interface{}
 	if r.ParentTGID != 0 && r.ParentStartNS != 0 {
-		parent = identity.Process(n.Host, n.Boot, r.ParentTGID, r.ParentStartNS)
+		parent = n.processUID(r.ParentTGID, r.ParentStartNS)
 	}
 	e := map[string]interface{}{"schema_version": 1, "event_id": fmt.Sprintf("%s:%s:%s:%d", n.Host, n.Boot, n.Epoch, n.Seq), "data_space_id": "live", "data_origin": "live", "source_origin": "live", "host_id": n.Host, "boot_id": n.Boot, "agent_epoch": n.Epoch, "sequence": u(n.Seq), "event_time_mono_ns": u(r.MonoNS), "event_time_wall": time.Unix(0, n.ClockOffset+int64(r.MonoNS)).UTC().Format(time.RFC3339Nano), "proc_uid": uid, "exec_seq": seq, "image_resolution_status": imageStatus, "tgid": r.TGID, "tid": r.TID, "parent_proc_uid": parent, "uid": r.UID, "euid": r.EUID, "capture_quality": map[string]interface{}{"flags": flags, "truncated": r.Flags&1 != 0, "errors": []string{}, "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated"}}
 	if r.TGID == 0 {
@@ -163,7 +173,7 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 			creation = "thread"
 			status = "thread_created"
 		}
-		o = map[string]interface{}{"child_proc_uid": identity.Process(n.Host, n.Boot, uint32(r.Aux0), uint64(r.Return)), "child_tgid": uint32(r.Aux0), "child_tid": uint32(r.Aux1), "child_start_ns": u(uint64(r.Return)), "creation_type": creation}
+		o = map[string]interface{}{"child_proc_uid": n.processUID(uint32(r.Aux0), uint64(r.Return)), "child_tgid": uint32(r.Aux0), "child_tid": uint32(r.Aux1), "child_start_ns": u(uint64(r.Return)), "creation_type": creation}
 		result["status"] = status
 	case 2, 3:
 		kind = "process.exec"
@@ -189,28 +199,17 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 				e["image_resolution_status"] = "image_unknown"
 			}
 		}
-		argv := []string{}
-		data := r.Argv[:]
-		for i := 0; i < int(r.Argc); i++ {
-			at := bytes.IndexByte(data, 0)
-			if at < 0 {
-				break
-			}
-			v := string(data[:at])
-			for _, marker := range []string{"--token=", "--password=", "--secret=", "--api-key="} {
-				if strings.HasPrefix(v, marker) {
-					v = marker + "[REDACTED]"
-				}
-			}
-			if i > 0 && (argv[i-1] == "--token" || argv[i-1] == "--password" || argv[i-1] == "--secret") {
-				v = "[REDACTED]"
-			}
-			argv = append(argv, v)
-			data = data[at+1:]
+		argv, size, truncated, invalidUTF8 := normalizeArgv(r.Argv[:], int(r.Argc))
+		capture := e["capture_quality"].(map[string]interface{})
+		if invalidUTF8 {
+			capture["errors"] = []string{"argv_invalid_utf8_replaced"}
 		}
-		size := 0
-		for _, v := range argv {
-			size += len([]byte(v)) + 1
+		if truncated {
+			if r.Flags&1 == 0 {
+				capture["flags"] = append(capture["flags"].([]string), "truncated")
+			}
+			r.Flags |= 1
+			capture["truncated"] = true
 		}
 		var file interface{}
 		if r.Inode != 0 {
@@ -236,6 +235,7 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 		if group {
 			kind = "process.exit"
 			result["status"] = "exited"
+			n.Images.Retire(uid)
 		}
 		o = map[string]interface{}{"exit_code": r.Aux0, "group_dead": group}
 	case 6, 7, 8:
@@ -331,6 +331,28 @@ func (n *Normalizer) Event(r record.Raw) ([]byte, error) {
 	data, err := json.Marshal(e)
 	if err != nil {
 		return nil, err
+	}
+	// Valid argv bytes such as control characters can expand sixfold in JSON.
+	// Keep the observed prefix and explicitly truncate tail arguments instead
+	// of letting one process exceed the event contract and stop collection.
+	if r.Kind == 2 || r.Kind == 3 {
+		argv := o["argv"].([]string)
+		for len(data) > 16384 && len(argv) > 0 {
+			last := argv[len(argv)-1]
+			argv = argv[:len(argv)-1]
+			o["argv"] = argv
+			o["argv_bytes"] = o["argv_bytes"].(int) - len(last) - 1
+			o["argv_truncated"] = true
+			capture := e["capture_quality"].(map[string]interface{})
+			if capture["truncated"] != true {
+				capture["flags"] = append(capture["flags"].([]string), "truncated")
+			}
+			capture["truncated"] = true
+			data, err = json.Marshal(e)
+			if err != nil {
+				return nil, err
+			}
+		}
 	}
 	if err = contract.Validate(data); err != nil {
 		return nil, err

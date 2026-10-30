@@ -24,7 +24,9 @@ def test_replay_endpoint_is_controlled_and_truth_free(client,actors):
     drain();space=r.json()["space"]
     alerts=client.get("/api/v1/alerts",params={"space":space},headers=actors["viewer"]).json()["items"]
     assert alerts[0]["access_state"]=="read_confirmed"
-    assert client.get("/api/v1/alerts",headers=actors["viewer"]).json()["items"]==[]
+    live=client.get("/api/v1/alerts",headers=actors["viewer"]).json()["items"]
+    assert all(row["space"]=="live" for row in live)
+    assert not {row["id"] for row in live}&{row["id"] for row in alerts}
     assert client.post("/api/v1/replay-runs",json={"dataset_id":"../../truth/fixture.v1.json"},headers=actors["analyst"]).status_code==422
     assert client.post("/api/v1/replay-runs",json={"dataset_id":key},headers=actors["viewer"]).status_code==403
 

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -103,5 +104,69 @@ func TestRetryPutCannotClaimCorruptExistingBatchIsDurable(t *testing.T) {
 				t.Fatal("corrupt original was not retained for inspection")
 			}
 		})
+	}
+}
+
+func TestLossConditionCountsSurviveBoundedHistoryAndRestart(t *testing.T) {
+	q, _ := Open(t.TempDir(), 10000, time.Hour)
+	for i := 0; i < 205; i++ {
+		q.RecordLoss("agent_decode_queue_overflow")
+	}
+	q, _ = Open(q.Dir, 10000, time.Hour)
+	data, _ := json.Marshal(q.Snapshot())
+	var metrics map[string]interface{}
+	_ = json.Unmarshal(data, &metrics)
+	counts, ok := metrics["loss_condition_counts"].(map[string]interface{})
+	if !ok || counts["agent_decode_queue_overflow"] != float64(205) {
+		t.Fatal("bounded interval history erased the accumulated loss-condition count")
+	}
+	if len(q.Snapshot().Missing) != 100 {
+		t.Fatal("cumulative counters made the detailed history unbounded")
+	}
+}
+
+func TestCrashTemporaryStillConsumesTheConfiguredDiskBudget(t *testing.T) {
+	q, _ := Open(t.TempDir(), 300, time.Hour)
+	partial := []byte(strings.Repeat("x", 300))
+	path := filepath.Join(q.Dir, "interrupted.json.tmp")
+	if err := os.WriteFile(path, partial, 0600); err != nil {
+		t.Fatal(err)
+	}
+	q, _ = Open(q.Dir, 300, time.Hour)
+	if err := q.Put("new", []byte(`{}`)); err == nil {
+		t.Fatal("crash leftovers were ignored when enforcing the disk limit")
+	}
+	data, err := os.ReadFile(path)
+	if err != nil || string(data) != string(partial) {
+		t.Fatal("quota handling deleted unrecovered crash evidence")
+	}
+	items, err := q.List()
+	if err != nil || len(items) != 0 {
+		t.Fatal("uncommitted crash bytes became uploadable")
+	}
+}
+
+func TestConcurrentHealthSerializationAndLossRecording(t *testing.T) {
+	q, _ := Open(t.TempDir(), 10000, time.Hour)
+	done := make(chan struct{})
+	var writer sync.WaitGroup
+	writer.Add(1)
+	go func() {
+		defer writer.Done()
+		defer close(done)
+		for i := 0; i < 200; i++ {
+			q.RecordLoss("agent_decode_queue_overflow")
+		}
+	}()
+	for {
+		if _, err := json.Marshal(q.Snapshot()); err != nil {
+			t.Fatal(err)
+		}
+		select {
+		case <-done:
+			writer.Wait()
+			return
+		default:
+		}
 	}
 }

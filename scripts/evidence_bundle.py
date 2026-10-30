@@ -16,6 +16,10 @@ def bundle(root, out):
     root, out = Path(root), Path(out)
     for path in [out, out / "hostsec-delivery.zip", out / "bundle.json"]:
         reject_output_links(path)
+    acceptance = root / "progress/final_acceptance.json"
+    complete = json.loads(acceptance.read_text())["P0_complete"] if acceptance.is_file() else False
+    if type(complete) is not bool:
+        raise ValueError("acceptance completion flag must be boolean")
     files = []
     for path in source_files(root, ["agent", "backend", "contracts", "rules", "web", "tests", "scripts", "deploy", "experiments", "progress", "docs", "artifacts", ".github"], {"bin", "dist"}):
         if public_filename(path) and path.suffix.casefold() not in [".zip", ".exe", ".pdb", ".gz", ".tgz", ".tar", ".o"]:
@@ -39,8 +43,7 @@ def bundle(root, out):
         os.replace(temporary, dest)
     finally:
         Path(temporary).unlink(missing_ok=True)
-    acceptance = root / "progress/final_acceptance.json"
-    result = {"file": str(dest.relative_to(root)) if dest.is_relative_to(root) else str(dest), "files": len(set(files)), "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(), "excluded": ["private trees at every depth", "linked paths", "environment/secret files", "raw credentials", "PostgreSQL dumps", "nested archives", "Windows executable binaries"], "P0_complete": json.loads(acceptance.read_text())["P0_complete"] if acceptance.is_file() else False}
+    result = {"file": str(dest.relative_to(root)) if dest.is_relative_to(root) else str(dest), "files": len(set(files)), "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(), "excluded": ["private trees at every depth", "linked paths", "environment/secret files", "raw credentials", "PostgreSQL dumps", "nested archives", "Windows executable binaries"], "P0_complete": complete}
     (out / "bundle.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 

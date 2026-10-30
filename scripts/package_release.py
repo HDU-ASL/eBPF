@@ -8,11 +8,13 @@ import os
 import struct
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.archive_safety import public_content, public_filename, reject_links, reject_output_links, source_files
+from scripts.run import source_digest
 PREFIX = "hostsec-0.1.0-linux-amd64"
 FOLDERS = ["agent", "backend", "contracts", "deploy", "rules", "scripts", "tests", "web", "docs", "progress", "experiments"]
 EXCLUDED = {".git", ".local", ".tools", ".venv", "node_modules", "__pycache__", "dist", "bin", "results", ".pytest_cache"}
@@ -53,6 +55,9 @@ def package(root, build, output):
                 "sensor_bpfel.o": ("sensor_bpfel.o", 247, 0o644),
                 "live-helper-linux-amd64": ("live-helper-linux-amd64", 62, 0o755)}
     build_manifest = json.loads((build / "build.json").read_text(encoding="utf-8"))
+    source = source_digest(root)
+    if build_manifest.get("source_sha256") != source or build_manifest.get("source_sha256_after") != source or build_manifest.get("source_changed_during_build") is not False:
+        raise ValueError("build source identity is missing, changed, or does not match this checkout; rebuild before packaging")
     for destination, (name, machine, mode) in required.items():
         path = build / name
         data = elf(path, machine)
@@ -73,13 +78,21 @@ def package(root, build, output):
     output.mkdir(parents=True, exist_ok=True)
     archive = output / (PREFIX + ".tar.gz")
     # Stable ordering, owners, timestamps and gzip header make identical inputs reproducible.
-    with archive.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as compressed:
-        with tarfile.open(fileobj=compressed, mode="w", format=tarfile.PAX_FORMAT) as tar:
-            for name, (data, mode) in sorted(files.items()):
-                member = tarfile.TarInfo(PREFIX + "/" + name)
-                member.size, member.mode, member.mtime = len(data), mode, 0
-                member.uid = member.gid = 0
-                tar.addfile(member, io.BytesIO(data))
+    descriptor, temporary = tempfile.mkstemp(prefix=".hostsec-release-", suffix=".tar.gz", dir=output)
+    try:
+        with os.fdopen(descriptor, "wb") as raw:
+            with gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as compressed:
+                with tarfile.open(fileobj=compressed, mode="w", format=tarfile.PAX_FORMAT) as tar:
+                    for name, (data, mode) in sorted(files.items()):
+                        member = tarfile.TarInfo(PREFIX + "/" + name)
+                        member.size, member.mode, member.mtime = len(data), mode, 0
+                        member.uid = member.gid = 0
+                        tar.addfile(member, io.BytesIO(data))
+            raw.flush()
+            os.fsync(raw.fileno())
+        os.replace(temporary, archive)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (output / (archive.name + ".sha256")).write_text(digest + "  " + archive.name + "\n", encoding="utf-8")
     (output / "release-manifest.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")

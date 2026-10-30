@@ -12,7 +12,7 @@ from sqlalchemy import select,func
 from backend.app.db import Session
 from backend.app.domain.models import Alert,Snapshot,AnalysisJob,AnalysisAttempt,AnalysisResult,EventRow,ToolAudit
 from backend.app.analysis.snapshots import freeze
-from backend.app.analysis.jobs import create_job,claim,renew,cancel,check,reserve,settle,finish,analyzer_config
+from backend.app.analysis.jobs import create_job,claim,renew,cancel,check,reserve,settle,finish,fail_without_lease,analyzer_config
 from backend.app.analysis.tools import execute
 from backend.app.analysis.validator import validate
 from backend.app.domain.contracts import canonical
@@ -35,15 +35,15 @@ def claimed(alert,config=None):
     jid=job(alert,config)
     with Session.begin() as s:
         # Select only this job to avoid interference between tests leaving queued jobs.
-        previous=list(s.scalars(select(AnalysisJob).where(AnalysisJob.status=="queued",AnalysisJob.id!=jid)))
-        for row in previous:row.status="cancelled"
-        item=claim(s)
+        previous=list(s.scalars(select(AnalysisJob).where(AnalysisJob.status.in_(["queued","running","retry_wait"]),AnalysisJob.id!=jid)))
+        for row in previous:row.status="cancelled";row.cancel_requested=True
+        item=claim(s,job_id=jid)
     assert item["id"]==jid
     return jid,item["token"]
 
 
 def result_from(tool):
-    facts=sorted(tool["facts"],key=lambda f:int(f["event_time_mono_ns"]))
+    facts=sorted(tool["facts"],key=lambda f:(min((int(f["event_time_mono_ns"]),int(eid.rsplit(":",1)[1]),eid) for eid in f["event_ids"]),f["fact_id"]))
     return {"summary":"根据已提供证据归纳，其他行为仍未知。","facts":[{"fact_id":f["fact_id"]} for f in facts],"timeline_fact_ids":[f["fact_id"] for f in facts],"observed_edge_ids":tool["returned_edge_ids"],"hypotheses":[],"evidence_gaps":[{"code":"SCOPE","description":"仅元数据，不包含文件内容"}],"technique_mappings":[],"recommended_checks":["人工复核已观测事实"],"analysis_status":"partial"}
 
 def test_security_host_command_and_small_byte_budget_denied(alert):
@@ -75,6 +75,25 @@ def test_tool_stable_entity_query_and_final_response_bytes(alert):
         limited=copy.deepcopy(row.config);limited["limits"]["tool_bytes"]=before+1;row.config=limited
         with pytest.raises(HTTPException):execute(s,jid,token,"unknown",{})
         assert row.budget["tool_bytes"]==before
+
+
+def test_tool_cursor_is_bound_to_frozen_snapshot_version(alert):
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        first=execute(s,jid,token,"query_events",{"entity_id":"p1","limit":1})
+        old_cursor=first["next_cursor"]
+        assert old_cursor
+        continued=execute(s,jid,token,"query_events",{"entity_id":"p1","limit":1,"cursor":old_cursor})
+        assert continued["status"]=="ok"
+        old_snapshot=s.get(AnalysisJob,jid).snapshot_id
+        space=s.get(Alert,alert).space
+    stream=Stream();stream.seq=20;stream.io(rv=128,when=3)
+    inject(stream.events,space)
+    newer,new_token=claimed(alert)
+    with Session.begin() as s:
+        assert s.get(AnalysisJob,newer).snapshot_id!=old_snapshot
+        denied=execute(s,newer,new_token,"query_events",{"entity_id":"p1","limit":1,"cursor":old_cursor})
+        assert denied["status"]=="denied" and denied["error_code"]=="cursor_invalid"
 
 
 def test_tool_eof_object_history_is_in_scope_without_read_fact(alert):
@@ -171,6 +190,60 @@ def test_snapshot_immutable_after_late_event(alert):
         assert all(e["source"] in nodes and e["target"] in nodes and set(e["event_ids"])<=ids for e in snap.content["edges"])
 
 
+def test_synthetic_snapshot_explicitly_does_not_qualify_live_capture(alert):
+    with Session.begin() as s:
+        snap=freeze(s,s.get(Alert,alert))
+        assert snap.content["policy"]["version"]==2
+        coverage=snap.content["coverage"]
+        assert coverage["evidence_scope"]=="synthetic_scope"
+        assert coverage["source_origins"]==["synthetic"]
+        assert coverage["live_qualification"]=="not_live_qualification"
+        assert coverage["sensor_coverage"]=="unknown_not_historically_frozen"
+        assert "sensor_coverage_unqualified" not in coverage["gaps"]
+
+
+@pytest.mark.parametrize("origin",["live","replay"])
+def test_live_shaped_fixture_keeps_sensor_window_unknown_and_result_partial(origin):
+    # Synthetic observations exercise both API-shaped live and captured-source
+    # replay storage. This is fixture verification, never a live sensor run.
+    from backend.app.ingest import ingest
+    from backend.app.workers.detector import drain
+    from backend.app.analysis.provider import FakeProvider
+    from backend.app.workers.analyzer import run_claim
+    from tests.factory import batch
+    stream=Stream(host=str(uuid.uuid4()))
+    stream.exec(exe="/usr/bin/cat");stream.io()
+    space=("fixture-live-" if origin=="live" else "replay-")+uuid.uuid4().hex
+    for event in stream.events:event["source_origin"]="live"
+    with Session.begin() as s:
+        ingest(s,batch(stream.events,space=space,origin=origin),space,registered_host=stream.host,replay=origin=="replay")
+    drain()
+    with Session() as s:
+        alert_id=s.scalar(select(Alert.id).where(Alert.space==space,Alert.host_id==stream.host))
+    config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+    jid,token=claimed(alert_id,config)
+    class CompleteAdvice(FakeProvider):
+        def request(self,*args,**kwargs):
+            response=super().request(*args,**kwargs)
+            if response["message"].get("content"):
+                result=json.loads(response["message"]["content"])
+                result.update(evidence_gaps=[],analysis_status="succeeded")
+                response["message"]["content"]=json.dumps(result)
+            return response
+    run_claim({"id":jid,"token":token,"config":config},CompleteAdvice())
+    with Session() as s:
+        row=s.get(AnalysisJob,jid);snap=s.get(Snapshot,row.snapshot_id)
+        coverage=snap.content["coverage"]
+        assert coverage["evidence_scope"]==("live_scope" if origin=="live" else "replay_scope")
+        assert coverage["sensor_coverage"]=="unknown_not_historically_frozen"
+        assert coverage["live_qualification"]=="not_live_qualification"
+        assert "sensor_coverage_unqualified" in coverage["gaps"]
+        assert (row.status,row.error_code)==("partial",None)
+        result=s.get(AnalysisResult,f"{jid}:1").payload
+        assert result["analysis_status"]=="partial" and result["model_analysis_status"]=="succeeded"
+        assert result["backend_coverage"]==coverage
+
+
 def test_snapshot_refreshes_alert_version_after_partition_lock(alert):
     with Session.begin() as stale:
         row=stale.get(Alert,alert)
@@ -240,7 +313,7 @@ def test_unserved_and_forged_fact_rejected_even_when_in_snapshot(alert):
         with pytest.raises(HTTPException):validate(s,jid,token,result_from(raw))
         response=execute(s,jid,token,"get_alert",{})
         valid=result_from(response);normalized=validate(s,jid,token,valid)
-        assert normalized["facts"][0]["text"]==response["facts"][0]["text"]
+        assert {f["fact_id"]:f for f in normalized["facts"]}=={f["fact_id"]:f for f in response["facts"]}
         forged=copy.deepcopy(valid);forged["facts"][0]["fact_id"]="invented"
         with pytest.raises(HTTPException):validate(s,jid,token,forged)
         forged=copy.deepcopy(valid);forged["observed_edge_ids"]=["invented"]
@@ -260,6 +333,30 @@ def test_lease_reclaim_fences_old_worker_and_preserves_budget(alert):
         assert int(s.get(AnalysisJob,jid).deadline)>now
         with pytest.raises(HTTPException):renew(s,jid,token,now)
         with pytest.raises(HTTPException):finish(s,jid,token,"failed",error="old",now=now)
+
+
+def test_expired_owner_error_does_not_destroy_recoverable_task(alert):
+    jid,token=claimed(alert);now=time.time_ns()
+    with Session.begin() as s:
+        reserve(s,jid,token,"rounds",input_tokens=100,output_tokens=50)
+        row=s.get(AnalysisJob,jid);row.lease_until=now-1
+        fail_without_lease(s,jid,token,"old_network_error",now=now)
+        assert row.status=="running" and row.error_code is None
+    with Session.begin() as s:
+        recovered=claim(s,now=now,job_id=jid)
+        assert recovered["token"]==token+1
+        fail_without_lease(s,jid,token,"late_old_error",now=now)
+        row=s.get(AnalysisJob,jid)
+        assert row.status=="running" and row.lease_token==token+1
+        assert row.budget["input_tokens"]==100 and row.budget["unknown_reservations"]==1
+
+
+def test_deadline_failure_uses_deadline_reason_not_provider_error(alert):
+    jid,token=claimed(alert);now=time.time_ns()
+    with Session.begin() as s:
+        row=s.get(AnalysisJob,jid);row.deadline=now-1;row.lease_until=now-1
+        fail_without_lease(s,jid,token,"temporary_provider_error",now=now)
+        assert row.status=="failed" and row.error_code=="deadline_exceeded"
 
 
 def test_cancel_requires_no_lease_and_never_publishes(alert):
@@ -296,6 +393,53 @@ def test_result_unique_and_review_status_unchanged(alert):
         assert s.get(Alert,alert).status=="confirmed"
 
 
+@pytest.mark.parametrize("kind",["facts","observed_edge_ids"])
+def test_duplicate_canonical_references_are_not_published(alert,kind):
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        response=execute(s,jid,token,"get_alert",{});result=result_from(response)
+        result[kind].append(copy.deepcopy(result[kind][0]))
+        with pytest.raises(HTTPException) as error:validate(s,jid,token,result)
+        assert error.value.detail in ["duplicate_fact_reference","duplicate_edge_reference"]
+        assert not s.scalar(select(AnalysisResult).where(AnalysisResult.job_id==jid))
+
+
+def test_timeline_uses_complete_source_order_when_monotonic_time_ties():
+    from backend.app.domain.projector import order
+    stream=Stream();stream.exec(exe="/usr/bin/cat",when=0)
+    stream.io(when=1);stream.io(when=1)
+    space="replay-"+uuid.uuid4().hex;inject(stream.events,space)
+    with Session() as s:alert_id=s.scalar(select(Alert.id).where(Alert.space==space))
+    jid,token=claimed(alert_id)
+    with Session.begin() as s:
+        response=execute(s,jid,token,"get_alert",{})
+        result=result_from(response)
+        snapshot=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+        events={event["event_id"]:event for event in snapshot.content["events"]}
+        facts={fact["fact_id"]:fact for fact in response["facts"]}
+        expected=sorted(facts,key=lambda fid:(min(order(events[eid]) for eid in facts[fid]["event_ids"]),fid))
+        reads=[fid for fid in expected if facts[fid]["action"]=="read"]
+        assert len(reads)==2
+        result["timeline_fact_ids"]=expected
+        normalized=validate(s,jid,token,result)
+        assert normalized["timeline_order_is_causality"] is False
+        incorrect=list(expected)
+        left,right=[incorrect.index(fid) for fid in reads]
+        incorrect[left],incorrect[right]=incorrect[right],incorrect[left]
+        result["timeline_fact_ids"]=incorrect
+        with pytest.raises(HTTPException) as error:validate(s,jid,token,result)
+        assert error.value.detail=="timeline_order_invalid"
+
+
+def test_result_requires_snapshot_to_remain_ready(alert):
+    jid,token=claimed(alert)
+    with Session.begin() as s:
+        response=execute(s,jid,token,"get_alert",{})
+        s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id).status="building"
+        with pytest.raises(HTTPException) as error:validate(s,jid,token,result_from(response))
+        assert error.value.detail=="snapshot_not_ready"
+
+
 def test_security_model_cannot_add_fields_or_change_observed_edges(alert):
     jid,token=claimed(alert)
     with Session.begin() as s:
@@ -322,6 +466,8 @@ def test_fake_analysis_loop_and_provider_unavailable_keep_alert(alert):
     run_claim(item,FakeProvider())
     with Session() as s:
         assert s.get(AnalysisJob,jid).status=="partial"
+        assert s.get(AnalysisJob,jid).budget["rounds"]==2
+        assert s.get(AnalysisAttempt,f"{jid}:{token}").usage["initial_context_version"]==2
         assert s.scalar(select(AnalysisResult).where(AnalysisResult.job_id==jid)).payload["provider_mode"]=="fake"
     config=analyzer_config();config["provider_mode"]="unconfigured"
     jid,token=claimed(alert,config)
@@ -382,6 +528,56 @@ def test_partial_provider_usage_stays_unknown_and_keeps_reservations(alert,usage
         assert row.budget["input_tokens"]>1 and row.budget["output_tokens"]==3000
 
 
+@pytest.mark.parametrize("condition,expected",[("truncated","partial"),("model_partial","partial"),("complete","succeeded")])
+def test_publication_state_uses_backend_coverage_and_model_partial_advice(alert,condition,expected):
+    from backend.app.analysis.provider import FakeProvider
+    from backend.app.workers.analyzer import run_claim
+    class NoReportedGaps(FakeProvider):
+        def request(self,*args,**kwargs):
+            response=super().request(*args,**kwargs)
+            if response["message"].get("content"):
+                result=json.loads(response["message"]["content"])
+                result.update(evidence_gaps=[],hypotheses=[],analysis_status="partial" if condition=="model_partial" else "succeeded")
+                response["message"]["content"]=json.dumps(result)
+            return response
+    config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+    jid,token=claimed(alert,config)
+    with Session.begin() as s:
+        snapshot=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+        content=copy.deepcopy(snapshot.content)
+        content["alert"]["missing_conditions"]=[]
+        content["coverage"].update(truncated=condition=="truncated",gaps=["snapshot_max_events"] if condition=="truncated" else [])
+        snapshot.content=content;snapshot.digest=hashlib.sha256(canonical(content)).hexdigest()
+    run_claim({"id":jid,"token":token,"config":config},NoReportedGaps())
+    with Session() as s:
+        assert s.get(AnalysisJob,jid).status==expected
+        result=s.scalar(select(AnalysisResult).where(AnalysisResult.job_id==jid)).payload
+        assert result["backend_coverage"]["truncated"]==(condition=="truncated")
+        assert result["analysis_status"]==expected
+        assert result["model_analysis_status"]==("partial" if condition=="model_partial" else "succeeded")
+
+
+def test_heartbeat_recovers_after_transient_database_error(alert,monkeypatch):
+    from backend.app.analysis.provider import FakeProvider
+    from backend.app.workers import analyzer
+    renewed=threading.Event();calls=[];original=analyzer.renew
+    def transient(s,*args,**kwargs):
+        calls.append(True)
+        if len(calls)==1:raise RuntimeError("fixture transient renewal outage")
+        value=original(s,*args,**kwargs);renewed.set();return value
+    class WaitForRenewal(FakeProvider):
+        def request(self,*args,**kwargs):
+            assert renewed.wait(1),"renewal did not recover"
+            return super().request(*args,**kwargs)
+    monkeypatch.setattr(analyzer,"HEARTBEAT_SECONDS",.01)
+    monkeypatch.setattr(analyzer,"renew",transient)
+    config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+    jid,token=claimed(alert,config)
+    analyzer.run_claim({"id":jid,"token":token,"config":config},WaitForRenewal())
+    with Session() as s:assert s.get(AnalysisJob,jid).status=="partial"
+    assert len(calls)>=2
+
+
 def mock_http_provider(monkeypatch,payload=None,response_factory=None):
     """HTTP adapter fixture only; this never calls or qualifies a real model."""
     import httpx
@@ -398,7 +594,35 @@ def mock_http_provider(monkeypatch,payload=None,response_factory=None):
     def no_unmocked_client(**kwargs):raise AssertionError("fixture forbids unmocked synchronous HTTP")
     monkeypatch.setattr(provider.httpx,"Client",no_unmocked_client)
     monkeypatch.setenv("MODEL_API_KEY","fixture-local-placeholder")
-    return provider.RealProvider({"provider_url":"https://fixture.invalid/v1","model":"fixture-only","temperature":0})
+    return provider.RealProvider({"provider_url":"https://fixture.invalid/v1","model":"fixture-only","temperature":0,"limits":{"tools":6}})
+
+
+@pytest.mark.parametrize("invalid",["content","calls_boolean","calls_object","call_string","call_type","call_id","function","name","arguments","duplicate_ids","too_many"])
+def test_http_provider_mock_rejects_malformed_message_shape(monkeypatch,invalid):
+    from backend.app.analysis.provider import ProviderError
+    call={"id":"mock-call","type":"function","function":{"name":"get_alert","arguments":"{}"}}
+    message={"role":"assistant","content":None,"tool_calls":[call]}
+    if invalid=="content":message["content"]={"not":"text"}
+    elif invalid=="calls_boolean":message["tool_calls"]=True
+    elif invalid=="calls_object":message["tool_calls"]={"not":"list"}
+    elif invalid=="call_string":message["tool_calls"]=["not-object"]
+    elif invalid=="call_type":call["type"]="host-command"
+    elif invalid=="call_id":call["id"]=3
+    elif invalid=="function":call["function"]=[]
+    elif invalid=="name":call["function"]["name"]=[]
+    elif invalid=="arguments":call["function"]["arguments"]={}
+    elif invalid=="duplicate_ids":message["tool_calls"]=[call,copy.deepcopy(call)]
+    elif invalid=="too_many":message["tool_calls"]=[{**copy.deepcopy(call),"id":f"mock-call-{i}"} for i in range(7)]
+    provider=mock_http_provider(monkeypatch,{"choices":[{"message":message}]})
+    with pytest.raises(ProviderError) as error:provider.request([],1,1)
+    assert error.value.code=="provider_response_invalid"
+
+
+def test_http_provider_mock_preserves_unknown_tool_for_deny_audit(monkeypatch):
+    call={"id":"mock-unknown","type":"function","function":{"name":"host_command_not_allowed","arguments":"{}"}}
+    message={"role":"assistant","content":None,"tool_calls":[call]}
+    provider=mock_http_provider(monkeypatch,{"choices":[{"message":message}]})
+    assert provider.request([],1,1)["message"]==message
 
 
 @pytest.mark.parametrize("invalid",[-1,True,1.5,"4"])
@@ -480,3 +704,69 @@ def test_http_provider_mock_refuses_compression_before_read(monkeypatch):
     provider=mock_http_provider(monkeypatch,response_factory=lambda request:httpx.Response(200,headers={"content-encoding":"gzip"},stream=Unread()))
     with pytest.raises(ProviderError) as error:provider.request([],1,1)
     assert error.value.code=="provider_content_encoding_invalid"
+
+
+def test_http_provider_mock_cancellation_closes_inflight_body(monkeypatch):
+    import asyncio,httpx
+    from backend.app.analysis.provider import ProviderError
+    entered=threading.Event();closed=threading.Event();cancelled=threading.Event()
+    class Waiting(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            entered.set();await asyncio.sleep(2);yield b"{}"
+        async def aclose(self):closed.set()
+    def request_cancel():
+        if entered.wait(1):cancelled.set()
+    canceller=threading.Thread(target=request_cancel,daemon=True);canceller.start()
+    provider=mock_http_provider(monkeypatch,response_factory=lambda request:httpx.Response(200,stream=Waiting()))
+    started=time.monotonic()
+    with pytest.raises(ProviderError) as error:provider.request([],1,2,cancel_event=cancelled)
+    assert error.value.code=="cancelled_or_lease_lost" and time.monotonic()-started<1
+    assert closed.wait(.5)
+    canceller.join(timeout=1)
+
+
+def test_http_provider_mock_deep_json_has_fixed_error_code(monkeypatch):
+    import httpx
+    from backend.app.analysis.provider import ProviderError
+    raw=b'{"nested":'*5000+b'0'+b'}'*5000
+    provider=mock_http_provider(monkeypatch,response_factory=lambda request:httpx.Response(200,stream=httpx.ByteStream(raw)))
+    with pytest.raises(ProviderError) as error:provider.request([],1,1)
+    assert error.value.code=="provider_response_invalid"
+
+
+@pytest.mark.parametrize("where",["arguments","content"])
+def test_deep_model_json_is_denied_or_repaired_without_recursion_failure(alert,where):
+    from backend.app.analysis.provider import FakeProvider
+    from backend.app.workers.analyzer import run_claim
+    raw='{"nested":'*65+'0'+'}'*65
+    class DeepOnce(FakeProvider):
+        calls=0
+        denied_bytes=0
+        evidence_bytes=0
+        def request(self,*args,**kwargs):
+            self.calls+=1
+            if where=="arguments" and self.calls==2:
+                self.denied_bytes=sum(len(message["content"].encode()) for message in args[0] if message["role"]=="tool")
+            if where=="arguments" and self.calls==3:
+                replies=[message for message in args[0] if message["role"]=="tool"]
+                assert len(replies)==1 and json.loads(replies[0]["content"])["status"] in ["ok","partial"]
+                self.evidence_bytes=len(replies[0]["content"].encode())
+            response=super().request(*args,**kwargs)
+            if where=="arguments" and self.calls==1:
+                response["message"]["tool_calls"][0]["function"]["arguments"]=raw
+            if where=="content" and self.calls==2:
+                response["message"]["content"]=raw
+            return response
+    config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+    jid,token=claimed(alert,config)
+    provider=DeepOnce()
+    run_claim({"id":jid,"token":token,"config":config},provider)
+    with Session() as s:
+        row=s.get(AnalysisJob,jid)
+        assert (row.status,row.error_code)==("partial",None)
+        assert row.budget["repairs"]==(1 if where=="content" else 0)
+        if where=="arguments":
+            audit=list(s.scalars(select(ToolAudit).where(ToolAudit.attempt_id==f"{jid}:{token}")))
+            assert len(audit)==2 and sum(item.payload["status"]=="denied" for item in audit)==1
+            assert row.budget["tools"]==2
+            assert row.budget["tool_bytes"]==provider.denied_bytes+provider.evidence_bytes

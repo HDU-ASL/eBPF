@@ -261,6 +261,7 @@ def test_existing_stack_check_can_pass_without_creating_secrets_or_claiming_fres
     monkeypatch.setattr(deploy_check, "ROOT", tmp_path)
     monkeypatch.setattr(deploy_check.shutil, "which", lambda name: "docker")
     monkeypatch.setattr(deploy_check, "inspect_local_docker", lambda docker: {"status": "pass"})
+    monkeypatch.setattr(compose, "inspect_project", lambda docker: {"status": "pass"})
     calls = []
     def run(command, **kwargs):
         calls.append(command)
@@ -315,3 +316,74 @@ def test_lifecycle_remote_context_never_reaches_daemon_or_changes_data(monkeypat
     monkeypatch.setattr(compose, "write_result", evidence.append)
     assert compose.main([action]) == 3
     assert evidence[0]["code"] == "BLOCKED_NONLOCAL_DOCKER"
+
+
+def test_compose_project_is_explicit_and_not_inherited_from_another_application(monkeypatch):
+    monkeypatch.setenv("COMPOSE_PROJECT_NAME", "unrelated-application")
+    command = compose.compose_command("docker")
+    assert command[command.index("--project-name") + 1] == "hostsec-lab"
+    assert command[command.index("-f") + 1] == str((ROOT / "deploy/compose.yaml").resolve())
+
+
+def project_root(tmp_path):
+    root = tmp_path / "project"
+    (root / "deploy").mkdir(parents=True)
+    (root / "deploy/compose.yaml").write_text("name: hostsec-lab\nvolumes: {pgdata: {}}\n", encoding="utf-8")
+    return root
+
+
+def test_project_owned_by_another_checkout_is_never_mutated(tmp_path, monkeypatch):
+    root = project_root(tmp_path)
+    monkeypatch.setattr(compose, "ROOT", root)
+    labels = {"com.docker.compose.project": "hostsec-lab", "com.docker.compose.project.working_dir": str(tmp_path / "other/deploy"), "com.docker.compose.project.config_files": str(tmp_path / "other/deploy/compose.yaml")}
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        return SimpleNamespace(returncode=0, stdout="abcdef123456\n" if command[1] == "ps" else json.dumps(labels) + "\n")
+    monkeypatch.setattr(compose.subprocess, "run", run)
+    assert compose.inspect_project("docker", for_start=True)["code"] == "BLOCKED_DEPLOYMENT_PROJECT_OWNERSHIP"
+    assert all(command[1] in ["ps", "container"] for command in calls)
+    assert not (root / ".local").exists()
+
+
+def test_existing_postgres_volume_without_credentials_does_not_generate_replacements(tmp_path, monkeypatch):
+    root = project_root(tmp_path)
+    monkeypatch.setattr(compose, "ROOT", root)
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        return SimpleNamespace(returncode=0, stdout="" if command[1] == "ps" else "hostsec-lab_pgdata\n")
+    monkeypatch.setattr(compose.subprocess, "run", run)
+    result = compose.inspect_project("docker", for_start=True)
+    assert result["code"] == "BLOCKED_EXISTING_DATABASE_CREDENTIALS"
+    assert result["missing_secret_files"] == ["db_password", "admin_password"]
+    assert not (root / ".local").exists()
+    assert all("rm" not in command and "up" not in command for command in calls)
+
+
+def test_owned_project_with_retained_credentials_can_be_checked(tmp_path, monkeypatch):
+    root = project_root(tmp_path)
+    secrets = root / ".local/deploy"
+    secrets.mkdir(parents=True)
+    for name in ["db_password", "admin_password"]:
+        (secrets / name).write_text("test-only-preserved-password", encoding="utf-8")
+    before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in secrets.iterdir()}
+    monkeypatch.setattr(compose, "ROOT", root)
+    labels = {"com.docker.compose.project": "hostsec-lab", "com.docker.compose.project.working_dir": str(root / "deploy"), "com.docker.compose.project.config_files": str(root / "deploy/compose.yaml")}
+    def run(command, **kwargs):
+        output = "abcdef123456\n" if command[1] == "ps" else json.dumps(labels) + "\n" if command[1] == "container" else "hostsec-lab_pgdata\n"
+        return SimpleNamespace(returncode=0, stdout=output)
+    monkeypatch.setattr(compose.subprocess, "run", run)
+    result = compose.inspect_project("docker", for_start=True)
+    assert result["status"] == "pass" and result["existing_data_volume"] is True
+    assert before == {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in secrets.iterdir()}
+
+
+@pytest.mark.parametrize("raw", [b" leading-and-trailing-spaces ", b"password-with-CR\r\n", b"password-with-LF\n\n"])
+def test_postgres_file_secret_matches_official_entrypoint_password_bytes(tmp_path, raw):
+    from sqlalchemy.engine import make_url
+    path = tmp_path / "db_password"
+    path.write_bytes(raw)
+    environment = {"DB_PASSWORD_FILE": str(path)}
+    entry.configure_environment(environment)
+    assert make_url(environment["DATABASE_URL"]).password == raw.decode("utf-8").rstrip("\n")

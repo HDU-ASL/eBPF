@@ -14,6 +14,12 @@ def order(e):
     return (int(e["event_time_mono_ns"]), int(e["sequence"]), e["event_id"])
 
 
+def image_identity(proc, agent_epoch, exec_seq):
+    # Observed sequence numbers restart with the Agent, while process
+    # instances can remain alive. Hashing also bounds a maximum-length UID.
+    return stable("image", [proc, agent_epoch, exec_seq])
+
+
 def project(events):
     entities, facts, edges = {}, {}, {}
     for e in sorted({(partition(x), x["event_id"]): x for x in events}.values(), key=lambda x: (partition(x), order(x))):
@@ -22,32 +28,39 @@ def project(events):
             key = stable("entity", [scope, uid])
             entities[key] = {**entities.get(key, {}), "id": key, "entity_uid": uid, "kind": kind, "space": scope[0], "host_id": scope[1], "boot_id": scope[2], **(payload or {})}
             return key
-        def fact(action, source, target, details=None):
-            fid = stable("fact", [scope, e["event_id"], action])
+        def fact(action, source, target, details=None, facet=None):
+            key = [scope, e["event_id"], action] + ([facet] if facet else [])
+            fid = stable("fact", key)
             facts[fid] = {"fact_id": fid, "subject_id": source, "action": action, "object_id": target, "result": e["result"], "event_ids": [e["event_id"]], "event_time_mono_ns": e["event_time_mono_ns"], "text": f"{source} {action} {target}" + (f" ({o['bytes_count']} bytes)" if action in ["read", "write"] else ""), "version": 1, **(details or {})}
             return fid
-        def edge(action, source, target):
-            eid = stable("edge", [scope, e["event_id"], action])
+        def edge(action, source, target, facet=None):
+            key = [scope, e["event_id"], action] + ([facet] if facet else [])
+            eid = stable("edge", key)
             edges[eid] = {"edge_id": eid, "source": source, "target": target, "edge_type": action, "event_ids": [e["event_id"]], "result": e["result"], "event_time_mono_ns": e["event_time_mono_ns"], "version": 1}
-            fact(action, source, target)
+            fact(action, source, target, facet=facet)
         proc = e["proc_uid"]
-        if not proc:
+        if not proc and kind not in ["net.connect", "net.state"]:
             continue
-        process = node(proc, "process")
-        image_uid = proc + ":image:" + str(e["exec_seq"])
-        subject = node(image_uid, "image", {"proc_uid": proc, "exec_seq": e["exec_seq"]}) if e["exec_seq"] is not None else process
+        process = node(proc, "process") if proc else None
+        image_uid = image_identity(proc, e["agent_epoch"], e["exec_seq"]) if proc else None
+        subject = node(image_uid, "image", {"proc_uid": proc, "agent_epoch": e["agent_epoch"], "exec_seq": e["exec_seq"]}) if proc and e["exec_seq"] is not None else process
         if kind == "process.fork" and o["creation_type"] == "process" and result == "created":
             target = node(o["child_proc_uid"], "process")
             edge("spawn", process, target)
         elif kind == "process.exec" and result == "executed" and not o["snapshot_source"]:
             if e["exec_seq"] is None or o["identity_uncertain"]:
                 continue
-            subject = node(image_uid, "image", {"proc_uid": proc, "exec_seq": e["exec_seq"], **o})
-            edge("exec", process, subject)
+            subject = node(image_uid, "image", {"proc_uid": proc, "agent_epoch": e["agent_epoch"], "exec_seq": e["exec_seq"], **o})
             exe_file = o.get("exe_file")
             if exe_file and exe_file.get("file_uid"):
+                # One exec observes two different relations. Preserve the
+                # existing executable-object ID and give the instance/image
+                # relation its own facet instead of overwriting the first.
+                edge("exec", process, subject, facet="process_image")
                 target = node(exe_file["file_uid"], "file", exe_file)
                 edge("exec", subject, target)
+            else:
+                edge("exec", process, subject)
         elif kind == "process.exec_failed":
             fact("exec_failed", process, process)
         elif kind.startswith("file."):
@@ -62,7 +75,7 @@ def project(events):
             owner = o.get("owner_proc_uid")
             if owner and o["owner_quality"] == "initiation_mapping":
                 owner_seq = o.get("owner_exec_seq")
-                source = node(owner + ":image:" + str(owner_seq), "image", {"proc_uid": owner, "exec_seq": owner_seq}) if owner_seq is not None else node(owner, "process")
+                source = node(image_identity(owner, e["agent_epoch"], owner_seq), "image", {"proc_uid": owner, "agent_epoch": e["agent_epoch"], "exec_seq": owner_seq}) if owner_seq is not None else node(owner, "process")
                 edge("connect", source, target)
         elif kind == "process.exit" and o.get("group_dead") is True:
             fact("exit", process, process)

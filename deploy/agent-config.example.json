@@ -1,1 +1,1 @@
-{"host_id":"REPLACE_REGISTERED_UUID","api_url":"https://localhost:8443","token_file":"/etc/host-agent/token","spool_dir":"/var/lib/host-agent","bpf_object":"/opt/hostsec/sensor_bpfel.o","focus_uid":4294967295,"service_profiles":[{"exe":"/usr/bin/gunicorn","uid":33,"service":"lab-web"}]}
+{"host_id":"REPLACE_REGISTERED_UUID","api_url":"https://localhost:8443","token_file":"/etc/host-agent/token","spool_dir":"/var/lib/host-agent","bpf_object":"/opt/hostsec/sensor_bpfel.o","focus_uid":4294967295,"service_profiles":[]}

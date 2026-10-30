@@ -5,6 +5,7 @@
 #include <bpf/bpf_core_read.h>
 #define HOSTSEC_BPF
 #include "record.h"
+static __always_inline void cleanup_task_requests(__u32 tid);
 struct {__uint(type,BPF_MAP_TYPE_RINGBUF);__uint(max_entries,8*1024*1024);} events SEC(".maps");
 struct {__uint(type,BPF_MAP_TYPE_PERCPU_ARRAY);__uint(max_entries,8);__type(key,__u32);__type(value,__u64);} counters SEC(".maps");
 struct {__uint(type,BPF_MAP_TYPE_ARRAY);__uint(max_entries,1);__type(key,__u32);__type(value,__u32);} focus_uid SEC(".maps");

@@ -1,8 +1,10 @@
 """Deterministic result-aware rules, scoped to entity relationships and event time."""
 from collections import defaultdict
+import hashlib
 from pathlib import PurePosixPath
 
 from backend.app.domain.projector import order, partition, project, stable
+from backend.app.domain.contracts import canonical
 from backend.app.detection.config import DEFAULT
 
 
@@ -20,6 +22,8 @@ class Context:
         self.parents = {}
         self.forks = {}
         for e in events:
+            if not e["proc_uid"]:
+                continue
             if e["event_type"] == "process.exec" and e["result"]["status"] == "executed" and not e["object"]["identity_uncertain"]:
                 self.images[e["proc_uid"]].append(e)
             if e["event_type"] == "process.fork" and e["object"]["creation_type"] == "process":
@@ -35,11 +39,12 @@ class Context:
         if event["exec_seq"] is None:
             return None
         rows = [e for e in self.images[event["proc_uid"]]
-                if e["exec_seq"] == event["exec_seq"] and order(e) <= order(event)]
+                if e["agent_epoch"] == event["agent_epoch"] and e["exec_seq"] == event["exec_seq"] and order(e) <= order(event)]
         return rows[-1] if rows else None
 
-    def web(self, e):
-        return bool(e and any(e["object"]["exe_path"] == p["exe"] and e["uid"] == p["uid"] and e["object"]["service"] == p["service"] for p in self.config["web_services"]))
+    def web(self, e, observation=None):
+        actor = observation if observation is not None else e
+        return bool(e and actor and any(e["object"]["exe_path"] == p["exe"] and actor["uid"] == p["uid"] and actor["euid"] == p["uid"] and e["object"]["service"] == p["service"] for p in self.config["web_services"]))
 
     def branch(self, proc, time):
         current = proc
@@ -53,7 +58,7 @@ class Context:
             # Service identity belongs to the image that created this branch.
             # A later exec in the parent must neither invent nor erase it.
             parent_image = self.image_at_event(f)
-            if self.web(parent_image):
+            if self.web(parent_image, observation=f):
                 if time - int(f["event_time_mono_ns"]) <= self.config["windows"]["web_command"] * 10**9:
                     return current, parent, evidence + [parent_image["event_id"]]
                 break
@@ -63,6 +68,8 @@ class Context:
         return None
 
     def key(self, proc, time):
+        if not proc:
+            return None
         branch = self.branch(proc, time)
         if branch:
             return "web:" + branch[0]
@@ -75,7 +82,7 @@ class Context:
             if not f or int(f["event_time_mono_ns"]) > time:
                 break
             parent = self.parents[current]
-            image = self.image(parent, time)
+            image = self.image_at_event(f)
             if image and image["object"]["exe_path"] in self.config["public_roots"]:
                 break
             current = parent
@@ -83,6 +90,8 @@ class Context:
         return "process:" + proc
 
     def related(self, a, b, time):
+        if not a or not b:
+            return False
         if a == b or self.key(a, time) == self.key(b, time):
             return True
         current = b
@@ -91,22 +100,25 @@ class Context:
             if not f or int(f["event_time_mono_ns"]) > time:
                 return False
             parent = self.parents[current]
-            if parent == a:
-                return True
-            image = self.image(parent, time)
+            image = self.image_at_event(f)
             if image and image["object"]["exe_path"] in self.config["public_roots"]:
                 return False
+            if parent == a:
+                return True
             current = parent
         return False
 
-    def allowed(self, category, proc, time, obj=None, net=None, service_image=None, image_event=None):
-        e = image_event if image_event is not None else self.image(proc, time)
+    def allowed(self, category, proc, time, obj=None, net=None, service_image=None, image_event=None, observation=None):
+        # An unknown observation image must not inherit an older approved
+        # executable or an image that only appeared later in the same process.
+        e = image_event
         if not e:
             return False
+        actor = observation if observation is not None else e
         image = e["object"]
         role = service_image["object"].get("service") if service_image else image.get("service")
         for a in self.config["allowlists"]:
-            if a["category"] != category or role != a["service"] or e["uid"] != a["uid"]:
+            if a["category"] != category or role != a["service"] or actor["uid"] != a["uid"] or actor["euid"] != a["uid"]:
                 continue
             if a["exe"] and image["exe_path"] != a["exe"]:
                 continue
@@ -125,6 +137,7 @@ class Context:
 class RuleEngine:
     def __init__(self, config=None):
         self.config = config or DEFAULT
+        self.config_hash = hashlib.sha256(canonical(self.config)).hexdigest()
         self.events = {}
         self.last = None
 
@@ -157,6 +170,7 @@ class RuleEngine:
         ctx = Context(events, self.config)
         alerts = {}
         byid = {e["event_id"]: e for e in events}
+        entities_by_id = {entity["id"]: entity for entity in graph["entities"]}
         execs = [e for e in events if e["event_type"] == "process.exec" and e["result"]["status"] == "executed" and not e["object"]["snapshot_source"] and not e["object"]["identity_uncertain"] and e["exec_seq"] is not None]
         nets = [e for e in events if e["event_type"] == "net.state" and e["result"]["status"] == "established" and e["object"]["new_state"] == "ESTABLISHED" and e["object"]["owner_quality"] == "initiation_mapping" and e["object"]["owner_proc_uid"]]
         def t(e): return int(e["event_time_mono_ns"])
@@ -165,12 +179,18 @@ class RuleEngine:
             time = max(t(byid[e]) for e in seeds)
             context_id = ctx.key(proc, time)
             aid = stable("alert", [scope, category, self.config["version"], context_id, objids, fragment or seeds[0]])
-            facts = [f["fact_id"] for f in graph["facts"] if set(f["event_ids"]) <= set(seeds)]
-            edges = [e["edge_id"] for e in graph["edges"] if set(e["event_ids"]) <= set(seeds)]
+            seed_set = set(seeds)
+            supporting_facts = [f for f in graph["facts"] if set(f["event_ids"]) <= seed_set]
+            supporting_edges = [e for e in graph["edges"] if set(e["event_ids"]) <= seed_set]
+            facts = [f["fact_id"] for f in supporting_facts]
+            edges = [e["edge_id"] for e in supporting_edges]
+            nodes = {node for f in supporting_facts for node in [f["subject_id"], f["object_id"]]} | {node for e in supporting_edges for node in [e["source"], e["target"]]}
+            fingerprint = hashlib.sha256(canonical({"facts": sorted(supporting_facts, key=lambda f: f["fact_id"]), "edges": sorted(supporting_edges, key=lambda e: e["edge_id"]), "entities": [entities_by_id[node] for node in sorted(nodes)]})).hexdigest()
             gaps = set(missing)
             for eid in seeds:
                 gaps.update(byid[eid]["capture_quality"]["flags"])
             alerts[aid] = {"id": aid, "rule_id": "DET-" + {"reverse_shell": "RS", "sensitive_file": "SF", "download_execute": "DX", "web_command": "WX"}[category]+"-01", "rule_version": self.config["version"], "algorithm_version": self.config["algorithm_version"], "service_profile_version": self.config["service_profile_version"], "allowlist_version": self.config["allowlist_version"], "category": category, "context_id": context_id, "subject_ids": [proc], "object_ids": objids, "seed_event_ids": seeds, "supporting_fact_ids": sorted(facts), "supporting_edge_ids": sorted(edges), "matched_conditions": matched, "missing_conditions": sorted(gaps), "severity": "high" if category != "sensitive_file" or state == "read_confirmed" else "medium", "evidence_level": "candidate", "capture_quality_summary": [byid[eid]["capture_quality"] for eid in seeds], "event_time_mono_ns": str(time), "access_state": state, "scope": list(scope)}
+            alerts[aid].update(rule_config_sha256=self.config_hash, evidence_fingerprint=fingerprint)
 
         # Open/denied/content-read are separate states; EOF never creates read evidence.
         sensitive = defaultdict(list)
@@ -178,13 +198,16 @@ class RuleEngine:
             if e["event_type"] not in ["file.open", "file.read"]:
                 continue
             o, p = e["object"], e["proc_uid"]
+            if not p:
+                continue
             if o.get("path_display") not in self.config["sensitive_paths"] and o.get("file_uid") not in self.config["sensitive_objects"]:
                 continue
-            if ctx.allowed("sensitive_file", p, t(e), o):
+            if ctx.allowed("sensitive_file", p, t(e), o, image_event=ctx.image_at_event(e), observation=e):
                 continue
             if e["event_type"] == "file.read" and (e["result"]["status"] != "succeeded" or o["bytes_count"] <= 0):
                 continue
-            sensitive[(p, identity(o) or o.get("path_raw"), t(e)//(60*10**9))].append(e)
+            # A pathname cannot substitute for an unavailable object identity.
+            sensitive[(p, identity(o) or ("attempt", e["event_id"]), t(e)//(60*10**9))].append(e)
         for (p, _, segment), group in sensitive.items():
             reads = [e for e in group if e["event_type"] == "file.read"]
             success = [e for e in group if e["result"]["status"] == "succeeded"]
@@ -193,7 +216,13 @@ class RuleEngine:
             latest = group[-1]["object"]
             missing = [] if state == "read_confirmed" else ["content_read_unobserved"]
             if latest["lifecycle_quality"] != "confirmed": missing.append("lifecycle_unconfirmed")
-            emit("sensitive_file", p, [latest.get("file_uid") or "path-attempt"], [e["event_id"] for e in group], ["sensitive_target", "unexpected_subject", state], missing, state, str(segment))
+            if not identity(latest):missing.append("file_identity_incomplete")
+            if any(e["uid"] is None or e["euid"] is None for e in group):missing.append("subject_credentials_unobserved")
+            images = [ctx.image_at_event(e) for e in group]
+            if any(image is None for image in images):missing.append("image_identity_unobserved")
+            seeds = [e["event_id"] for e in group] + [image["event_id"] for image in images if image is not None]
+            fragment = str(segment) if identity(latest) else group[0]["event_id"]
+            emit("sensitive_file", p, [latest.get("file_uid") or "path-attempt:" + group[0]["event_id"]], seeds, ["sensitive_target", "unexpected_subject", state], missing, state, fragment)
 
         # Three P0 orderings; connection owner image is fixed at initiation.
         for shell in execs:
@@ -204,7 +233,7 @@ class RuleEngine:
                 time = max(t(shell), t(net))
                 if abs(t(shell)-t(net)) > self.config["windows"]["reverse_shell"] * 10**9 or not ctx.related(owner, shell["proc_uid"], time):
                     continue
-                if ctx.allowed("reverse_shell", shell["proc_uid"], time, net=net["object"]):
+                if ctx.allowed("reverse_shell", shell["proc_uid"], time, net=net["object"], image_event=shell):
                     continue
                 relation = [e["event_id"] for e in ctx.forks.values() if t(e) <= time and ctx.related(owner, e["object"]["child_proc_uid"], time) and ctx.related(e["object"]["child_proc_uid"], shell["proc_uid"], time)]
                 emit("reverse_shell", shell["proc_uid"], [net["object"]["connection_id"]], [shell["event_id"], net["event_id"]] + relation, ["shell_executed", "active_tcp_established", "entity_relationship"], ["FD_LINK_UNAVAILABLE", "command_exchange_unobserved"], fragment=shell["event_id"])
@@ -215,17 +244,18 @@ class RuleEngine:
             paths = [(o.get("exe_file"), execution, False)] if identity(o.get("exe_file")) else []
             if o["exe_path"] in self.config["interpreters"]:
                 for read in events:
-                    if read["proc_uid"] == proc and read["event_type"] == "file.read" and read["exec_seq"] == execution["exec_seq"] and read["object"]["bytes_count"] > 0 and t(read) >= when and read["object"].get("path_display") in o["argv"][1:]:
+                    if read["proc_uid"] == proc and read["event_type"] == "file.read" and read["exec_seq"] == execution["exec_seq"] and read["object"]["bytes_count"] > 0 and order(read) >= order(execution) and 0 <= t(read) - when <= self.config["windows"]["download_execute"] * 10**9 and read["object"].get("path_display") in o["argv"][1:]:
                         paths.append((read["object"], read, True))
             for file, obj_event, script in paths:
+                observed_until = t(obj_event) if script else when
                 for write in writes:
                     if identity(write["object"]) != identity(file) or not 0 < when-t(write) <= self.config["windows"]["download_execute"] * 10**9:
                         continue
                     key = ctx.key(proc, when)
                     if ctx.key(write["proc_uid"], t(write)) != key:
                         continue
-                    overwritten = any(t(write) < t(e) <= when and identity(e["object"]) == identity(file) and ctx.key(e["proc_uid"], t(e)) != key for e in writes)
-                    truncated = any(e["event_type"] == "file.open" and e["result"]["status"] == "succeeded" and e["object"]["flags"] & 512 and identity(e["object"]) == identity(file) and t(write) < t(e) <= when for e in events)
+                    overwritten = any(t(write) < t(e) <= observed_until and identity(e["object"]) == identity(file) and ctx.key(e["proc_uid"], t(e)) != key for e in writes)
+                    truncated = any(e["event_type"] == "file.open" and e["result"]["status"] == "succeeded" and e["object"]["flags"] & 512 and identity(e["object"]) == identity(file) and t(write) < t(e) <= observed_until for e in events)
                     if overwritten or truncated:
                         continue
                     candidates = [n for n in nets if ctx.key(n["object"]["owner_proc_uid"], t(n)) == key and abs(t(n)-when) <= self.config["windows"]["download_execute"] * 10**9]
@@ -233,7 +263,7 @@ class RuleEngine:
                         continue
                     net = candidates[0]
                     risk = (file.get("path_display") or "").startswith("/tmp/") or ctx.branch(proc, when) or net["object"]["dst_port"] not in [443, 45680]
-                    if not risk or ctx.allowed("download_execute", proc, when, file, net["object"]):
+                    if not risk or ctx.allowed("download_execute", proc, when, file, net["object"], image_event=execution):
                         continue
                     seeds = [write["event_id"], execution["event_id"], net["event_id"], obj_event["event_id"]]
                     seeds += [f["event_id"] for child, f in ctx.forks.items() if ctx.key(child, when) == key]

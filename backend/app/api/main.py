@@ -5,7 +5,6 @@ import os
 import secrets
 import time
 import uuid
-from collections import defaultdict
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -19,9 +18,11 @@ from backend.app.domain.models import *
 from backend.app.domain.contracts import EVENT_SCHEMA, BATCH_SCHEMA
 from backend.app.security import check_password, digest, user, host, lock
 from backend.app.ingest import ingest
+from backend.app.api.auth_limits import LoginLimits
+from backend.app.json_bounds import loads as load_json,JSONNestingError
 
 app = FastAPI(title="Linux Host Evidence API", version="0.1.0")
-failures = defaultdict(list)
+login_limits = LoginLimits()
 
 
 class BoundsMiddleware(BaseHTTPMiddleware):
@@ -38,8 +39,9 @@ class BoundsMiddleware(BaseHTTPMiddleware):
             request._body = b"".join(chunks)
             if request._body:
                 try:
-                    body=json.loads(request._body)
+                    body=load_json(request._body)
                     if not isinstance(body,dict):return error(request,422,"json_object_required")
+                except JSONNestingError:return error(request,422,"json_nesting_exceeded")
                 except (ValueError,UnicodeDecodeError):return error(request,422,"invalid_json")
         response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
@@ -93,17 +95,20 @@ def ready():
 
 @app.post("/api/v1/auth/session")
 async def login(request: Request):
+    if request.headers.get("content-type","").split(";",1)[0].strip().lower()!="application/json":
+        raise HTTPException(415,"json_content_type_required")
     body = await request.json()
-    username = str(body.get("username", ""))[:120]
-    key = (request.client.host, username)
-    now = time.time()
-    failures[key] = [x for x in failures[key] if x > now - 60]
-    if len(failures[key]) >= 5:
-        raise HTTPException(429, "login_rate_limited")
+    username=body.get("username");password=body.get("password")
+    if not isinstance(username,str) or not 1<=len(username)<=120 or not isinstance(password,str) or not 1<=len(password)<=4096:
+        raise HTTPException(422,"login_parameters_invalid")
+    try:
+        username.encode("utf-8");password.encode("utf-8")
+        if any(ord(c)<32 or ord(c)==127 for c in username):raise ValueError()
+    except ValueError:raise HTTPException(422,"login_parameters_invalid")
+    login_limits.admit(request.client.host if request.client else "unknown",username)
     with Session.begin() as s:
         actor = s.scalar(select(User).where(User.username == username))
-        if not actor or actor.disabled or not check_password(str(body.get("password", "")), actor.password_hash):
-            failures[key].append(now)
+        if not actor or actor.disabled or not check_password(password, actor.password_hash):
             raise HTTPException(401, "login_failed")
         raw = secrets.token_urlsafe(32)
         s.add(UserSession(id=digest(raw), user_id=actor.id, expires_at=time.time_ns() + 8 * 3600 * 10**9))
@@ -192,9 +197,13 @@ def paged(s, query, model, cursor, limit, filters):
     binding = hashlib.sha256(json.dumps(filters, sort_keys=True).encode()).hexdigest()[:16]
     if cursor:
         try:
-            decoded = json.loads(base64.urlsafe_b64decode(cursor).decode())
-            if decoded["q"] != binding:
+            if len(cursor)>1024:raise ValueError()
+            decoded = json.loads(base64.b64decode(cursor,altchars=b"-_",validate=True).decode())
+            if not isinstance(decoded,dict) or set(decoded)!={"q","id"} or decoded["q"] != binding:
                 raise ValueError()
+            identity=decoded["id"]
+            if not isinstance(identity,str) or not 1<=len(identity)<=model.id.type.length or any(ord(c)<32 or ord(c)==127 for c in identity):raise ValueError()
+            identity.encode("utf-8")
             query = query.where(model.id > decoded["id"])
         except (ValueError, KeyError, TypeError):
             raise HTTPException(422, "cursor_invalid")
@@ -260,22 +269,29 @@ def events(request: Request, space: str = "live", host_id: str | None = None, pr
             q = q.where(EventRow.payload["result"]["status"].as_string() == result)
         if object_id:
             from sqlalchemy import or_
-            q = q.where(or_(EventRow.payload["object"]["file_uid"].as_string() == object_id, EventRow.payload["object"]["connection_id"].as_string() == object_id))
+            q = q.where(or_(EventRow.payload["object"]["file_uid"].as_string() == object_id, EventRow.payload["object"]["connection_id"].as_string() == object_id,EventRow.payload["object"]["exe_file"]["file_uid"].as_string()==object_id))
         for value, lower in [(start_ns, True), (end_ns, False)]:
             if value:
                 if not value.isdecimal() or len(value) > 20:
                     raise HTTPException(422, "time_invalid")
                 q = q.where(EventRow.mono_ns >= int(value) if lower else EventRow.mono_ns <= int(value))
+        if start_ns and end_ns and int(start_ns)>int(end_ns):raise HTTPException(422,"time_bounds_invalid")
         rows, paging = paged(s, q, EventRow, cursor, limit, filters)
         return {"items": [{**r.payload, "ingested_at": str(r.ingested_at), "late": r.late, "evaluated": r.evaluated} for r in rows], **paging}
 
 
 @app.get("/api/v1/alerts")
-def alerts(request: Request, space: str = "live", host_id: str | None=None, category: str | None = None, status: str | None = None, severity: str | None = None, evidence_level: str | None = None, cursor: str | None = None, limit: int = 50):
-    filters = dict(space=space,host_id=host_id, category=category, status=status, severity=severity, evidence_level=evidence_level)
+def alerts(request: Request, space: str = "live", host_id: str | None=None, category: str | None = None, status: str | None = None, severity: str | None = None, evidence_level: str | None = None, match_status: str = "matched", cursor: str | None = None, limit: int = 50):
+    if match_status not in ["matched", "invalidated", "all"]:
+        raise HTTPException(422, "alert_match_status_invalid")
+    filters = dict(space=space,host_id=host_id, category=category, status=status, severity=severity, evidence_level=evidence_level, match_status=match_status)
     with Session() as s:
         user(request, s)
         q = select(Alert).where(Alert.space == space)
+        if match_status == "matched":
+            q = q.where(or_(Alert.payload["match_status"].as_string().is_(None), Alert.payload["match_status"].as_string() == "matched"))
+        elif match_status == "invalidated":
+            q = q.where(Alert.payload["match_status"].as_string() == "invalidated")
         for col, value in [(Alert.category, category), (Alert.status, status),(Alert.host_id,host_id)]:
             if value:
                 q = q.where(col == value)
@@ -287,7 +303,7 @@ def alerts(request: Request, space: str = "live", host_id: str | None=None, cate
 
 
 def alert_view(r):
-    return {"id": r.id, "space": r.space, "host_id": r.host_id, "boot_id": r.boot_id, "incident_id": r.incident_id, "status": r.status, "review_version": r.review_version, "evidence_version": r.evidence_version, "hits": r.hits, **r.payload}
+    return {**r.payload, "match_status": r.payload.get("match_status", "matched"), "id": r.id, "space": r.space, "host_id": r.host_id, "boot_id": r.boot_id, "incident_id": r.incident_id, "status": r.status, "review_version": r.review_version, "evidence_version": r.evidence_version, "hits": r.hits}
 
 
 @app.get("/api/v1/alerts/{alert_id}")
@@ -411,19 +427,26 @@ async def rule_replay(version_id: str, request: Request):
 @app.post("/api/v1/rule-versions/{version_id}/activate")
 async def activate_rule(version_id: str, request: Request):
     body = await request.json()
-    if not str(body.get("reason", "")).strip():
+    reason=body.get("reason")
+    if set(body)-{"reason","expected_active_version_id"} or not isinstance(reason,str) or not 1<=len(reason.strip())<=2048:
         raise HTTPException(422, "reason_required")
+    expected=body.get("expected_active_version_id")
+    if "expected_active_version_id" in body and (not isinstance(expected,str) or not 1<=len(expected)<=100):raise HTTPException(422,"expected_active_version_invalid")
     with Session.begin() as s:
         actor = user(request, s, "admin")
         row = s.get(RuleVersion, version_id)
         if not row:
             raise HTTPException(404, "rule_not_found")
         lock(s, "rule:" + row.rule_id)
+        s.refresh(row)
+        if expected is not None:
+            active=list(s.scalars(select(RuleVersion.id).where(RuleVersion.rule_id==row.rule_id,RuleVersion.active.is_(True))))
+            if active!=[expected]:raise HTTPException(409,"active_rule_version_conflict")
         if row.regression.get("status") != "pass" or row.regression.get("config_hash") != hashlib.sha256(json.dumps(row.config, sort_keys=True).encode()).hexdigest():
             raise HTTPException(409, "regression_gate_not_passed")
         for r in s.scalars(select(RuleVersion).where(RuleVersion.rule_id == row.rule_id)):
             r.active = r.id == row.id
-        s.add(AuditLog(user_id=actor.id, action="activate_rule", payload={"version_id": row.id, "reason": body["reason"]}))
+        s.add(AuditLog(user_id=actor.id, action="activate_rule", payload={"version_id": row.id, "reason": reason.strip()}))
     return {"status": "activated", "id": version_id}
 
 
@@ -448,7 +471,10 @@ def analysis_detail(job_id: str, request: Request):
         result = s.scalar(select(AnalysisResult).where(AnalysisResult.job_id == job_id))
         attempts = list(s.scalars(select(AnalysisAttempt).where(AnalysisAttempt.job_id == job_id)))
         audit = list(s.scalars(select(ToolAudit).where(ToolAudit.attempt_id.in_([a.id for a in attempts]))))
-        return {"id": row.id, "status": row.status, "error_code": row.error_code, "snapshot_id": row.snapshot_id, "budget": row.budget, "provider_mode": row.config["provider_mode"], "model": row.config["model"], "result": result.payload if result else None, "tool_audit": [a.payload for a in audit], "template_facts": s.get(Snapshot, row.snapshot_id).content.get("facts", []) if row.status == "failed" else []}
+        snapshot = s.get(Snapshot, row.snapshot_id)
+        alert = s.get(Alert, row.alert_id)
+        evidence_current = snapshot.evidence_version == alert.evidence_version and alert.payload.get("match_status", "matched") == "matched"
+        return {"id": row.id, "alert_id": row.alert_id, "status": row.status, "error_code": row.error_code, "snapshot_id": row.snapshot_id, "snapshot_evidence_version": snapshot.evidence_version, "current_evidence_version": alert.evidence_version, "evidence_current": evidence_current, "budget": row.budget, "provider_mode": row.config["provider_mode"], "model": row.config["model"], "result": result.payload if result else None, "tool_audit": [a.payload for a in audit], "template_facts": snapshot.content.get("facts", []) if row.status == "failed" else []}
 
 
 @app.post("/api/v1/analyses/{job_id}/cancel")

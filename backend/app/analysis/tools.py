@@ -65,12 +65,12 @@ def execute(s,job_id,token,name,args):
             uids={target}|{n["entity_uid"] for n in target_nodes};node_ids={n["id"] for n in target_nodes}
             related_ids={eid for f in content["facts"] if {f["subject_id"],f["object_id"]}&node_ids for eid in f["event_ids"]}
             related_ids|={eid for edge in content["edges"] if {edge["source"],edge["target"]}&node_ids for eid in edge["event_ids"]}
-            images={(n.get("proc_uid"),n.get("exec_seq")) for n in target_nodes if n["kind"]=="image"}
-            selected=[e for e in events if e["event_id"] in related_ids or e["proc_uid"] in uids or (e["proc_uid"],e["exec_seq"]) in images or uids.intersection([e["object"].get("file_uid"),e["object"].get("connection_id"),(e["object"].get("exe_file") or {}).get("file_uid")])]
+            images={(n.get("proc_uid"),n.get("agent_epoch"),n.get("exec_seq")) for n in target_nodes if n["kind"]=="image"}
+            selected=[e for e in events if e["event_id"] in related_ids or e["proc_uid"] in uids or (e["proc_uid"],e["agent_epoch"],e["exec_seq"]) in images or uids.intersection([e["object"].get("file_uid"),e["object"].get("connection_id"),(e["object"].get("exe_file") or {}).get("file_uid")])]
         if args.get("event_types"):selected=[e for e in selected if e["event_type"] in args["event_types"]]
         if "start_ns" in args:selected=[e for e in selected if int(e["event_time_mono_ns"])>=int(args["start_ns"])]
         if "end_ns" in args:selected=[e for e in selected if int(e["event_time_mono_ns"])<=int(args["end_ns"])]
-        signature=hashlib.sha256(canonical({"name":name,"args":{k:v for k,v in args.items() if k!="cursor"}})).hexdigest()[:16]
+        signature=hashlib.sha256(canonical({"snapshot_id":snapshot.id,"name":name,"args":{k:v for k,v in args.items() if k!="cursor"}})).hexdigest()[:16]
         offset=0
         if args.get("cursor"):
             prefix,raw=args["cursor"].split(":")

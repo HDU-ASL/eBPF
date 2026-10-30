@@ -37,6 +37,7 @@ func (i *Images) Invalidate(uid string) {
 		i.Values[uid] = v
 	}
 }
+func (i *Images) Retire(uid string) { delete(i.Values, uid) }
 func (i *Images) ObserveExec(uid string, kernel uint32) uint32 {
 	if _, ok := i.Values[uid]; !ok && len(i.Values) >= 8192 {
 		return 0

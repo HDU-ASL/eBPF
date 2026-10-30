@@ -2,15 +2,29 @@
 
 当前 Windows 开发数据库已初始化，只绑定 127.0.0.1:55432。项目 .venv/.tools/.local 均不提交，未安装全局服务。以 README 的统一入口执行验收，每次命令自动保存 artifacts/<run_id> 的命令、退出值、源码摘要、环境、日志和进度。
 
+`dev-start`只使用经过host/port/database/user校验的`.local/runtime.json`本地绑定，不继承`DATABASE_URL`或`TEST_DATABASE_URL`去迁移其他数据库。开发和隔离验收入口只接受锁定的`postgresql+psycopg`驱动，并拒绝全部URL query参数，避免host/port/dbname/user覆盖已校验的地址。`dev-stop`按保存的创建身份核对进程：Windows记录FILETIME且持有进程handle完成停机；Linux记录boot/start_ticks并使用pidfd。旧PID记录缺少身份时不盲停，会保留记录并给出人工核对指引。Windows临时子进程已有工程验证；当前环境的Linux pidfd停机仅作协议mock回归，未完成真实Linux验证。
+
+普通`doctor`只做环境inventory，不启动WSL或执行bpftool特征探测/程序加载；具体load/attach仅由显式`doctor-live`执行。统一验收子进程固定`PYTHONOPTIMIZE=0`，避免继承优化环境后跳过验收assert，调用方环境保持不变。
+
+为避免libpq环境默认值绕过URL地址，`dev-start`仅从子进程环境移除`PGHOSTADDR`、`PGSERVICE`、`PGSERVICEFILE`和`PGSYSCONFDIR`；隔离验收、浏览器验收和直接`localdb.py`启动发现这些变量时提前拒绝，只报告变量名，调用方环境不改写。
+
 本地启动：先运行 `.venv/Scripts/python.exe scripts/localdb.py` 和 `scripts/run.py migrate`。首次用户通过环境变量 ADMIN_USERNAME、ADMIN_PASSWORD 执行 `.venv/Scripts/python.exe -m backend.app.cli`，不要将密码写入命令行或证据；CLI不覆盖已有用户密码，并登记四个默认规则。开发 HTTP 设置进程环境 COOKIE_SECURE=false，生产部署保持 true。
 
 分别启动 `.venv/Scripts/python.exe -m uvicorn backend.app.api.main:app --host 127.0.0.1 --port 8000`、`-m backend.app.workers.detector`、`-m backend.app.workers.analyzer` 和 `scripts/tool.py web dev`。Web 位于 http://127.0.0.1:5173。模型未配置时，analyzer 明确保存 provider_unconfigured 和后端事实模板，规则照常运行。需模型时，仅设置 MODEL_BASE_URL、MODEL_ID、MODEL_API_KEY，不将密钥提交到配置。base URL 不接受 userinfo/query/fragment；非回环服务需HTTPS。
 
 Compose 仅供有 Docker 的本地 Linux 实验环境：`python scripts/prepare_deploy.py` 在 .local/deploy 创建随机口令和30天本地证书，然后 `python scripts/run.py up`；浏览器 https://localhost:8443，localhost.crt仅用于本次实验信任。不要禁用 Agent TLS 校验。参考 Compose secrets 的文件挂载约定：[Docker 官方说明](https://docs.docker.com/compose/how-tos/use-secrets/)。默认无 PostgreSQL 对外端口、无公网绑定。当前未执行容器构建/启动，镜像 digest 要在实际 pull/build 后保存；固定版本标签不等于不可变 digest。
 
+脚本固定Compose项目名并核对已有容器的working_dir/config_files归属，不能通过继承`COMPOSE_PROJECT_NAME`接管别的checkout。保留数据卷却遗失本目录原DB/admin凭据时会blocked，不生成无法匹配该卷的新口令；先从受保护备份恢复配套凭据。secret读取仅移除末尾LF，空格和CR保留，与PostgreSQL镜像file_env一致。`release-package`要求build.json源码摘要匹配当前源码；旧build或构建期间变化需重建，tar写失败保留此前完整包。最新工程结果及外部门槛见`progress`，不由这些静态配置推断fresh部署成功。
+
 Linux Agent：锁定 x86_64、BTF、tracefs 及具体 kernel 版本；`python scripts/run.py agent-build` 生成制品；Linux可另执行 `(cd agent && go generate ./internal/collector)` 运行 bpf2go。在同一主机运行 doctor-live 和 live-process/file/tcp/ingest。AGENT_CONFIG 指向受保护 config.json，LIVE_VIEW_TOKEN 提供检索会话，LIVE_ADMIN_TOKEN仅用于 live-detection 的临时规则配置；API必须为实验回环，证书由 SSL_CERT_FILE 提供信任。三个 syscall 助手和四类无害场景只接回环、读模拟敏感文件、传送 /usr/bin/true、派生固定输出 shell。live-detection 保存临时版本与原始事件，结束恢复原生效版本；这条路线尚未真实运行。Agent selftest支持 process/file/tcp，需当前仓库和环境资源。systemd文件仅配置示例，本机未安装。
 
-Agent spool：256 MiB、TTL24h，保留旧未确认批次，满时拒绝新批次并累计缺失区间；health有独立16 KiB槽，隔离队列≤主队列1/8。ACK丢失重新确认相同不可变批次；413有界拆批保留 event_id，401/403暂停事件发送，422/409隔离，网络错误指数退避。重启读取落盘旧epoch，不给旧事件重新编号。kernel reserve、过滤、map错误、owner缺失/过期分别计数。
+Web服务角色需在Agent的`service_profiles`与生效候选规则的`web_services`中保持真实exe/UID/service三者一致；Agent配置工具不会自动修改规则。`live-detection`使用分页规则清单、激活前后持久checkpoint及CAS恢复，保留同期管理员新版本；本轮告警在恢复前按确切配置版本捕获，结束后以原始event_id校验。恢复未完成时，用原CA信任及环境中的LIVE_ADMIN_TOKEN运行`python scripts/run.py live-rule-recovery --checkpoint artifacts/<run_id>/rule-versions.json --api-url https://localhost:8443`。新结果进入新run目录，原失败checkpoint保留；规则控制仅mock回归，真实live未通过。
+
+Agent spool：256 MiB、TTL24h，保留旧未确认批次，满时拒绝新批次并累计缺失条件；health有独立16 KiB槽，隔离队列≤主队列1/8。ACK丢失重新确认相同不可变批次。413拆分时保留原父批，子ID确定且沿用父批TTL；部分子ACK后重启可从父批幂等恢复，不另分配event_id。全确认才删父批；409/422及无法再拆的413将父批与结构化拒绝报告隔离，保留已确认和实际拒绝范围，错误正文不进入报告。401/403在当前进程内同时暂停事件与心跳请求；修复token文件后重启再试，积压仍受容量约束。transport暂停/重试和loss条件计数保存在本地metrics，未知内核缺口不作为精确丢失量。
+
+模型快照目前没有关联告警窗口的历史sensor丢失区间，当前心跳不代表窗口无丢失。Agent的cwd始终null、task_boundary始终false，不能将相关fixture允许条目或跨进程任务测试当作实际采集覆盖。
+
+`live-model`只将本轮新claim的attempt作为真实模型验收：配置/响应标记必须为real，本轮只读取证工具确有返回ID，发布结果必须引用同一attempt与租约token。自然键复用已有终态任务或另一worker已持有任务时返回`blocked_requires_fresh_attempt`，旧结果不计入本轮通过；随机幂等键不绕过replicate=0。缺凭据或未claim才声明本轮未调用；runner进入后失败但没有持久响应时，网络调用状态保持unknown。该门槛的注入runner回归属于fixture，不证明真实模型可用。
 
 检测 Worker 异常事务回滚后独立保存retry_wait和有界退避，5次失败后blocked；容量超限立即blocked，其他主机仍可处理。admin在“检测队列”查看失败，说明理由后重试并留审计。迁移0002保留已有事件/事实/任务，升级前先备份；readyz要求0002。超过10,000事件分区需要后续滚动检查点设计，不能删除旧快照引用的事实来绕开。analyzer沿用原始60秒截止，预算未知用量保守保留，旧租约/取消/超时拒绝发布。
 

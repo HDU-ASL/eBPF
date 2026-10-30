@@ -19,9 +19,11 @@ def pytest_configure(config):
     global _db,_maintenance
     if not any("integration" in arg for arg in config.args):
         return
+    routing=[key for key in ["PGHOSTADDR","PGSERVICE","PGSERVICEFILE","PGSYSCONFDIR"] if os.getenv(key)]
+    if routing:raise RuntimeError("Test database routing environment is not allowed: "+",".join(routing))
     source=os.getenv("TEST_DATABASE_URL") or json.loads((ROOT/".local/runtime.json").read_text())["database_url"]
     url=make_url(source)
-    if url.host not in ["127.0.0.1","localhost","postgres"]:
+    if url.drivername!="postgresql+psycopg" or url.query or url.host not in ["127.0.0.1","localhost","postgres"]:
         raise RuntimeError("Test database must be project-local or explicit isolated CI service")
     _db="hostsec_test_"+uuid.uuid4().hex
     _maintenance=url.set(drivername="postgresql",database="postgres").render_as_string(hide_password=False)

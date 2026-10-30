@@ -15,7 +15,7 @@ SPECS = [
     ("S08", ["S07-fixture"], ["SNP-01", "JOB-01"], ["test-snapshots", "test-tools", "test-jobs"]),
     ("S09", ["S08", "model-credentials"], ["LLM-01", "LLM-02"], ["test-analysis", "test-analysis-security", "live-model"]),
     ("S10", ["S07", "S09-fixture"], ["UI-01"], ["web-check", "web-e2e"]),
-    ("S11", ["S06", "S07", "S08", "S09", "S10"], ["OPS-01", "CLOUD-01", "REL-PKG-01"], ["ci", "deploy-check", "resilience", "loadtest", "test-deploy", "test-release", "release-package", "cloud-preflight", "deploy-build"]),
+    ("S11", ["S06", "S07", "S08", "S09", "S10"], ["OPS-01", "CLOUD-01", "REL-PKG-01"], ["ci", "deploy-check", "resilience", "soak", "loadtest", "test-deploy", "test-release", "release-package", "cloud-preflight", "deploy-build"]),
     ("S12", ["S00-S11-P0"], ["EXP-01"], ["experiment", "evaluate", "acceptance", "evidence-bundle"]),
 ]
 FIELDS = "requirement_id,test_ids,stage_id,verification_mode,command,expected,actual,status,evidence_paths,commit,environment_id,executed_at".split(",")
