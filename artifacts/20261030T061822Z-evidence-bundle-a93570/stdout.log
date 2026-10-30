@@ -1,0 +1,1 @@
+{"file": "artifacts\\20261030T061822Z-evidence-bundle-a93570\\hostsec-delivery.zip", "files": 1844, "sha256": "3a8fad62b94815a94696b0e3068697b4860426fb9537a15a22b304086a3dc55c", "excluded": ["private trees at every depth", "linked paths", "environment/secret files", "raw credentials", "PostgreSQL dumps", "nested archives", "Windows executable binaries"], "P0_complete": false}

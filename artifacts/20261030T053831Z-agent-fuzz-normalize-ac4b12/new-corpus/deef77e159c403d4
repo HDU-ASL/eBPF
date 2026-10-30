@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("pr1YC7YA-1C21bbzc\xff*!\x00A 18#Y#*YCbC")
+byte('\x04')
+[]byte("inoZ20c.")

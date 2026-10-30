@@ -1,0 +1,72 @@
+{
+  "environment_id": "windows-local-01",
+  "system": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "fastapi": "0.116.1",
+    "pydantic": "2.11.7",
+    "SQLAlchemy": "2.0.43",
+    "alembic": "1.16.5",
+    "psycopg": "3.2.10",
+    "httpx": "0.28.1",
+    "pytest": "8.4.2",
+    "jsonschema": "4.25.1",
+    "uvicorn": "0.35.0",
+    "PyYAML": "6.0.2"
+  },
+  "mode": "development",
+  "live_status": "blocked",
+  "btf_sha256": null,
+  "probes": [
+    {
+      "command": [
+        "wsl",
+        "--list",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stdout": "NAME      STATE           VERSION\r\n* Ubuntu    Stopped         2",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "uname",
+        "-a"
+      ],
+      "exit_code": 4294967295,
+      "stdout": "当前计算机配置不支持 WSL2。\r\n请启用“虚拟机平台”可选组件，并确保在 BIOS 中启用虚拟化。\r\n通过运行以下命令启用“虚拟机平台”: wsl.exe --install --no-distribution\r\n有关信息，请访问 https://aka.ms/enablevirtualization\r\n错误代码: Wsl/Service/CreateInstance/CreateVm/HCS/HCS_E_HYPERV_NOT_INSTALLED",
+      "stderr": ""
+    }
+  ],
+  "go": {
+    "command": [
+      "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.tools\\go\\bin\\go.exe",
+      "version"
+    ],
+    "exit_code": 0,
+    "stdout": "go version go1.24.7 windows/amd64",
+    "stderr": ""
+  },
+  "postgres": {
+    "command": [
+      "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.tools\\pgsql\\bin\\postgres.exe",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "postgres (PostgreSQL) 16.4",
+    "stderr": ""
+  },
+  "blocker": {
+    "code": "BLOCKED_KERNEL",
+    "detail": "Windows inventory cannot qualify Linux eBPF. WSL launch is attempted only by explicit doctor-live; no virtualization settings are changed."
+  },
+  "model": {
+    "provider_configured": false,
+    "mode": "unconfigured"
+  }
+}

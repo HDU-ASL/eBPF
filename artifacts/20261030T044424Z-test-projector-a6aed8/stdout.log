@@ -1,0 +1,21 @@
+.....................................F.............                      [100%]
+================================== FAILURES ===================================
+_____ test_exec_keeps_both_instance_image_and_executable_object_relations _____
+
+    def test_exec_keeps_both_instance_image_and_executable_object_relations():
+        stream = Stream()
+        event = stream.exec(file=fileobj("exe-object", "/bin/sh", "9001"))
+        graph = project(stream.events)
+        nodes = {node["id"]: node for node in graph["entities"]}
+        pairs = {(nodes[edge["source"]]["kind"], nodes[edge["target"]]["kind"]) for edge in graph["edges"]}
+>       assert pairs == {("process", "image"), ("image", "file")}
+E       AssertionError: assert {('image', 'file')} == {('image', 'f...ss', 'image')}
+E         
+E         Extra items in the right set:
+E         ('process', 'image')
+E         Use -v to get more diff
+
+tests\unit\test_rules.py:69: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_exec_keeps_both_instance_image_and_executable_object_relations
+1 failed, 50 passed in 0.40s

@@ -21,12 +21,12 @@
         "doctor": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261023T044055Z-doctor-7a913b"
+          "evidence": "artifacts\\20261030T053759Z-doctor-2b3a7e"
         },
         "doctor-live": {
           "mode": "live",
           "status": "blocked",
-          "evidence": "artifacts\\20261029T072350Z-doctor-live-7dc2f8"
+          "evidence": "artifacts\\20261030T054025Z-doctor-live-744dfa"
         }
       },
       "evidence": [
@@ -35,12 +35,14 @@
         "artifacts\\20261011T123936Z-doctor-805263\\results.json",
         "artifacts\\20261023T044055Z-doctor-7a913b\\results.json",
         "artifacts\\20261023T044108Z-doctor-live-417e59\\results.json",
-        "artifacts\\20261029T072350Z-doctor-live-7dc2f8\\results.json"
+        "artifacts\\20261029T072350Z-doctor-live-7dc2f8\\results.json",
+        "artifacts\\20261030T053759Z-doctor-2b3a7e\\results.json",
+        "artifacts\\20261030T054025Z-doctor-live-744dfa\\results.json"
       ],
       "next_action": "next ready dependency",
       "blocker": {
         "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261029T072350Z-doctor-live-7dc2f8\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261030T054025Z-doctor-live-744dfa\\stdout.log"
       },
       "changed_files": [
         "scripts/doctor.py",
@@ -123,14 +125,21 @@
         "test-integration": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T123349Z-test-integration-aafec4"
+          "evidence": "artifacts\\20261030T054856Z-test-integration-f7b0a1"
         }
       },
       "evidence": [
         "artifacts\\20261011T055717Z-test-integration-011deb\\results.json",
-        "artifacts\\20261011T123349Z-test-integration-aafec4\\results.json"
+        "artifacts\\20261011T123349Z-test-integration-aafec4\\results.json",
+        "artifacts\\20261030T043631Z-test-integration-521d65\\results.json",
+        "artifacts\\20261030T051642Z-test-integration-ce0892\\results.json",
+        "artifacts\\20261030T052121Z-test-integration-55274c\\results.json",
+        "artifacts\\20261030T052212Z-test-integration-27e1b6\\results.json",
+        "artifacts\\20261030T052645Z-test-integration-c66ac8\\results.json",
+        "artifacts\\20261030T052827Z-test-integration-7163c4\\results.json",
+        "artifacts\\20261030T054856Z-test-integration-f7b0a1\\results.json"
       ],
-      "next_action": "Independent engineering verified; see final acceptance for remaining external gates.",
+      "next_action": "next ready dependency",
       "changed_files": [
         "backend/app/api/main.py",
         "backend/app/security.py",
@@ -177,7 +186,7 @@
         "test-projector": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073431Z-test-projector-c1f832"
+          "evidence": "artifacts\\20261030T053757Z-test-projector-4d9cd4"
         },
         "web-smoke": {
           "mode": "fixture",
@@ -190,7 +199,15 @@
         "artifacts\\20261011T055858Z-test-projector-36a5ac\\results.json",
         "artifacts\\20261011T115144Z-web-smoke-9dec30\\results.json",
         "artifacts\\20261029T070058Z-test-projector-24c902\\results.json",
-        "artifacts\\20261029T073431Z-test-projector-c1f832\\results.json"
+        "artifacts\\20261029T073431Z-test-projector-c1f832\\results.json",
+        "artifacts\\20261030T044424Z-test-projector-a6aed8\\results.json",
+        "artifacts\\20261030T044441Z-test-projector-0fa324\\results.json",
+        "artifacts\\20261030T045143Z-test-projector-e45588\\results.json",
+        "artifacts\\20261030T050415Z-test-projector-797386\\results.json",
+        "artifacts\\20261030T050618Z-test-projector-286a52\\results.json",
+        "artifacts\\20261030T050729Z-test-projector-031a3d\\results.json",
+        "artifacts\\20261030T051531Z-test-projector-ad1f81\\results.json",
+        "artifacts\\20261030T053757Z-test-projector-4d9cd4\\results.json"
       ],
       "next_action": "next ready dependency",
       "changed_files": [
@@ -447,12 +464,12 @@
         "test-rules": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T072050Z-test-rules-f9c06c"
+          "evidence": "artifacts\\20261030T051637Z-test-rules-bfb274"
         },
         "replay-all": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T072741Z-replay-all-80f01a"
+          "evidence": "artifacts\\20261030T050731Z-replay-all-1a908c"
         },
         "live-detection": {
           "mode": "live",
@@ -469,7 +486,26 @@
         "artifacts\\20261029T070245Z-test-rules-25ee54\\results.json",
         "artifacts\\20261029T072050Z-test-rules-f9c06c\\results.json",
         "artifacts\\20261029T072609Z-replay-all-9f799b\\results.json",
-        "artifacts\\20261029T072741Z-replay-all-80f01a\\results.json"
+        "artifacts\\20261029T072741Z-replay-all-80f01a\\results.json",
+        "artifacts\\20261030T042537Z-test-rules-c61b16\\results.json",
+        "artifacts\\20261030T042611Z-test-rules-89898f\\results.json",
+        "artifacts\\20261030T043213Z-test-rules-bba17b\\results.json",
+        "artifacts\\20261030T044158Z-test-rules-4b7e03\\results.json",
+        "artifacts\\20261030T044223Z-test-rules-08abd3\\results.json",
+        "artifacts\\20261030T044750Z-test-rules-5c06b1\\results.json",
+        "artifacts\\20261030T044818Z-test-rules-1066ed\\results.json",
+        "artifacts\\20261030T044856Z-test-rules-9824ec\\results.json",
+        "artifacts\\20261030T044910Z-test-rules-010e9b\\results.json",
+        "artifacts\\20261030T045204Z-test-rules-0f00e6\\results.json",
+        "artifacts\\20261030T045715Z-test-rules-cfec74\\results.json",
+        "artifacts\\20261030T045813Z-test-rules-205b06\\results.json",
+        "artifacts\\20261030T045924Z-test-rules-94e79a\\results.json",
+        "artifacts\\20261030T050134Z-test-rules-d6c8d7\\results.json",
+        "artifacts\\20261030T050232Z-test-rules-446df4\\results.json",
+        "artifacts\\20261030T050538Z-test-rules-db0606\\results.json",
+        "artifacts\\20261030T050645Z-test-rules-e9c7da\\results.json",
+        "artifacts\\20261030T050731Z-replay-all-1a908c\\results.json",
+        "artifacts\\20261030T051637Z-test-rules-bfb274\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
@@ -520,17 +556,17 @@
         "test-snapshots": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073457Z-test-snapshots-f5bca9"
+          "evidence": "artifacts\\20261030T055102Z-test-snapshots-1537c4"
         },
         "test-tools": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073503Z-test-tools-8e931b"
+          "evidence": "artifacts\\20261030T055105Z-test-tools-830cd1"
         },
         "test-jobs": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073509Z-test-jobs-198600"
+          "evidence": "artifacts\\20261030T055108Z-test-jobs-bf2e93"
         }
       },
       "evidence": [
@@ -539,7 +575,10 @@
         "artifacts\\20261011T120143Z-test-jobs-2f3bc7\\results.json",
         "artifacts\\20261029T073457Z-test-snapshots-f5bca9\\results.json",
         "artifacts\\20261029T073503Z-test-tools-8e931b\\results.json",
-        "artifacts\\20261029T073509Z-test-jobs-198600\\results.json"
+        "artifacts\\20261029T073509Z-test-jobs-198600\\results.json",
+        "artifacts\\20261030T055102Z-test-snapshots-1537c4\\results.json",
+        "artifacts\\20261030T055105Z-test-tools-830cd1\\results.json",
+        "artifacts\\20261030T055108Z-test-jobs-bf2e93\\results.json"
       ],
       "next_action": "next ready dependency",
       "changed_files": [
@@ -584,7 +623,7 @@
         "test-analysis": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T072913Z-test-analysis-e6e8bd"
+          "evidence": "artifacts\\20261030T055030Z-test-analysis-bdc684"
         },
         "test-analysis-security": {
           "mode": "fixture",
@@ -594,7 +633,7 @@
         "live-model": {
           "mode": "real_model",
           "status": "blocked",
-          "evidence": "artifacts\\20261029T072513Z-live-model-68c3bf"
+          "evidence": "artifacts\\20261030T054028Z-live-model-c59148"
         }
       },
       "evidence": [
@@ -609,12 +648,18 @@
         "artifacts\\20261023T045641Z-live-model-14e823\\results.json",
         "artifacts\\20261029T071511Z-test-analysis-9fed6a\\results.json",
         "artifacts\\20261029T072513Z-live-model-68c3bf\\results.json",
-        "artifacts\\20261029T072913Z-test-analysis-e6e8bd\\results.json"
+        "artifacts\\20261029T072913Z-test-analysis-e6e8bd\\results.json",
+        "artifacts\\20261030T043542Z-test-analysis-040e92\\results.json",
+        "artifacts\\20261030T051512Z-test-analysis-f0965b\\results.json",
+        "artifacts\\20261030T052149Z-test-analysis-905b66\\results.json",
+        "artifacts\\20261030T053631Z-test-analysis-70dfb5\\results.json",
+        "artifacts\\20261030T054028Z-live-model-c59148\\results.json",
+        "artifacts\\20261030T055030Z-test-analysis-bdc684\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "BLOCKED_MODEL",
-        "detail": "See actual command error in artifacts\\20261029T072513Z-live-model-68c3bf\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261030T054028Z-live-model-c59148\\stdout.log"
       },
       "changed_files": [
         "backend/app/analysis/provider.py",
@@ -658,12 +703,12 @@
         "web-check": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T131304Z-web-check-ba7690"
+          "evidence": "artifacts\\20261030T043401Z-web-check-0e7741"
         },
         "web-e2e": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073219Z-web-e2e-d6cc0f"
+          "evidence": "artifacts\\20261030T060030Z-web-e2e-954cca"
         }
       },
       "evidence": [
@@ -683,7 +728,11 @@
         "artifacts\\20261023T045120Z-web-e2e-3e0dc1\\results.json",
         "artifacts\\20261023T045228Z-web-e2e-2d8bbd\\results.json",
         "artifacts\\20261023T045351Z-web-e2e-e17f86\\results.json",
-        "artifacts\\20261029T073219Z-web-e2e-d6cc0f\\results.json"
+        "artifacts\\20261029T073219Z-web-e2e-d6cc0f\\results.json",
+        "artifacts\\20261030T043401Z-web-check-0e7741\\results.json",
+        "artifacts\\20261030T043652Z-web-e2e-75e484\\results.json",
+        "artifacts\\20261030T052420Z-web-e2e-7f8788\\results.json",
+        "artifacts\\20261030T060030Z-web-e2e-954cca\\results.json"
       ],
       "next_action": "next ready dependency",
       "changed_files": [
@@ -725,7 +774,8 @@
         "test-release",
         "release-package",
         "cloud-preflight",
-        "deploy-build"
+        "deploy-build",
+        "soak"
       ],
       "status": "blocked",
       "contract_version": 1,
@@ -738,47 +788,52 @@
         "resilience": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T122828Z-resilience-2f8669"
+          "evidence": "artifacts\\20261030T060225Z-resilience-8f6183"
         },
         "deploy-check": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261029T072436Z-deploy-check-acfdbd"
+          "evidence": "artifacts\\20261030T054026Z-deploy-check-f073e3"
         },
         "loadtest": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073304Z-loadtest-a5ed4f"
+          "evidence": "artifacts\\20261030T061443Z-loadtest-5bf2db"
         },
         "ci": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T073040Z-ci-9bcf50"
+          "evidence": "artifacts\\20261030T055922Z-ci-cd7299"
         },
         "test-release": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T071902Z-test-release-04bd2a"
+          "evidence": "artifacts\\20261030T060556Z-test-release-2c486b"
         },
         "test-deploy": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T072011Z-test-deploy-2e85db"
+          "evidence": "artifacts\\20261030T060559Z-test-deploy-5d01d6"
         },
         "deploy-build": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261029T073440Z-deploy-build-b9ff26"
+          "evidence": "artifacts\\20261030T060603Z-deploy-build-4df3d8"
         },
         "cloud-preflight": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261029T072508Z-cloud-preflight-c344b1"
+          "evidence": "artifacts\\20261030T060602Z-cloud-preflight-ec7092"
         },
         "release-package": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T074824Z-release-package-fc705d"
+          "evidence": "artifacts\\20261030T061551Z-release-package-5c2caf"
+        },
+        "soak": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T043105Z-soak-c95ec0"
         }
       },
       "evidence": [
@@ -813,12 +868,40 @@
         "artifacts\\20261029T073040Z-ci-9bcf50\\results.json",
         "artifacts\\20261029T073304Z-loadtest-a5ed4f\\results.json",
         "artifacts\\20261029T073440Z-deploy-build-b9ff26\\results.json",
-        "artifacts\\20261029T074824Z-release-package-fc705d\\results.json"
+        "artifacts\\20261029T074824Z-release-package-fc705d\\results.json",
+        "artifacts\\20261030T042923Z-soak-546f81\\results.json",
+        "artifacts\\20261030T042943Z-soak-510e1b\\results.json",
+        "artifacts\\20261030T043016Z-soak-349b64\\results.json",
+        "artifacts\\20261030T043035Z-soak-2ba9f9\\results.json",
+        "artifacts\\20261030T043812Z-test-deploy-6e54fa\\results.json",
+        "artifacts\\20261030T044249Z-test-release-36491f\\results.json",
+        "artifacts\\20261030T045028Z-test-deploy-c8e403\\results.json",
+        "artifacts\\20261030T045030Z-test-release-efcffe\\results.json",
+        "artifacts\\20261030T045209Z-test-deploy-765125\\results.json",
+        "artifacts\\20261030T045220Z-ci-e55f93\\results.json",
+        "artifacts\\20261030T050254Z-ci-0802b3\\results.json",
+        "artifacts\\20261030T052918Z-test-deploy-8f22f0\\results.json",
+        "artifacts\\20261030T052920Z-test-release-28797c\\results.json",
+        "artifacts\\20261030T053027Z-ci-0f3b55\\results.json",
+        "artifacts\\20261030T054026Z-deploy-check-f073e3\\results.json",
+        "artifacts\\20261030T054538Z-ci-660e45\\results.json",
+        "artifacts\\20261030T055341Z-test-release-244edb\\results.json",
+        "artifacts\\20261030T055455Z-ci-3d4016\\results.json",
+        "artifacts\\20261030T055922Z-ci-cd7299\\results.json",
+        "artifacts\\20261030T060225Z-resilience-8f6183\\results.json",
+        "artifacts\\20261030T060556Z-test-release-2c486b\\results.json",
+        "artifacts\\20261030T060559Z-test-deploy-5d01d6\\results.json",
+        "artifacts\\20261030T060602Z-cloud-preflight-ec7092\\results.json",
+        "artifacts\\20261030T060603Z-deploy-build-4df3d8\\results.json",
+        "artifacts\\20261030T061147Z-release-package-16cca2\\results.json",
+        "artifacts\\20261030T043105Z-soak-c95ec0\\results.json",
+        "artifacts\\20261030T061443Z-loadtest-5bf2db\\results.json",
+        "artifacts\\20261030T061551Z-release-package-5c2caf\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "P0_GATES_INCOMPLETE",
-        "detail": "See actual command error in artifacts\\20261029T073440Z-deploy-build-b9ff26\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261030T060603Z-deploy-build-4df3d8\\stdout.log"
       },
       "changed_files": [
         "deploy/compose.yaml",
@@ -885,22 +968,22 @@
         "experiment": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132525Z-experiment-49be9a"
+          "evidence": "artifacts\\20261030T060234Z-experiment-710cd8"
         },
         "evaluate": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T132541Z-evaluate-d54d5a"
+          "evidence": "artifacts\\20261030T060236Z-evaluate-da8ec3"
         },
         "acceptance": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261029T075121Z-acceptance-545cdc"
+          "evidence": "artifacts\\20261030T061550Z-acceptance-c02ab2"
         },
         "evidence-bundle": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T074903Z-evidence-bundle-10647b"
+          "evidence": "artifacts\\20261030T061822Z-evidence-bundle-a93570"
         }
       },
       "evidence": [
@@ -918,12 +1001,16 @@
         "artifacts\\20261023T050214Z-acceptance-be265c\\results.json",
         "artifacts\\20261029T074749Z-acceptance-0227e2\\results.json",
         "artifacts\\20261029T074903Z-evidence-bundle-10647b\\results.json",
-        "artifacts\\20261029T075121Z-acceptance-545cdc\\results.json"
+        "artifacts\\20261029T075121Z-acceptance-545cdc\\results.json",
+        "artifacts\\20261030T060234Z-experiment-710cd8\\results.json",
+        "artifacts\\20261030T060236Z-evaluate-da8ec3\\results.json",
+        "artifacts\\20261030T061550Z-acceptance-c02ab2\\results.json",
+        "artifacts\\20261030T061822Z-evidence-bundle-a93570\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "P0_GATES_INCOMPLETE",
-        "detail": "See actual command error in artifacts\\20261029T075121Z-acceptance-545cdc\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261030T061550Z-acceptance-c02ab2\\stdout.log"
       },
       "changed_files": [
         "experiments/plans/final.yaml",

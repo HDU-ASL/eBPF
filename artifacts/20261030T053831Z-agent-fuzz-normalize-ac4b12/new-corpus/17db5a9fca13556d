@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("&000&&000&&&000&\xbb")
+byte('·')
+[]byte("&\xc70&0&")

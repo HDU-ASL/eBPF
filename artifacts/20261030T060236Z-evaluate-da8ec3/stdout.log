@@ -1,0 +1,1 @@
+{"run_id": "20261030T060234Z-experiment-710cd8", "macro_F1": {"B0": 0.40202020202020206, "B1": 1.0, "drop_1": 1.0, "drop_10": 0.9285714285714286, "drop_5": 0.7892857142857143, "drop_burst": 0.5222222222222223, "ignore_result": 0.9222222222222223, "no_file": 0.5, "no_network": 0.5, "no_process": 0.22222222222222224, "path_proxy": 0.9642857142857143}, "real_research": "blocked"}

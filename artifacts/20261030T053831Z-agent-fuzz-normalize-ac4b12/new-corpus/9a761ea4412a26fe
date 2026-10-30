@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("\xf4\x8300")
+byte('\f')
+[]byte("0")

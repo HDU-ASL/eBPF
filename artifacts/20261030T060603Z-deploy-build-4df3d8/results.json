@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "duration_seconds": 0.35899999999674037,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/compose.py",
+        "build"
+      ],
+      "executed": true,
+      "exit_code": 3
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261030T060603Z-deploy-build-4df3d8\\stdout.log",
+    "artifacts\\20261030T060603Z-deploy-build-4df3d8\\stderr.log"
+  ]
+}

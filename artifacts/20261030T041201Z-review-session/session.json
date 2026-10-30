@@ -1,0 +1,59 @@
+{
+  "started_at_utc": "2026-10-30T04:12:01+00:00",
+  "minimum_elapsed_seconds": 7200,
+  "not_before_finish_utc": "2026-10-30T06:12:01+00:00",
+  "status": "complete_with_external_gates_blocked",
+  "base_commit": "44cf7d968401c2dfade2ffff9ad197ebe1165c76",
+  "initial_worktree_clean": true,
+  "initial_source_sha256": "28cf7eae646ba82deb09bf27711742caaa33658ee785d2e98da9a3ef09817b44",
+  "scope": [
+    "sensor reliability and identity",
+    "detector late corrections and boundaries",
+    "analysis and API invariants",
+    "deployment and packaging",
+    "isolated PostgreSQL regressions and final integration"
+  ],
+  "verification_modes": {
+    "fixture": "pass: final CI509, Go/contracts/build/browser, isolated PG soak and bounded fuzz",
+    "live": "blocked: HCS_E_HYPERV_NOT_INSTALLED; real Linux/BTF/attach/behavior absent",
+    "real_model": "blocked: MODEL_BASE_URL, MODEL_ID, MODEL_API_KEY absent"
+  },
+  "updated_at_utc": "2026-10-30T05:13:08.325470+00:00",
+  "active_soak_evidence": "artifacts/20261030T043105Z-soak-c95ec0",
+  "checks_so_far": {
+    "ci_first": "367 passed; artifacts/20261030T045220Z-ci-e55f93",
+    "ci_second": "12 failed / 369 passed; artifacts/20261030T050254Z-ci-0802b3; actual bounded-input regression under repair",
+    "rules_latest": "87 passed; artifacts/20261030T050645Z-test-rules-e9c7da",
+    "projector_latest": "65 passed; artifacts/20261030T050729Z-test-projector-031a3d",
+    "replay_all": "33 cases / 15 alerts; artifacts/20261030T050731Z-replay-all-1a908c"
+  },
+  "next": "Finish analysis input compaction and rule CAS/recovery, cross-review, final CI/browser/deployment/evidence and timed soak; do not finish before recorded deadline",
+  "completed_at_utc": "2026-10-30T06:14:46.970514+00:00",
+  "elapsed_seconds": 7365.970514,
+  "final_source_sha256": "1f1925fab0e0d7e60d1371375e9e0c21125ffa917a3dab1cced2dee6d92b4c68",
+  "code_commit": "90f9b5c787914487dc3f6f46b4256091fd450032",
+  "final_ci": "artifacts/20261030T055922Z-ci-cd7299",
+  "final_browser": "artifacts/20261030T060030Z-web-e2e-954cca",
+  "soak_summary": {
+    "status": "pass",
+    "elapsed_seconds": 6100.0779999999795,
+    "samples": 610,
+    "injected_crashes": 31,
+    "last_counts": {
+      "events": 1830,
+      "alerts": 610,
+      "snapshots": 61,
+      "reviews": 61
+    },
+    "mixed_source_review_run": true,
+    "database_cleanup": "completed"
+  },
+  "database_closeout": {
+    "read_only": true,
+    "application_schema": "0001",
+    "application_event_rows_observed": 106,
+    "other_project_database_names": [],
+    "note": "No migration or deletion of the application database; counts are a closeout observation, not a before/after baseline."
+  },
+  "definition_of_done": "blocked: actual kernel/model/Docker/research and capacity/cwd/task-boundary limits retained"
+}

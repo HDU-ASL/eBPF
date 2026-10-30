@@ -1,0 +1,6 @@
+=== RUN   TestObservedPathCacheInvalidatesOnHelperFailure
+    path_cache_fixture_test.go:42: path_cache_fixture=pass; kernel_verifier=not_run
+        
+--- PASS: TestObservedPathCacheInvalidatesOnHelperFailure (0.36s)
+PASS
+ok  	hostsec/agent/internal/collector	2.457s

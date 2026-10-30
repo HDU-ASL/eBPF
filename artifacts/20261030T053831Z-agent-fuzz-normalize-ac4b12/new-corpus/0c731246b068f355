@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("00000Z\r")
+byte('+')
+[]byte("00000Y\r\xee(\x9e0&10")

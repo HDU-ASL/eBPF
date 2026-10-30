@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "duration_seconds": 0.5309999999590218,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/doctor.py",
+        "--live"
+      ],
+      "executed": true,
+      "exit_code": 3
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261030T054025Z-doctor-live-744dfa\\stdout.log",
+    "artifacts\\20261030T054025Z-doctor-live-744dfa\\stderr.log"
+  ]
+}

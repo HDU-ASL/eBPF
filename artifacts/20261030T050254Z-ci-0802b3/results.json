@@ -1,0 +1,33 @@
+{
+  "status": "fail",
+  "duration_seconds": 32.28100000001723,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/check.py"
+      ],
+      "executed": true,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/contracts",
+        "tests/unit",
+        "tests/integration",
+        "tests/deployment",
+        "tests/release",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261030T050254Z-ci-0802b3\\stdout.log",
+    "artifacts\\20261030T050254Z-ci-0802b3\\stderr.log"
+  ]
+}

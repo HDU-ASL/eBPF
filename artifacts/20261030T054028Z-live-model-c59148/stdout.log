@@ -1,0 +1,1 @@
+{"status": "blocked", "verification_mode": "real_model", "code": "BLOCKED_MODEL", "missing_variables": ["MODEL_BASE_URL", "MODEL_ID", "MODEL_API_KEY"], "provider_mode": "unconfigured", "no_real_calls_performed": true, "reports": []}

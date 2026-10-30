@@ -1,0 +1,41 @@
+.............................................FF.............             [100%]
+================================== FAILURES ===================================
+____ test_denied_paths_without_object_identity_do_not_overwrite_each_other ____
+
+    def test_denied_paths_without_object_identity_do_not_overwrite_each_other():
+        from backend.app.domain.contracts import validate_event
+        stream = Stream()
+        stream.exec(exe="/usr/bin/cat", when=1)
+        attempted = []
+        for when, path in [(2, "/opt/lab/private/demo.conf"), (3, "/opt/lab/private/other.conf")]:
+            event = stream.io("open", path=path, rv=-13, when=when)
+            for field in ["file_uid", "dev_major", "dev_minor", "inode", "mount_context"]:
+                event["object"][field] = None
+            validate_event(event)
+            attempted.append(event["event_id"])
+        config = copy.deepcopy(DEFAULT)
+        config["sensitive_paths"].append("/opt/lab/private/other.conf")
+        alerts = RuleEngine(config).rebuild(events=stream.events)["alerts"]
+>       assert len(alerts) == 2 and len({row["id"] for row in alerts}) == 2
+E       AssertionError: assert (1 == 2)
+E        +  where 1 = len([{'access_state': 'denied', 'algorithm_version': '1.0.0', 'allowlist_version': '1.0.0', 'capture_quality_summary': [{'..., 'truncated': False}, {'coverage': 'synthetic-scoped-sync-vfs', 'errors': [], 'flags': [], 'truncated': False}], ...}])
+
+tests\unit\test_rules.py:137: AssertionError
+_________ test_incomplete_file_identity_does_not_merge_reads_by_path __________
+
+    def test_incomplete_file_identity_does_not_merge_reads_by_path():
+        stream = Stream()
+        stream.exec(exe="/usr/bin/cat", when=1)
+        for file_uid, when in [("first-object", 2), ("second-object", 3)]:
+            event = stream.io(file=file_uid, when=when)
+            event["object"]["inode"] = None
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+>       assert len(alerts) == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = len([{'access_state': 'read_confirmed', 'algorithm_version': '1.0.0', 'allowlist_version': '1.0.0', 'capture_quality_summa..., 'truncated': False}, {'coverage': 'synthetic-scoped-sync-vfs', 'errors': [], 'flags': [], 'truncated': False}], ...}])
+
+tests\unit\test_rules.py:149: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_denied_paths_without_object_identity_do_not_overwrite_each_other
+FAILED tests/unit/test_rules.py::test_incomplete_file_identity_does_not_merge_reads_by_path
+2 failed, 58 passed in 0.41s

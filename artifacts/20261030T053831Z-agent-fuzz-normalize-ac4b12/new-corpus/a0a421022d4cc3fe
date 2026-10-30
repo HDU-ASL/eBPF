@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("\"Ý")
+byte('ó')
+[]byte("0")

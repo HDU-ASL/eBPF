@@ -1,0 +1,24 @@
+{
+  "verification_mode": "fixture",
+  "note": "Randomized fuzz preceded the final configuration validation change; this compares per-file SHA256 inventories, not different whole-Agent digest algorithms. Final complete-source acceptance belongs to the root CI run.",
+  "decoder_post_and_normalize_pre_inventories_equal": true,
+  "changes_after_randomized_fuzz": {
+    "agent/internal/normalize/config.go": {
+      "fuzz_sha256": "35de6e1d2643b6da31d93049ac9e86cc95474f2dd9f3e205e558800ad9e88ab5",
+      "final_sha256": "7075f658235a9d4f20154eab7e44349d55ce962cadf0e74dd167ac32cfab3376"
+    },
+    "agent/internal/normalize/service_profiles_test.go": {
+      "fuzz_sha256": null,
+      "final_sha256": "8040763c625c74210f91da79b99c7b90aa5dc7f086c48f8bbe19abfc775e36fa"
+    }
+  },
+  "fuzz_target_files_unchanged": true,
+  "fuzz_target_file_sha256": {
+    "agent/internal/record/decode.go": "3b16c171d58e9a93c8e921bee2ee267bfc22d8604924c4dca6989b212b39e388",
+    "agent/internal/record/decode_fuzz_test.go": "5b7bbc06354cfd5132876d54fe28d2d3c0abb1d802e2bd203c5194b97da746b9",
+    "agent/internal/normalize/normalize.go": "f218e2723791abd00eb1cf1ab3b89078b400d820e66e347dfa194c08ab7e7b3a",
+    "agent/internal/normalize/argv.go": "0213ed1310460b68b5ea4b3afbb95ea8c63ec5c87119201501a9e2af18304ad1",
+    "agent/internal/normalize/argv_fuzz_test.go": "cc89185a41543e96c85ff4ebf1435d439856c76a7a61d2ff5511a294b18839d0"
+  },
+  "kernel_verification": "not_run"
+}

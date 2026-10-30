@@ -1,0 +1,127 @@
+{
+  "verification_mode": "fixture",
+  "baseline_commit": "44cf7d968401c2dfade2ffff9ad197ebe1165c76",
+  "agent_source_sha256": "bb2ebbcdcac1521fc054619fd480441a52db4f6dc3d805d9d78e3acff7639c95",
+  "agent_source_sha256_after": "bb2ebbcdcac1521fc054619fd480441a52db4f6dc3d805d9d78e3acff7639c95",
+  "source_changed_during_run": false,
+  "checks": [
+    {
+      "name": "baseline-go",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\go\\bin\\go.exe",
+        "test",
+        "-count=1",
+        "./internal/normalize",
+        "./internal/spool",
+        "./internal/transport"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.local\\agent-deep-baseline-c7c419f8",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "duration_seconds": 8.063000000023749
+    },
+    {
+      "name": "baseline-health",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\go\\bin\\go.exe",
+        "test",
+        "-count=1",
+        "./cmd/host-agent",
+        "-run",
+        "TestLossHistory"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.local\\agent-health-baseline-6b849f97",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "duration_seconds": 4.936999999976251
+    },
+    {
+      "name": "fixed-go",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 7.60999999998603
+    },
+    {
+      "name": "fixed-vet",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "vet",
+        "./..."
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 0.7030000000377186
+    },
+    {
+      "name": "fixed-race",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "-race",
+        "./internal/transport",
+        "./internal/spool",
+        "./internal/normalize"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 0.7649999999557622
+    },
+    {
+      "name": "bpf-compile",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\zig-x86_64-windows-0.14.1\\zig.exe",
+        "cc",
+        "-target",
+        "bpfel-freestanding",
+        "-O2",
+        "-g",
+        "-D__TARGET_ARCH_x86",
+        "-Iagent/bpf/include",
+        "-c",
+        "agent/bpf/sensor.bpf.c",
+        "-o",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T044537Z-agent-deep-audit-b28174\\sensor_bpfel.o"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 0.4380000000237487
+    },
+    {
+      "name": "bpf-inventory",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\go\\bin\\go.exe",
+        "run",
+        "./cmd/object-check",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T044537Z-agent-deep-audit-b28174\\sensor_bpfel.o"
+      ],
+      "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\agent",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 1.7660000000032596
+    }
+  ],
+  "baseline_scope": "four original Go implementation files plus all current regressions; new audit helper excluded because original delivery type does not exist. Health baseline restores the pre-fix extraction of production payload encoding.",
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "kernel_verification": "not_run",
+  "status": "pass"
+}

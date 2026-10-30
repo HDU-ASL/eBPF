@@ -1,0 +1,361 @@
+{"python_compile": "pass", "go_schema_copy": "equal", "rule_config": "valid", "target_entries": "present", "migration_head": "0002", "historical_0001": "unchanged"}
+
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+................................................F...........F.FFFFFFFF.. [ 56%]
+.........FF............................................................. [ 75%]
+........................................................................ [ 94%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+________ test_unserved_and_forged_fact_rejected_even_when_in_snapshot _________
+
+alert = 'alert-4ac076c328149d9ccafed2187694690c'
+
+    def test_unserved_and_forged_fact_rejected_even_when_in_snapshot(alert):
+        jid,token=claimed(alert)
+        with Session.begin() as s:
+            j=s.get(AnalysisJob,jid);snap=s.get(Snapshot,j.snapshot_id)
+            raw={"facts":snap.content["facts"],"returned_edge_ids":[]}
+            with pytest.raises(HTTPException):validate(s,jid,token,result_from(raw))
+            response=execute(s,jid,token,"get_alert",{})
+            valid=result_from(response);normalized=validate(s,jid,token,valid)
+>           assert normalized["facts"][0]["text"]==response["facts"][0]["text"]
+E           AssertionError: assert 'entity-b22d8...3d4dca5c2e9ad' == 'entity-94832...ca (64 bytes)'
+E             
+E             - entity-9483215f03b855423723d4dca5c2e9ad read entity-db800fd012b30cd595fc0ae4c3bf8dca (64 bytes)
+E             + entity-b22d8ed6cf14f0522d771381e0be8167 exec entity-9483215f03b855423723d4dca5c2e9ad
+
+tests\integration\test_analysis.py:243: AssertionError
+_________ test_fake_analysis_loop_and_provider_unavailable_keep_alert _________
+
+alert = 'alert-52e6d5dce1a0450abd7fbe19c9c6dc8f'
+
+    def test_fake_analysis_loop_and_provider_unavailable_keep_alert(alert):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        config=analyzer_config();config["provider_mode"]="fake";config["model"]="fixture-format-only"
+        jid,token=claimed(alert,config)
+        with Session() as s:j=s.get(AnalysisJob,jid);item={"id":jid,"token":token,"config":j.config}
+        run_claim(item,FakeProvider())
+        with Session() as s:
+>           assert s.get(AnalysisJob,jid).status=="partial"
+E           AssertionError: assert 'failed' == 'partial'
+E             
+E             - partial
+E             + failed
+
+tests\integration\test_analysis.py:368: AssertionError
+_______ test_array_model_output_gets_one_bounded_repair_and_wire_budget _______
+
+alert = 'alert-1eed62622f7cc0f7b2dd4a31daec68fe'
+
+    def test_array_model_output_gets_one_bounded_repair_and_wire_budget(alert):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class ArrayOnce(FakeProvider):
+            calls=0
+            wire_bytes=0
+            def request(self,messages,*args,**kwargs):
+                self.calls+=1
+                self.wire_bytes=sum(len(m["content"].encode("utf-8")) for m in messages if m["role"]=="tool")
+                if self.calls==2:return {"message":{"role":"assistant","content":"[]"},"usage":{"prompt_tokens":100,"completion_tokens":10},"provider_mode":"fake"}
+                return super().request(messages,*args,**kwargs)
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config);provider=ArrayOnce()
+        run_claim({"id":jid,"token":token,"config":config},provider)
+        with Session() as s:
+            row=s.get(AnalysisJob,jid)
+>           assert row.status=="partial" and row.budget["repairs"]==1 and row.budget["rounds"]==3
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:406: AssertionError
+__ test_partial_provider_usage_stays_unknown_and_keeps_reservations[usage0] ___
+
+alert = 'alert-d724d3c76e057d31133cc3c750515459', usage = {'total_tokens': 1}
+
+    @pytest.mark.parametrize("usage",[{"total_tokens":1},{"prompt_tokens":1},{"prompt_tokens":1,"completion_tokens":None}])
+    def test_partial_provider_usage_stays_unknown_and_keeps_reservations(alert,usage):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class PartialUsage(FakeProvider):
+            def request(self,*args,**kwargs):
+                response=super().request(*args,**kwargs);response["usage"]=usage
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        run_claim({"id":jid,"token":token,"config":config},PartialUsage())
+        with Session() as s:
+            row=s.get(AnalysisJob,jid);attempt=s.get(AnalysisAttempt,f"{jid}:{token}")
+>           assert row.status=="partial" and attempt.usage["usage_known"] is False
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:424: AssertionError
+__ test_partial_provider_usage_stays_unknown_and_keeps_reservations[usage1] ___
+
+alert = 'alert-7c559631c54a537e1b4970480e433120', usage = {'prompt_tokens': 1}
+
+    @pytest.mark.parametrize("usage",[{"total_tokens":1},{"prompt_tokens":1},{"prompt_tokens":1,"completion_tokens":None}])
+    def test_partial_provider_usage_stays_unknown_and_keeps_reservations(alert,usage):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class PartialUsage(FakeProvider):
+            def request(self,*args,**kwargs):
+                response=super().request(*args,**kwargs);response["usage"]=usage
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        run_claim({"id":jid,"token":token,"config":config},PartialUsage())
+        with Session() as s:
+            row=s.get(AnalysisJob,jid);attempt=s.get(AnalysisAttempt,f"{jid}:{token}")
+>           assert row.status=="partial" and attempt.usage["usage_known"] is False
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:424: AssertionError
+__ test_partial_provider_usage_stays_unknown_and_keeps_reservations[usage2] ___
+
+alert = 'alert-d4e4b92b55a735145cabf51991f6b6df'
+usage = {'completion_tokens': None, 'prompt_tokens': 1}
+
+    @pytest.mark.parametrize("usage",[{"total_tokens":1},{"prompt_tokens":1},{"prompt_tokens":1,"completion_tokens":None}])
+    def test_partial_provider_usage_stays_unknown_and_keeps_reservations(alert,usage):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class PartialUsage(FakeProvider):
+            def request(self,*args,**kwargs):
+                response=super().request(*args,**kwargs);response["usage"]=usage
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        run_claim({"id":jid,"token":token,"config":config},PartialUsage())
+        with Session() as s:
+            row=s.get(AnalysisJob,jid);attempt=s.get(AnalysisAttempt,f"{jid}:{token}")
+>           assert row.status=="partial" and attempt.usage["usage_known"] is False
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:424: AssertionError
+_ test_publication_state_uses_backend_coverage_and_model_partial_advice[truncated-partial] _
+
+alert = 'alert-1c7cd3ef2cbe9b9481f352b4b39c7bd3', condition = 'truncated'
+expected = 'partial'
+
+    @pytest.mark.parametrize("condition,expected",[("truncated","partial"),("model_partial","partial"),("complete","succeeded")])
+    def test_publication_state_uses_backend_coverage_and_model_partial_advice(alert,condition,expected):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class NoReportedGaps(FakeProvider):
+            def request(self,*args,**kwargs):
+                response=super().request(*args,**kwargs)
+                if response["message"].get("content"):
+                    result=json.loads(response["message"]["content"])
+                    result.update(evidence_gaps=[],hypotheses=[],analysis_status="partial" if condition=="model_partial" else "succeeded")
+                    response["message"]["content"]=json.dumps(result)
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        with Session.begin() as s:
+            snapshot=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+            content=copy.deepcopy(snapshot.content)
+            content["alert"]["missing_conditions"]=[]
+            content["coverage"].update(truncated=condition=="truncated",gaps=["snapshot_max_events"] if condition=="truncated" else [])
+            snapshot.content=content;snapshot.digest=hashlib.sha256(canonical(content)).hexdigest()
+        run_claim({"id":jid,"token":token,"config":config},NoReportedGaps())
+        with Session() as s:
+>           assert s.get(AnalysisJob,jid).status==expected
+E           AssertionError: assert 'failed' == 'partial'
+E             
+E             - partial
+E             + failed
+
+tests\integration\test_analysis.py:451: AssertionError
+_ test_publication_state_uses_backend_coverage_and_model_partial_advice[model_partial-partial] _
+
+alert = 'alert-115ec62f604113ddae2d98fece55bfb1', condition = 'model_partial'
+expected = 'partial'
+
+    @pytest.mark.parametrize("condition,expected",[("truncated","partial"),("model_partial","partial"),("complete","succeeded")])
+    def test_publication_state_uses_backend_coverage_and_model_partial_advice(alert,condition,expected):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class NoReportedGaps(FakeProvider):
+            def request(self,*args,**kwargs):
+                response=super().request(*args,**kwargs)
+                if response["message"].get("content"):
+                    result=json.loads(response["message"]["content"])
+                    result.update(evidence_gaps=[],hypotheses=[],analysis_status="partial" if condition=="model_partial" else "succeeded")
+                    response["message"]["content"]=json.dumps(result)
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        with Session.begin() as s:
+            snapshot=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+            content=copy.deepcopy(snapshot.content)
+            content["alert"]["missing_conditions"]=[]
+            content["coverage"].update(truncated=condition=="truncated",gaps=["snapshot_max_events"] if condition=="truncated" else [])
+            snapshot.content=content;snapshot.digest=hashlib.sha256(canonical(content)).hexdigest()
+        run_claim({"id":jid,"token":token,"config":config},NoReportedGaps())
+        with Session() as s:
+>           assert s.get(AnalysisJob,jid).status==expected
+E           AssertionError: assert 'failed' == 'partial'
+E             
+E             - partial
+E             + failed
+
+tests\integration\test_analysis.py:451: AssertionError
+_ test_publication_state_uses_backend_coverage_and_model_partial_advice[complete-succeeded] _
+
+alert = 'alert-a6a37752e065051ea8c369b735bbe04b', condition = 'complete'
+expected = 'succeeded'
+
+    @pytest.mark.parametrize("condition,expected",[("truncated","partial"),("model_partial","partial"),("complete","succeeded")])
+    def test_publication_state_uses_backend_coverage_and_model_partial_advice(alert,condition,expected):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        class NoReportedGaps(FakeProvider):
+            def request(self,*args,**kwargs):
+                response=super().request(*args,**kwargs)
+                if response["message"].get("content"):
+                    result=json.loads(response["message"]["content"])
+                    result.update(evidence_gaps=[],hypotheses=[],analysis_status="partial" if condition=="model_partial" else "succeeded")
+                    response["message"]["content"]=json.dumps(result)
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        with Session.begin() as s:
+            snapshot=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+            content=copy.deepcopy(snapshot.content)
+            content["alert"]["missing_conditions"]=[]
+            content["coverage"].update(truncated=condition=="truncated",gaps=["snapshot_max_events"] if condition=="truncated" else [])
+            snapshot.content=content;snapshot.digest=hashlib.sha256(canonical(content)).hexdigest()
+        run_claim({"id":jid,"token":token,"config":config},NoReportedGaps())
+        with Session() as s:
+>           assert s.get(AnalysisJob,jid).status==expected
+E           AssertionError: assert 'failed' == 'succeeded'
+E             
+E             - succeeded
+E             + failed
+
+tests\integration\test_analysis.py:451: AssertionError
+___________ test_heartbeat_recovers_after_transient_database_error ____________
+
+alert = 'alert-de0e660de7b0a3fdcf2dc37de538facf'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000201B847F3E0>
+
+    def test_heartbeat_recovers_after_transient_database_error(alert,monkeypatch):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers import analyzer
+        renewed=threading.Event();calls=[];original=analyzer.renew
+        def transient(s,*args,**kwargs):
+            calls.append(True)
+            if len(calls)==1:raise RuntimeError("fixture transient renewal outage")
+            value=original(s,*args,**kwargs);renewed.set();return value
+        class WaitForRenewal(FakeProvider):
+            def request(self,*args,**kwargs):
+                assert renewed.wait(1),"renewal did not recover"
+                return super().request(*args,**kwargs)
+        monkeypatch.setattr(analyzer,"HEARTBEAT_SECONDS",.01)
+        monkeypatch.setattr(analyzer,"renew",transient)
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        analyzer.run_claim({"id":jid,"token":token,"config":config},WaitForRenewal())
+>       with Session() as s:assert s.get(AnalysisJob,jid).status=="partial"
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'failed' == 'partial'
+E         
+E         - partial
+E         + failed
+
+tests\integration\test_analysis.py:475: AssertionError
+_ test_deep_model_json_is_denied_or_repaired_without_recursion_failure[arguments] _
+
+alert = 'alert-0494d9e88b988abd2a7df273d110807c', where = 'arguments'
+
+    @pytest.mark.parametrize("where",["arguments","content"])
+    def test_deep_model_json_is_denied_or_repaired_without_recursion_failure(alert,where):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        raw='{"nested":'*65+'0'+'}'*65
+        class DeepOnce(FakeProvider):
+            calls=0
+            def request(self,*args,**kwargs):
+                self.calls+=1
+                response=super().request(*args,**kwargs)
+                if where=="arguments" and self.calls==1:
+                    response["message"]["tool_calls"][0]["function"]["arguments"]=raw
+                if where=="content" and self.calls==2:
+                    response["message"]["content"]=raw
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        run_claim({"id":jid,"token":token,"config":config},DeepOnce())
+        with Session() as s:
+            row=s.get(AnalysisJob,jid)
+>           assert row.status=="partial" and row.error_code is None
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:627: AssertionError
+_ test_deep_model_json_is_denied_or_repaired_without_recursion_failure[content] _
+
+alert = 'alert-cc75f83f81fcebdee08f5893dfe450fd', where = 'content'
+
+    @pytest.mark.parametrize("where",["arguments","content"])
+    def test_deep_model_json_is_denied_or_repaired_without_recursion_failure(alert,where):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        raw='{"nested":'*65+'0'+'}'*65
+        class DeepOnce(FakeProvider):
+            calls=0
+            def request(self,*args,**kwargs):
+                self.calls+=1
+                response=super().request(*args,**kwargs)
+                if where=="arguments" and self.calls==1:
+                    response["message"]["tool_calls"][0]["function"]["arguments"]=raw
+                if where=="content" and self.calls==2:
+                    response["message"]["content"]=raw
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        run_claim({"id":jid,"token":token,"config":config},DeepOnce())
+        with Session() as s:
+            row=s.get(AnalysisJob,jid)
+>           assert row.status=="partial" and row.error_code is None
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:627: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_api_boundaries.py::test_login_rejects_cross_site_simple_content_type
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_analysis.py::test_unserved_and_forged_fact_rejected_even_when_in_snapshot
+FAILED tests/integration/test_analysis.py::test_fake_analysis_loop_and_provider_unavailable_keep_alert
+FAILED tests/integration/test_analysis.py::test_array_model_output_gets_one_bounded_repair_and_wire_budget
+FAILED tests/integration/test_analysis.py::test_partial_provider_usage_stays_unknown_and_keeps_reservations[usage0]
+FAILED tests/integration/test_analysis.py::test_partial_provider_usage_stays_unknown_and_keeps_reservations[usage1]
+FAILED tests/integration/test_analysis.py::test_partial_provider_usage_stays_unknown_and_keeps_reservations[usage2]
+FAILED tests/integration/test_analysis.py::test_publication_state_uses_backend_coverage_and_model_partial_advice[truncated-partial]
+FAILED tests/integration/test_analysis.py::test_publication_state_uses_backend_coverage_and_model_partial_advice[model_partial-partial]
+FAILED tests/integration/test_analysis.py::test_publication_state_uses_backend_coverage_and_model_partial_advice[complete-succeeded]
+FAILED tests/integration/test_analysis.py::test_heartbeat_recovers_after_transient_database_error
+FAILED tests/integration/test_analysis.py::test_deep_model_json_is_denied_or_repaired_without_recursion_failure[arguments]
+FAILED tests/integration/test_analysis.py::test_deep_model_json_is_denied_or_repaired_without_recursion_failure[content]
+12 failed, 369 passed, 1 warning in 29.59s

@@ -1,0 +1,70 @@
+...............................................FFF.F.............        [100%]
+================================== FAILURES ===================================
+_ test_file_allowlist_uses_operation_identity_after_in_process_credential_change[1002-1002] _
+
+uid = 1002, euid = 1002
+
+    @pytest.mark.parametrize("uid,euid", [(1002, 1002), (1001, 0), (1001, None)])
+    def test_file_allowlist_uses_operation_identity_after_in_process_credential_change(uid, euid):
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        event = stream.io(when=2)
+        event.update(uid=uid, euid=euid)
+>       assert any(row["category"] == "sensitive_file" for row in RuleEngine().rebuild(events=stream.events)["alerts"])
+E       assert False
+E        +  where False = any(<generator object test_file_allowlist_uses_operation_identity_after_in_process_credential_change.<locals>.<genexpr> at 0x000001C6AC817920>)
+
+tests\unit\test_rules.py:159: AssertionError
+_ test_file_allowlist_uses_operation_identity_after_in_process_credential_change[1001-0] _
+
+uid = 1001, euid = 0
+
+    @pytest.mark.parametrize("uid,euid", [(1002, 1002), (1001, 0), (1001, None)])
+    def test_file_allowlist_uses_operation_identity_after_in_process_credential_change(uid, euid):
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        event = stream.io(when=2)
+        event.update(uid=uid, euid=euid)
+>       assert any(row["category"] == "sensitive_file" for row in RuleEngine().rebuild(events=stream.events)["alerts"])
+E       assert False
+E        +  where False = any(<generator object test_file_allowlist_uses_operation_identity_after_in_process_credential_change.<locals>.<genexpr> at 0x000001C6AC872810>)
+
+tests\unit\test_rules.py:159: AssertionError
+_ test_file_allowlist_uses_operation_identity_after_in_process_credential_change[1001-None] _
+
+uid = 1001, euid = None
+
+    @pytest.mark.parametrize("uid,euid", [(1002, 1002), (1001, 0), (1001, None)])
+    def test_file_allowlist_uses_operation_identity_after_in_process_credential_change(uid, euid):
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        event = stream.io(when=2)
+        event.update(uid=uid, euid=euid)
+>       assert any(row["category"] == "sensitive_file" for row in RuleEngine().rebuild(events=stream.events)["alerts"])
+E       assert False
+E        +  where False = any(<generator object test_file_allowlist_uses_operation_identity_after_in_process_credential_change.<locals>.<genexpr> at 0x000001C6AC873850>)
+
+tests\unit\test_rules.py:159: AssertionError
+__________ test_web_service_uid_is_the_worker_identity_at_fork[1002] __________
+
+fork_uid = 1002
+
+    @pytest.mark.parametrize("fork_uid", [1001, 1002])
+    def test_web_service_uid_is_the_worker_identity_at_fork(fork_uid):
+        stream = Stream()
+        stream.exec("worker", exe="/usr/bin/gunicorn", service="web", when=1)
+        fork = stream.fork("worker", "child", when=2)
+        fork.update(uid=fork_uid, euid=fork_uid)
+        stream.exec("child", when=3)
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+>       assert any(row["category"] == "web_command" for row in alerts) is (fork_uid == 1001)
+E       assert True is (1002 == 1001)
+E        +  where True = any(<generator object test_web_service_uid_is_the_worker_identity_at_fork.<locals>.<genexpr> at 0x000001C6AC873ED0>)
+
+tests\unit\test_rules.py:170: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_file_allowlist_uses_operation_identity_after_in_process_credential_change[1002-1002]
+FAILED tests/unit/test_rules.py::test_file_allowlist_uses_operation_identity_after_in_process_credential_change[1001-0]
+FAILED tests/unit/test_rules.py::test_file_allowlist_uses_operation_identity_after_in_process_credential_change[1001-None]
+FAILED tests/unit/test_rules.py::test_web_service_uid_is_the_worker_identity_at_fork[1002]
+4 failed, 61 passed in 0.41s

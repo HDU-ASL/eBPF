@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("program\x00--api-key\x00fixture-canary\x00")
+byte('\x02')
+[]byte("/bin/program\x00")

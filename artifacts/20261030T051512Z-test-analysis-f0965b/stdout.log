@@ -1,0 +1,58 @@
+...........................F........................F.                   [100%]
+================================== FAILURES ===================================
+______ test_timeline_uses_complete_source_order_when_monotonic_time_ties ______
+
+    def test_timeline_uses_complete_source_order_when_monotonic_time_ties():
+        from backend.app.domain.projector import order
+        stream=Stream();stream.exec(exe="/usr/bin/cat",when=0)
+        stream.io(when=1);stream.io(when=1)
+        space="replay-"+uuid.uuid4().hex;inject(stream.events,space)
+        with Session() as s:alert_id=s.scalar(select(Alert.id).where(Alert.space==space))
+        jid,token=claimed(alert_id)
+        with Session.begin() as s:
+            response=execute(s,jid,token,"get_alert",{})
+            result=result_from(response)
+            snapshot=s.get(Snapshot,s.get(AnalysisJob,jid).snapshot_id)
+            events={event["event_id"]:event for event in snapshot.content["events"]}
+            facts={fact["fact_id"]:fact for fact in response["facts"]}
+            expected=sorted(facts,key=lambda fid:(min(order(events[eid]) for eid in facts[fid]["event_ids"]),fid))
+>           assert len(expected)==2
+E           AssertionError: assert 3 == 2
+E            +  where 3 = len(['fact-379c959706fff26dcd7b615035cb7e46', 'fact-320ad7f049749ea256d097d22e2b7658', 'fact-a10a26e187d37649fabd773008bf8ee6'])
+
+tests\integration\test_analysis.py:367: AssertionError
+_ test_deep_model_json_is_denied_or_repaired_without_recursion_failure[arguments] _
+
+alert = 'alert-084c9d33e1cf75a9f5b874a6a6502d5f', where = 'arguments'
+
+    @pytest.mark.parametrize("where",["arguments","content"])
+    def test_deep_model_json_is_denied_or_repaired_without_recursion_failure(alert,where):
+        from backend.app.analysis.provider import FakeProvider
+        from backend.app.workers.analyzer import run_claim
+        raw='{"nested":'*65+'0'+'}'*65
+        class DeepOnce(FakeProvider):
+            calls=0
+            def request(self,*args,**kwargs):
+                self.calls+=1
+                response=super().request(*args,**kwargs)
+                if where=="arguments" and self.calls==1:
+                    response["message"]["tool_calls"][0]["function"]["arguments"]=raw
+                if where=="content" and self.calls==2:
+                    response["message"]["content"]=raw
+                return response
+        config=analyzer_config();config.update(provider_mode="fake",model="fixture-format-only")
+        jid,token=claimed(alert,config)
+        run_claim({"id":jid,"token":token,"config":config},DeepOnce())
+        with Session() as s:
+            row=s.get(AnalysisJob,jid)
+>           assert row.status=="partial" and row.error_code is None
+E           AssertionError: assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_analysis.py:671: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_analysis.py::test_timeline_uses_complete_source_order_when_monotonic_time_ties
+FAILED tests/integration/test_analysis.py::test_deep_model_json_is_denied_or_repaired_without_recursion_failure[arguments]
+2 failed, 52 passed in 9.73s

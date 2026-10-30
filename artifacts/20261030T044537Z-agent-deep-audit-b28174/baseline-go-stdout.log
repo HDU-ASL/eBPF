@@ -1,0 +1,44 @@
+--- FAIL: TestArbitraryLinuxArgvCannotStopNormalization (0.00s)
+    normalize_test.go:22: valid Linux argument bytes stopped the collector: argv byte mismatch
+--- FAIL: TestRedactionExpansionRespectsArgvByteBudget (0.00s)
+    normalize_test.go:53: redaction made a valid capture fail its contract: jsonschema: '/object/argv_bytes' does not validate with https://host-security.local/contracts/event.v1.schema.json#/allOf/1/then/properties/object/properties/argv_bytes/maximum: must be <= 4096 but found 4105
+--- FAIL: TestSeparatedAPIKeyIsRedactedLikeEqualsForm (0.00s)
+    normalize_test.go:75: space-separated API key was persisted
+--- FAIL: TestJSONEscapingCannotStopExecCollection (0.00s)
+    normalize_test.go:89: JSON expansion of legal Linux argv stopped collection: event exceeds 16 KiB
+--- FAIL: TestChildParentReferenceUsesConfirmedExecAlias (0.00s)
+    normalize_test.go:120: child references a second, unconfirmed parent identity after thread exec
+--- FAIL: TestGroupExitReleasesImageCapacityWithoutForgettingSocketOwner (0.00s)
+    normalize_test.go:162: exited process permanently occupied an image cache slot
+--- FAIL: TestFullPathCacheStillRefreshesKnownObjectAndPreservesRawUnknown (0.00s)
+    normalize_test.go:194: full cache retained a stale path or pretended a historical display path was newly captured
+FAIL
+FAIL	hostsec/agent/internal/normalize	2.542s
+--- FAIL: TestLossConditionCountsSurviveBoundedHistoryAndRestart (0.18s)
+    spool_test.go:121: bounded interval history erased the accumulated loss-condition count
+--- FAIL: TestCrashTemporaryStillConsumesTheConfiguredDiskBudget (0.00s)
+    spool_test.go:137: crash leftovers were ignored when enforcing the disk limit
+FAIL
+FAIL	hostsec/agent/internal/spool	2.231s
+--- FAIL: TestFullSpoolCanDeliverOversizeBatchWithoutAnotherDiskCopy (0.01s)
+    split_recovery_test.go:65: full spool prevented recoverable 413 delivery: spool full
+--- FAIL: TestPartialSplitRecoveryKeepsParentAgeAndStableChildIDs (0.02s)
+    split_recovery_test.go:98: partial ACK reported whole parent success
+--- FAIL: TestPoisonSplitChildRetainsAuditAndContinuesValidSiblings (0.01s)
+    split_recovery_test.go:137: toxic child prevented valid siblings from being delivered
+--- FAIL: TestMaximumSplitRejectionsHaveBoundedAuditWithExactCounts (0.02s)
+    split_recovery_test.go:175: open C:\Users\ROG\AppData\Local\Temp\TestMaximumSplitRejectionsHaveBoundedAuditWithExactCounts245069742\001\quarantine\parent.rejection.json: The system cannot find the file specified.
+--- FAIL: TestErrorResponseBodyCannotBypassStatusHandling (0.24s)
+    --- FAIL: TestErrorResponseBodyCannotBypassStatusHandling/Request_Entity_Too_Large-large-body (0.05s)
+        transport_test.go:99: 413 did not split by event boundary: <nil>
+    --- FAIL: TestErrorResponseBodyCannotBypassStatusHandling/Request_Entity_Too_Large-read-error (0.05s)
+        transport_test.go:99: 413 did not split by event boundary: <nil>
+--- FAIL: TestHeartbeatRejectionPausesBothCredentialRoutes (0.00s)
+    transport_test.go:204: heartbeat rejection did not pause host credential
+--- FAIL: TestBatchCredentialPausePreventsHeartbeatRetries (0.01s)
+    transport_test.go:234: paused event upload kept blindly sending heartbeat credentials
+--- FAIL: Test413SplitPreservesEvents (0.03s)
+    transport_test.go:258: event identity changed
+FAIL
+FAIL	hostsec/agent/internal/transport	5.371s
+FAIL

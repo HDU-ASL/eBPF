@@ -1,0 +1,47 @@
+{
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "-m",
+        "alembic",
+        "-c",
+        "backend/alembic.ini",
+        "upgrade",
+        "0001"
+      ],
+      "exit_code": 0,
+      "environment_variable_names": [
+        "DATABASE_URL"
+      ]
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "-m",
+        "alembic",
+        "-c",
+        "backend/alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 0,
+      "environment_variable_names": [
+        "DATABASE_URL"
+      ]
+    }
+  ],
+  "path": "0001 with existing queue/event -> 0002",
+  "preserved": [
+    "raw_event_payload",
+    "observed_fact_payload",
+    "queued_task",
+    "event_ids",
+    "partition"
+  ],
+  "retry_defaults": {
+    "attempts": 0,
+    "retry_after": 0,
+    "error_code": null
+  }
+}

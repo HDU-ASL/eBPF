@@ -1,0 +1,23 @@
+{
+  "status": "fail",
+  "duration_seconds": 14.405999999959022,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/integration/test_ingest.py",
+        "tests/integration/test_api_boundaries.py",
+        "tests/integration/test_json_bounds.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261030T052827Z-test-integration-7163c4\\stdout.log",
+    "artifacts\\20261030T052827Z-test-integration-7163c4\\stderr.log"
+  ]
+}

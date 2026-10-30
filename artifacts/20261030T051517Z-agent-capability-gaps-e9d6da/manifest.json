@@ -1,0 +1,28 @@
+{
+  "verification_mode": "fixture",
+  "command": [
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T051517Z-agent-capability-gaps-e9d6da\\probe.py"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "agent/internal/normalize/normalize.go": "f218e2723791abd00eb1cf1ab3b89078b400d820e66e347dfa194c08ab7e7b3a",
+    "backend/app/detection/engine.py": "3511e5b3390d849d7bc0f16a21e6fdca43161e2e1e1cdc62e1bb371a43a89b32",
+    "backend/app/domain/projector.py": "2062ee2424dfb6ddd48f457547ef33ab61c019f2344b63d49c6eb6fc882cb424",
+    "rules/default.v1.json": "74e40ae614c5ddc7f600f3fbb7e431c98b559b3c8cbb9e55995bd767df3f5eab"
+  },
+  "source_sha256_after": {
+    "agent/internal/normalize/normalize.go": "f218e2723791abd00eb1cf1ab3b89078b400d820e66e347dfa194c08ab7e7b3a",
+    "backend/app/detection/engine.py": "3511e5b3390d849d7bc0f16a21e6fdca43161e2e1e1cdc62e1bb371a43a89b32",
+    "backend/app/domain/projector.py": "2062ee2424dfb6ddd48f457547ef33ab61c019f2344b63d49c6eb6fc882cb424",
+    "rules/default.v1.json": "74e40ae614c5ddc7f600f3fbb7e431c98b559b3c8cbb9e55995bd767df3f5eab"
+  },
+  "source_changed_during_run": false,
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "interpretation": "Pure synthetic comparisons expose currently unavailable Agent metadata; neither actual sibling coverage nor real allowlist qualification is claimed."
+}

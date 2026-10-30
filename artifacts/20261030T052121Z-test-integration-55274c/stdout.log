@@ -1,0 +1,40 @@
+.......................................FF                                [100%]
+================================== FAILURES ===================================
+_____ test_json_overflow_is_rejected_before_database_serialization[1e400] _____
+
+client = <starlette.testclient.TestClient object at 0x000002706C2B0260>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '65cc90ed-3f03-4c51-8a0...ion': 'Bearer [REDACTED]'}, 'analyst_id': '28863e86-ffbb-466a-94c1-544381606688', ...}
+value = '1e400'
+
+    @pytest.mark.parametrize("value", ["1e400", "-1e400"])
+    def test_json_overflow_is_rejected_before_database_serialization(client, actors, value):
+        response = client.post("/api/v1/agent/heartbeat", headers={**actors["host"], "Content-Type": "application/json"}, content='{"mode":"live","counters":{"unknown":' + value + '}}')
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_json_bounds.py:7: AssertionError
+____ test_json_overflow_is_rejected_before_database_serialization[-1e400] _____
+
+client = <starlette.testclient.TestClient object at 0x000002706C2B3890>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '4342e709-17c7-43d9-ae2...ion': 'Bearer [REDACTED]'}, 'analyst_id': '57185b9d-a363-4f88-b1a6-dc6b72a1b483', ...}
+value = '-1e400'
+
+    @pytest.mark.parametrize("value", ["1e400", "-1e400"])
+    def test_json_overflow_is_rejected_before_database_serialization(client, actors, value):
+        response = client.post("/api/v1/agent/heartbeat", headers={**actors["host"], "Content-Type": "application/json"}, content='{"mode":"live","counters":{"unknown":' + value + '}}')
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_json_bounds.py:7: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_ingest.py::test_empty_migration_and_ready
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_json_bounds.py::test_json_overflow_is_rejected_before_database_serialization[1e400]
+FAILED tests/integration/test_json_bounds.py::test_json_overflow_is_rejected_before_database_serialization[-1e400]
+2 failed, 39 passed, 1 warning in 11.27s

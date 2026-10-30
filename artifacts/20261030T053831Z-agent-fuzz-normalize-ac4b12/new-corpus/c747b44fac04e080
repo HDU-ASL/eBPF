@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("Z\x87\xa9\xa6\f")
+byte(']')
+[]byte("\x88\x870\xa6\f!")

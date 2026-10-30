@@ -1,0 +1,40 @@
+{"python_compile": "pass", "go_schema_copy": "equal", "rule_config": "valid", "target_entries": "present", "migration_head": "0002", "historical_0001": "unchanged"}
+
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................F............... [ 68%]
+........................................................................ [ 85%]
+...............................................................          [100%]
+================================== FAILURES ===================================
+______________ test_replay_endpoint_is_controlled_and_truth_free ______________
+
+client = <starlette.testclient.TestClient object at 0x000001ABC963B9B0>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '931ace46-452e-4204-916...ion': 'Bearer [REDACTED]'}, 'analyst_id': '8d0ba31b-9047-48a2-a56b-5c5a87cee4d6', ...}
+
+    def test_replay_endpoint_is_controlled_and_truth_free(client,actors):
+        import json
+        from pathlib import Path
+        catalog=json.loads((Path(__file__).resolve().parents[2]/"tests/fixtures/catalog.json").read_text())
+        key=next(iter(catalog))
+        r=client.post("/api/v1/replay-runs",json={"dataset_id":key},headers=actors["analyst"])
+        assert r.status_code==202,r.text
+        drain();space=r.json()["space"]
+        alerts=client.get("/api/v1/alerts",params={"space":space},headers=actors["viewer"]).json()["items"]
+        assert alerts[0]["access_state"]=="read_confirmed"
+>       assert client.get("/api/v1/alerts",headers=actors["viewer"]).json()["items"]==[]
+E       AssertionError: assert [{'access_sta...222222', ...}] == []
+E         
+E         Left contains one more item: {'access_state': 'read_confirmed', 'algorithm_version': '1.0.0', 'allowlist_version': '1.0.0', 'boot_id': '22222222-2222-4222-8222-222222222222', ...}
+E         Use -v to get more diff
+
+tests\integration\test_detection.py:27: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_api_boundaries.py::test_login_rejects_cross_site_simple_content_type
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_detection.py::test_replay_endpoint_is_controlled_and_truth_free
+1 failed, 422 passed, 1 warning in 35.88s

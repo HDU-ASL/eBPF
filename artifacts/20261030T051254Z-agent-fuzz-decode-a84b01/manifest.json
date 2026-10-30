@@ -1,0 +1,27 @@
+{
+  "verification_mode": "fixture",
+  "target": "agent-fuzz-decode",
+  "command": [
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\go\\bin\\go.exe",
+    "test",
+    "-run=^$",
+    "-fuzz=^FuzzDecode$",
+    "-fuzztime=25m",
+    "-parallel=2",
+    "-timeout=30m",
+    "./internal/record"
+  ],
+  "cwd": "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\agent",
+  "agent_source_sha256": "ae9f5132d674d3f408d2c993db8012f12a1027d170f2b53c90327c0300de627d",
+  "started_at": "2026-10-30T05:12:54.060915+00:00",
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "GOMAXPROCS": "2",
+    "GOTOOLCHAIN": "local",
+    "GOCACHE": ".local\\agent-fuzz-cache-a84b01",
+    "ABI_FIXTURE_sha256": "8bd2f49adc86b0a3c5671226ef9dd0d027b7af9b87a2ff62fb3ff3efa577fc9d"
+  },
+  "kernel_verification": "not_run"
+}

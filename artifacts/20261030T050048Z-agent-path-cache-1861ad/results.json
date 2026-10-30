@@ -1,0 +1,87 @@
+{
+  "status": "pass",
+  "verification_mode": "fixture",
+  "agent_source_sha256": "b446e240ca92d894615c700e243f00daec808942b49f4f9bd25755f79a91d612",
+  "agent_source_sha256_after": "b446e240ca92d894615c700e243f00daec808942b49f4f9bd25755f79a91d612",
+  "source_changed_during_run": false,
+  "checks": [
+    {
+      "name": "baseline-fixture-compile",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\zig-x86_64-windows-0.14.1\\zig.exe",
+        "cc",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T050048Z-agent-path-cache-1861ad\\baseline\\tests\\path_cache_fixture.c",
+        "-o",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T050048Z-agent-path-cache-1861ad\\baseline\\path-cache-fixture.exe"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 0.4220000000204891
+    },
+    {
+      "name": "baseline-fixture-run",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T050048Z-agent-path-cache-1861ad\\baseline\\path-cache-fixture.exe"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "duration_seconds": 0.2029999999795109
+    },
+    {
+      "name": "fixed-fixture",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "go",
+        "test",
+        "-count=1",
+        "./internal/collector",
+        "-run",
+        "TestObservedPathCache",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 3.6880000000237487
+    },
+    {
+      "name": "bpf-compile",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\zig-x86_64-windows-0.14.1\\zig.exe",
+        "cc",
+        "-target",
+        "bpfel-freestanding",
+        "-O2",
+        "-g",
+        "-D__TARGET_ARCH_x86",
+        "-Iagent/bpf/include",
+        "-c",
+        "agent/bpf/sensor.bpf.c",
+        "-o",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T050048Z-agent-path-cache-1861ad\\sensor_bpfel.o"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 0.2649999999557622
+    },
+    {
+      "name": "bpf-inventory",
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.tools\\go\\bin\\go.exe",
+        "run",
+        "./cmd/object-check",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\artifacts\\20261030T050048Z-agent-path-cache-1861ad\\sensor_bpfel.o"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "duration_seconds": 0.3440000000409782
+    }
+  ],
+  "fixture_scope": "shared C cache policy under deterministic helper stubs; baseline preserves the original production update-only policy; no target kernel execution",
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "kernel_verification": "not_run"
+}

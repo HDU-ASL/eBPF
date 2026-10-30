@@ -1,0 +1,5 @@
+--- FAIL: TestLossHistoryCannotMakeHeartbeatExceedItsOwnLimit (0.00s)
+    health_test.go:19: healthy reporting stopped after losses: 19469 byte heartbeat
+FAIL
+FAIL	hostsec/agent/cmd/host-agent	2.824s
+FAIL

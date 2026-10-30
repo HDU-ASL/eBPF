@@ -1,0 +1,40 @@
+....................................................FF.............      [100%]
+================================== FAILURES ===================================
+_ test_public_root_connection_is_not_borrowed_by_spawned_shell[/usr/sbin/sshd-None] _
+
+exe = '/usr/sbin/sshd', service = None
+
+    @pytest.mark.parametrize("exe,service", [("/usr/sbin/sshd", None), ("/usr/bin/gunicorn", "web")])
+    def test_public_root_connection_is_not_borrowed_by_spawned_shell(exe, service):
+        stream = Stream()
+        stream.exec("public", exe=exe, service=service, when=1)
+        stream.net("public", when=2)
+        stream.fork("public", "child", when=3)
+        stream.exec("child", when=4)
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+>       assert not any(row["category"] == "reverse_shell" for row in alerts)
+E       assert not True
+E        +  where True = any(<generator object test_public_root_connection_is_not_borrowed_by_spawned_shell.<locals>.<genexpr> at 0x0000022477C17C60>)
+
+tests\unit\test_rules.py:181: AssertionError
+_ test_public_root_connection_is_not_borrowed_by_spawned_shell[/usr/bin/gunicorn-web] _
+
+exe = '/usr/bin/gunicorn', service = 'web'
+
+    @pytest.mark.parametrize("exe,service", [("/usr/sbin/sshd", None), ("/usr/bin/gunicorn", "web")])
+    def test_public_root_connection_is_not_borrowed_by_spawned_shell(exe, service):
+        stream = Stream()
+        stream.exec("public", exe=exe, service=service, when=1)
+        stream.net("public", when=2)
+        stream.fork("public", "child", when=3)
+        stream.exec("child", when=4)
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+>       assert not any(row["category"] == "reverse_shell" for row in alerts)
+E       assert not True
+E        +  where True = any(<generator object test_public_root_connection_is_not_borrowed_by_spawned_shell.<locals>.<genexpr> at 0x0000022477C775E0>)
+
+tests\unit\test_rules.py:181: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_public_root_connection_is_not_borrowed_by_spawned_shell[/usr/sbin/sshd-None]
+FAILED tests/unit/test_rules.py::test_public_root_connection_is_not_borrowed_by_spawned_shell[/usr/bin/gunicorn-web]
+2 failed, 65 passed in 0.44s

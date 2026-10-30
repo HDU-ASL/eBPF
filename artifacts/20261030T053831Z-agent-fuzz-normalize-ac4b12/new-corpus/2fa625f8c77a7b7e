@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("꾾")
+byte('\f')
+[]byte("0")

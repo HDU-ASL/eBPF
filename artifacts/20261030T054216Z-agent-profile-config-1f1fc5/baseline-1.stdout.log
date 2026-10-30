@@ -1,0 +1,29 @@
+--- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection (0.00s)
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/uid_missing (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/uid_null (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/uid_invalid_sentinel (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/exe_root (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/exe_clean_root (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/exe_nul (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/exe_4097_characters (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/service_whitespace (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/service_nul (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/service_257_characters (0.00s)
+        service_profiles_test.go:58: accepted profile causes later exec normalization error: jsonschema: '/object/service' does not validate with https://host-security.local/contracts/event.v1.schema.json#/allOf/1/then/properties/object/properties/service/anyOf/0/maxLength: length must be <= 256, but got 257
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/service_257_unicode_characters (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+    --- FAIL: TestServiceProfilesRejectInvalidConfigurationBeforeCollection/invalid_utf8 (0.00s)
+        service_profiles_test.go:60: invalid service profile accepted before collection
+FAIL
+FAIL	hostsec/agent/internal/normalize	2.608s
+FAIL

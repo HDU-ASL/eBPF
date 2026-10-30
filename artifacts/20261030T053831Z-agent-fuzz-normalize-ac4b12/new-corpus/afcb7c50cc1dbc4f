@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("702Y00#\x007%B")
+byte('\x01')
+[]byte("0bX 7a1*z\x10\x002*")

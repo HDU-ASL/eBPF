@@ -1,0 +1,42 @@
+{
+  "verification_mode": "fixture",
+  "source_origin": "synthetic",
+  "profile": "baseline-local-api",
+  "events": 600,
+  "batch_count": 6,
+  "bytes": 742737,
+  "duration_seconds": 1.343718100048136,
+  "throughput_events_per_second": 446.5222281209922,
+  "api_p50_ms": 143.7160499917809,
+  "api_p95_ms": 163.43919996870682,
+  "rule_p50_ms": 66.30090001272038,
+  "rule_p95_ms": 112.63729998609051,
+  "cpu_seconds": 1.171875,
+  "one_process_cpu_percent": 87.2113726798813,
+  "process_rss_bytes": 110317568,
+  "rule_alerts": 1,
+  "api_durations_ms": [
+    163.43919996870682,
+    142.13459996972233,
+    137.04629999119788,
+    136.4729999913834,
+    145.29750001383945,
+    148.2624000054784
+  ],
+  "detector_durations_ms": [
+    47.912899986840785,
+    42.35950001748279,
+    57.01400001998991,
+    75.58780000545084,
+    112.63729998609051,
+    108.75950002809986
+  ],
+  "Linux_no_agent": null,
+  "Linux_capture_only": null,
+  "Linux_capture_rules": null,
+  "Agent_RSS": null,
+  "kernel_loss": null,
+  "sensor_overhead_target": "blocked: real Linux required",
+  "scope": "in-process TestClient + actual PostgreSQL; burst batches; not network HTTP or sustained capacity",
+  "partition_limit_events": 10000
+}

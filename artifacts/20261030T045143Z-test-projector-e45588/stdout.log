@@ -1,0 +1,75 @@
+.......................................F..F.............                 [100%]
+================================== FAILURES ===================================
+_____ test_valid_missing_process_identity_does_not_break_partition[read] ______
+
+kind = 'read'
+
+    @pytest.mark.parametrize("kind", ["exec", "read", "write", "fork"])
+    def test_valid_missing_process_identity_does_not_break_partition(kind):
+        from backend.app.domain.contracts import validate_event
+        stream = Stream()
+        event = stream.exec() if kind == "exec" else stream.fork("p1", "child") if kind == "fork" else stream.io(kind)
+        event.update(proc_uid=None, exec_seq=None, image_resolution_status="image_unknown")
+        validate_event(event)
+>       result = RuleEngine().rebuild(events=stream.events)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_rules.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\detection\engine.py:155: in rebuild
+    alerts += self._partition(scope, rows, projected)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\detection\engine.py:198: in _partition
+    emit("sensitive_file", p, [latest.get("file_uid") or "path-attempt"], [e["event_id"] for e in group], ["sensitive_target", "unexpected_subject", state], missing, state, str(segment))
+backend\app\detection\engine.py:168: in emit
+    context_id = ctx.key(proc, time)
+                 ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend.app.detection.engine.Context object at 0x000001FA1B8AD790>
+proc = None, time = 1000000000
+
+    def key(self, proc, time):
+        branch = self.branch(proc, time)
+        if branch:
+            return "web:" + branch[0]
+        current = proc
+        for _ in range(self.config["max_ancestry_depth"] + 1):
+            # A observed short task boundary remains valid across exec images.
+            if any(e["object"]["task_boundary"] and int(e["event_time_mono_ns"]) <= time for e in self.images[current]):
+                return "task:" + current
+            f = self.forks.get(current)
+            if not f or int(f["event_time_mono_ns"]) > time:
+                break
+            parent = self.parents[current]
+            image = self.image_at_event(f)
+            if image and image["object"]["exe_path"] in self.config["public_roots"]:
+                break
+            current = parent
+        # Shared long-running shell ancestors alone do not form a task.
+>       return "process:" + proc
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: can only concatenate str (not "NoneType") to str
+
+backend\app\detection\engine.py:83: TypeError
+___ test_unknown_callback_process_keeps_known_connection_initiator_relation ___
+
+    def test_unknown_callback_process_keeps_known_connection_initiator_relation():
+        from backend.app.domain.contracts import validate_event
+        stream = Stream()
+        stream.exec(when=1)
+        event = stream.net(when=2)
+        event.update(proc_uid=None, exec_seq=None, image_resolution_status="image_unknown")
+        validate_event(event)
+        result = RuleEngine().rebuild(events=stream.events)
+        assert any(row["category"] == "reverse_shell" for row in result["alerts"])
+        connect = [edge for edge in result["edges"] if edge["edge_type"] == "connect"]
+>       assert len(connect) == 1 and connect[0]["event_ids"] == [event["event_id"]]
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+tests\unit\test_rules.py:96: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_valid_missing_process_identity_does_not_break_partition[read]
+FAILED tests/unit/test_rules.py::test_unknown_callback_process_keeps_known_connection_initiator_relation
+2 failed, 54 passed in 0.40s

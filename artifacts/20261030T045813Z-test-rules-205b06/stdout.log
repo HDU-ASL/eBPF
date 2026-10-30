@@ -1,0 +1,115 @@
+...........................................FF........................... [ 91%]
+.....FF                                                                  [100%]
+================================== FAILURES ===================================
+____ test_agent_restart_scopes_image_sequence_and_backup_exemption[False] _____
+
+new_exec_observed = False
+
+    @pytest.mark.parametrize("new_exec_observed", [False, True])
+    def test_agent_restart_scopes_image_sequence_and_backup_exemption(new_exec_observed):
+        from backend.app.domain.contracts import validate_event
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        epoch = "44444444-4444-4444-8444-444444444444"
+        if new_exec_observed:
+            stream.exec(exe="/bin/sh", when=2, seq=1)
+        stream.io(when=3, seq=1)
+        new_events = stream.events[1:]
+        for sequence, event in enumerate(new_events, 1):
+            event.update(agent_epoch=epoch, sequence=str(sequence), event_id=f"{stream.host}:{stream.boot}:{epoch}:{sequence}")
+            validate_event(event)
+        result = RuleEngine().rebuild(events=stream.events)
+>       assert any(row["category"] == "sensitive_file" for row in result["alerts"])
+E       assert False
+E        +  where False = any(<generator object test_agent_restart_scopes_image_sequence_and_backup_exemption.<locals>.<genexpr> at 0x00000184C41F2F60>)
+
+tests\unit\test_rules.py:116: AssertionError
+_____ test_agent_restart_scopes_image_sequence_and_backup_exemption[True] _____
+
+new_exec_observed = True
+
+    @pytest.mark.parametrize("new_exec_observed", [False, True])
+    def test_agent_restart_scopes_image_sequence_and_backup_exemption(new_exec_observed):
+        from backend.app.domain.contracts import validate_event
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        epoch = "44444444-4444-4444-8444-444444444444"
+        if new_exec_observed:
+            stream.exec(exe="/bin/sh", when=2, seq=1)
+        stream.io(when=3, seq=1)
+        new_events = stream.events[1:]
+        for sequence, event in enumerate(new_events, 1):
+            event.update(agent_epoch=epoch, sequence=str(sequence), event_id=f"{stream.host}:{stream.boot}:{epoch}:{sequence}")
+            validate_event(event)
+        result = RuleEngine().rebuild(events=stream.events)
+        assert any(row["category"] == "sensitive_file" for row in result["alerts"])
+        images = [node for node in result["entities"] if node["kind"] == "image"]
+>       assert len(images) == 2 and {node["agent_epoch"] for node in images} == {stream.events[0]["agent_epoch"], epoch}
+E       AssertionError: assert (1 == 2)
+E        +  where 1 = len([{'argv': ['/bin/sh'], 'argv_bytes': 8, 'argv_truncated': False, 'boot_id': '22222222-2222-4222-8222-222222222222', ...}])
+
+tests\unit\test_rules.py:118: AssertionError
+____ test_image_tool_does_not_mix_same_exec_sequence_across_agent_restarts ____
+
+    def test_image_tool_does_not_mix_same_exec_sequence_across_agent_restarts():
+        from backend.app.analysis.jobs import create_job, claim
+        from backend.app.analysis.tools import execute
+        stream = Stream()
+        stream.exec(exe="/usr/bin/cat", when=1)
+        stream.io(when=2)
+        old_events = copy.deepcopy(stream.events)
+        space = "replay-" + uuid.uuid4().hex
+        inject(old_events, space)
+        stream.exec(exe="/bin/sh", seq=1, when=3)
+        stream.io(seq=1, when=4)
+        new_events = stream.events[2:]
+        epoch = "44444444-4444-4444-8444-444444444444"
+        for sequence, event in enumerate(new_events, 1):
+            event.update(agent_epoch=epoch, sequence=str(sequence), event_id=f"{stream.host}:{stream.boot}:{epoch}:{sequence}")
+        inject(new_events, space)
+        with Session.begin() as db:
+            alert = db.scalar(select(Alert).where(Alert.space == space))
+            created = create_job(db, alert.id, "epoch-fixture", uuid.uuid4().hex)
+            snapshot = db.get(Snapshot, created["snapshot_id"])
+>           old_image = next(node for node in snapshot.content["entities"] if node["kind"] == "image" and node.get("exe_path") == "/usr/bin/cat")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+tests\integration\test_detection_corrections.py:275: StopIteration
+____ test_edge_upsert_repairs_indexed_endpoints_even_if_json_is_unchanged _____
+
+    def test_edge_upsert_repairs_indexed_endpoints_even_if_json_is_unchanged():
+        from backend.app.domain.models import Edge, Entity
+        stream = Stream()
+        stream.exec(when=1)
+        stream.io(when=2)
+        space = "replay-" + uuid.uuid4().hex
+        inject(stream.events, space)
+        with Session.begin() as db:
+            edge = db.scalar(select(Edge).where(Edge.space == space))
+            edge_id = edge.id
+            other = db.scalar(select(Entity.id).where(Entity.space == space, Entity.id != edge.source))
+            edge.source = other
+        stream.exec(proc="unrelated", when=3)
+        inject([stream.events[-1]], space)
+        with Session() as db:
+            edge = db.get(Edge, edge_id)
+>           assert edge.source == edge.payload["source"] and edge.target == edge.payload["target"]
+E           AssertionError: assert ('entity-5d72c...6c989308e7527' == 'entity-dfbd5...b5463941c1653'
+E             
+E             - entity-dfbd50fd26ca2de0d6db5463941c1653
+E             + entity-5d72c9c1fe45d2e968c6c989308e7527)
+
+tests\integration\test_detection_corrections.py:299: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_detection.py::test_replay_endpoint_is_controlled_and_truth_free
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_agent_restart_scopes_image_sequence_and_backup_exemption[False]
+FAILED tests/unit/test_rules.py::test_agent_restart_scopes_image_sequence_and_backup_exemption[True]
+FAILED tests/integration/test_detection_corrections.py::test_image_tool_does_not_mix_same_exec_sequence_across_agent_restarts
+FAILED tests/integration/test_detection_corrections.py::test_edge_upsert_repairs_indexed_endpoints_even_if_json_is_unchanged
+4 failed, 75 passed, 1 warning in 3.26s

@@ -1,5 +1,15 @@
 # 续接交接
 
+## 2026-10-30 持续两小时功能复核
+
+本轮从干净的44cf7d9继续；实际起止、最终验收及剩余限制见 [持续复核记录](REVIEW_20261030.md) 和 session_20261030.json。新增ADR-014/015。最终CI：artifacts/20261030T055922Z-ci-cd7299，509项Python、Go全包、115个跨语言样例与全部构建通过；源码前后相同，SHA256 1f1925fab0e0d7e60d1371375e9e0c21125ffa917a3dab1cced2dee6d92b4c68。最终浏览器：artifacts/20261030T060030Z-web-e2e-954cca，覆盖历史告警/旧分析提示、延迟列表/凭据/分析响应与导出一致性。
+
+主要修复：接纳顺序与逐规则迟到、跨epoch映像与exec双边、告警失效及证据fingerprint、实际身份允许条件/公共根隔离/未知文件尝试、Agent编码与413恢复/路径缓存/配置边界、租约/只读工具游标/预算/JSON/provider、部署项目与数据库路由归属、规则CAS checkpoint、验收模式/本轮模型attempt。旧快照和人工复核保留，原事件契约v1与迁移0001/0002未重写。
+
+25分钟decoder fuzz约1.02亿次、3分钟normalize fuzz636714次均无crash；只属fixture，后续配置校验改动由最终CI覆盖。PG低速6100秒长跑在审查期间有多个源码版本，不能称为最终代码两小时性能/稳定性；完成结果以session和soak.json为准。没有真实模型调用、Linux加载/挂点或Docker首启证据。
+
+仍有10,000事件分区上限/无滚动检查点，Agent cwd=null和task_boundary=false，历史传感器健康未冻结、OS DNS不可强停、登录限流单进程。live/real_model/研究DoD保持blocked。测试仅用UUID数据库，原应用库不迁移或清理；临时库清理、打包和推送以本轮收尾记录为准。
+
 ## 2026-10-29 正确性与资源边界复核
 
 本轮用户要求继续优化项目、检查问题，从干净 Git b652cf2 开始。改动清单及失败到成功的证据见 progress/REVIEW_20261029.md，边界决定见 ADR-013。验收源码 SHA256 为 28cf7eae646ba82deb09bf27711742caaa33658ee785d2e98da9a3ef09817b44；CI 和浏览器运行前后相同。

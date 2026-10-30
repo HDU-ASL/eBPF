@@ -1,0 +1,22 @@
+{
+  "status": "fail",
+  "duration_seconds": 2.2179999999934807,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "experiments/soak.py",
+        "--duration",
+        "12",
+        "--interval",
+        "2"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261030T042943Z-soak-510e1b\\stdout.log",
+    "artifacts\\20261030T042943Z-soak-510e1b\\stderr.log"
+  ]
+}

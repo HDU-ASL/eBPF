@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("\x80ך\xceε\xb80\xaa0\xe70\x97")
+byte('@')
+[]byte("0")

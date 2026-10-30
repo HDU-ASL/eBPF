@@ -1,0 +1,17 @@
+{
+  "login_roles": 3,
+  "evidence_click": true,
+  "analysis_cancel": true,
+  "persisted_review": true,
+  "viewer_denied": 403,
+  "rule_regression_gate": 409,
+  "detector_admin_retry": true,
+  "role_switch_resets_admin_page": true,
+  "invalidated_history": true,
+  "stale_snapshot_warning": true,
+  "late_list_fenced": true,
+  "late_credential_fenced": true,
+  "late_analysis_fenced": true,
+  "export_alert_analysis_consistent": true,
+  "page_errors": []
+}

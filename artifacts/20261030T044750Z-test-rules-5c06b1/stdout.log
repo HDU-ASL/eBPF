@@ -1,0 +1,54 @@
+.............................................................FF..        [100%]
+================================== FAILURES ===================================
+____ test_queued_too_old_evidence_is_not_briefly_published_before_its_task ____
+
+    def test_queued_too_old_evidence_is_not_briefly_published_before_its_task():
+        from backend.app.workers.detector import process_one
+        stream = Stream()
+        stream.exec(when=1000)
+        space = "replay-" + uuid.uuid4().hex
+        inject(stream.events, space)
+        stream.io(when=1)
+        old_event = stream.events[-1]
+        old_id = enqueue([old_event], space, "ffffffff")
+        stream.exec(seq=2, when=1001)
+        enqueue([stream.events[-1]], space, "00000000")
+        assert process_one()
+        with Session() as db:
+            assert db.get(DetectionTask, old_id).status == "queued"
+            row = db.scalar(select(EventRow).where(EventRow.space == space, EventRow.event_id == old_event["event_id"]))
+>           assert row.late and not row.evaluated
+E           assert (False)
+E            +  where False = <backend.app.domain.models.EventRow object at 0x000002AC92170470>.late
+
+tests\integration\test_detection_corrections.py:137: AssertionError
+____ test_previously_admitted_event_is_not_reclassified_by_uuid_task_order ____
+
+    def test_previously_admitted_event_is_not_reclassified_by_uuid_task_order():
+        from backend.app.workers.detector import process_one
+        stream = Stream()
+        stream.io(when=1)
+        space = "replay-" + uuid.uuid4().hex
+        first = stream.events[-1]
+        enqueue([first], space, "ffffffff")
+        stream.exec(when=1000)
+        enqueue([stream.events[-1]], space, "00000000")
+        assert process_one()
+        drain()
+        with Session() as db:
+            row = db.scalar(select(EventRow).where(EventRow.space == space, EventRow.event_id == first["event_id"]))
+>           assert row.evaluated and not row.late
+E           assert (False)
+E            +  where False = <backend.app.domain.models.EventRow object at 0x000002AC9219A090>.evaluated
+
+tests\integration\test_detection_corrections.py:155: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_detection.py::test_replay_endpoint_is_controlled_and_truth_free
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_detection_corrections.py::test_queued_too_old_evidence_is_not_briefly_published_before_its_task
+FAILED tests/integration/test_detection_corrections.py::test_previously_admitted_event_is_not_reclassified_by_uuid_task_order
+2 failed, 63 passed, 1 warning in 3.20s

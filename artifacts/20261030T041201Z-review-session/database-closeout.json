@@ -1,0 +1,7 @@
+{
+  "read_only": true,
+  "application_schema": "0001",
+  "application_event_rows_observed": 106,
+  "other_project_database_names": [],
+  "note": "No migration or deletion of the application database; counts are a closeout observation, not a before/after baseline."
+}

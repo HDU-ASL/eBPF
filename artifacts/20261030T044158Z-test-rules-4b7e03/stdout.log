@@ -1,0 +1,146 @@
+...........................................FFFFFFF..........             [100%]
+================================== FAILURES ===================================
+______ test_unknown_or_unseen_image_cannot_borrow_backup_allowlist[None] ______
+
+read_seq = None
+
+    @pytest.mark.parametrize("read_seq", [None, 2])
+    def test_unknown_or_unseen_image_cannot_borrow_backup_allowlist(read_seq):
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        event = stream.io(seq=read_seq, when=2)
+        if read_seq is None:
+            event["image_resolution_status"] = "image_unknown"
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+>       assert [row["category"] for row in alerts] == ["sensitive_file"]
+E       AssertionError: assert [] == ['sensitive_file']
+E         
+E         Right contains one more item: 'sensitive_file'
+E         Use -v to get more diff
+
+tests\unit\test_rules.py:119: AssertionError
+_______ test_unknown_or_unseen_image_cannot_borrow_backup_allowlist[2] ________
+
+read_seq = 2
+
+    @pytest.mark.parametrize("read_seq", [None, 2])
+    def test_unknown_or_unseen_image_cannot_borrow_backup_allowlist(read_seq):
+        stream = Stream()
+        stream.exec(exe="/usr/sbin/lab-backup", service="backup", cwd="/opt/lab", when=1)
+        event = stream.io(seq=read_seq, when=2)
+        if read_seq is None:
+            event["image_resolution_status"] = "image_unknown"
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+>       assert [row["category"] for row in alerts] == ["sensitive_file"]
+E       AssertionError: assert [] == ['sensitive_file']
+E         
+E         Right contains one more item: 'sensitive_file'
+E         Use -v to get more diff
+
+tests\unit\test_rules.py:119: AssertionError
+________ test_later_maintenance_image_does_not_allowlist_earlier_shell ________
+
+    def test_later_maintenance_image_does_not_allowlist_earlier_shell():
+        stream = Stream()
+        old = stream.exec(when=1)
+        stream.exec(seq=2, service="maintenance", cwd="/opt/maintenance", when=2)
+        stream.net(port=45679, owner_seq=1, when=3)
+        alerts = RuleEngine().rebuild(events=stream.events)["alerts"]
+        reverse = [row for row in alerts if row["category"] == "reverse_shell"]
+>       assert len(reverse) == 1 and old["event_id"] in reverse[0]["seed_event_ids"]
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+tests\unit\test_rules.py:129: AssertionError
+_____ test_task_branches_keep_public_root_boundary_from_fork_image[False] _____
+
+public_at_fork = False
+
+    @pytest.mark.parametrize("public_at_fork", [False, True])
+    def test_task_branches_keep_public_root_boundary_from_fork_image(public_at_fork):
+        from backend.app.detection.engine import Context
+        stream = Stream()
+        stream.exec("parent", exe="/usr/sbin/sshd" if public_at_fork else "/usr/bin/python3", task=not public_at_fork, when=1)
+        stream.fork("parent", "left", when=2)
+        stream.fork("parent", "right", when=3)
+        stream.exec("parent", exe="/usr/bin/python3" if public_at_fork else "/usr/sbin/sshd", task=public_at_fork, seq=2, when=4)
+        context = Context(stream.events, DEFAULT)
+>       assert (context.key("left", 5 * 10**9) == context.key("right", 5 * 10**9)) is (not public_at_fork)
+E       AssertionError: assert ('process:left' == 'process:right'
+E         
+E         - process:right
+E         + process:left) is not False
+
+tests\unit\test_rules.py:141: AssertionError
+_____ test_task_branches_keep_public_root_boundary_from_fork_image[True] ______
+
+public_at_fork = True
+
+    @pytest.mark.parametrize("public_at_fork", [False, True])
+    def test_task_branches_keep_public_root_boundary_from_fork_image(public_at_fork):
+        from backend.app.detection.engine import Context
+        stream = Stream()
+        stream.exec("parent", exe="/usr/sbin/sshd" if public_at_fork else "/usr/bin/python3", task=not public_at_fork, when=1)
+        stream.fork("parent", "left", when=2)
+        stream.fork("parent", "right", when=3)
+        stream.exec("parent", exe="/usr/bin/python3" if public_at_fork else "/usr/sbin/sshd", task=public_at_fork, seq=2, when=4)
+        context = Context(stream.events, DEFAULT)
+>       assert (context.key("left", 5 * 10**9) == context.key("right", 5 * 10**9)) is (not public_at_fork)
+E       AssertionError: assert ('task:parent' == 'task:parent'
+E         
+E           task:parent) is not True
+
+tests\unit\test_rules.py:141: AssertionError
+_ test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read[305.1-False] _
+
+read_when = 305.1, foreign_write = False
+
+    @pytest.mark.parametrize("read_when,foreign_write", [(305.1, False), (7, True)])
+    def test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read(read_when, foreign_write):
+        stream = Stream()
+        stream.exec(exe="/usr/bin/python3", task=True, when=1)
+        stream.net(when=2)
+        stream.io("write", file="script", path="/tmp/lab/a.py", inode="8001", when=3)
+        stream.exec(exe="/usr/bin/python3", args=["/usr/bin/python3", "/tmp/lab/a.py"], seq=2, when=5)
+        if foreign_write:
+            stream.io("write", proc="foreign", file="script", path="/tmp/lab/a.py", inode="8001", when=6)
+        stream.io("read", file="script", path="/tmp/lab/a.py", inode="8001", seq=2, when=read_when)
+>       assert not any(row["category"] == "download_execute" for row in RuleEngine().rebuild(events=stream.events)["alerts"])
+E       assert not True
+E        +  where True = any(<generator object test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read.<locals>.<genexpr> at 0x000002DAECE9F1D0>)
+
+tests\unit\test_rules.py:154: AssertionError
+_ test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read[7-True] _
+
+read_when = 7, foreign_write = True
+
+    @pytest.mark.parametrize("read_when,foreign_write", [(305.1, False), (7, True)])
+    def test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read(read_when, foreign_write):
+        stream = Stream()
+        stream.exec(exe="/usr/bin/python3", task=True, when=1)
+        stream.net(when=2)
+        stream.io("write", file="script", path="/tmp/lab/a.py", inode="8001", when=3)
+        stream.exec(exe="/usr/bin/python3", args=["/usr/bin/python3", "/tmp/lab/a.py"], seq=2, when=5)
+        if foreign_write:
+            stream.io("write", proc="foreign", file="script", path="/tmp/lab/a.py", inode="8001", when=6)
+        stream.io("read", file="script", path="/tmp/lab/a.py", inode="8001", seq=2, when=read_when)
+>       assert not any(row["category"] == "download_execute" for row in RuleEngine().rebuild(events=stream.events)["alerts"])
+E       assert not True
+E        +  where True = any(<generator object test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read.<locals>.<genexpr> at 0x000002DAECF04A00>)
+
+tests\unit\test_rules.py:154: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_detection.py::test_replay_endpoint_is_controlled_and_truth_free
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_rules.py::test_unknown_or_unseen_image_cannot_borrow_backup_allowlist[None]
+FAILED tests/unit/test_rules.py::test_unknown_or_unseen_image_cannot_borrow_backup_allowlist[2]
+FAILED tests/unit/test_rules.py::test_later_maintenance_image_does_not_allowlist_earlier_shell
+FAILED tests/unit/test_rules.py::test_task_branches_keep_public_root_boundary_from_fork_image[False]
+FAILED tests/unit/test_rules.py::test_task_branches_keep_public_root_boundary_from_fork_image[True]
+FAILED tests/unit/test_rules.py::test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read[305.1-False]
+FAILED tests/unit/test_rules.py::test_interpreter_read_is_bounded_and_foreign_overwrite_checked_until_read[7-True]
+7 failed, 53 passed, 1 warning in 3.06s

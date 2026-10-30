@@ -1,0 +1,46 @@
+.............FF..............................                            [100%]
+================================== FAILURES ===================================
+______ test_login_input_types_are_rejected_without_database_errors[\x00] ______
+
+client = <starlette.testclient.TestClient object at 0x0000014630CDC110>
+username = '\x00'
+
+    @pytest.mark.parametrize("username",[None,{},"","x"*121,"\u0000","\ud800"])
+    def test_login_input_types_are_rejected_without_database_errors(client,username):
+        # ASCII escapes keep even the deliberately invalid Unicode on the wire.
+        response=client.post("/api/v1/auth/session",content=json.dumps({"username":username,"password":"fixture-only"}),headers={"Content-Type":"application/json"})
+>       assert response.status_code==422 and response.json()["error"]["code"]=="login_parameters_invalid"
+E       AssertionError: assert (422 == 422 and 'invalid_json' == 'login_parameters_invalid'
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+E         
+E         - login_parameters_invalid
+E         + invalid_json)
+
+tests\integration\test_api_boundaries.py:44: AssertionError
+_____ test_login_input_types_are_rejected_without_database_errors[\ud800] _____
+
+client = <starlette.testclient.TestClient object at 0x0000014630CCFB30>
+username = '\ud800'
+
+    @pytest.mark.parametrize("username",[None,{},"","x"*121,"\u0000","\ud800"])
+    def test_login_input_types_are_rejected_without_database_errors(client,username):
+        # ASCII escapes keep even the deliberately invalid Unicode on the wire.
+        response=client.post("/api/v1/auth/session",content=json.dumps({"username":username,"password":"fixture-only"}),headers={"Content-Type":"application/json"})
+>       assert response.status_code==422 and response.json()["error"]["code"]=="login_parameters_invalid"
+E       AssertionError: assert (422 == 422 and 'invalid_json' == 'login_parameters_invalid'
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+E         
+E         - login_parameters_invalid
+E         + invalid_json)
+
+tests\integration\test_api_boundaries.py:44: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_ingest.py::test_empty_migration_and_ready
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_api_boundaries.py::test_login_input_types_are_rejected_without_database_errors[\x00]
+FAILED tests/integration/test_api_boundaries.py::test_login_input_types_are_rejected_without_database_errors[\ud800]
+2 failed, 43 passed, 1 warning in 12.81s

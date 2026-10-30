@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("BCb1Z78\x000b1A")
+byte('\x01')
+[]byte("\"2x9)1C0aACBA")

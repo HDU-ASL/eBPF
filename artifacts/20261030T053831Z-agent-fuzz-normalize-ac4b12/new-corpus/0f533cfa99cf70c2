@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("\"\xe50\xae")
+byte('7')
+[]byte("0")

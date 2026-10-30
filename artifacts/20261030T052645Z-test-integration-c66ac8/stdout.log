@@ -1,0 +1,70 @@
+.........................................FFFF                            [100%]
+================================== FAILURES ===================================
+_ test_unpersistable_json_text_is_rejected_at_api_boundary[{"broken":"\\ud800"}] _
+
+client = <starlette.testclient.TestClient object at 0x00000221D6BA0C50>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '1f3ad6fe-1ceb-4556-b5b...ion': 'Bearer [REDACTED]'}, 'analyst_id': 'feb5c3dd-cc9a-4898-bee1-acce209839ce', ...}
+counters = '{"broken":"\\ud800"}'
+
+    @pytest.mark.parametrize("counters", [r'{"broken":"\ud800"}', r'{"\ud800":"value"}', r'{"broken":"\u0000"}', r'{"\u0000":"value"}'])
+    def test_unpersistable_json_text_is_rejected_at_api_boundary(client, actors, counters):
+        response = client.post("/api/v1/agent/heartbeat", headers={**actors["host"], "Content-Type": "application/json"}, content='{"mode":"live","counters":' + counters + '}')
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_json_bounds.py:14: AssertionError
+_ test_unpersistable_json_text_is_rejected_at_api_boundary[{"\\ud800":"value"}] _
+
+client = <starlette.testclient.TestClient object at 0x00000221D6AFD040>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '07711488-22d3-4eb4-8cc...ion': 'Bearer [REDACTED]'}, 'analyst_id': 'f55bc6f0-4bc6-44b2-acfc-efbd52d38f9a', ...}
+counters = '{"\\ud800":"value"}'
+
+    @pytest.mark.parametrize("counters", [r'{"broken":"\ud800"}', r'{"\ud800":"value"}', r'{"broken":"\u0000"}', r'{"\u0000":"value"}'])
+    def test_unpersistable_json_text_is_rejected_at_api_boundary(client, actors, counters):
+        response = client.post("/api/v1/agent/heartbeat", headers={**actors["host"], "Content-Type": "application/json"}, content='{"mode":"live","counters":' + counters + '}')
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_json_bounds.py:14: AssertionError
+_ test_unpersistable_json_text_is_rejected_at_api_boundary[{"broken":"\\u0000"}] _
+
+client = <starlette.testclient.TestClient object at 0x00000221D6B61E80>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '4fb5a4f9-a5b0-422a-bfa...ion': 'Bearer [REDACTED]'}, 'analyst_id': '26f08658-fbc9-4086-9a8c-ee18e9a4bbf6', ...}
+counters = '{"broken":"\\u0000"}'
+
+    @pytest.mark.parametrize("counters", [r'{"broken":"\ud800"}', r'{"\ud800":"value"}', r'{"broken":"\u0000"}', r'{"\u0000":"value"}'])
+    def test_unpersistable_json_text_is_rejected_at_api_boundary(client, actors, counters):
+        response = client.post("/api/v1/agent/heartbeat", headers={**actors["host"], "Content-Type": "application/json"}, content='{"mode":"live","counters":' + counters + '}')
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_json_bounds.py:14: AssertionError
+_ test_unpersistable_json_text_is_rejected_at_api_boundary[{"\\u0000":"value"}] _
+
+client = <starlette.testclient.TestClient object at 0x00000221D6BB6DE0>
+actors = {'admin': {'Authorization': 'Bearer [REDACTED]'}, 'admin_id': '065919a5-dfd5-4153-b74...ion': 'Bearer [REDACTED]'}, 'analyst_id': '71fdfb5d-ed19-4318-b959-a66274553c5d', ...}
+counters = '{"\\u0000":"value"}'
+
+    @pytest.mark.parametrize("counters", [r'{"broken":"\ud800"}', r'{"\ud800":"value"}', r'{"broken":"\u0000"}', r'{"\u0000":"value"}'])
+    def test_unpersistable_json_text_is_rejected_at_api_boundary(client, actors, counters):
+        response = client.post("/api/v1/agent/heartbeat", headers={**actors["host"], "Content-Type": "application/json"}, content='{"mode":"live","counters":' + counters + '}')
+>       assert response.status_code == 422
+E       assert 503 == 422
+E        +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests\integration\test_json_bounds.py:14: AssertionError
+============================== warnings summary ===============================
+tests/integration/test_ingest.py::test_empty_migration_and_ready
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_json_bounds.py::test_unpersistable_json_text_is_rejected_at_api_boundary[{"broken":"\\ud800"}]
+FAILED tests/integration/test_json_bounds.py::test_unpersistable_json_text_is_rejected_at_api_boundary[{"\\ud800":"value"}]
+FAILED tests/integration/test_json_bounds.py::test_unpersistable_json_text_is_rejected_at_api_boundary[{"broken":"\\u0000"}]
+FAILED tests/integration/test_json_bounds.py::test_unpersistable_json_text_is_rejected_at_api_boundary[{"\\u0000":"value"}]
+4 failed, 41 passed, 1 warning in 12.65s

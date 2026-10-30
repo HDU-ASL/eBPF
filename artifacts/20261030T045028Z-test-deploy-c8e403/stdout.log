@@ -1,0 +1,43 @@
+.........................................F                               [100%]
+================================== FAILURES ===================================
+_ test_unix_stop_uses_pidfds_and_closes_them_without_signalling_reused_session _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002D1C04CDFD0>
+
+    def test_unix_stop_uses_pidfds_and_closes_them_without_signalling_reused_session(monkeypatch):
+        root_identity = {"kind": "linux_boot_start_ticks", "value": "fixture:10"}
+        row = {"pid": 12345, "identity": root_identity, "new_session": True}
+        opened, closed, signals = [], [], []
+        def open_fd(pid):
+            opened.append(pid)
+            return 100 + len(opened)
+        class Poll:
+            def register(self, *args): pass
+            def poll(self, timeout): return [(101, 1)]
+        monkeypatch.setattr(dev, "os", SimpleNamespace(pidfd_open=open_fd, getsid=lambda pid: pid, close=closed.append))
+        monkeypatch.setattr(dev, "signal", SimpleNamespace(pidfd_send_signal=lambda *args: signals.append(args), SIGTERM=signal.SIGTERM))
+        monkeypatch.setattr(dev, "select", SimpleNamespace(poll=Poll))
+        monkeypatch.setattr(dev, "process_identity", lambda pid: root_identity)
+        monkeypatch.setattr(dev, "session_members", lambda row: [(12346, root_identity)])
+>       dev.terminate_unix_process(row)
+
+tests\deployment\test_dev.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+row = {'identity': {'kind': 'linux_boot_start_ticks', 'value': 'fixture:10'}, 'new_session': True, 'pid': 12345}
+
+    def terminate_unix_process(row):
+        if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
+            raise OSError("safe_process_stop_requires_pidfd")
+        root_fd = os.pidfd_open(row["pid"])
+        opened = [root_fd]
+        try:
+            poller = select.poll()
+>           poller.register(root_fd, select.POLLIN)
+                                     ^^^^^^^^^^^^^
+E           AttributeError: 'types.SimpleNamespace' object has no attribute 'POLLIN'
+
+scripts\dev.py:120: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/deployment/test_dev.py::test_unix_stop_uses_pidfds_and_closes_them_without_signalling_reused_session
+1 failed, 41 passed in 0.65s

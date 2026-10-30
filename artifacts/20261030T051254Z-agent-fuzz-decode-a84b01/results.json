@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "duration_seconds": 1522.4689999999828,
+  "agent_source_sha256": "ae9f5132d674d3f408d2c993db8012f12a1027d170f2b53c90327c0300de627d",
+  "agent_source_sha256_after": "ae9f5132d674d3f408d2c993db8012f12a1027d170f2b53c90327c0300de627d",
+  "source_changed_during_run": false,
+  "verification_mode": "fixture",
+  "kernel_verification": "not_run",
+  "corpus_files": {
+    "new-corpus\\hostsec\\agent\\internal\\record\\FuzzDecode\\7c5d542cc6f10dc2": "7c5d542cc6f10dc20402abf40adeaf52622f9333d75e9d5fb6d4f1ef1179512a"
+  },
+  "new_corpus_count": 6
+}
