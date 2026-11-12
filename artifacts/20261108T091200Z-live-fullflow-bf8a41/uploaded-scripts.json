@@ -1,0 +1,9 @@
+{
+  "files": {
+    "scripts/live.py": "15e32f3247bda014e895fad84c5d44319d637047bae1064549d48454d9013e85",
+    "scripts/live_handoff.py": "96f8b42cf96c21a7b8a3edf751876b6b846e1869c9dff955c56042a8827fe751"
+  },
+  "previous_live_sha256": "9c7ddaf38e52f0fc51ae2fdfb67bf4451720d5520025a587c62a17e65c59dc73",
+  "backup": "/root/.local/share/hostsec/agent-20261108T062417Z/.local/fullflow-20261108T091200Z-live-fullflow-bf8a41/live-original.py",
+  "native_assets_changed": false
+}

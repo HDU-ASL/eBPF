@@ -1,0 +1,17 @@
+{
+  "system": "Linux-6.8.0-63-generic-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "python": "3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]",
+  "python_executable": "/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python",
+  "dependency_lock_sha256": {
+    "backend/requirements.lock": "c0cce26cdd5dbb5466a8571b8c3b948693e2e4945e932ea1e762fbbe3969f83c",
+    "agent/go.sum": "8271aa73273250922957a1dcf46a364858af95ba1d3dae46e7ec5bb7a2e15990",
+    "web/pnpm-lock.yaml": "3fa531139db6af2092587cc5b7cd9bb07c8d7159d80cc2bd1c56e2335cb77869"
+  },
+  "variables_present": [
+    "AGENT_CONFIG",
+    "LIVE_VIEW_TOKEN",
+    "LIVE_ADMIN_TOKEN"
+  ],
+  "probe_reference": "docs/env.lock.json"
+}

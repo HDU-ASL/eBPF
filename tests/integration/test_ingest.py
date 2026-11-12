@@ -24,7 +24,7 @@ def evidence(name,data):
 
 
 def test_empty_migration_and_ready(client):
-    assert client.get("/api/v1/readyz").json()=={"status":"ready","migration":"0002"}
+    assert client.get("/api/v1/readyz").json()=={"status":"ready","migration":"0004"}
     with engine.connect() as c:
         assert c.execute(text("SELECT version()" )).scalar().startswith("PostgreSQL 16")
 

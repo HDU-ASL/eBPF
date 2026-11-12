@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "artifacts\\20261108T100343Z-fullflow-review\\register_progress.py"
+  ],
+  "exit_code": 0,
+  "executed_at": "2026-11-08T10:05:36.518308+00:00",
+  "script_sha256": "395b2056fb1c532b5f9e6870962d498aafdb3e92ecdf216ef3dced85a0ac8455",
+  "source": "Actual per-run remote/local manifests retained without substituting their digests",
+  "files": [
+    "progress/stages.yaml",
+    "progress/requirements.csv"
+  ]
+}

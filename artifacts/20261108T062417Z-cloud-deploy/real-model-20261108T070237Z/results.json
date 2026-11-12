@@ -1,0 +1,42 @@
+{
+  "verification_mode": "real_model",
+  "source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "command": "POST /api/v1/alerts/<controlled-live-alert>/analyses then GET /api/v1/analyses/<id>",
+  "scope": "One real provider analysis of a controlled live cloud alert; independent of four-case development replay and full research",
+  "credential_variables": [
+    "LIVE_ADMIN_TOKEN"
+  ],
+  "evidence_origin": "live",
+  "started_at": "20261108T070237Z",
+  "create_http_status": 202,
+  "created": {
+    "id": "f05e71d2-7aa3-420a-b091-d3f562344618",
+    "snapshot_id": "snapshot-ada71388e98ed9217541eaf67518b62e",
+    "status": "queued",
+    "existing": false
+  },
+  "status": "failed",
+  "error_code": "round_input_exceeded",
+  "provider_mode": "real",
+  "model": "deepseek-flash",
+  "evidence_current": true,
+  "source_sha256_after": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "actual_requests": [
+    {
+      "method": "POST",
+      "path": "/api/v1/alerts/alert-1b9f778179ebbb6891987bc2ed603eb6/analyses",
+      "response_status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analyses/f05e71d2-7aa3-420a-b091-d3f562344618",
+      "response_status": 200
+    }
+  ],
+  "raw_provider_response_body_recorded": false,
+  "provider_usage_recorded": {
+    "prompt_tokens": 2183,
+    "completion_tokens": 17,
+    "finish_reason": "tool_calls"
+  }
+}

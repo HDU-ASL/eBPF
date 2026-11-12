@@ -1,0 +1,9 @@
+{
+  "command": "python3 -c 'import os,pathlib,json; r='\"'\"'/root/.local/share/hostsec/agent-20261108T062417Z'\"'\"'; found=[]\nfor p in pathlib.Path('\"'\"'/proc'\"'\"').iterdir():\n if p.name.isdecimal():\n  try:\n   exe=os.readlink(p/'\"'\"'exe'\"'\"'); cmd=(p/'\"'\"'cmdline'\"'\"').read_bytes().split(b'\"'\"'\\0'\"'\"');\n   if exe==r+'\"'\"'/host-agent'\"'\"' and b'\"'\"'run'\"'\"' in cmd:found.append(int(p.name))\n  except (FileNotFoundError,PermissionError,ProcessLookupError):pass\nprint(json.dumps(found))'",
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "duration_seconds": 0.094,
+  "controller_source_sha256": "3acc54adbb2300b0f745d1a2cbec4af8eb9c08a568394bf5b88da29734229852",
+  "environment_id": "cloud-12976eeb-baac-4c49-af2d-ff91bfdd95bf"
+}

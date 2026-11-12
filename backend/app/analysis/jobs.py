@@ -13,9 +13,11 @@ TERMINAL={"succeeded","partial","failed","cancelled"}
 
 def analyzer_config():
     from urllib.parse import urlsplit
+    protocol=os.getenv("MODEL_PROTOCOL","openai")
+    if protocol not in ["openai","deepseek"]:raise HTTPException(422,"model_protocol_invalid")
     endpoint=urlsplit(os.getenv("MODEL_BASE_URL",""))
     if endpoint.username or endpoint.password or endpoint.query or endpoint.fragment:raise HTTPException(422,"model_url_must_not_contain_credentials")
-    return {"version":1,"prompt_version":"1","tool_version":"1","provider_mode":"real" if os.getenv("MODEL_BASE_URL") and os.getenv("MODEL_ID") and os.getenv("MODEL_API_KEY") else "unconfigured","model":os.getenv("MODEL_ID","unconfigured"),"provider_url":os.getenv("MODEL_BASE_URL",""),"temperature":0,"limits":{"wall_seconds":60,"rounds":4,"tools":6,"events":200,"tool_bytes":262144,"single_tool_bytes":65536,"input_tokens":36000,"per_round_input_tokens":12000,"output_tokens":6000}}
+    return {"version":1,"prompt_version":"2","tool_version":"1","tool_context_version":4,"protocol":protocol,"provider_mode":"real" if os.getenv("MODEL_BASE_URL") and os.getenv("MODEL_ID") and os.getenv("MODEL_API_KEY") else "unconfigured","model":os.getenv("MODEL_ID","unconfigured"),"provider_url":os.getenv("MODEL_BASE_URL",""),"temperature":0,"limits":{"wall_seconds":60,"rounds":4,"tools":6,"events":200,"tool_bytes":262144,"single_tool_bytes":65536,"input_tokens":36000,"per_round_input_tokens":12000,"output_tokens":6000}}
 
 
 def create_job(s,alert_id,user_id,key,config=None):

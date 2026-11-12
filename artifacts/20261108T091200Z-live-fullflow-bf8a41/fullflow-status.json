@@ -1,0 +1,11 @@
+{
+  "phase": "failed",
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "private_state": ".local/fullflow-20261108T091200Z-live-fullflow-bf8a41",
+  "updated_at": "2026-11-08T09:17:57.259186+00:00",
+  "native_assets_verified": true,
+  "release_file": ".local\\fullflow-20261108T091200Z-live-fullflow-bf8a41\\release.json",
+  "validation_environment_file": ".local\\fullflow-20261108T091200Z-live-fullflow-bf8a41\\validation-session.json",
+  "error_type": "RuntimeError",
+  "code": "cloud_lab_live_detection_failed"
+}

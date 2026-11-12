@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "duration_seconds": 10.943077114000062,
+  "commands": [
+    {
+      "command": [
+        "/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python",
+        "scripts/live.py",
+        "live-process"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts/20261108T064554Z-live-process-c812ce/stdout.log",
+    "artifacts/20261108T064554Z-live-process-c812ce/stderr.log"
+  ]
+}

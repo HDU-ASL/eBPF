@@ -1,0 +1,50 @@
+.....................F.................................................. [ 67%]
+...................................                                      [100%]
+================================== FAILURES ===================================
+________ test_unserved_and_forged_fact_rejected_even_when_in_snapshot _________
+
+alert = 'alert-5de67dcbbff785ec62f266ab12d53f4c'
+
+    def test_unserved_and_forged_fact_rejected_even_when_in_snapshot(alert):
+        jid,token=claimed(alert)
+        with Session.begin() as s:
+            j=s.get(AnalysisJob,jid);snap=s.get(Snapshot,j.snapshot_id)
+            raw={"facts":snap.content["facts"],"returned_edge_ids":[]}
+>           with pytest.raises(HTTPException):validate(s,jid,token,result_from(raw))
+                                                                   ^^^^^^^^^^^^^^^^
+
+tests\integration\test_analysis.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_analysis.py:46: in result_from
+    tool=expand_response(tool)
+         ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+envelope = {'facts': [{'action': 'read', 'event_ids': ['11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222...'event_time_mono_ns': '1000000000', 'fact_id': 'fact-ad85a23e7ae3e40052d31d12a3e97d05', ...}], 'returned_edge_ids': []}
+
+    def expand_response(envelope):
+        """Expand the documented wire references; never query or invent evidence."""
+        result=copy.deepcopy(envelope);view=result.pop("evidence_view",None)
+        pools=result.pop("fact_field_values",None);result.pop("fact_record_fields",None)
+        facts=[]
+        for source in result["facts"]:
+            fact=copy.deepcopy(source)
+            if "record" in fact:
+                sources,when,indices=fact.pop("record")
+                fact.update({field:copy.deepcopy(pools[field][index]) for field,index in zip(SHARED_FACT_FIELDS,indices)})
+                fact["event_ids"]=[result["returned_event_ids"][index] for index in sources];fact["event_time_mono_ns"]=when
+            elif "same_action_as_fact_id" in fact:
+                reference=fact.pop("same_action_as_fact_id")
+                base=next(value for value in facts if value["fact_id"]==reference)
+                fact.update({field:copy.deepcopy(base[field]) for field in SHARED_FACT_FIELDS})
+            if view and "text" not in fact:fact["text"]=template_text(fact)
+            facts.append(fact)
+        result["facts"]=facts
+>       for edge in result["edges"]:
+                    ^^^^^^^^^^^^^^^
+E       KeyError: 'edges'
+
+backend\app\analysis\tools.py:57: KeyError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_analysis.py::test_unserved_and_forged_fact_rejected_even_when_in_snapshot
+1 failed, 106 passed in 11.17s

@@ -1,0 +1,164 @@
+ M Makefile
+ M README.md
+ M agent/bpf/common.h
+ M agent/bpf/file.bpf.c
+ M agent/cmd/host-agent/health.go
+ M agent/cmd/host-agent/main.go
+ M agent/internal/collector/linux.go
+ M agent/internal/collector/unsupported.go
+ M backend/app/analysis/jobs.py
+ M backend/app/analysis/provider.py
+ M backend/app/analysis/validator.py
+ M backend/app/api/main.py
+ M backend/app/domain/models.py
+ M backend/app/workers/analyzer.py
+ M backend/requirements.lock
+ M deploy/compose.yaml
+ M deploy/nginx.conf
+ M docs/api.md
+ M docs/capabilities.json
+ M docs/functional-completeness.md
+ M docs/linux-cloud-deployment.md
+ M docs/openapi.json
+ M docs/operations.md
+ M progress/HANDOFF.md
+ M progress/acceptance_cases.csv
+ M progress/final_acceptance.json
+ M progress/requirements.csv
+ M progress/stages.yaml
+ M scripts/acceptance.py
+ M scripts/dev.py
+ M scripts/live.py
+ M scripts/live_model.py
+ M scripts/prepare_deploy.py
+ M scripts/progress.py
+ M scripts/run.py
+ M scripts/targets.py
+ M tests/deployment/test_configuration.py
+ M tests/deployment/test_dev.py
+ M tests/integration/test_ingest.py
+ M tests/integration/test_resilience.py
+ M tests/live/helper.c
+ M web/package.json
+ M web/pnpm-lock.yaml
+ M web/scripts/e2e.mjs
+ M web/src/App.vue
+ M web/src/style.css
+ M web/vite.config.ts
+?? agent/bpf/collector_filter.h
+?? agent/bpf/tests/collector_filter_fixture.c
+?? agent/cmd/host-agent/flush.go
+?? agent/cmd/host-agent/flush_test.go
+?? agent/cmd/host-agent/ready.go
+?? agent/cmd/host-agent/ready_test.go
+?? agent/internal/collector/collector_filter_fixture_test.go
+?? agent/internal/collector/unsupported_test.go
+?? artifacts/20261105T030659Z-dev-status-9dd137/
+?? artifacts/20261105T031307Z-web-check-978e9f/
+?? artifacts/20261105T031455Z-web-check-5795fa/
+?? artifacts/20261105T031505Z-web-check-0340f7/
+?? artifacts/20261105T031514Z-web-e2e-1567c9/
+?? artifacts/20261105T031813Z-web-check-c454a0/
+?? artifacts/20261105T031823Z-web-e2e-095092/
+?? artifacts/20261105T032325Z-web-check-c0c757/
+?? artifacts/20261105T032336Z-web-e2e-8a6cd1/
+?? artifacts/20261105T032647Z-web-check-14faa0/
+?? artifacts/20261105T032706Z-web-e2e-04b821/
+?? artifacts/20261105T035816Z-test-analysis-2c991f/
+?? artifacts/20261105T040159Z-test-analysis-98ac62/
+?? artifacts/20261105T040243Z-live-model-028681/
+?? artifacts/20261105T040511Z-test-analysis-48f4e1/
+?? artifacts/20261105T040544Z-live-model-23aa13/
+?? artifacts/20261105T040828Z-ci-cf470c/
+?? artifacts/20261105T041135Z-live-model-a3ec58/
+?? artifacts/20261105T041239Z-test-analysis-security-757c32/
+?? artifacts/20261105T041259Z-test-analysis-e43ad6/
+?? artifacts/20261105T041438Z-acceptance-1ba58b/
+?? artifacts/20261108T043745Z-dev-status-705b28/
+?? artifacts/20261108T044029Z-dev-start-8948e9/
+?? artifacts/20261108T044628Z-web-check-f352df/
+?? artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/
+?? artifacts/20261108T053212Z-test-ssh-15ce3e/
+?? artifacts/20261108T053236Z-web-check-2a5ebc/
+?? artifacts/20261108T053318Z-dev-stop-08c1a2/
+?? artifacts/20261108T053340Z-dev-start-fbfe4e/
+?? artifacts/20261108T053400Z-test-ssh-c22bea/
+?? artifacts/20261108T053409Z-ci-4ad59a/
+?? artifacts/20261108T053813Z-ssh-ui-review/
+?? artifacts/20261108T053919Z-test-ssh-f43e73/
+?? artifacts/20261108T054145Z-ssh-web-fixture-stop-da1a62/
+?? artifacts/20261108T054151Z-ssh-web-fixture-start-99f1b7/
+?? artifacts/20261108T054212Z-ci-65cd70/
+?? artifacts/20261108T054450Z-ssh-web-fixture-stop-a1d0e4/
+?? artifacts/20261108T054454Z-dev-stop-db1688/
+?? artifacts/20261108T054502Z-dev-start-805bbb/
+?? artifacts/20261108T055631Z-cloud-ssh/
+?? artifacts/20261108T060929Z-test-ssh-b8196a/
+?? artifacts/20261108T060931Z-test-deploy-c5cadc/
+?? artifacts/20261108T060931Z-web-check-1aeb95/
+?? artifacts/20261108T061102Z-ci-5dead5/
+?? artifacts/20261108T061112Z-dev-stop-bb8ebc/
+?? artifacts/20261108T061120Z-dev-start-c8642b/
+?? artifacts/20261108T061216Z-ssh-remember/
+?? artifacts/20261108T061250Z-dev-stop-7629ca/
+?? artifacts/20261108T061255Z-dev-start-50649d/
+?? artifacts/20261108T062417Z-cloud-deploy/
+?? artifacts/20261108T062827Z-test-cloud-link-f00bf2/
+?? artifacts/20261108T062839Z-web-check-edad98/
+?? artifacts/20261108T062958Z-release-package-e17288/
+?? artifacts/20261108T064230Z-test-agent-9c4c80/
+?? artifacts/20261108T064309Z-ci-cfce6d/
+?? artifacts/20261108T064444Z-release-package-b2df5a/
+?? artifacts/20261108T065413Z-test-agent-b3694e/
+?? artifacts/20261108T065456Z-ci-5f5f95/
+?? artifacts/20261108T065629Z-ci-993ea1/
+?? artifacts/20261108T065757Z-release-package-b00370/
+?? artifacts/20261108T071151Z-dev-status-c7b537/
+?? artifacts/20261108T071237Z-test-acceptance-ccadd9/
+?? artifacts/20261108T071612Z-test-deploy-fcecc6/
+?? artifacts/20261108T071645Z-test-deploy-1c74cd/
+?? artifacts/20261108T071714Z-ci-3209f9/
+?? artifacts/20261108T071725Z-dev-status-db1eea/
+?? artifacts/20261108T071930Z-acceptance-7f0623/
+?? artifacts/20261108T072910Z-test-acceptance-d83368/
+?? artifacts/20261108T072949Z-test-acceptance-22b068/
+?? artifacts/20261108T073041Z-ci-31df5b/
+?? artifacts/20261108T073229Z-acceptance-afe3bb/
+?? artifacts/20261108T073230Z-dev-status-9fb6a1/
+?? artifacts/20261108T073302Z-release-package-b4aa6b/
+?? backend/app/analysis/prompt.v2.txt
+?? backend/app/ssh_connections.py
+?? backend/app/ssh_vault.py
+?? backend/migrations/schema0003.sql
+?? backend/migrations/schema0004.sql
+?? backend/migrations/versions/0003_ssh_hosts.py
+?? backend/migrations/versions/0004_ssh_saved_credentials.py
+?? deploy/model.env.example
+?? docs/adr/ADR-016-evidence-workspace-ux.md
+?? docs/adr/ADR-017-deepseek-protocol.md
+?? docs/adr/ADR-018-browser-ssh-access.md
+?? docs/adr/ADR-019-remember-ssh-credentials.md
+?? docs/adr/ADR-020-cloud-local-backhaul.md
+?? docs/adr/ADR-021-live-spool-recovery.md
+?? docs/cloud-agent-local-backhaul.md
+?? docs/deepseek-setup.md
+?? docs/frontend-workbench.md
+?? docs/glass-ui-review-20261108.md
+?? progress/DEEPSEEK_20261105.md
+?? progress/REVIEW_20261105.md
+?? progress/REVIEW_20261108_CLOUD.md
+?? scripts/cloud_link.py
+?? scripts/live_ready.py
+?? scripts/ssh_web_fixture.py
+?? tests/integration/test_deepseek.py
+?? tests/integration/test_ssh_connections.py
+?? tests/ssh_web_fixture_app.py
+?? tests/ssh_web_fixture_server.py
+?? tests/unit/test_acceptance.py
+?? tests/unit/test_cloud_link.py
+?? tests/unit/test_live_ready.py
+?? tests/unit/test_ssh_vault.py
+?? web/src/SshConnect.vue
+?? web/src/UiIcon.vue
+?? web/src/assets/
+?? web/src/presentation.ts

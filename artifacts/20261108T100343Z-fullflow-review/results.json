@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "scope": "One controlled cloud technical full flow; not complete P0 acceptance",
+  "P0_complete": false,
+  "recorded_at": "2026-11-08T10:14:49.550089+00:00",
+  "verification_modes": {
+    "fixture": {
+      "status": "pass",
+      "python_passed": 879,
+      "python_skipped": 1,
+      "go": "pass",
+      "contract_cases": 115,
+      "web_build": "pass",
+      "evidence": "artifacts/20261108T100546Z-ci-e2beee/results.json"
+    },
+    "live": {
+      "status": "pass",
+      "scope": "Controlled helpers, native collection, ACK, detection, cleanup",
+      "helper_events": 90,
+      "new_captured_events": 836,
+      "captured_total": 18398,
+      "original_events_preserved": 11725,
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "corrupt": 0,
+      "detection_tasks": {
+        "succeeded": 418
+      },
+      "complete_case_matrix": "partial",
+      "evidence": "artifacts/20261108T095451Z-live-fullflow-f171ae/remote-evidence/20261108T095526Z-live-detection-e1d39a/results.json"
+    },
+    "real_model": {
+      "status": "pass",
+      "technical_completed": true,
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "input_tokens": 20123,
+      "output_tokens": 2788,
+      "budgets_raised": false,
+      "raw_provider_response_body_recorded": false,
+      "evidence": "artifacts/20261108T095704Z-live-model-6002a0/real-model-results.json"
+    }
+  },
+  "provenance": {
+    "local_final_source": "7bc6266c53674a9606b52ba872eb528ea8872086c1667ae63690abf90a2f4989",
+    "remote_live_source": "99fc27856e3b53611c4cbde017463e03dc031f9afd47db8acfafe987fd3a9f28",
+    "local_model_run_source": "8e92166fa9d0dd483f66c8fceb216c5a569bf4c52e4d20bf261689b1c9c8f7fc",
+    "cloud_good_path_precedes_final_fixture_only_cleanup_guards": true
+  },
+  "runtime": {
+    "cloud_agent": "stopped",
+    "extra_TLS_and_reverse_link": "stopped; both 18443 closed",
+    "temporary_validation_session": "revoked and temporary credential files removed",
+    "original_local_stack": "running; identity and HTTP verified",
+    "agent_config_and_saved_SSH_credentials": "retained project-private"
+  },
+  "known_limits": [
+    "Candidate evidence and sensor_coverage_unqualified remain",
+    "RS generated summary/hypothesis places exec before connect; raw facts show connect then exec. Structural validation is not semantic-quality qualification.",
+    "No unbounded continuous monitoring; 64MiB full-history rebuild has no durable incremental checkpoints",
+    "Actual real-provider negative/fault, Linux long-run/overhead/normal-hours and fresh Docker qualification remain open",
+    "Windows native access-violation root cause unresolved; prior failed evidence retained"
+  ],
+  "final_acceptance": "artifacts/20261108T101348Z-acceptance-f06e65/final_acceptance.json",
+  "release_package": {
+    "evidence": "artifacts/20261108T101211Z-release-package-3cce3d/results.json",
+    "archive": "artifacts/20261108T101211Z-release-package-3cce3d/hostsec-0.1.0-linux-amd64.tar.gz",
+    "sha256": "92f8a6fec2756911c95a8c37171e2ebccda76e85ed6178ac2aa935543a87d619",
+    "files": 326,
+    "runtime_qualification": "not_run",
+    "native_binary_bytes_match_recorded_cloud": true
+  },
+  "final_remote_cleanup": "artifacts/20261108T100343Z-fullflow-review/final-remote-cleanup-101049-8701.json",
+  "final_local_runtime": "artifacts/20261108T101429Z-dev-status-be099f/results.json",
+  "final_diff_check": {
+    "command": [
+      "git",
+      "-c",
+      "core.safecrlf=false",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  "review": "progress/REVIEW_20261108_FULLFLOW.md",
+  "screenshots": {
+    "ui-download-execute.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-download-execute.png",
+      "sha256": "2e216cd0f4d80c65be4a80c3959a5acd1e69929ea5347f45277683859fcb474d"
+    },
+    "ui-raw-event.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-raw-event.png",
+      "sha256": "3f88a21d536199234f5f6a329dd20fca3493ddd243bc7caf849cb2b3369150c9"
+    },
+    "ui-reverse-shell.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-reverse-shell.png",
+      "sha256": "a72dc7852927dcb7907c2a9713f1b0329fab509a03d52b44d618a7bcd4a4268d"
+    },
+    "ui-sensitive-file.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-sensitive-file.png",
+      "sha256": "471239b9ff972be89ac2427a7d7cf8422d352587323773ff83c3b0409bcabec4"
+    },
+    "ui-web-command.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-web-command.png",
+      "sha256": "b470299a5a57019d46aed1594620f6e497746d8322060a3b5534353c9d2d0280"
+    }
+  }
+}

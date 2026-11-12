@@ -1,0 +1,60 @@
+{
+  "stopped": [
+    {
+      "name": "detector",
+      "status": "stop_requested"
+    },
+    {
+      "name": "analyzer",
+      "status": "stop_requested"
+    },
+    {
+      "name": "api",
+      "status": "stop_requested"
+    }
+  ],
+  "started": [
+    {
+      "name": "api",
+      "pid": 138700,
+      "identity": {
+        "kind": "windows_creation_filetime",
+        "value": "134386052892406264"
+      },
+      "new_session": false
+    },
+    {
+      "name": "analyzer",
+      "pid": 138576,
+      "identity": {
+        "kind": "windows_creation_filetime",
+        "value": "134386052892508082"
+      },
+      "new_session": false
+    },
+    {
+      "name": "detector",
+      "pid": 142072,
+      "identity": {
+        "kind": "windows_creation_filetime",
+        "value": "134386052907659723"
+      },
+      "new_session": false
+    }
+  ],
+  "retries": [],
+  "retried_tasks_succeeded": 0,
+  "original_fact_digest_unchanged": true,
+  "detection_tasks_after": {
+    "succeeded": 418
+  },
+  "status": "pass",
+  "database": "preserved",
+  "web": "preserved",
+  "model_environment_variables": [
+    "MODEL_PROTOCOL",
+    "MODEL_BASE_URL",
+    "MODEL_ID",
+    "MODEL_API_KEY"
+  ]
+}

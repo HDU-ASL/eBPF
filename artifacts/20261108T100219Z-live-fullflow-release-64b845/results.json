@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "duration_seconds": 0.28100000001722947,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/cloud_fullflow.py",
+        "--phase",
+        "release",
+        "--run-id",
+        "20261108T095451Z-live-fullflow-f171ae"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T100219Z-live-fullflow-release-64b845\\stdout.log",
+    "artifacts\\20261108T100219Z-live-fullflow-release-64b845\\stderr.log"
+  ]
+}

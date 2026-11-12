@@ -1,0 +1,849 @@
+{
+  "rule_versions": [
+    "live-349095763bb9",
+    "live-84b6f5c1c20e",
+    "live-c31e2953c0fb",
+    "live-e38271d5e452"
+  ],
+  "captured_before_rule_restoration": true,
+  "alerts": [
+    {
+      "id": "alert-0227f97aad9a3ff057a4c2986e7ceabf",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-SF-01",
+      "category": "sensitive_file",
+      "severity": "medium",
+      "context_id": "process:proc-1bad8edf8f5ed6db5782510879322380",
+      "object_ids": [
+        "path-attempt:12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:46"
+      ],
+      "subject_ids": [
+        "proc-1bad8edf8f5ed6db5782510879322380"
+      ],
+      "access_state": "opened",
+      "match_status": "matched",
+      "rule_version": "live-84b6f5c1c20e",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:38",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:46"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12874314781036",
+      "matched_conditions": [
+        "sensitive_target",
+        "unexpected_subject",
+        "opened"
+      ],
+      "missing_conditions": [
+        "content_read_unobserved",
+        "file_identity_incomplete",
+        "lifecycle_unconfirmed",
+        "object_unknown"
+      ],
+      "rule_config_sha256": "6a674e87859403c8d058f478cc59a6244ff28a627696aadf27099e3820bcc099",
+      "supporting_edge_ids": [
+        "edge-b904156f305dccb04c57f746505a60c7",
+        "edge-e594131d68de8c293956f47ecf0abee8",
+        "edge-f3298d568fb7072259a36d7c099c80e0"
+      ],
+      "supporting_fact_ids": [
+        "fact-b904156f305dccb04c57f746505a60c7",
+        "fact-e594131d68de8c293956f47ecf0abee8",
+        "fact-f3298d568fb7072259a36d7c099c80e0"
+      ],
+      "evidence_fingerprint": "32c3c0c30f7f2dab5306b4dcd9482bd8a222251b147b764996cd45cd011f859f",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "object_unknown"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-e3bdcf4291f64f6db5dcf2f5a707c6f1",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "928ddff47564698c3ebc15d7bd88ed0ce3c0f51c5e9f6d16e9917002eac4ea45"
+      ]
+    },
+    {
+      "id": "alert-281b2279c564bbe893d12b12f06dea68",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-DX-01",
+      "category": "download_execute",
+      "severity": "high",
+      "context_id": "process:proc-fa40534da01cafead70f57692f780272",
+      "object_ids": [
+        "file-8cb2cf075b721024b77bb3632a980d85"
+      ],
+      "subject_ids": [
+        "proc-fa40534da01cafead70f57692f780272"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-349095763bb9",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:146",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:148",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:183",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:188"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12874428818594",
+      "matched_conditions": [
+        "same_observation_key",
+        "write_before_execute",
+        "task_bound_outbound",
+        "risk_context",
+        "observed_executable_object"
+      ],
+      "missing_conditions": [
+        "lifecycle_unconfirmed",
+        "network_content_origin_unproven",
+        "path_unknown"
+      ],
+      "rule_config_sha256": "d941bdb1b7106755f3eb1d126e876ad2044a5a1ce0c409a1a4a2997bc29f0145",
+      "supporting_edge_ids": [
+        "edge-0ab9b3769bdaf3c6b4f16ced2629f054",
+        "edge-9abf34e2cd204f3e3c756603784f8f46",
+        "edge-ddc3e6cf01f34ec601512176023ff38b",
+        "edge-f2fe7b79f91e03ebda71936b58f1c9e1",
+        "edge-f8612f0e1283c8285c1ff32e9b73de41"
+      ],
+      "supporting_fact_ids": [
+        "fact-0ab9b3769bdaf3c6b4f16ced2629f054",
+        "fact-9abf34e2cd204f3e3c756603784f8f46",
+        "fact-ddc3e6cf01f34ec601512176023ff38b",
+        "fact-f2fe7b79f91e03ebda71936b58f1c9e1",
+        "fact-f8612f0e1283c8285c1ff32e9b73de41"
+      ],
+      "evidence_fingerprint": "a1f5c82ce738eb0363f95a3fd2284be303284a33902be177d15997e855394044",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "path_unknown"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-90f2966d1fd0febf5b55230e6a2c6177",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 2,
+      "hits": [
+        "6e30b73f95f5d4e9be295986dce51baccd69088eb5ca99537be9019cd1038adb",
+        "273f3f080fe27d52b5983c6cf24cfc7e67e5f60c2f3834b38865a2e51c36347d"
+      ]
+    },
+    {
+      "id": "alert-66e1371f04b663f2533786231008258c",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-SF-01",
+      "category": "sensitive_file",
+      "severity": "high",
+      "context_id": "process:proc-1bad8edf8f5ed6db5782510879322380",
+      "object_ids": [
+        "file-607432e969473d0dfaef036e9b4114fc"
+      ],
+      "subject_ids": [
+        "proc-1bad8edf8f5ed6db5782510879322380"
+      ],
+      "access_state": "read_confirmed",
+      "match_status": "matched",
+      "rule_version": "live-84b6f5c1c20e",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:38",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:39",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:42",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:43",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:45",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:48",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:50"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12874314925226",
+      "matched_conditions": [
+        "sensitive_target",
+        "unexpected_subject",
+        "read_confirmed"
+      ],
+      "missing_conditions": [
+        "lifecycle_unconfirmed",
+        "path_unknown"
+      ],
+      "rule_config_sha256": "6a674e87859403c8d058f478cc59a6244ff28a627696aadf27099e3820bcc099",
+      "supporting_edge_ids": [
+        "edge-078ed628a66d716940fc3dccab55b259",
+        "edge-3d4f3246ade2015f277ac21fbee17fa3",
+        "edge-a027676e7c32774ee6c7864009209b09",
+        "edge-b904156f305dccb04c57f746505a60c7",
+        "edge-d522e7f52120effa09c8c4e5768887f4",
+        "edge-ddd7261e7580c2ebe1f8902eb99980e9",
+        "edge-e33beba850dc61a55acf33019639db47",
+        "edge-f3298d568fb7072259a36d7c099c80e0"
+      ],
+      "supporting_fact_ids": [
+        "fact-078ed628a66d716940fc3dccab55b259",
+        "fact-3d4f3246ade2015f277ac21fbee17fa3",
+        "fact-a027676e7c32774ee6c7864009209b09",
+        "fact-b904156f305dccb04c57f746505a60c7",
+        "fact-d522e7f52120effa09c8c4e5768887f4",
+        "fact-ddd7261e7580c2ebe1f8902eb99980e9",
+        "fact-e33beba850dc61a55acf33019639db47",
+        "fact-f3298d568fb7072259a36d7c099c80e0"
+      ],
+      "evidence_fingerprint": "bc63265744f0c638535947933e685b200d837e02b8af286db815d32850cc7576",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "path_unknown"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "path_unknown"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-e3bdcf4291f64f6db5dcf2f5a707c6f1",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "c592d71a77d0ac956188cd3c636f080cb251a5298ca0f82b0085307828be6be0"
+      ]
+    },
+    {
+      "id": "alert-7557662dfea29dfd5b891e7ac43badc5",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-WX-01",
+      "category": "web_command",
+      "severity": "high",
+      "context_id": "web:proc-0e65336cf4d8377661f282095d5e77d6",
+      "object_ids": [],
+      "subject_ids": [
+        "proc-0e65336cf4d8377661f282095d5e77d6"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-e38271d5e452",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:204",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:206",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:208"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12874433800168",
+      "matched_conditions": [
+        "actual_worker_identity",
+        "new_spawned_branch",
+        "unexpected_command"
+      ],
+      "missing_conditions": [
+        "HTTP_ENTRY_UNOBSERVED",
+        "persistent_webshell_unproven",
+        "truncated"
+      ],
+      "rule_config_sha256": "efe7d4a0b4edf4c87ba815e0e11ba52311b927ee1570fc24c0ca3e1766db6867",
+      "supporting_edge_ids": [
+        "edge-27f5cf766995c5e55517faf3254a0342",
+        "edge-5f7826ea51908e4cff8deeb28829ccf7",
+        "edge-7ae5ee613a0aae26c1006c7ab4ff48db",
+        "edge-9fc475328508562c022949ac768e1940",
+        "edge-ab745f2524de9f28f8d5335f9d7b1c9e"
+      ],
+      "supporting_fact_ids": [
+        "fact-27f5cf766995c5e55517faf3254a0342",
+        "fact-5f7826ea51908e4cff8deeb28829ccf7",
+        "fact-7ae5ee613a0aae26c1006c7ab4ff48db",
+        "fact-9fc475328508562c022949ac768e1940",
+        "fact-ab745f2524de9f28f8d5335f9d7b1c9e"
+      ],
+      "evidence_fingerprint": "67191e245755d30392b112f65b36f6d52b8875b7b212d6547f1d44f82232441b",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "truncated"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": true
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-8ad7abca5d18356ca9bdc4d491013e00",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 2,
+      "hits": [
+        "83d686e8056ba4ee4ea076c702f774a20900c65a3f32d502ec9071d2f51655bb",
+        "824b8a626f9fcce8bbec4ac2e30bd9e291fb49fe8baf3b3ed3321fc80bd1e4bf"
+      ]
+    },
+    {
+      "id": "alert-a327a59cea7b0a1e131dd02247f279a7",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-RS-01",
+      "category": "reverse_shell",
+      "severity": "high",
+      "context_id": "process:proc-fb482148c9cebb2371c8f68f46a01015",
+      "object_ids": [
+        "connection-198855df64774c4c244f5748702dbb6b"
+      ],
+      "subject_ids": [
+        "proc-fb482148c9cebb2371c8f68f46a01015"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-c31e2953c0fb",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:64",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:66",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:85f54e5a-7969-43f9-ab38-51fd664e3990:123"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12874420281818",
+      "matched_conditions": [
+        "shell_executed",
+        "active_tcp_established",
+        "entity_relationship"
+      ],
+      "missing_conditions": [
+        "FD_LINK_UNAVAILABLE",
+        "command_exchange_unobserved"
+      ],
+      "rule_config_sha256": "ff10628445e930e00b2f15b5fa77c8c592ac83b627bd6e8c62e04b14daad2a84",
+      "supporting_edge_ids": [
+        "edge-3b1a0791140d324aefc05edc03433115",
+        "edge-bae5af25995dc222728b05a03d8f6208",
+        "edge-c6091c681292c6c36b9ac268559cb301",
+        "edge-de4c931af9920f84fc7a8980ed748d38"
+      ],
+      "supporting_fact_ids": [
+        "fact-3b1a0791140d324aefc05edc03433115",
+        "fact-bae5af25995dc222728b05a03d8f6208",
+        "fact-c6091c681292c6c36b9ac268559cb301",
+        "fact-de4c931af9920f84fc7a8980ed748d38"
+      ],
+      "evidence_fingerprint": "52cb1fb3b7e92685d92bb3171f6044b8853838486298eec74f7d53e833cb252c",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-50c7dc73a851216f858f07b122848580",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "362dbcde4acc66964353da4e6e629523b8a79baf93094776c0c971f246de5ff2"
+      ]
+    },
+    {
+      "id": "alert-a644b199f47d1297baa4fb41c5e6648a",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-RS-01",
+      "category": "reverse_shell",
+      "severity": "high",
+      "context_id": "process:proc-8c2695fbf91000c3a0369fb6832f7eef",
+      "object_ids": [
+        "connection-31ce3817f93fdaa0d53321be8fb9adca"
+      ],
+      "subject_ids": [
+        "proc-8c2695fbf91000c3a0369fb6832f7eef"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-c31e2953c0fb",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:133",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:137",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:169"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12283931666494",
+      "matched_conditions": [
+        "shell_executed",
+        "active_tcp_established",
+        "entity_relationship"
+      ],
+      "missing_conditions": [
+        "FD_LINK_UNAVAILABLE",
+        "command_exchange_unobserved"
+      ],
+      "rule_config_sha256": "ff10628445e930e00b2f15b5fa77c8c592ac83b627bd6e8c62e04b14daad2a84",
+      "supporting_edge_ids": [
+        "edge-45154f58c2a24059bd3b95ca423ca0d1",
+        "edge-8decb75cb68f8879cd5aeb5c34d9bce0",
+        "edge-b9ebf1502926eebd5b1b0765e4086c76",
+        "edge-db12cd1865e39b3e09ca4786897e696e"
+      ],
+      "supporting_fact_ids": [
+        "fact-45154f58c2a24059bd3b95ca423ca0d1",
+        "fact-8decb75cb68f8879cd5aeb5c34d9bce0",
+        "fact-b9ebf1502926eebd5b1b0765e4086c76",
+        "fact-db12cd1865e39b3e09ca4786897e696e"
+      ],
+      "evidence_fingerprint": "8185e331d1831cfbf1b48428e080a65e571e3f8abeae17a748fb04f2c6fb0e07",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-63b27f0ef13c594936f42d01203a4bf9",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "170b1572bc1f6d97b35372758b72c2db445dec78cbcb58ef6a572eb56b7b07d9"
+      ]
+    },
+    {
+      "id": "alert-b0552ad748ec7c539ffbd9a7bee4867e",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-DX-01",
+      "category": "download_execute",
+      "severity": "high",
+      "context_id": "process:proc-394245d5b1b7b3fde9319aaf772a297e",
+      "object_ids": [
+        "file-f41e42124dd7ef8b019ba7edb268054e"
+      ],
+      "subject_ids": [
+        "proc-394245d5b1b7b3fde9319aaf772a297e"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-349095763bb9",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:195",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:198",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:232",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:237"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "4333871284664",
+      "matched_conditions": [
+        "same_observation_key",
+        "write_before_execute",
+        "task_bound_outbound",
+        "risk_context",
+        "observed_executable_object"
+      ],
+      "missing_conditions": [
+        "lifecycle_unconfirmed",
+        "network_content_origin_unproven",
+        "path_unknown"
+      ],
+      "rule_config_sha256": "d941bdb1b7106755f3eb1d126e876ad2044a5a1ce0c409a1a4a2997bc29f0145",
+      "supporting_edge_ids": [
+        "edge-17cfdb929bd6644d077724f6a524399e",
+        "edge-a3830a8dc8a1469878ff6969e7b53162",
+        "edge-d85546b8428be9d2acd4a112e8307ead",
+        "edge-dd6cef0a253e55bf59657f86056d49b0",
+        "edge-f6ddf5610ce63ae99e2b9025e1729e37"
+      ],
+      "supporting_fact_ids": [
+        "fact-17cfdb929bd6644d077724f6a524399e",
+        "fact-a3830a8dc8a1469878ff6969e7b53162",
+        "fact-d85546b8428be9d2acd4a112e8307ead",
+        "fact-dd6cef0a253e55bf59657f86056d49b0",
+        "fact-f6ddf5610ce63ae99e2b9025e1729e37"
+      ],
+      "evidence_fingerprint": "e451953cedf25bd41bbb26aaad605b5902acfb759816ca7e24c83b750531b008",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "path_unknown"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-99c6dd5fcab4e2f8d0e74bec0adaa268",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "5f2e21b96deae41ea4c0dc49bff0abb38447358fd4b8a2db679fb0f90f0385fe"
+      ]
+    },
+    {
+      "id": "alert-ce4adffbc71e5ea2a7baa5e4a533922c",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-RS-01",
+      "category": "reverse_shell",
+      "severity": "high",
+      "context_id": "process:proc-f2b8434bdac67a2ff1f54a343a59bf2e",
+      "object_ids": [
+        "connection-f8e1fa1dbc129301cbbe7a3db970f320"
+      ],
+      "subject_ids": [
+        "proc-f2b8434bdac67a2ff1f54a343a59bf2e"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-c31e2953c0fb",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:129",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:133",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:173"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "4333863559952",
+      "matched_conditions": [
+        "shell_executed",
+        "active_tcp_established",
+        "entity_relationship"
+      ],
+      "missing_conditions": [
+        "FD_LINK_UNAVAILABLE",
+        "command_exchange_unobserved"
+      ],
+      "rule_config_sha256": "ff10628445e930e00b2f15b5fa77c8c592ac83b627bd6e8c62e04b14daad2a84",
+      "supporting_edge_ids": [
+        "edge-6c743b5b9973d7fdfa3b6e9d58193af6",
+        "edge-7b6374d215aaa60d2c47d0a733e2418d",
+        "edge-940d6d882b7940264fe03c3fd2b10851",
+        "edge-f7b091a9f35451013164a4661d3c3afa"
+      ],
+      "supporting_fact_ids": [
+        "fact-6c743b5b9973d7fdfa3b6e9d58193af6",
+        "fact-7b6374d215aaa60d2c47d0a733e2418d",
+        "fact-940d6d882b7940264fe03c3fd2b10851",
+        "fact-f7b091a9f35451013164a4661d3c3afa"
+      ],
+      "evidence_fingerprint": "1a66996bcdb9193fcfa2fdf28752b53e6af86bbf0fd4585c1b46b00353a4b061",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-6f5433619d6797aa36aa4ebac15f851d",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "eebbe078b4e64d819be75d2888baf7bbea6d186b14107d8bf694e715140f395f"
+      ]
+    },
+    {
+      "id": "alert-f676f6aea3a5dbdbf058771bb6466fe8",
+      "scope": [
+        "live",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "3d357b88-dbe1-45cc-b69f-08352c29a881"
+      ],
+      "rule_id": "DET-DX-01",
+      "category": "download_execute",
+      "severity": "high",
+      "context_id": "process:proc-5ac97c99e3a05eeeabc59fa4f5a4a66b",
+      "object_ids": [
+        "file-43d687c54ef442afd3893bf4ae8ffce5"
+      ],
+      "subject_ids": [
+        "proc-5ac97c99e3a05eeeabc59fa4f5a4a66b"
+      ],
+      "access_state": null,
+      "match_status": "matched",
+      "rule_version": "live-349095763bb9",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:192",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:194",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:228",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:52242c4f-1bc3-4df2-9e4a-c395732981f0:232"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "12283938745968",
+      "matched_conditions": [
+        "same_observation_key",
+        "write_before_execute",
+        "task_bound_outbound",
+        "risk_context",
+        "observed_executable_object"
+      ],
+      "missing_conditions": [
+        "lifecycle_unconfirmed",
+        "network_content_origin_unproven",
+        "path_unknown"
+      ],
+      "rule_config_sha256": "d941bdb1b7106755f3eb1d126e876ad2044a5a1ce0c409a1a4a2997bc29f0145",
+      "supporting_edge_ids": [
+        "edge-07bb1653f1e01d998643deea161c16b2",
+        "edge-3c555b457cd45d188219453a320cfcdf",
+        "edge-5802ae81e68aea6bffb861553cce4ced",
+        "edge-abc0d5e0a7f4ef778f601bf00d582d54",
+        "edge-e55e6d937dce4db6d1e3da3ceb15ba2c"
+      ],
+      "supporting_fact_ids": [
+        "fact-07bb1653f1e01d998643deea161c16b2",
+        "fact-3c555b457cd45d188219453a320cfcdf",
+        "fact-5802ae81e68aea6bffb861553cce4ced",
+        "fact-abc0d5e0a7f4ef778f601bf00d582d54",
+        "fact-e55e6d937dce4db6d1e3da3ceb15ba2c"
+      ],
+      "evidence_fingerprint": "1c41ff0bd446a03f6184123bc67c5b9ad68e02b2df054fedb7d801635d6ff60f",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [
+            "path_unknown"
+          ],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "P0-scoped-sync-vfs-ipv4-tcp;wall-anchor-estimated",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "live",
+      "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+      "boot_id": "3d357b88-dbe1-45cc-b69f-08352c29a881",
+      "incident_id": "incident-6e6d880b73e812dac5a8ad2bac65646d",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 1,
+      "hits": [
+        "ed67a6c3494cde1c590ebdfb89fea1a0bbcccbf72b72d1544bf2f9c1de832734"
+      ]
+    }
+  ]
+}

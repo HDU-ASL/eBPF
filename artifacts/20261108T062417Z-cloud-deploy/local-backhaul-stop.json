@@ -1,0 +1,20 @@
+{
+  "command": "stop only this run cloud-link and additional cloud-api process by saved creation identity",
+  "exit_code": 0,
+  "processes": [
+    {
+      "name": "cloud-link",
+      "pid": 109964,
+      "outcome": "stopped",
+      "creation_identity_checked": true
+    },
+    {
+      "name": "cloud-api",
+      "pid": 115608,
+      "outcome": "stopped",
+      "creation_identity_checked": true
+    }
+  ],
+  "original_local_web_api_workers_database": "retained",
+  "recorded_at": "2026-11-08T07:10:41Z"
+}

@@ -1,0 +1,9 @@
+........................................................................ [ 75%]
+.......................                                                  [100%]
+============================== warnings summary ===============================
+tests/integration/test_detection.py::test_replay_endpoint_is_controlled_and_truth_free
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+95 passed, 1 warning in 56.17s

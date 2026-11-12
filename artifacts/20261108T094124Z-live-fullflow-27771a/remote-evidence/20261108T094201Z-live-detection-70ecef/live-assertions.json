@@ -1,0 +1,216 @@
+{
+  "suites": [
+    "file",
+    "relay",
+    "transfer",
+    "worker"
+  ],
+  "truth": [
+    {
+      "action": "stat",
+      "pid": 7406,
+      "inode": "784952",
+      "device": "64771"
+    },
+    {
+      "action": "write",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 9,
+      "errno": 0
+    },
+    {
+      "action": "pwrite64",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 1,
+      "errno": 0
+    },
+    {
+      "action": "pread64",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 9,
+      "errno": 0
+    },
+    {
+      "action": "read",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 9,
+      "errno": 0
+    },
+    {
+      "action": "eof",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 0,
+      "errno": 0
+    },
+    {
+      "action": "open_only",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 3,
+      "errno": 0
+    },
+    {
+      "action": "o_path",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 3,
+      "errno": 0
+    },
+    {
+      "action": "relative_dirfd",
+      "pid": 7406,
+      "tid": 7406,
+      "return": 4,
+      "errno": 0
+    },
+    {
+      "action": "open_failed",
+      "pid": 7406,
+      "tid": 7406,
+      "return": -1,
+      "errno": 2
+    },
+    {
+      "action": "new_stat",
+      "pid": 7406,
+      "inode": "784952"
+    },
+    {
+      "action": "action_child",
+      "pid": 7407,
+      "tid": 7407,
+      "return": 7408,
+      "errno": 0
+    },
+    {
+      "action": "connect_action",
+      "pid": 7408,
+      "tid": 7408,
+      "return": 0,
+      "errno": 0
+    },
+    {
+      "action": "action_child",
+      "pid": 7409,
+      "tid": 7409,
+      "return": 7410,
+      "errno": 0
+    },
+    {
+      "action": "connect_action",
+      "pid": 7410,
+      "tid": 7410,
+      "return": 0,
+      "errno": 0
+    },
+    {
+      "action": "written_executable_stat",
+      "pid": 7410,
+      "inode": "784963"
+    },
+    {
+      "action": "worker_action_child",
+      "pid": 7411,
+      "tid": 7411,
+      "return": 7412,
+      "errno": 0
+    }
+  ],
+  "event_ids": [
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1510",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1513",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1514",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1515",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1516",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1517",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1518",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1519",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1520",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1521",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1522",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1523",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1524",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1525",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1537",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1538",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1539",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1540",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1542",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1544",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1595",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1596",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1597",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1598",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1599",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1600",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1601",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1603",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1604",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1605",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1606",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1616",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1618",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1620",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1621",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1622",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1623",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1624",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1626",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1627",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1628",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1629",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1630",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1631",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1632",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1633",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1634",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1635",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1636",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1637",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1638",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1639",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1640",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1641",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1642",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1643",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1644",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1645",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1646",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1647",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1648",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1649",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1650",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1651",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1652",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1653",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1654",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1655",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1656",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1657",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1658",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1660",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1661",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1662",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1663",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1664",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1665",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1666",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1667",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1677",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1679",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1681",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1682",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1683",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1684",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1685",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1686",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1687",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1689",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:e84b4f09-d0bb-4a7e-861b-6b120d905cc3:1690"
+  ]
+}

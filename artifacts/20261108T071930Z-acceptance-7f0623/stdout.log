@@ -1,0 +1,1 @@
+{"overall": "blocked", "P0_complete": false, "groups": {"DOC": "pass", "SENSOR": "pass", "PIPELINE": "pass", "DETECTION": "pass", "ANALYSIS": "fail", "UI": "pass", "OPS": "blocked", "RESEARCH": "blocked"}, "report": "progress/final_acceptance.json"}

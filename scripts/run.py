@@ -22,7 +22,7 @@ def redact(value):
     value=re.sub(r"(postgres(?:ql)?(?:\+psycopg)?://[^:/\s]+:)[^@\s]+(@)",r"\1[REDACTED]\2",value)
     value=re.sub(r"([A-Za-z][A-Za-z0-9+.-]*://)[^/?#\s]+@",r"\1[REDACTED]@",value)
     for key,secret in os.environ.items():
-        if any(part in key for part in ["PASSWORD","API_KEY","TOKEN","SECRET","CREDENTIALS"]) and len(secret)>7:value=value.replace(secret,"[REDACTED:"+key+"]")
+        if any(part in key for part in ["PASSWORD","API_KEY","TOKEN","SECRET","CREDENTIALS","VAULT_KEY"]) and len(secret)>7:value=value.replace(secret,"[REDACTED:"+key+"]")
     return value
 
 
@@ -52,7 +52,7 @@ def record(target, mode, commands, status, run, duration, start_digest, failure=
     if after_digest is None:
         status = "fail"
         failure = failure or {"phase": "source_inventory", "code": "post_run_source_inventory_unavailable"}
-    manifest = {"run_id": run.name, "executed_at": datetime.now(timezone.utc).isoformat(), "environment_id": "windows-local-01" if os.name == "nt" else "linux-lab", "source_sha256": start_digest, "source_sha256_after": after_digest, "source_changed_during_run": start_digest != after_digest, "contract_version": 1, "agent_version": "0.1.0", "rule_version": "1.0.0", "algorithm_version": "1.0.0", "service_profile_version": "1.0.0", "model": os.getenv("MODEL_ID", "unconfigured"), "provider_mode": mode if mode == "real_model" else "no-real-model", "prompt_version": "1", "tool_version": "1", "dataset_version": "fixture-v1", "verification_mode": mode, "requested_verification_mode": requested_mode, "target": redact(target), "subprocess_started": any(c.get("executed") is True for c in commands)}
+    manifest = {"run_id": run.name, "executed_at": datetime.now(timezone.utc).isoformat(), "environment_id": "windows-local-01" if os.name == "nt" else "linux-lab", "source_sha256": start_digest, "source_sha256_after": after_digest, "source_changed_during_run": start_digest != after_digest, "contract_version": 1, "agent_version": "0.1.0", "rule_version": "1.0.0", "algorithm_version": "1.0.0", "service_profile_version": "1.0.0", "model": os.getenv("MODEL_ID", "unconfigured"), "provider_mode": mode if mode == "real_model" else "no-real-model", "prompt_version": "2", "tool_version": "1", "dataset_version": "fixture-v1", "verification_mode": mode, "requested_verification_mode": requested_mode, "target": redact(target), "subprocess_started": any(c.get("executed") is True for c in commands)}
     manifest["environment_snapshot"]="environment.json"
     manifest["environment_sha256"]=hashlib.sha256((run/"environment.json").read_bytes()).hexdigest()
     result = {"status": status, "duration_seconds": duration, "commands": commands, "evidence": [str((run / "stdout.log").relative_to(ROOT)), str((run / "stderr.log").relative_to(ROOT))]}
@@ -84,7 +84,7 @@ def main(arguments=None):
     child_environment = os.environ.copy()
     child_environment.update(EVIDENCE_DIR=str(run), PYTHONUTF8="1", PYTHONPATH=str(ROOT), PYTHONOPTIMIZE="0")
     lock_paths=["backend/requirements.lock","agent/go.sum","web/pnpm-lock.yaml"]
-    environment={"system":platform.platform(),"architecture":platform.machine(),"python":sys.version,"python_executable":sys.executable,"dependency_lock_sha256":{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in lock_paths if (ROOT/p).is_file()},"variables_present":[k for k in ["MODEL_BASE_URL","MODEL_ID","MODEL_API_KEY","DATABASE_URL","TEST_DATABASE_URL","AGENT_CONFIG","LIVE_VIEW_TOKEN","LIVE_ADMIN_TOKEN"] if os.getenv(k)],"probe_reference":"docs/env.lock.json"}
+    environment={"system":platform.platform(),"architecture":platform.machine(),"python":sys.version,"python_executable":sys.executable,"dependency_lock_sha256":{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in lock_paths if (ROOT/p).is_file()},"variables_present":[k for k in ["MODEL_PROTOCOL","MODEL_BASE_URL","MODEL_ID","MODEL_API_KEY","DATABASE_URL","TEST_DATABASE_URL","AGENT_CONFIG","LIVE_VIEW_TOKEN","LIVE_ADMIN_TOKEN","SSH_VAULT_KEY","SSH_VAULT_KEY_FILE"] if os.getenv(k)],"probe_reference":"docs/env.lock.json"}
     if (ROOT/"docs/env.lock.json").exists():
         try:
             environment["last_environment_probe"] = json.loads((ROOT/"docs/env.lock.json").read_text(encoding="utf-8"))

@@ -1,0 +1,36 @@
+{
+  "command": "Read host-scoped durable detection queue after every captured fact is retained",
+  "rows": [
+    [
+      "blocked",
+      "partition_rebuild_capacity_exceeded",
+      118
+    ],
+    [
+      "succeeded",
+      null,
+      141
+    ]
+  ],
+  "partition_event_limit": 10000,
+  "captured_persisted_events": 11725,
+  "continuous_monitoring": "blocked",
+  "recorded_at": "2026-11-08T07:14:47Z",
+  "observations": [
+    {
+      "rows": [
+        [
+          "queued",
+          null,
+          118
+        ],
+        [
+          "succeeded",
+          null,
+          141
+        ]
+      ],
+      "recorded_at": "2026-11-08T07:11:38Z"
+    }
+  ]
+}

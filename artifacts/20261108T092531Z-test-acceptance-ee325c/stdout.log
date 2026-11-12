@@ -1,0 +1,2752 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 94%]
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+________________ test_acceptance_no_model_execution_is_not_run ________________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_no_model_execu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D11E3C0>
+
+    def test_acceptance_no_model_execution_is_not_run(tmp_path, monkeypatch):
+        # Current-process credentials neither prove a call nor change old evidence.
+        monkeypatch.setenv("MODEL_API_KEY", "fixture-no-network-canary")
+>       result = run_acceptance(tmp_path, monkeypatch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_no_model_execu0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_no_model_execu0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____ test_acceptance_preserves_actual_model_outcome_and_replay_scope[fail] ____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_preserves_actu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D11CA10>
+status = 'fail'
+
+    @pytest.mark.parametrize("status", ["fail", "pass"])
+    def test_acceptance_preserves_actual_model_outcome_and_replay_scope(tmp_path, monkeypatch, status):
+        monkeypatch.delenv("MODEL_API_KEY", raising=False)
+        detail = model_detail(status)
+        detail["MODEL_API_KEY"] = "fixture-never-copy-private-fields"
+        detail["reports"][0]["tools"] = [{"unrelated_text": "fixture-never-copy-private-fields"}]
+>       result = run_acceptance(tmp_path, monkeypatch, execution(status), detail)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_preserves_actu0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_preserves_actu0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____ test_acceptance_preserves_actual_model_outcome_and_replay_scope[pass] ____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_preserves_actu1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830BD77D10>
+status = 'pass'
+
+    @pytest.mark.parametrize("status", ["fail", "pass"])
+    def test_acceptance_preserves_actual_model_outcome_and_replay_scope(tmp_path, monkeypatch, status):
+        monkeypatch.delenv("MODEL_API_KEY", raising=False)
+        detail = model_detail(status)
+        detail["MODEL_API_KEY"] = "fixture-never-copy-private-fields"
+        detail["reports"][0]["tools"] = [{"unrelated_text": "fixture-never-copy-private-fields"}]
+>       result = run_acceptance(tmp_path, monkeypatch, execution(status), detail)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_preserves_actu1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_preserves_actu1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____ test_acceptance_blocked_records_only_observed_missing_variable_names _____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_blocked_record0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D0EBC20>
+
+    def test_acceptance_blocked_records_only_observed_missing_variable_names(tmp_path, monkeypatch):
+        detail = {"status": "blocked", "verification_mode": "real_model", "code": "BLOCKED_MODEL",
+                  "missing_variables": ["MODEL_API_KEY"], "no_real_calls_performed": True, "reports": []}
+>       result = run_acceptance(tmp_path, monkeypatch, execution("blocked"), detail)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_blocked_record0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_blocked_record0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+__ test_acceptance_missing_latest_evidence_does_not_fall_back_to_old_success __
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_missing_latest0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1481A0>
+
+    def test_acceptance_missing_latest_evidence_does_not_fall_back_to_old_success(tmp_path, monkeypatch):
+        # A different old success exists, but latest points to an absent directory.
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass", "artifacts/missing"), model_detail("pass"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_missing_latest0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_missing_latest0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_________ test_acceptance_invalid_model_evidence_cannot_qualify[json] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_invalid_model_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D11C170>
+fault = 'json'
+
+    @pytest.mark.parametrize("fault", ["json", "mode", "status", "reports", "empty_pass", "unconfirmed_pass"])
+    def test_acceptance_invalid_model_evidence_cannot_qualify(tmp_path, monkeypatch, fault):
+        detail = model_detail("pass")
+        raw = None
+        if fault == "json":
+            raw = "{unfinished"
+        elif fault == "mode":
+            detail["verification_mode"] = "fixture"
+        elif fault == "status":
+            detail["status"] = "fail"
+        elif fault == "reports":
+            detail["reports"] = {}
+        elif fault == "empty_pass":
+            detail["reports"] = []
+        else:
+            detail["reports"][0]["provider_response_recorded"] = False
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail, raw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_invalid_model_0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_invalid_model_0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_________ test_acceptance_invalid_model_evidence_cannot_qualify[mode] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_invalid_model_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D11D670>
+fault = 'mode'
+
+    @pytest.mark.parametrize("fault", ["json", "mode", "status", "reports", "empty_pass", "unconfirmed_pass"])
+    def test_acceptance_invalid_model_evidence_cannot_qualify(tmp_path, monkeypatch, fault):
+        detail = model_detail("pass")
+        raw = None
+        if fault == "json":
+            raw = "{unfinished"
+        elif fault == "mode":
+            detail["verification_mode"] = "fixture"
+        elif fault == "status":
+            detail["status"] = "fail"
+        elif fault == "reports":
+            detail["reports"] = {}
+        elif fault == "empty_pass":
+            detail["reports"] = []
+        else:
+            detail["reports"][0]["provider_response_recorded"] = False
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail, raw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_invalid_model_1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_invalid_model_1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_acceptance_invalid_model_evidence_cannot_qualify[status] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_invalid_model_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D148950>
+fault = 'status'
+
+    @pytest.mark.parametrize("fault", ["json", "mode", "status", "reports", "empty_pass", "unconfirmed_pass"])
+    def test_acceptance_invalid_model_evidence_cannot_qualify(tmp_path, monkeypatch, fault):
+        detail = model_detail("pass")
+        raw = None
+        if fault == "json":
+            raw = "{unfinished"
+        elif fault == "mode":
+            detail["verification_mode"] = "fixture"
+        elif fault == "status":
+            detail["status"] = "fail"
+        elif fault == "reports":
+            detail["reports"] = {}
+        elif fault == "empty_pass":
+            detail["reports"] = []
+        else:
+            detail["reports"][0]["provider_response_recorded"] = False
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail, raw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_invalid_model_2\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_invalid_model_2\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_acceptance_invalid_model_evidence_cannot_qualify[reports] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_invalid_model_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D173D10>
+fault = 'reports'
+
+    @pytest.mark.parametrize("fault", ["json", "mode", "status", "reports", "empty_pass", "unconfirmed_pass"])
+    def test_acceptance_invalid_model_evidence_cannot_qualify(tmp_path, monkeypatch, fault):
+        detail = model_detail("pass")
+        raw = None
+        if fault == "json":
+            raw = "{unfinished"
+        elif fault == "mode":
+            detail["verification_mode"] = "fixture"
+        elif fault == "status":
+            detail["status"] = "fail"
+        elif fault == "reports":
+            detail["reports"] = {}
+        elif fault == "empty_pass":
+            detail["reports"] = []
+        else:
+            detail["reports"][0]["provider_response_recorded"] = False
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail, raw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_invalid_model_3\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_invalid_model_3\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+______ test_acceptance_invalid_model_evidence_cannot_qualify[empty_pass] ______
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_invalid_model_4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D172E10>
+fault = 'empty_pass'
+
+    @pytest.mark.parametrize("fault", ["json", "mode", "status", "reports", "empty_pass", "unconfirmed_pass"])
+    def test_acceptance_invalid_model_evidence_cannot_qualify(tmp_path, monkeypatch, fault):
+        detail = model_detail("pass")
+        raw = None
+        if fault == "json":
+            raw = "{unfinished"
+        elif fault == "mode":
+            detail["verification_mode"] = "fixture"
+        elif fault == "status":
+            detail["status"] = "fail"
+        elif fault == "reports":
+            detail["reports"] = {}
+        elif fault == "empty_pass":
+            detail["reports"] = []
+        else:
+            detail["reports"][0]["provider_response_recorded"] = False
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail, raw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_invalid_model_4\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_invalid_model_4\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+___ test_acceptance_invalid_model_evidence_cannot_qualify[unconfirmed_pass] ___
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_invalid_model_5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D177440>
+fault = 'unconfirmed_pass'
+
+    @pytest.mark.parametrize("fault", ["json", "mode", "status", "reports", "empty_pass", "unconfirmed_pass"])
+    def test_acceptance_invalid_model_evidence_cannot_qualify(tmp_path, monkeypatch, fault):
+        detail = model_detail("pass")
+        raw = None
+        if fault == "json":
+            raw = "{unfinished"
+        elif fault == "mode":
+            detail["verification_mode"] = "fixture"
+        elif fault == "status":
+            detail["status"] = "fail"
+        elif fault == "reports":
+            detail["reports"] = {}
+        elif fault == "empty_pass":
+            detail["reports"] = []
+        else:
+            detail["reports"][0]["provider_response_recorded"] = False
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail, raw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_invalid_model_5\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_invalid_model_5\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+______ test_acceptance_rejects_fixture_mode_or_non_artifact_path[entry0] ______
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_rejects_fixtur0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D176690>
+entry = {'evidence': 'artifacts/latest', 'mode': 'fixture', 'status': 'pass'}
+
+    @pytest.mark.parametrize("entry", [execution("pass", mode="fixture"), execution("pass", "../private")])
+    def test_acceptance_rejects_fixture_mode_or_non_artifact_path(tmp_path, monkeypatch, entry):
+        # This outside directory deliberately resembles a valid result: it must not
+        # become the evidence source just because progress points outside artifacts.
+        private = tmp_path / "private"
+        private.mkdir()
+        (private / "real-model-results.json").write_text(json.dumps(model_detail("pass")), encoding="utf-8")
+>       result = run_acceptance(tmp_path, monkeypatch, entry, model_detail("pass"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_rejects_fixtur0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_rejects_fixtur0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+______ test_acceptance_rejects_fixture_mode_or_non_artifact_path[entry1] ______
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_acceptance_rejects_fixtur1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D174C20>
+entry = {'evidence': '../private', 'mode': 'real_model', 'status': 'pass'}
+
+    @pytest.mark.parametrize("entry", [execution("pass", mode="fixture"), execution("pass", "../private")])
+    def test_acceptance_rejects_fixture_mode_or_non_artifact_path(tmp_path, monkeypatch, entry):
+        # This outside directory deliberately resembles a valid result: it must not
+        # become the evidence source just because progress points outside artifacts.
+        private = tmp_path / "private"
+        private.mkdir()
+        (private / "real-model-results.json").write_text(json.dumps(model_detail("pass")), encoding="utf-8")
+>       result = run_acceptance(tmp_path, monkeypatch, entry, model_detail("pass"))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_acceptance_rejects_fixtur1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_acceptance_rejects_fixtur1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_dynamic_live_summary_uses_recorded_target_versions_without_windows_blocker _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_dynamic_live_summary_uses0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D174AA0>
+
+    def test_dynamic_live_summary_uses_recorded_target_versions_without_windows_blocker(tmp_path, monkeypatch):
+        sha="a"*64
+        metadata={"live-process":{"manifest.json":{"source_sha256":sha,"agent_version":"0.1.0","verification_mode":"live"},
+                                  "kernel-environment.json":{"environment_id":"linux-fixture-host","system":"Linux-6.8.0-fixture",
+                                                             "architecture":"x86_64","btf_sha256":"b"*64,
+                                                             "arbitrary":"fixture-never-copy-environment-secrets"}}}
+>       result=run_acceptance(tmp_path,monkeypatch,live_executions=recorded_live(),live_metadata=metadata)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_dynamic_live_summary_uses0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_dynamic_live_summary_uses0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_live_qualification_never_uses_fixture_status_or_ignores_recorded_blocker[live-blocked] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_qualification_never_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D175280>
+mode = 'live', status = 'blocked'
+
+    @pytest.mark.parametrize("mode,status", [("live","blocked"),("fixture","unknown")])
+    def test_live_qualification_never_uses_fixture_status_or_ignores_recorded_blocker(tmp_path, monkeypatch, mode, status):
+        live=recorded_live()
+        live["live-file"].update(mode=mode,status="blocked" if mode=="live" else "pass")
+>       result=run_acceptance(tmp_path,monkeypatch,live_executions=live)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_qualification_never_0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_qualification_never_0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_live_qualification_never_uses_fixture_status_or_ignores_recorded_blocker[fixture-unknown] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_qualification_never_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D17BBC0>
+mode = 'fixture', status = 'unknown'
+
+    @pytest.mark.parametrize("mode,status", [("live","blocked"),("fixture","unknown")])
+    def test_live_qualification_never_uses_fixture_status_or_ignores_recorded_blocker(tmp_path, monkeypatch, mode, status):
+        live=recorded_live()
+        live["live-file"].update(mode=mode,status="blocked" if mode=="live" else "pass")
+>       result=run_acceptance(tmp_path,monkeypatch,live_executions=live)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_qualification_never_1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_qualification_never_1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_failure_is_separate_from_development_replay_and_fails_analysis_and_c23 _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_failure_is_se0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D178920>
+
+    def test_cloud_model_failure_is_separate_from_development_replay_and_fails_analysis_and_c23(tmp_path, monkeypatch):
+        cloud=live_model_failure()
+        cloud["MODEL_API_KEY"]="fixture-private-provider-key"
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions=recorded_live(),supplemental=live_model_entry(),
+                              supplemental_detail=cloud,attempts=provider_metadata())
+
+tests\unit\test_acceptance.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_failure_is_se0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_failure_is_se0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+__ test_no_supplemental_run_never_invents_a_completed_real_event_model_loop ___
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_no_supplemental_run_never0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D176450>
+
+    def test_no_supplemental_run_never_invents_a_completed_real_event_model_loop(tmp_path, monkeypatch):
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),live_executions=recorded_live())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_no_supplemental_run_never0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_no_supplemental_run_never0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_invalid_metadata_is_not_qualified[entry0-detail0-live_model_execution_mode_invalid] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_invalid_metad0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D176300>
+entry = {'evidence': 'artifacts/cloud-model/results.json', 'mode': 'fixture', 'status': 'fail'}
+detail = {'create_http_status': 202, 'error_code': 'round_input_exceeded', 'evidence_origin': 'live', 'model': 'deepseek-flash', ...}
+reason = 'live_model_execution_mode_invalid'
+
+    @pytest.mark.parametrize("entry,detail,reason", [
+        (live_model_entry(mode="fixture"),live_model_failure(),"live_model_execution_mode_invalid"),
+        (live_model_entry(),live_model_failure(evidence_origin="synthetic_replay"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(),live_model_failure(provider_mode="fake"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(status="pass"),live_model_failure(),"live_model_evidence_status_mismatch"),
+        (live_model_entry(),live_model_failure(create_http_status=401),"live_model_job_not_created"),
+        (live_model_entry(status="pass"),live_model_failure(status="pass"),"live_model_pass_unconfirmed"),
+    ])
+    def test_cloud_model_invalid_metadata_is_not_qualified(tmp_path, monkeypatch, entry, detail, reason):
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=entry,supplemental_detail=detail)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_invalid_metad0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_invalid_metad0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_invalid_metadata_is_not_qualified[entry1-detail1-live_model_evidence_mode_invalid] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_invalid_metad1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D175460>
+entry = {'evidence': 'artifacts/cloud-model/results.json', 'mode': 'real_model', 'status': 'fail'}
+detail = {'create_http_status': 202, 'error_code': 'round_input_exceeded', 'evidence_origin': 'synthetic_replay', 'model': 'deepseek-flash', ...}
+reason = 'live_model_evidence_mode_invalid'
+
+    @pytest.mark.parametrize("entry,detail,reason", [
+        (live_model_entry(mode="fixture"),live_model_failure(),"live_model_execution_mode_invalid"),
+        (live_model_entry(),live_model_failure(evidence_origin="synthetic_replay"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(),live_model_failure(provider_mode="fake"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(status="pass"),live_model_failure(),"live_model_evidence_status_mismatch"),
+        (live_model_entry(),live_model_failure(create_http_status=401),"live_model_job_not_created"),
+        (live_model_entry(status="pass"),live_model_failure(status="pass"),"live_model_pass_unconfirmed"),
+    ])
+    def test_cloud_model_invalid_metadata_is_not_qualified(tmp_path, monkeypatch, entry, detail, reason):
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=entry,supplemental_detail=detail)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_invalid_metad1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_invalid_metad1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_invalid_metadata_is_not_qualified[entry2-detail2-live_model_evidence_mode_invalid] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_invalid_metad2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D173830>
+entry = {'evidence': 'artifacts/cloud-model/results.json', 'mode': 'real_model', 'status': 'fail'}
+detail = {'create_http_status': 202, 'error_code': 'round_input_exceeded', 'evidence_origin': 'live', 'model': 'deepseek-flash', ...}
+reason = 'live_model_evidence_mode_invalid'
+
+    @pytest.mark.parametrize("entry,detail,reason", [
+        (live_model_entry(mode="fixture"),live_model_failure(),"live_model_execution_mode_invalid"),
+        (live_model_entry(),live_model_failure(evidence_origin="synthetic_replay"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(),live_model_failure(provider_mode="fake"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(status="pass"),live_model_failure(),"live_model_evidence_status_mismatch"),
+        (live_model_entry(),live_model_failure(create_http_status=401),"live_model_job_not_created"),
+        (live_model_entry(status="pass"),live_model_failure(status="pass"),"live_model_pass_unconfirmed"),
+    ])
+    def test_cloud_model_invalid_metadata_is_not_qualified(tmp_path, monkeypatch, entry, detail, reason):
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=entry,supplemental_detail=detail)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_invalid_metad2\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_invalid_metad2\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_invalid_metadata_is_not_qualified[entry3-detail3-live_model_evidence_status_mismatch] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_invalid_metad3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D11CE30>
+entry = {'evidence': 'artifacts/cloud-model/results.json', 'mode': 'real_model', 'status': 'pass'}
+detail = {'create_http_status': 202, 'error_code': 'round_input_exceeded', 'evidence_origin': 'live', 'model': 'deepseek-flash', ...}
+reason = 'live_model_evidence_status_mismatch'
+
+    @pytest.mark.parametrize("entry,detail,reason", [
+        (live_model_entry(mode="fixture"),live_model_failure(),"live_model_execution_mode_invalid"),
+        (live_model_entry(),live_model_failure(evidence_origin="synthetic_replay"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(),live_model_failure(provider_mode="fake"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(status="pass"),live_model_failure(),"live_model_evidence_status_mismatch"),
+        (live_model_entry(),live_model_failure(create_http_status=401),"live_model_job_not_created"),
+        (live_model_entry(status="pass"),live_model_failure(status="pass"),"live_model_pass_unconfirmed"),
+    ])
+    def test_cloud_model_invalid_metadata_is_not_qualified(tmp_path, monkeypatch, entry, detail, reason):
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=entry,supplemental_detail=detail)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_invalid_metad3\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_invalid_metad3\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_invalid_metadata_is_not_qualified[entry4-detail4-live_model_job_not_created] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_invalid_metad4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D17AC00>
+entry = {'evidence': 'artifacts/cloud-model/results.json', 'mode': 'real_model', 'status': 'fail'}
+detail = {'create_http_status': 401, 'error_code': 'round_input_exceeded', 'evidence_origin': 'live', 'model': 'deepseek-flash', ...}
+reason = 'live_model_job_not_created'
+
+    @pytest.mark.parametrize("entry,detail,reason", [
+        (live_model_entry(mode="fixture"),live_model_failure(),"live_model_execution_mode_invalid"),
+        (live_model_entry(),live_model_failure(evidence_origin="synthetic_replay"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(),live_model_failure(provider_mode="fake"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(status="pass"),live_model_failure(),"live_model_evidence_status_mismatch"),
+        (live_model_entry(),live_model_failure(create_http_status=401),"live_model_job_not_created"),
+        (live_model_entry(status="pass"),live_model_failure(status="pass"),"live_model_pass_unconfirmed"),
+    ])
+    def test_cloud_model_invalid_metadata_is_not_qualified(tmp_path, monkeypatch, entry, detail, reason):
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=entry,supplemental_detail=detail)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_invalid_metad4\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_invalid_metad4\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_cloud_model_invalid_metadata_is_not_qualified[entry5-detail5-live_model_pass_unconfirmed] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_cloud_model_invalid_metad5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D179760>
+entry = {'evidence': 'artifacts/cloud-model/results.json', 'mode': 'real_model', 'status': 'pass'}
+detail = {'create_http_status': 202, 'error_code': 'round_input_exceeded', 'evidence_origin': 'live', 'model': 'deepseek-flash', ...}
+reason = 'live_model_pass_unconfirmed'
+
+    @pytest.mark.parametrize("entry,detail,reason", [
+        (live_model_entry(mode="fixture"),live_model_failure(),"live_model_execution_mode_invalid"),
+        (live_model_entry(),live_model_failure(evidence_origin="synthetic_replay"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(),live_model_failure(provider_mode="fake"),"live_model_evidence_mode_invalid"),
+        (live_model_entry(status="pass"),live_model_failure(),"live_model_evidence_status_mismatch"),
+        (live_model_entry(),live_model_failure(create_http_status=401),"live_model_job_not_created"),
+        (live_model_entry(status="pass"),live_model_failure(status="pass"),"live_model_pass_unconfirmed"),
+    ])
+    def test_cloud_model_invalid_metadata_is_not_qualified(tmp_path, monkeypatch, entry, detail, reason):
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=entry,supplemental_detail=detail)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_cloud_model_invalid_metad5\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_cloud_model_invalid_metad5\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_supplemental_evidence_path_cannot_read_outside_artifacts ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_supplemental_evidence_pat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D17A720>
+
+    def test_supplemental_evidence_path_cannot_read_outside_artifacts(tmp_path, monkeypatch):
+        private=tmp_path/"private"
+        private.mkdir()
+        (private/"results.json").write_text(json.dumps(live_model_failure()),encoding="utf-8")
+>       result=run_acceptance(tmp_path,monkeypatch,supplemental=live_model_entry(evidence="../private/results.json"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_supplemental_evidence_pat0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_supplemental_evidence_pat0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_live_environment_metadata_cannot_read_outside_artifacts _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_environment_metadata0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D179100>
+
+    def test_live_environment_metadata_cannot_read_outside_artifacts(tmp_path, monkeypatch):
+        private=tmp_path/"private"
+        private.mkdir()
+        (private/"kernel-environment.json").write_text(json.dumps({"system":"fixture-never-read-outside-artifacts"}),encoding="utf-8")
+        live=recorded_live()
+        live["live-process"]["evidence"]="../private"
+>       result=run_acceptance(tmp_path,monkeypatch,live_executions=live)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:269: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_environment_metadata0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_environment_metadata0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_live_process_command_does_not_qualify_real_pid_reuse_or_image_continuity _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_process_command_does0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D183FB0>
+
+    def test_live_process_command_does_not_qualify_real_pid_reuse_or_image_continuity(tmp_path, monkeypatch):
+        # Legacy records intentionally have no new coverage fields. A basic command
+        # pass must remain readable without inferring unexecuted identity controls.
+        records = {**fixture_target_records(), **recorded_live()}
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_process_command_does0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_process_command_does0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_live_ingestion_does_not_qualify_conflict_outage_overflow_or_cross_host_controls _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_ingestion_does_not_q0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D181940>
+
+    def test_live_ingestion_does_not_qualify_conflict_outage_overflow_or_cross_host_controls(tmp_path, monkeypatch):
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions={**fixture_target_records(), **recorded_live()})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_ingestion_does_not_q0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_ingestion_does_not_q0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_positive_four_class_detection_does_not_complete_live_negative_controls _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_positive_four_class_detec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D183830>
+
+    def test_positive_four_class_detection_does_not_complete_live_negative_controls(tmp_path, monkeypatch):
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions={**fixture_target_records(), **recorded_live()})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_positive_four_class_detec0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_positive_four_class_detec0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-process-C02] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D17B050>
+target = 'live-process', identity = 'C02', status = 'fail'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-file-C05] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D179AC0>
+target = 'live-file', identity = 'C05', status = 'fail'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-tcp-C07] __
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D14AAB0>
+target = 'live-tcp', identity = 'C07', status = 'fail'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades2\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades2\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-ingest-C09] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D176BA0>
+target = 'live-ingest', identity = 'C09', status = 'fail'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades3\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades3\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-detection-C11] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1760F0>
+target = 'live-detection', identity = 'C11', status = 'fail'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades4\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades4\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-process-C02] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D181FA0>
+target = 'live-process', identity = 'C02', status = 'blocked'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades5\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades5\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-file-C05] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D180C80>
+target = 'live-file', identity = 'C05', status = 'blocked'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades6\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades6\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-tcp-C07] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D181490>
+target = 'live-tcp', identity = 'C07', status = 'blocked'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades7\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades7\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-ingest-C09] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C46E0>
+target = 'live-ingest', identity = 'C09', status = 'blocked'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades8\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades8\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-detection-C11] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C7B00>
+target = 'live-detection', identity = 'C11', status = 'blocked'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades9\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades9\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-process-C02] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C6DB0>
+target = 'live-process', identity = 'C02', status = 'unknown'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades10\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades10\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-file-C05] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades11')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C4740>
+target = 'live-file', identity = 'C05', status = 'unknown'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades11\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades11\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-tcp-C07] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades12')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D181CD0>
+target = 'live-tcp', identity = 'C07', status = 'unknown'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades12\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades12\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-ingest-C09] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades13')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D174AD0>
+target = 'live-ingest', identity = 'C09', status = 'unknown'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades13\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades13\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-detection-C11] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades14')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1733E0>
+target = 'live-detection', identity = 'C11', status = 'unknown'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades14\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades14\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-process-C02] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades15')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D17AAE0>
+target = 'live-process', identity = 'C02', status = 'not_run'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades15\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades15\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-file-C05] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades16')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C7C20>
+target = 'live-file', identity = 'C05', status = 'not_run'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades16\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades16\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-tcp-C07] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades17')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C64E0>
+target = 'live-tcp', identity = 'C07', status = 'not_run'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades17\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades17\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-ingest-C09] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades18')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5CBDD0>
+target = 'live-ingest', identity = 'C09', status = 'not_run'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades18\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades18\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-detection-C11] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_scope_never_upgrades19')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5C82C0>
+target = 'live-detection', identity = 'C11', status = 'not_run'
+
+    @pytest.mark.parametrize("target,identity", [("live-process", "C02"), ("live-file", "C05"), ("live-tcp", "C07"), ("live-ingest", "C09"), ("live-detection", "C11")])
+    @pytest.mark.parametrize("status", ["fail", "blocked", "unknown", "not_run"])
+    def test_case_scope_never_upgrades_a_nonpassed_live_command(tmp_path, monkeypatch, target, identity, status):
+        records = {**fixture_target_records(), **recorded_live()}
+        records[target]["status"] = status
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions=records)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_scope_never_upgrades19\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_scope_never_upgrades19\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_model_replay_pass_remains_historical_without_qualifying_fault_or_adversarial_cases _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_model_replay_pass_remains0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5C9130>
+
+    def test_model_replay_pass_remains_historical_without_qualifying_fault_or_adversarial_cases(tmp_path, monkeypatch):
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), model_detail("pass"),
+                                live_executions=fixture_target_records())
+
+tests\unit\test_acceptance.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_model_replay_pass_remains0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_model_replay_pass_remains0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_____ test_model_scope_never_upgrades_a_recorded_failure_or_blocker[fail] _____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_model_scope_never_upgrade0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5CA120>
+status = 'fail'
+
+    @pytest.mark.parametrize("status", ["fail", "blocked"])
+    def test_model_scope_never_upgrades_a_recorded_failure_or_blocker(tmp_path, monkeypatch, status):
+        detail = model_detail(status) if status == "fail" else {
+            "verification_mode": "real_model", "status": "blocked", "reports": [],
+            "no_real_calls_performed": True, "missing_variables": ["MODEL_API_KEY"]}
+>       result = run_acceptance(tmp_path, monkeypatch, execution(status), detail,
+                                live_executions=fixture_target_records())
+
+tests\unit\test_acceptance.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_model_scope_never_upgrade0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_model_scope_never_upgrade0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+___ test_model_scope_never_upgrades_a_recorded_failure_or_blocker[blocked] ____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_model_scope_never_upgrade1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5CB2C0>
+status = 'blocked'
+
+    @pytest.mark.parametrize("status", ["fail", "blocked"])
+    def test_model_scope_never_upgrades_a_recorded_failure_or_blocker(tmp_path, monkeypatch, status):
+        detail = model_detail(status) if status == "fail" else {
+            "verification_mode": "real_model", "status": "blocked", "reports": [],
+            "no_real_calls_performed": True, "missing_variables": ["MODEL_API_KEY"]}
+>       result = run_acceptance(tmp_path, monkeypatch, execution(status), detail,
+                                live_executions=fixture_target_records())
+
+tests\unit\test_acceptance.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_model_scope_never_upgrade1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_model_scope_never_upgrade1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____________ test_case_csv_retains_machine_readable_coverage_lists ____________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_csv_retains_machine_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E66B740>
+
+    def test_case_csv_retains_machine_readable_coverage_lists(tmp_path, monkeypatch):
+>       result = run_acceptance(tmp_path, monkeypatch, live_executions={**fixture_target_records(), **recorded_live()})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_csv_retains_machine_0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_csv_retains_machine_0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+__ test_case_model_origin_comes_from_saved_metadata_without_invention[None] ___
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_model_origin_comes_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5C91F0>
+origin = None
+
+    @pytest.mark.parametrize("origin", [None, "live", "synthetic_replay"])
+    def test_case_model_origin_comes_from_saved_metadata_without_invention(tmp_path, monkeypatch, origin):
+        detail = model_detail("pass")
+        detail["scope"] = "Recorded provider run; input scope is separately declared"
+        if origin is None:
+            detail.pop("evidence_origin")
+        else:
+            detail["evidence_origin"] = origin
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail,
+                                live_executions=fixture_target_records())
+
+tests\unit\test_acceptance.py:396: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_model_origin_comes_f0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_model_origin_comes_f0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+__ test_case_model_origin_comes_from_saved_metadata_without_invention[live] ___
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_model_origin_comes_f1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E5C9190>
+origin = 'live'
+
+    @pytest.mark.parametrize("origin", [None, "live", "synthetic_replay"])
+    def test_case_model_origin_comes_from_saved_metadata_without_invention(tmp_path, monkeypatch, origin):
+        detail = model_detail("pass")
+        detail["scope"] = "Recorded provider run; input scope is separately declared"
+        if origin is None:
+            detail.pop("evidence_origin")
+        else:
+            detail["evidence_origin"] = origin
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail,
+                                live_executions=fixture_target_records())
+
+tests\unit\test_acceptance.py:396: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_model_origin_comes_f1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_model_origin_comes_f1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_case_model_origin_comes_from_saved_metadata_without_invention[synthetic_replay] _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_case_model_origin_comes_f2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C7B30>
+origin = 'synthetic_replay'
+
+    @pytest.mark.parametrize("origin", [None, "live", "synthetic_replay"])
+    def test_case_model_origin_comes_from_saved_metadata_without_invention(tmp_path, monkeypatch, origin):
+        detail = model_detail("pass")
+        detail["scope"] = "Recorded provider run; input scope is separately declared"
+        if origin is None:
+            detail.pop("evidence_origin")
+        else:
+            detail["evidence_origin"] = origin
+>       result = run_acceptance(tmp_path, monkeypatch, execution("pass"), detail,
+                                live_executions=fixture_target_records())
+
+tests\unit\test_acceptance.py:396: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_case_model_origin_comes_f2\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_case_model_origin_comes_f2\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_ test_live_flow_technical_pass_keeps_partial_evidence_and_historical_failure _
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_technical_pass_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830D1C5AF0>
+
+    def test_live_flow_technical_pass_keeps_partial_evidence_and_historical_failure(tmp_path,monkeypatch):
+        entry,detail,bundles=recorded_flow()
+        detail["private"]="fixture-never-copy-flow-private"
+        detail["raw_provider_response_recorded"]=True  # Unsupported claims do not become proof.
+        for bundle in bundles.values():bundle["private"]="fixture-never-copy-flow-private"
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              supplemental=live_model_entry(),supplemental_detail=live_model_failure(),attempts=provider_metadata(),
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_technical_pass_0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_technical_pass_0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_live_flow_bad_saved_proofs_never_qualify[three_categories] _______
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E774D40>
+fault = 'three_categories'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+______ test_live_flow_bad_saved_proofs_never_qualify[duplicate_category] ______
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E775E20>
+fault = 'duplicate_category'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_live_flow_bad_saved_proofs_never_qualify[duplicate_job] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E777C20>
+fault = 'duplicate_job'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof2\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof2\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_live_flow_bad_saved_proofs_never_qualify[missing_bundle] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E799E80>
+fault = 'missing_bundle'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof3\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof3\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_________ test_live_flow_bad_saved_proofs_never_qualify[fake_origin] __________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E798B30>
+fault = 'fake_origin'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof4\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof4\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_________ test_live_flow_bad_saved_proofs_never_qualify[fixture_mode] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E79AF90>
+fault = 'fixture_mode'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof5\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof5\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_live_flow_bad_saved_proofs_never_qualify[status_mismatch] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E7944A0>
+fault = 'status_mismatch'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof6\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof6\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_live_flow_bad_saved_proofs_never_qualify[context_limited] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E796000>
+fault = 'context_limited'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof7\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof7\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____ test_live_flow_bad_saved_proofs_never_qualify[audit_context_limited] _____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E798F50>
+fault = 'audit_context_limited'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof8\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof8\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_live_flow_bad_saved_proofs_never_qualify[missing_usage] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E7984D0>
+fault = 'missing_usage'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof9\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof9\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_live_flow_bad_saved_proofs_never_qualify[forged_reference] _______
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E767DD0>
+fault = 'forged_reference'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof10\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof10\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_live_flow_bad_saved_proofs_never_qualify[non_live_event] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof11')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E774DA0>
+fault = 'non_live_event'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof11\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof11\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_live_flow_bad_saved_proofs_never_qualify[forged_complete] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof12')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E794800>
+fault = 'forged_complete'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof12\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof12\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____ test_live_flow_bad_saved_proofs_never_qualify[forged_report_complete] ____
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof13')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E49E420>
+fault = 'forged_report_complete'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof13\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof13\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+________ test_live_flow_bad_saved_proofs_never_qualify[fake_provider] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof14')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E49D0D0>
+fault = 'fake_provider'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof14\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof14\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_live_flow_bad_saved_proofs_never_qualify[seed_not_served] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_bad_saved_proof15')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E49DA60>
+fault = 'seed_not_served'
+
+    @pytest.mark.parametrize("fault",["three_categories","duplicate_category","duplicate_job","missing_bundle","fake_origin","fixture_mode","status_mismatch","context_limited","audit_context_limited","missing_usage","forged_reference","non_live_event","forged_complete","forged_report_complete","fake_provider","seed_not_served"])
+    def test_live_flow_bad_saved_proofs_never_qualify(tmp_path,monkeypatch,fault):
+        entry,detail,bundles=recorded_flow();report=detail["reports"][0];bundle=bundles[report["evidence"]]
+        if fault=="three_categories":detail["reports"].pop()
+        elif fault=="duplicate_category":detail["reports"][1]["category"]=report["category"]
+        elif fault=="duplicate_job":detail["reports"][1]["job_id"]=report["job_id"]
+        elif fault=="missing_bundle":bundles.pop(report["evidence"])
+        elif fault=="fake_origin":detail["evidence_origin"]="synthetic_replay"
+        elif fault=="fixture_mode":entry["mode"]="fixture"
+        elif fault=="status_mismatch":entry["status"]="fail"
+        elif fault=="context_limited":report["tool_context_limited"]=True
+        elif fault=="audit_context_limited":bundle["attempts"][0]["tools"][0]["context_limited"]=True
+        elif fault=="missing_usage":bundle["attempts"][0]["usage"]["last_usage"].pop("completion_tokens")
+        elif fault=="forged_reference":bundle["published"]["payload"]["facts"][0]["fact_id"]="fact-not-served"
+        elif fault=="non_live_event":bundle["snapshot"]["content"]["events"][0]["source_origin"]="synthetic"
+        elif fault=="forged_complete":detail.update(strict_complete=True,evidence_complete=True)
+        elif fault=="forged_report_complete":report.update(strict_complete=True,evidence_complete=True)
+        elif fault=="fake_provider":bundle["job"]["config"]["provider_mode"]="fake"
+        elif fault=="seed_not_served":report["seed_events_served"]=False
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_bad_saved_proof15\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_bad_saved_proof15\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_________ test_new_flow_failure_never_falls_back_to_old_success[fail] _________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_new_flow_failure_never_fa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E49C4A0>
+status = 'fail'
+
+    @pytest.mark.parametrize("status",["fail","blocked"])
+    def test_new_flow_failure_never_falls_back_to_old_success(tmp_path,monkeypatch,status):
+        entry,detail,bundles=recorded_flow();entry["status"]=detail["status"]=status
+        detail.update(technical_completed=False,analysis_evidence_status="unpublished",reports=[])
+        old=live_model_failure(status="pass",provider_response_recorded=True)
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              supplemental=live_model_entry(status="pass"),supplemental_detail=old,
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_new_flow_failure_never_fa0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_new_flow_failure_never_fa0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+_______ test_new_flow_failure_never_falls_back_to_old_success[blocked] ________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_new_flow_failure_never_fa1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E49E540>
+status = 'blocked'
+
+    @pytest.mark.parametrize("status",["fail","blocked"])
+    def test_new_flow_failure_never_falls_back_to_old_success(tmp_path,monkeypatch,status):
+        entry,detail,bundles=recorded_flow();entry["status"]=detail["status"]=status
+        detail.update(technical_completed=False,analysis_evidence_status="unpublished",reports=[])
+        old=live_model_failure(status="pass",provider_response_recorded=True)
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),
+                              live_executions={**fixture_target_records(),**recorded_live()},
+                              supplemental=live_model_entry(status="pass"),supplemental_detail=old,
+                              flow_execution=entry,flow_detail=detail,flow_bundles=bundles)
+
+tests\unit\test_acceptance.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_new_flow_failure_never_fa1\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_new_flow_failure_never_fa1\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+____________ test_live_flow_missing_new_artifact_never_falls_back _____________
+
+tmp_path = WindowsPath('C:/Users/ROG/AppData/Local/Temp/pytest-of-ROG/pytest-73/test_live_flow_missing_new_art0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002830E443E30>
+
+    def test_live_flow_missing_new_artifact_never_falls_back(tmp_path,monkeypatch):
+        entry,_,_=recorded_flow();entry["evidence"]="artifacts/missing/real-model-results.json"
+>       result=run_acceptance(tmp_path,monkeypatch,execution("pass"),model_detail("pass"),flow_execution=entry)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_acceptance.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_acceptance.py:49: in run_acceptance
+    runpy.run_path(str(root / "scripts/acceptance.py"), run_name="__main__")
+<frozen runpy>:286: in run_path
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fname = 'C:\\Users\\ROG\\AppData\\Local\\Temp\\pytest-of-ROG\\pytest-73\\test_live_flow_missing_new_art0\\repo\\scripts\\acceptance.py'
+
+>   ???
+E     File "C:\Users\ROG\AppData\Local\Temp\pytest-of-ROG\pytest-73\test_live_flow_missing_new_art0\repo\scripts\acceptance.py", line 106
+E       citations=set(chosen)|set(timeline)|{fid for group in [raw["hypotheses"],raw["technique_mappings"] for value in group for fid in value["supporting_fact_ids"]}
+E                                                                                                                                                                    ^
+E   SyntaxError: closing parenthesis '}' does not match opening parenthesis '['
+
+<frozen runpy>:259: SyntaxError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_acceptance.py::test_acceptance_no_model_execution_is_not_run
+FAILED tests/unit/test_acceptance.py::test_acceptance_preserves_actual_model_outcome_and_replay_scope[fail]
+FAILED tests/unit/test_acceptance.py::test_acceptance_preserves_actual_model_outcome_and_replay_scope[pass]
+FAILED tests/unit/test_acceptance.py::test_acceptance_blocked_records_only_observed_missing_variable_names
+FAILED tests/unit/test_acceptance.py::test_acceptance_missing_latest_evidence_does_not_fall_back_to_old_success
+FAILED tests/unit/test_acceptance.py::test_acceptance_invalid_model_evidence_cannot_qualify[json]
+FAILED tests/unit/test_acceptance.py::test_acceptance_invalid_model_evidence_cannot_qualify[mode]
+FAILED tests/unit/test_acceptance.py::test_acceptance_invalid_model_evidence_cannot_qualify[status]
+FAILED tests/unit/test_acceptance.py::test_acceptance_invalid_model_evidence_cannot_qualify[reports]
+FAILED tests/unit/test_acceptance.py::test_acceptance_invalid_model_evidence_cannot_qualify[empty_pass]
+FAILED tests/unit/test_acceptance.py::test_acceptance_invalid_model_evidence_cannot_qualify[unconfirmed_pass]
+FAILED tests/unit/test_acceptance.py::test_acceptance_rejects_fixture_mode_or_non_artifact_path[entry0]
+FAILED tests/unit/test_acceptance.py::test_acceptance_rejects_fixture_mode_or_non_artifact_path[entry1]
+FAILED tests/unit/test_acceptance.py::test_dynamic_live_summary_uses_recorded_target_versions_without_windows_blocker
+FAILED tests/unit/test_acceptance.py::test_live_qualification_never_uses_fixture_status_or_ignores_recorded_blocker[live-blocked]
+FAILED tests/unit/test_acceptance.py::test_live_qualification_never_uses_fixture_status_or_ignores_recorded_blocker[fixture-unknown]
+FAILED tests/unit/test_acceptance.py::test_cloud_model_failure_is_separate_from_development_replay_and_fails_analysis_and_c23
+FAILED tests/unit/test_acceptance.py::test_no_supplemental_run_never_invents_a_completed_real_event_model_loop
+FAILED tests/unit/test_acceptance.py::test_cloud_model_invalid_metadata_is_not_qualified[entry0-detail0-live_model_execution_mode_invalid]
+FAILED tests/unit/test_acceptance.py::test_cloud_model_invalid_metadata_is_not_qualified[entry1-detail1-live_model_evidence_mode_invalid]
+FAILED tests/unit/test_acceptance.py::test_cloud_model_invalid_metadata_is_not_qualified[entry2-detail2-live_model_evidence_mode_invalid]
+FAILED tests/unit/test_acceptance.py::test_cloud_model_invalid_metadata_is_not_qualified[entry3-detail3-live_model_evidence_status_mismatch]
+FAILED tests/unit/test_acceptance.py::test_cloud_model_invalid_metadata_is_not_qualified[entry4-detail4-live_model_job_not_created]
+FAILED tests/unit/test_acceptance.py::test_cloud_model_invalid_metadata_is_not_qualified[entry5-detail5-live_model_pass_unconfirmed]
+FAILED tests/unit/test_acceptance.py::test_supplemental_evidence_path_cannot_read_outside_artifacts
+FAILED tests/unit/test_acceptance.py::test_live_environment_metadata_cannot_read_outside_artifacts
+FAILED tests/unit/test_acceptance.py::test_live_process_command_does_not_qualify_real_pid_reuse_or_image_continuity
+FAILED tests/unit/test_acceptance.py::test_live_ingestion_does_not_qualify_conflict_outage_overflow_or_cross_host_controls
+FAILED tests/unit/test_acceptance.py::test_positive_four_class_detection_does_not_complete_live_negative_controls
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-process-C02]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-file-C05]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-tcp-C07]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-ingest-C09]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[fail-live-detection-C11]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-process-C02]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-file-C05]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-tcp-C07]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-ingest-C09]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[blocked-live-detection-C11]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-process-C02]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-file-C05]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-tcp-C07]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-ingest-C09]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[unknown-live-detection-C11]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-process-C02]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-file-C05]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-tcp-C07]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-ingest-C09]
+FAILED tests/unit/test_acceptance.py::test_case_scope_never_upgrades_a_nonpassed_live_command[not_run-live-detection-C11]
+FAILED tests/unit/test_acceptance.py::test_model_replay_pass_remains_historical_without_qualifying_fault_or_adversarial_cases
+FAILED tests/unit/test_acceptance.py::test_model_scope_never_upgrades_a_recorded_failure_or_blocker[fail]
+FAILED tests/unit/test_acceptance.py::test_model_scope_never_upgrades_a_recorded_failure_or_blocker[blocked]
+FAILED tests/unit/test_acceptance.py::test_case_csv_retains_machine_readable_coverage_lists
+FAILED tests/unit/test_acceptance.py::test_case_model_origin_comes_from_saved_metadata_without_invention[None]
+FAILED tests/unit/test_acceptance.py::test_case_model_origin_comes_from_saved_metadata_without_invention[live]
+FAILED tests/unit/test_acceptance.py::test_case_model_origin_comes_from_saved_metadata_without_invention[synthetic_replay]
+FAILED tests/unit/test_acceptance.py::test_live_flow_technical_pass_keeps_partial_evidence_and_historical_failure
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[three_categories]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[duplicate_category]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[duplicate_job]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[missing_bundle]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[fake_origin]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[fixture_mode]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[status_mismatch]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[context_limited]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[audit_context_limited]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[missing_usage]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[forged_reference]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[non_live_event]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[forged_complete]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[forged_report_complete]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[fake_provider]
+FAILED tests/unit/test_acceptance.py::test_live_flow_bad_saved_proofs_never_qualify[seed_not_served]
+FAILED tests/unit/test_acceptance.py::test_new_flow_failure_never_falls_back_to_old_success[fail]
+FAILED tests/unit/test_acceptance.py::test_new_flow_failure_never_falls_back_to_old_success[blocked]
+FAILED tests/unit/test_acceptance.py::test_live_flow_missing_new_artifact_never_falls_back
+76 failed in 3.33s

@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python -c 'import json,pathlib,hashlib\nfrom scripts.run import source_digest\nroot=pathlib.Path.cwd();m=json.loads((root/'\"'\"'release.json'\"'\"').read_text());expected='\"'\"'68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf'\"'\"';assert m['\"'\"'build'\"'\"']['\"'\"'source_sha256'\"'\"']==expected\nbad=[]\nfor name,item in m['\"'\"'files'\"'\"'].items():\n p=root/name\n if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=item['\"'\"'sha256'\"'\"']:bad.append(name)\nassert not bad,'\"'\"'published_files_changed'\"'\"'\nprint(json.dumps({'\"'\"'release_build_source'\"'\"':expected,'\"'\"'remote_source_sha256'\"'\"':source_digest(),'\"'\"'verified_manifest_files'\"'\"':len(m['\"'\"'files'\"'\"']),'\"'\"'native_hashes'\"'\"':{n:m['\"'\"'files'\"'\"'][n]['\"'\"'sha256'\"'\"'] for n in ['\"'\"'host-agent'\"'\"','\"'\"'sensor_bpfel.o'\"'\"','\"'\"'live-helper-linux-amd64'\"'\"']},'\"'\"'native_processes_started'\"'\"':False,'\"'\"'temporary_admin_secret_file_present'\"'\"':(root/'\"'\"'.local/live-secrets.json'\"'\"').exists()}))\n'",
+  "exit_code": 0,
+  "stdout": "{\"release_build_source\": \"68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf\", \"remote_source_sha256\": \"96b0eabe7f6c91f323b39b4fe80d05787a7fffe38378c84a3e6772bd04c873cb\", \"verified_manifest_files\": 313, \"native_hashes\": {\"host-agent\": \"e47ab8e0b67a00082f216f2c52cd0e219bf59a22173866c397a1d64175c70d02\", \"sensor_bpfel.o\": \"6e3cdd375eee761ee2bcdf4ec883a072d4200755b48e6cf0cf8fe0b2dfac272e\", \"live-helper-linux-amd64\": \"ce96642db445b7c3614853fbf1651730dc5705a0081782b50a5e6684359975d3\"}, \"native_processes_started\": false, \"temporary_admin_secret_file_present\": false}\n",
+  "stderr": "",
+  "duration_seconds": 1.5,
+  "source_sha256": "68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf",
+  "source_sha256_after": "68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf",
+  "executed_at": "2026-11-08T07:35:45.507257+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

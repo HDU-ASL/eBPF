@@ -1,0 +1,31 @@
+{
+  "command": "CUA browser verification of event pages against existing loopback UI/API; readonly searches",
+  "source_sha256": "572d30533788c539d3db0a18b0a714bb4efafbd8702910155c0d1eb8872d83ec",
+  "verification_mode": "fixture",
+  "scope": "Front-end pagination on recorded live-origin rows; not new live collection or real_model validation",
+  "environment": "Windows local / Vue dev http://127.0.0.1:5173 / existing API8000",
+  "checks": [],
+  "run_id": "20261108T081300Z-event-pagination",
+  "executed_at": "2026-11-08T08:23:09.006982+00:00",
+  "source_sha256_after": "7a99fd8cd154cf66849c15ff7c0ba365e5ad50afd80fdcadbf405f485888d683",
+  "source_changed_during_review": true,
+  "environment_id": "windows-local-01",
+  "environment_snapshot": "environment.json",
+  "environment_sha256": "89c48c491acb590d21915e5743029cab22d415f62bfdc947b9c5f80fea76edff",
+  "final_build": "artifacts/20261108T082133Z-web-check-c3c5a1",
+  "changed_files": [
+    "web/src/App.vue",
+    "web/src/EventPager.vue",
+    "docs/frontend-workbench.md",
+    "progress/HANDOFF.md"
+  ],
+  "versions": {
+    "contract_version": 1,
+    "agent_version": "0.1.0",
+    "rule_version": "1.0.0",
+    "algorithm_version": "1.0.0",
+    "service_profile_version": "1.0.0",
+    "prompt_version": "2",
+    "tool_version": "1"
+  }
+}

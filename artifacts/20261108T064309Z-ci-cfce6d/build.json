@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "host-agent-linux-amd64": "ba1d4b4e04628361b190c46d9e47560d6b3ad798a42f4b9a11b41d47f2e784ff",
+    "host-agent-windows-amd64.exe": "e049c69587336c5d7d0cc7518bf8dc7715aa14ce66040a88cab3a855a3dcc626",
+    "live-helper-linux-amd64": "a0d9228b99b48a9a7f317f2eaa4b19804bece245ba7c65c58edce1a1f902d5fa",
+    "sensor_bpfel.o": "6e3cdd375eee761ee2bcdf4ec883a072d4200755b48e6cf0cf8fe0b2dfac272e"
+  },
+  "generated_bpf2go_artifacts": {},
+  "source_sha256": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901",
+  "source_sha256_after": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901",
+  "source_changed_during_build": false,
+  "kernel_verification": "not_run",
+  "go": "1.24.7",
+  "cilium_ebpf": "0.19.0",
+  "compiler": "Zig 0.14.1",
+  "actual_toolchain": {
+    "go": "go version go1.24.7 windows/amd64",
+    "compiler": "0.14.1"
+  }
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "name": "helper-transfer-stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "remote_bytes": 0,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "agent-ready.json",
+    "sha256": "7233cb29605928de6f0446fc8471c81922800c7373cbc68ab44716153abc9aaf",
+    "bytes": 175,
+    "remote_bytes": 175,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "helper-worker-stdout.log",
+    "sha256": "87ba1dad101489eed9b2c4f2ad900097355645e10a212cb6f0de1c3824a56da0",
+    "bytes": 79,
+    "remote_bytes": 79,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "spool-scope.json",
+    "sha256": "8b62e09478e5d60502e293a3940b8627dc355889faed2c7c177a9ee43bcac184",
+    "bytes": 487,
+    "remote_bytes": 487,
+    "remote_mtime": 1794131738
+  },
+  {
+    "name": "helper-relay-stdout.log",
+    "sha256": "92ccd84c5ea920968d9c6efd0271d8da7a843974af05862d687d87f50fdf26ad",
+    "bytes": 143,
+    "remote_bytes": 143,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "helper-relay-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16,
+    "remote_bytes": 16,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "live-assertions.json",
+    "sha256": "64ab9d9022f03e03fa64eb103b416af61aaaf8be6e48a34b5c674f6fcb78e238",
+    "bytes": 13013,
+    "remote_bytes": 13013,
+    "remote_mtime": 1794131820
+  },
+  {
+    "name": "fullflow-handoff.json",
+    "sha256": "5d7520cbdebab525f45eb672818edef68c68a7d66695170fb9d7d406d2a05a95",
+    "bytes": 24240,
+    "remote_bytes": 24240,
+    "remote_mtime": 1794131820
+  },
+  {
+    "name": "helper-file-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16,
+    "remote_bytes": 16,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "helper-worker-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16,
+    "remote_bytes": 16,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "remote_bytes": 0,
+    "remote_mtime": 1794132153
+  },
+  {
+    "name": "flush-stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "remote_bytes": 0,
+    "remote_mtime": 1794131768
+  },
+  {
+    "name": "flush-stdout.log",
+    "sha256": "91ce694ef01b0191d3dcb1d885107f082fc3906a0b371b8c5a225d58be7ed1c6",
+    "bytes": 131,
+    "remote_bytes": 131,
+    "remote_mtime": 1794131768
+  },
+  {
+    "name": "startup-status.json",
+    "sha256": "ebfe64f389efd7f3fc8f23a8984fcc0ce3174f93e6710e8f23c701ef111cf613",
+    "bytes": 219,
+    "remote_bytes": 219,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "helper-transfer-stdout.log",
+    "sha256": "317d2b64854bcf38060559f791fd7829668955a109d16eb6b313127b0691bbbf",
+    "bytes": 208,
+    "remote_bytes": 208,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "kernel-environment.json",
+    "sha256": "5c0c3127909e9939963837cca22e7dbc7510d29bf2d7192a489a0b101b615842",
+    "bytes": 60834,
+    "remote_bytes": 60834,
+    "remote_mtime": 1794131729
+  },
+  {
+    "name": "helper-truth.json",
+    "sha256": "6791f18ba4ff13b7aefd51268273a398fb1e18ab776018e7572c86b75e1c4aa5",
+    "bytes": 1708,
+    "remote_bytes": 1708,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "fullflow-handoff-status.json",
+    "sha256": "39c88a6c9aa042cb5f84da2f449fd6db312e75f766d9996a86809a46d7bca28a",
+    "bytes": 76,
+    "remote_bytes": 76,
+    "remote_mtime": 1794132144
+  },
+  {
+    "name": "flush-status.json",
+    "sha256": "5b7d8726b9d5de6eef8c635c8d42facc0bd2395c5ab5fdbea3f8f655d37de56c",
+    "bytes": 68,
+    "remote_bytes": 68,
+    "remote_mtime": 1794131768
+  },
+  {
+    "name": "events.jsonl",
+    "sha256": "fc3046355f98c3f5805ee925d10666bf2cdc465cd741f62d759e674bdba1eeb4",
+    "bytes": 1060778,
+    "remote_bytes": 1060778,
+    "remote_mtime": 1794131743
+  },
+  {
+    "name": "manifest.json",
+    "sha256": "f118eb1397291cec5faced7b8eccf096aff63da983abc9aa725e0d3679e85d94",
+    "bytes": 924,
+    "remote_bytes": 924,
+    "remote_mtime": 1794132153
+  },
+  {
+    "name": "live-assets.json",
+    "sha256": "b262a6011abd79777d2b7f98df4b8695bec89d6de7ee6edb855688e0ee4bf5a7",
+    "bytes": 288,
+    "remote_bytes": 288,
+    "remote_mtime": 1794131729
+  },
+  {
+    "name": "agent.log",
+    "sha256": "0da31e1ba3ba22effa64bf548244d68a6bca56a5401d2a9527e3b947630b017c",
+    "bytes": 317,
+    "remote_bytes": 317,
+    "remote_mtime": 1794131738
+  },
+  {
+    "name": "fullflow-release.json",
+    "sha256": "71e73f80a5952e961c0e9b89e88ad8d251d5d3d145b5c710b1568a3b3bbb6557",
+    "bytes": 71,
+    "remote_bytes": 71,
+    "remote_mtime": 1794132140
+  },
+  {
+    "name": "results.json",
+    "sha256": "f8f14187a794595d12c6b49c76fac03074bba26888f38e7a4a3aed8b06836dad",
+    "bytes": 454,
+    "remote_bytes": 454,
+    "remote_mtime": 1794132153
+  },
+  {
+    "name": "helper-worker-stderr.log",
+    "sha256": "fc3d8b4b0e33fb1f31463b9d9cd99f48ffe46527b94f1c91b780c6cea56d1e4d",
+    "bytes": 20,
+    "remote_bytes": 20,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "helper-file-stdout.log",
+    "sha256": "25dcd813e23c36f477690b97fa01c9b62a85f1e4b6415804515fed8e1f358dac",
+    "bytes": 694,
+    "remote_bytes": 694,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "live-alerts.json",
+    "sha256": "cf38f9005db4528b2bc3fb42a7de745d44f2ed4dbaf0b3a8b909f526d2a3c78f",
+    "bytes": 16509,
+    "remote_bytes": 16509,
+    "remote_mtime": 1794131820
+  },
+  {
+    "name": "helper-transfer-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16,
+    "remote_bytes": 16,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "stdout.log",
+    "sha256": "9b71d85fd5c7bf92748c2fc49066ac61c548930adea9b2a22d65fe477481563b",
+    "bytes": 95,
+    "remote_bytes": 95,
+    "remote_mtime": 1794132153
+  },
+  {
+    "name": "environment.json",
+    "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+    "bytes": 61718,
+    "remote_bytes": 61718,
+    "remote_mtime": 1794131726
+  },
+  {
+    "name": "agent-exit.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16,
+    "remote_bytes": 16,
+    "remote_mtime": 1794131744
+  },
+  {
+    "name": "helper-file-stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "remote_bytes": 0,
+    "remote_mtime": 1794131740
+  },
+  {
+    "name": "rule-versions.json",
+    "sha256": "bd28342afdc639bfb760aa1b2c52468bb50c2e29ae2308e0477de09f0a7a3714",
+    "bytes": 1842,
+    "remote_bytes": 1842,
+    "remote_mtime": 1794132153
+  },
+  {
+    "name": "live-alerts-captured.json",
+    "sha256": "5f8b9fbe7f3e5c7ce43784fcc8e2a8b287f135ce65ad4bc0398285fab86cef81",
+    "bytes": 44415,
+    "remote_bytes": 44415,
+    "remote_mtime": 1794131778
+  },
+  {
+    "name": "helper-relay-stderr.log",
+    "sha256": "5fda4575f9751ba66fa56edb43fbf531579a085f16bee456406d6d8fa59efff8",
+    "bytes": 9,
+    "remote_bytes": 9,
+    "remote_mtime": 1794131740
+  }
+]

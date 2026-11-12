@@ -1,0 +1,19 @@
+{
+  "command": "Restart only the absent project detector with explicit existing project DB binding; CAS update PID journal",
+  "exit_code": 0,
+  "prior_pid": 118532,
+  "prior_creation_identity_alive": false,
+  "cause_of_prior_exit": "not established",
+  "new_process": {
+    "name": "detector",
+    "pid": 131372,
+    "identity": {
+      "kind": "windows_creation_filetime",
+      "value": "134385956772671390"
+    },
+    "new_session": false
+  },
+  "other_recorded_processes": "preserved",
+  "source_sha256": "2b91c40e8e68ca253052c3bdcd37a345e69a39e206127d44a18885fb3f7e6528",
+  "recorded_at": "2026-11-08T07:14:39Z"
+}

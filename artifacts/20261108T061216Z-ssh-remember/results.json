@@ -1,0 +1,104 @@
+{
+  "status": "pass",
+  "qualification": "real cloud SSH remembered credential and restart persistence; not sensor acceptance",
+  "verification_modes": {
+    "fixture": "pass: unit/integration/deployment/CI",
+    "live": "pass: actual cloud SSH saved and reused",
+    "sensor_live": "not_run",
+    "real_model": "not_rerun"
+  },
+  "source_sha256": "d091810b4817b517cd14e1b94508ad100f376d6adf597d0100cfc4ddaa48a934",
+  "executed_at": "2026-11-08T06:16:38.884508+00:00",
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "host_name": "cloud-120.55.119.187",
+  "database": {
+    "revision": "0004",
+    "counts": {
+      "events": 106,
+      "hosts": 2,
+      "ssh_hosts": 1,
+      "ssh_saved_credentials": 1
+    },
+    "saved_ciphertext_present": true,
+    "plaintext_password_column": false
+  },
+  "key": {
+    "source": "protected project-private file",
+    "variable_names": [
+      "SSH_VAULT_KEY",
+      "SSH_VAULT_KEY_FILE"
+    ],
+    "value_recorded": false,
+    "windows_private_acl_verified": true,
+    "api_auto_generation": false
+  },
+  "browser_observations": [
+    "Existing cloud profile initially had no saved credential. Entered the already-authorized password once with encrypted-save selected.",
+    "Real SSH authentication succeeded; terminal and host list explicitly reported encrypted credential saved.",
+    "Closed terminal, reopened profile: zero SSH password inputs, direct-connect button enabled.",
+    "Clicked direct-connect without entering any password; real terminal authenticated and reported use of saved credential.",
+    "Closed terminal; backed up PostgreSQL and restarted all owned local app processes.",
+    "After restart: same account, same host, zero password inputs, saved state still visible.",
+    "Clicked direct-connect without any password; actual cloud terminal returned SAVED_AFTER_RESTART_OK and root.",
+    "Disconnected and left the saved-credential connection form ready for the user. Cloud SSH account password was not changed."
+  ],
+  "tests": [
+    {
+      "target": "test-ssh",
+      "evidence": "artifacts/20261108T060929Z-test-ssh-b8196a",
+      "passed": 133,
+      "skipped": 1
+    },
+    {
+      "target": "test-deploy",
+      "evidence": "artifacts/20261108T060931Z-test-deploy-c5cadc",
+      "passed": 52
+    },
+    {
+      "target": "web-check",
+      "evidence": "artifacts/20261108T060931Z-web-check-1aeb95",
+      "status": "pass"
+    },
+    {
+      "target": "ci",
+      "evidence": "artifacts/20261108T061102Z-ci-5dead5",
+      "passed": 660,
+      "skipped": 1,
+      "go": "pass",
+      "contract_cases": 115,
+      "builds": "pass"
+    }
+  ],
+  "skip_reason": "The Windows test identity cannot create a test symbolic link; this specific test was skipped, no system setting or privilege was changed.",
+  "setup_observations": [
+    {
+      "phase": "first key-provision attempt",
+      "status": "failed",
+      "detail": "A relative path was passed to the repository path guard; no key was created. The shell initially did not stop on the error."
+    },
+    {
+      "phase": "corrected key-provision",
+      "status": "pass",
+      "detail": "Used an absolute checked path, exclusive creation, stop-on-error, and file-only Windows DACL. Key load/roundtrip and private ACL returned true without printing material."
+    }
+  ],
+  "not_performed": [
+    "Agent installation or loading",
+    "kernel load/attach or behavior acceptance",
+    "model calls",
+    "cloud system configuration changes",
+    "public deployment"
+  ],
+  "screenshots": [
+    "saved-credential-dialog.png",
+    "saved-after-restart.png",
+    "reconnected-after-restart.png"
+  ],
+  "limits": [
+    "Password authentication only",
+    "Saved credentials belong to the saving administrator",
+    "Single API process terminals",
+    "No automatic master-key rotation",
+    "Original key is required to decrypt existing ciphertext"
+  ]
+}

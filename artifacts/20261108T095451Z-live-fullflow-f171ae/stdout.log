@@ -1,0 +1,5 @@
+{"phase": "preflight_pass", "native_assets_verified": true}
+{"phase": "simulating", "release_file": ".local\\fullflow-20261108T095451Z-live-fullflow-f171ae\\release.json", "validation_environment_file": ".local\\fullflow-20261108T095451Z-live-fullflow-f171ae\\validation-session.json"}
+{"phase": "awaiting_local_analysis", "remote_run": "20261108T095526Z-live-detection-e1d39a", "handoff": "live-handoff.json"}
+{"phase": "restoring_rules", "remote_run": "20261108T095526Z-live-detection-e1d39a"}
+{"phase": "live_complete", "rules_restored": true, "model_verification": "separate live-model evidence required"}

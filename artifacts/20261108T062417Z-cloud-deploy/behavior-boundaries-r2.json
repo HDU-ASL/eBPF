@@ -1,0 +1,24 @@
+{
+  "positive_read_event_ids": [
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:0b2f003c-4739-4823-b876-9c0967d88a28:29",
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:0b2f003c-4739-4823-b876-9c0967d88a28:30"
+  ],
+  "EOF_event_ids": [
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:0b2f003c-4739-4823-b876-9c0967d88a28:31"
+  ],
+  "failed_open_event_ids": [
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:0b2f003c-4739-4823-b876-9c0967d88a28:36"
+  ],
+  "O_PATH_event_ids": [
+    "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:0b2f003c-4739-4823-b876-9c0967d88a28:33"
+  ],
+  "lifecycle_quality": "unconfirmed",
+  "inode_reuse_not_upgraded": true,
+  "status": "pass",
+  "scope": "Manual additional checks against actual live file helper truth; no replacement for long-term/lifecycle research",
+  "collector_self_events": {
+    "20261108T064554Z-live-process-c812ce": 0,
+    "20261108T064606Z-live-file-9c3eb3": 0,
+    "20261108T064619Z-live-tcp-d9e3aa": 0
+  }
+}

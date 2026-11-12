@@ -1,0 +1,10 @@
+?   	hostsec/agent/cmd/contract-check	[no test files]
+ok  	hostsec/agent/cmd/host-agent	4.629s
+?   	hostsec/agent/cmd/object-check	[no test files]
+ok  	hostsec/agent/internal/collector	(cached)
+?   	hostsec/agent/internal/contract	[no test files]
+ok  	hostsec/agent/internal/identity	(cached)
+ok  	hostsec/agent/internal/normalize	(cached)
+ok  	hostsec/agent/internal/record	(cached)
+ok  	hostsec/agent/internal/spool	(cached)
+ok  	hostsec/agent/internal/transport	(cached)

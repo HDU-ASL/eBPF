@@ -1,0 +1,1 @@
+{"status": "pass", "verification_mode": "fixture", "url": "http://127.0.0.1:15173", "credentials_file": ".local/ssh-web-fixture/credentials.json", "ssh_address": "ssh-fixture.test", "ssh_port": 59744, "fingerprint": "SHA256:ijPDr4oxulGjVREsbkFl+Qkiww5k/d4o0JMHOAFzG2M", "qualification": "synthetic SSH shell, no OS commands; isolated PostgreSQL; user app untouched"}

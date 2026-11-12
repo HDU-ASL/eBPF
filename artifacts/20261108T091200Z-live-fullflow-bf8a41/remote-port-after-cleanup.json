@@ -1,0 +1,9 @@
+{
+  "command": "python3 -c 'import socket,json; s=socket.socket(); print(json.dumps({'\"'\"'closed'\"'\"':s.connect_ex(('\"'\"'127.0.0.1'\"'\"',18443))!=0}))'",
+  "exit_code": 0,
+  "stdout": "{\"closed\": true}\n",
+  "stderr": "",
+  "duration_seconds": 0.36,
+  "controller_source_sha256": "3acc54adbb2300b0f745d1a2cbec4af8eb9c08a568394bf5b88da29734229852",
+  "environment_id": "cloud-12976eeb-baac-4c49-af2d-ff91bfdd95bf"
+}

@@ -1,0 +1,72 @@
+{
+  "executed_at": "2026-11-08T05:47:46.279802+00:00",
+  "verification_mode": "fixture",
+  "status": "pass",
+  "source_sha256": "f81bac438d777583fa343dae041580dff27cd98ceb30fdec68301e3b1f21b79e",
+  "qualification": "real SSH protocol and browser terminal against a synthetic test shell; not an external Linux host or kernel acceptance",
+  "browser_actions": [
+    "Original app: existing test1 offers SSH configuration; add-host dialog and Agent status are distinct.",
+    "1280x900 and 390x844 form: no page horizontal overflow; password input masked.",
+    "Fixture app: login, add host, obtain fingerprint, match generated fixture public key, confirm and authenticate.",
+    "Real Paramiko client/server plus WebSocket/xterm: whoami returned fixture-user; echo SSH_WEB_OK returned marker; pwd returned /fixture.",
+    "390px terminal: no horizontal page overflow; resize and close button remained usable; no password input exists in terminal view.",
+    "Shift+Tab moved from terminal input to close; close changed saved host SSH status to disconnected, Agent stayed not_reported.",
+    "Reconnect reused identical host UUID/profile and displayed an empty password field; incorrect password gave a friendly authentication error.",
+    "Correct password reconnected without another host; exit ended SSH and changed host to disconnected.",
+    "Closed test tab, stopped fixture, dropped own UUID DB, removed fixture credentials/key, restored original app login and opened blank add-host form."
+  ],
+  "screenshots": [
+    "ssh-add-desktop.png",
+    "ssh-add-mobile.png",
+    "ssh-terminal-desktop.png",
+    "ssh-terminal-mobile.png",
+    "ssh-disconnected-host.png",
+    "ssh-add-current-app.png"
+  ],
+  "fixture_host_count": 1,
+  "original_application_after": {
+    "revision": "0003",
+    "row_counts": {
+      "events": 106,
+      "observed_facts": 105,
+      "entity_edges": 105,
+      "evidence_snapshots": 0,
+      "analysis_results": 0,
+      "users": 1,
+      "hosts": 1,
+      "ssh_hosts": 0
+    },
+    "readyz": {
+      "status": "ready",
+      "migration": "0003"
+    },
+    "listening_ports": {
+      "8000": true,
+      "5173": true,
+      "18080": false,
+      "15173": false
+    }
+  },
+  "original_user_data_preserved": true,
+  "fixture_cleanup": "pass",
+  "secrets_in_evidence": "none; screenshots exclude authentication values and test passwords/keys have been removed",
+  "warnings": [
+    "Automation could not action the xterm hidden textarea by locator. Current-focus keyboard input succeeded; no product change was needed.",
+    "Same-IP cookies cross port boundaries; fixture login temporarily replaced the browser's original-app cookie. Original account login was restored; no account reset or DB deletion occurred."
+  ],
+  "external_host": {
+    "previous_target": "192.168.5.23:2222",
+    "attempt": "TCP accepted but SSH banner unavailable; no metadata created in original app",
+    "followup": "User explicitly requested no further troubleshooting; waiting for replacement cloud server",
+    "cloud_ssh": "not_run",
+    "kernel_live": "blocked",
+    "real_model": "not_run_in_this_change"
+  },
+  "limits": [
+    "Password authentication only",
+    "Single API process SSH sessions",
+    "No UI to reset a changed saved endpoint/key trust",
+    "No automatic Agent installation",
+    "No real cloud login or Linux kernel behavior qualification in this change"
+  ]
+}

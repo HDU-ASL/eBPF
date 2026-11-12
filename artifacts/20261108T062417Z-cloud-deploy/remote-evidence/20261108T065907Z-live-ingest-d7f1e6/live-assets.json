@@ -1,0 +1,6 @@
+{
+  "agent": "/root/.local/share/hostsec/agent-20261108T062417Z/host-agent",
+  "helper_origin": "packaged_helper",
+  "agent_sha256": "e47ab8e0b67a00082f216f2c52cd0e219bf59a22173866c397a1d64175c70d02",
+  "helper_sha256": "ce96642db445b7c3614853fbf1651730dc5705a0081782b50a5e6684359975d3"
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live.py", line 159, in <module>
+    hold_for_analysis(out,{"host_id":cfg["host_id"],"boot_id":events[0]["boot_id"],
+  File "/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live_handoff.py", line 39, in hold_for_analysis
+    raise TimeoutError("live_analysis_handoff_timeout; existing rule restoration still applies")
+TimeoutError: live_analysis_handoff_timeout; existing rule restoration still applies

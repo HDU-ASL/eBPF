@@ -1,0 +1,53 @@
+{"python_compile": "pass", "go_schema_copy": "equal", "rule_config": "valid", "target_entries": "present", "migration_head": "0004", "historical_0001": "unchanged"}
+
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+.........................................s.............................. [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+..................................................                       [100%]
+============================== warnings summary ===============================
+tests/integration/test_api_boundaries.py::test_login_rejects_cross_site_simple_content_type
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+697 passed, 1 skipped, 1 warning in 68.44s (0:01:08)
+
+{"BTF":"present","kernel_verifier":"not_run","map_capacities":{"connect_requests":2048,"counters":9,"diagnostic_time":1,"events":8388608,"excluded_tgid":1,"exec_requests":1024,"exec_scratch":1,"focus_uid":1,"observed_paths":4096,"open_requests":2048,"socket_owners":4096,"watched_objects":4096},"programs":{"enter_connect":"tracepoint/syscalls/sys_enter_connect","enter_execve":"tracepoint/syscalls/sys_enter_execve","enter_execveat":"tracepoint/syscalls/sys_enter_execveat","enter_open":"tracepoint/syscalls/sys_enter_open","enter_openat":"tracepoint/syscalls/sys_enter_openat","enter_openat2":"tracepoint/syscalls/sys_enter_openat2","exit_connect":"tracepoint/syscalls/sys_exit_connect","exit_execve":"tracepoint/syscalls/sys_exit_execve","exit_execveat":"tracepoint/syscalls/sys_exit_execveat","exit_open":"tracepoint/syscalls/sys_exit_open","exit_openat":"tracepoint/syscalls/sys_exit_openat","exit_openat2":"tracepoint/syscalls/sys_exit_openat2","process_exec":"raw_tracepoint/sched_process_exec","process_exit":"raw_tracepoint/sched_process_exit","process_fork":"raw_tracepoint/sched_process_fork","security_open":"fentry/security_file_open","sock_state":"raw_tracepoint/inet_sock_set_state","tcp_connect":"fentry/tcp_v4_connect","vfs_read_exit":"fexit/vfs_read","vfs_write_exit":"fexit/vfs_write"}}
+{"bpf2go":"not_run_platform","detail":"cilium 0.19.0 bpf2go excludes Windows; real Linux generation remains a gate"}
+{"compiled": {"host-agent-linux-amd64": "e47ab8e0b67a00082f216f2c52cd0e219bf59a22173866c397a1d64175c70d02", "host-agent-windows-amd64.exe": "d5bdb8e1b751703a17647d105d19abbfca81fb780ef0ff8e5516eb0547f5e0c2", "live-helper-linux-amd64": "ce96642db445b7c3614853fbf1651730dc5705a0081782b50a5e6684359975d3", "sensor_bpfel.o": "6e3cdd375eee761ee2bcdf4ec883a072d4200755b48e6cf0cf8fe0b2dfac272e"}, "kernel_verification": "not_run"}
+
+?   	hostsec/agent/cmd/contract-check	[no test files]
+ok  	hostsec/agent/cmd/host-agent	(cached)
+?   	hostsec/agent/cmd/object-check	[no test files]
+ok  	hostsec/agent/internal/collector	(cached)
+?   	hostsec/agent/internal/contract	[no test files]
+ok  	hostsec/agent/internal/identity	(cached)
+ok  	hostsec/agent/internal/normalize	(cached)
+ok  	hostsec/agent/internal/record	(cached)
+ok  	hostsec/agent/internal/spool	(cached)
+ok  	hostsec/agent/internal/transport	(cached)
+
+TypeScript/AJV validated 115 golden cases; uint64 fields remain strings
+
+vite v6.3.6 building for production...
+transforming...
+✓ 604 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.36 kB │ gzip:   0.29 kB
+dist/assets/butterfly-specimens-oYGytevO.png    1,275.33 kB
+dist/assets/natural-history-paper-CijPchqI.png  6,151.66 kB
+dist/assets/index-U7Mg6GmR.css                     44.89 kB │ gzip:  10.49 kB
+dist/assets/_commonjsHelpers-CqkleIqs.js            0.12 kB │ gzip:   0.13 kB
+dist/assets/addon-fit-CevVMrUA.js                   1.81 kB │ gzip:   0.83 kB
+dist/assets/index-BdXsh-d3.js                     144.41 kB │ gzip:  52.92 kB
+dist/assets/xterm-D6Mng-DB.js                     291.27 kB │ gzip:  72.67 kB
+dist/assets/cytoscape.esm-C7GKQNGl.js             442.45 kB │ gzip: 141.91 kB
+dist/assets/charts-CxtbgrVQ.js                    482.73 kB │ gzip: 162.51 kB
+✓ built in 3.78s

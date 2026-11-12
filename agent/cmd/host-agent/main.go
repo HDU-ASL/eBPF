@@ -35,7 +35,7 @@ func uuid() string {
 }
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: host-agent version|doctor|run --config FILE")
+		fmt.Fprintln(os.Stderr, "usage: host-agent version|doctor|run|flush --config FILE")
 		os.Exit(2)
 	}
 	switch os.Args[1] {
@@ -52,6 +52,10 @@ func main() {
 		}
 	case "run":
 		if err := run(); err != nil {
+			fatal(err)
+		}
+	case "flush":
+		if err := flushCommand(); err != nil {
 			fatal(err)
 		}
 	case "selftest":
@@ -91,6 +95,7 @@ func run() error {
 	fs := flag.NewFlagSet("run", flag.ExitOnError)
 	configPath := fs.String("config", "/etc/host-agent/config.json", "protected configuration")
 	output := fs.String("jsonl", "", "optional local live JSONL evidence")
+	readyPath := fs.String("ready-file", "", "exclusive readiness marker after probes attach and ring reader opens")
 	_ = fs.Parse(os.Args[2:])
 	data, err := os.ReadFile(*configPath)
 	if err != nil {
@@ -132,7 +137,7 @@ func run() error {
 	collected := make(chan error, 1)
 	go func() {
 		defer close(events)
-		err := collector.RunContext(ctx, cfg.BPFObject, cfg.FocusUID, func(r record.Raw) error {
+		err := collector.RunContextWithReady(ctx, cfg.BPFObject, cfg.FocusUID, func(r record.Raw) error {
 			event, err := n.Event(r)
 			if err != nil {
 				q.RecordLoss("normalization_error")
@@ -151,7 +156,7 @@ func run() error {
 				q.RecordLoss("agent_decode_queue_overflow")
 				return nil
 			}
-		}, q.Kernel)
+		}, func() error { return writeReady(*readyPath, n.Host, n.Epoch) }, q.Kernel)
 		if errors.Is(err, context.Canceled) {
 			// Already decoded events are drained below. The remaining kernel
 			// buffer was not acknowledged and its unknown extent stays explicit.

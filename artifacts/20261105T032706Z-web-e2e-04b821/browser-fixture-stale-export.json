@@ -1,0 +1,291 @@
+{
+  "mode": "fixture",
+  "injected_responses": {
+    "alert_evidence_version": 2,
+    "graph_http_status": 503
+  },
+  "database_mutated": false,
+  "export": {
+    "alert": {
+      "id": "alert-79659b0d0b756a96f4cedaa32a5e9105",
+      "scope": [
+        "replay-eedcf0eac8cc41a0a2d790e498795d99",
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "rule_id": "DET-SF-01",
+      "category": "sensitive_file",
+      "severity": "high",
+      "context_id": "process:p1",
+      "object_ids": [
+        "f1"
+      ],
+      "subject_ids": [
+        "p1"
+      ],
+      "access_state": "read_confirmed",
+      "match_status": "matched",
+      "rule_version": "1.0.0",
+      "evidence_level": "candidate",
+      "seed_event_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ],
+      "algorithm_version": "1.0.0",
+      "allowlist_version": "1.0.0",
+      "event_time_mono_ns": "2000000000",
+      "matched_conditions": [
+        "sensitive_target",
+        "unexpected_subject",
+        "read_confirmed"
+      ],
+      "missing_conditions": [
+        "lifecycle_unconfirmed"
+      ],
+      "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+      "supporting_edge_ids": [
+        "edge-9321f75c5ede7930d18ea42322a26026",
+        "edge-b60d31f86d08a044164b3fb42cf93272"
+      ],
+      "supporting_fact_ids": [
+        "fact-9321f75c5ede7930d18ea42322a26026",
+        "fact-b60d31f86d08a044164b3fb42cf93272"
+      ],
+      "evidence_fingerprint": "5389c3575dadd504b308fa48d3538893d1d580337e5b0f52fe39ccae2f74ac39",
+      "capture_quality_summary": [
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "synthetic-scoped-sync-vfs",
+          "truncated": false
+        },
+        {
+          "flags": [],
+          "errors": [],
+          "coverage": "synthetic-scoped-sync-vfs",
+          "truncated": false
+        }
+      ],
+      "service_profile_version": "1.0.0",
+      "space": "replay-eedcf0eac8cc41a0a2d790e498795d99",
+      "host_id": "11111111-1111-4111-8111-111111111111",
+      "boot_id": "22222222-2222-4222-8222-222222222222",
+      "incident_id": "incident-6136af63c29ef2119653f21eecac1aa6",
+      "status": "new",
+      "review_version": 1,
+      "evidence_version": 2,
+      "hits": [
+        "db3fd2a09ac496957c25142805323ec03e959a1e48caf7c9463a34d60af3efec"
+      ],
+      "facts": [
+        {
+          "text": "entity-0496af0eb1b2db02aa74cfb898827447 exec entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+          "action": "exec",
+          "result": {
+            "status": "executed"
+          },
+          "fact_id": "fact-b60d31f86d08a044164b3fb42cf93272",
+          "version": 1,
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+          ],
+          "object_id": "entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+          "subject_id": "entity-0496af0eb1b2db02aa74cfb898827447",
+          "event_time_mono_ns": "1000000000"
+        },
+        {
+          "text": "entity-a2e9f6fcf90c225c6dba55c709efc8cf read entity-23fb988eb8a63331265631390db73d70 (64 bytes)",
+          "action": "read",
+          "result": {
+            "errno": null,
+            "status": "succeeded",
+            "return_value": "64"
+          },
+          "fact_id": "fact-9321f75c5ede7930d18ea42322a26026",
+          "version": 1,
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "object_id": "entity-23fb988eb8a63331265631390db73d70",
+          "subject_id": "entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+          "event_time_mono_ns": "2000000000"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "ff5a66cc-1e8e-4ad5-9d51-2461acf5ce4c",
+          "status": "partial",
+          "snapshot_id": "snapshot-d8f5a4e7f59145092a96ae9c438dd0be"
+        }
+      ]
+    },
+    "analysis": {
+      "id": "ff5a66cc-1e8e-4ad5-9d51-2461acf5ce4c",
+      "alert_id": "alert-79659b0d0b756a96f4cedaa32a5e9105",
+      "status": "partial",
+      "error_code": null,
+      "snapshot_id": "snapshot-d8f5a4e7f59145092a96ae9c438dd0be",
+      "snapshot_evidence_version": 1,
+      "current_evidence_version": 2,
+      "evidence_current": false,
+      "budget": {
+        "tools": 1,
+        "events": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+        ],
+        "rounds": 2,
+        "repairs": 0,
+        "tool_bytes": 4435,
+        "input_tokens": 300,
+        "output_tokens": 120,
+        "unknown_reservations": 0
+      },
+      "provider_mode": "fake",
+      "model": "fixture-e2e",
+      "result": {
+        "facts": [
+          {
+            "text": "entity-0496af0eb1b2db02aa74cfb898827447 exec entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-b60d31f86d08a044164b3fb42cf93272",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+            "subject_id": "entity-0496af0eb1b2db02aa74cfb898827447",
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "text": "entity-a2e9f6fcf90c225c6dba55c709efc8cf read entity-23fb988eb8a63331265631390db73d70 (64 bytes)",
+            "action": "read",
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "fact_id": "fact-9321f75c5ede7930d18ea42322a26026",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-23fb988eb8a63331265631390db73d70",
+            "subject_id": "entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "model": "fixture-e2e",
+        "job_id": "ff5a66cc-1e8e-4ad5-9d51-2461acf5ce4c",
+        "case_id": "alert-79659b0d0b756a96f4cedaa32a5e9105",
+        "summary": "<img src=x onerror=\"window.__injected=1\">",
+        "hypotheses": [],
+        "snapshot_id": "snapshot-d8f5a4e7f59145092a96ae9c438dd0be",
+        "facts_source": "backend_templates",
+        "tool_version": "1",
+        "evidence_gaps": [
+          {
+            "code": "FIXTURE_PROVIDER",
+            "description": "本结果仅为模拟格式验证，未调用真实模型。"
+          }
+        ],
+        "provider_mode": "fake",
+        "observed_edges": [
+          {
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "source": "entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+            "target": "entity-23fb988eb8a63331265631390db73d70",
+            "edge_id": "edge-9321f75c5ede7930d18ea42322a26026",
+            "version": 1,
+            "edge_type": "read",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-0496af0eb1b2db02aa74cfb898827447",
+            "target": "entity-a2e9f6fcf90c225c6dba55c709efc8cf",
+            "edge_id": "edge-b60d31f86d08a044164b3fb42cf93272",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          }
+        ],
+        "prompt_version": "1",
+        "summary_source": "fake_generated",
+        "analysis_status": "partial",
+        "semantic_review": "required_for_natural_language",
+        "analysis_version": 1,
+        "backend_coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 2,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "observed_edge_ids": [
+          "edge-9321f75c5ede7930d18ea42322a26026",
+          "edge-b60d31f86d08a044164b3fb42cf93272"
+        ],
+        "timeline_fact_ids": [
+          "fact-b60d31f86d08a044164b3fb42cf93272",
+          "fact-9321f75c5ede7930d18ea42322a26026"
+        ],
+        "recommended_checks": [
+          "复核原始事件"
+        ],
+        "technique_mappings": [],
+        "timeline_order_basis": "event_mono_ns_sequence_event_id_fact_id",
+        "model_analysis_status": "partial",
+        "backend_missing_conditions": [
+          "lifecycle_unconfirmed"
+        ],
+        "timeline_order_is_causality": false
+      },
+      "tool_audit": [
+        {
+          "tool": "get_alert",
+          "status": "ok",
+          "arguments": {},
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0,
+          "tool_version": "1",
+          "provider_mode": "fake",
+          "returned_edge_ids": [
+            "edge-9321f75c5ede7930d18ea42322a26026",
+            "edge-b60d31f86d08a044164b3fb42cf93272"
+          ],
+          "returned_fact_ids": [
+            "fact-9321f75c5ede7930d18ea42322a26026",
+            "fact-b60d31f86d08a044164b3fb42cf93272"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ]
+        }
+      ],
+      "template_facts": []
+    }
+  }
+}

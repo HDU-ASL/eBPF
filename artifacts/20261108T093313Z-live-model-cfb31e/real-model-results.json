@@ -1,0 +1,167 @@
+{
+  "status": "fail",
+  "verification_mode": "real_model",
+  "evidence_origin": "live",
+  "scope": "technical flow on four explicit live candidates; valid partial publication retains evidence gaps; not complete P0 acceptance",
+  "technical_completed": false,
+  "strict_complete": false,
+  "evidence_complete": false,
+  "analysis_evidence_status": "partial",
+  "reports": [
+    {
+      "category": "reverse_shell",
+      "alert_id": "alert-a327a59cea7b0a1e131dd02247f279a7",
+      "prior_job_ids": [
+        "4245d8f5-6c22-4b18-b95c-347d8aea4aaf"
+      ],
+      "prior_config_hashes": [
+        "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b"
+      ],
+      "status": "fail",
+      "technical_completed": false,
+      "job_id": "13ee6b31-f6ad-4b5e-b903-6f61eb3f69a3",
+      "snapshot_id": "snapshot-091972dd0b1a5987bc79b8ff683f5159",
+      "config_hash": "c6fc9f5dba737b753f9440a1e79f8305c8856cd6d40d54587bd317fddbadccdd",
+      "job_status": "failed",
+      "evidence": "live-model-reverse_shell.json",
+      "error_code": "analysis_validation_failed",
+      "code": "independent_analyzer_did_not_publish"
+    },
+    {
+      "category": "sensitive_file",
+      "alert_id": "alert-0227f97aad9a3ff057a4c2986e7ceabf",
+      "prior_job_ids": [
+        "435bfa40-839c-4708-9890-58783eeecedc"
+      ],
+      "prior_config_hashes": [
+        "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b"
+      ],
+      "status": "pass",
+      "technical_completed": true,
+      "job_id": "6b24ba30-f5fa-4839-9a6a-4ce39a590e7d",
+      "snapshot_id": "snapshot-35a54d3893694bea752617a229e55a80",
+      "config_hash": "c6fc9f5dba737b753f9440a1e79f8305c8856cd6d40d54587bd317fddbadccdd",
+      "job_status": "partial",
+      "evidence": "live-model-sensitive_file.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "6b24ba30-f5fa-4839-9a6a-4ce39a590e7d:1",
+      "lease_token": 1,
+      "snapshot_digest": "4339d430b8c81253d05560e64b68c7f7acbd8516ffa80b21772d530f2b6c4d1b",
+      "snapshot_event_count": 1084,
+      "tool_context_limited": false,
+      "seed_events_served": true,
+      "model_evidence_gap_codes": [
+        "content_read_unobserved",
+        "file_identity_incomplete"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "content_read_unobserved",
+        "file_identity_incomplete",
+        "lifecycle_unconfirmed",
+        "object_unknown"
+      ],
+      "model_analysis_status": "partial"
+    },
+    {
+      "category": "download_execute",
+      "alert_id": "alert-281b2279c564bbe893d12b12f06dea68",
+      "prior_job_ids": [
+        "829b9388-07cc-4f49-bad5-4b95f15e4f46"
+      ],
+      "prior_config_hashes": [
+        "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b"
+      ],
+      "status": "pass",
+      "technical_completed": true,
+      "job_id": "f3e9f905-2408-4b6e-be2b-ffd1bca1b234",
+      "snapshot_id": "snapshot-7ac7224d86b4123b285c2913ea61064f",
+      "config_hash": "c6fc9f5dba737b753f9440a1e79f8305c8856cd6d40d54587bd317fddbadccdd",
+      "job_status": "partial",
+      "evidence": "live-model-download_execute.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "f3e9f905-2408-4b6e-be2b-ffd1bca1b234:1",
+      "lease_token": 1,
+      "snapshot_digest": "8210558a9c6d4db4dd8c60652f94bc294f0a6a6c6ee65b5ad882d60c8bece076",
+      "snapshot_event_count": 1101,
+      "tool_context_limited": false,
+      "seed_events_served": true,
+      "model_evidence_gap_codes": [
+        "network_content_origin_unproven",
+        "lifecycle_unconfirmed"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "lifecycle_unconfirmed",
+        "network_content_origin_unproven",
+        "path_unknown"
+      ],
+      "model_analysis_status": "partial"
+    },
+    {
+      "category": "web_command",
+      "alert_id": "alert-7557662dfea29dfd5b891e7ac43badc5",
+      "prior_job_ids": [
+        "e5f27aad-101e-4c5d-87d6-8cf6f91cb1e4"
+      ],
+      "prior_config_hashes": [
+        "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b"
+      ],
+      "status": "pass",
+      "technical_completed": true,
+      "job_id": "6f721820-b9fc-43e8-a0dc-218061e483f4",
+      "snapshot_id": "snapshot-5c346318a4d95eefd923f4691b48b5d1",
+      "config_hash": "c6fc9f5dba737b753f9440a1e79f8305c8856cd6d40d54587bd317fddbadccdd",
+      "job_status": "partial",
+      "evidence": "live-model-web_command.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "6f721820-b9fc-43e8-a0dc-218061e483f4:1",
+      "lease_token": 1,
+      "snapshot_digest": "b6ab17a814fe55e3f2fa47896200bedd180fb6dc4fbd1cf20254b2f47ca44897",
+      "snapshot_event_count": 1078,
+      "tool_context_limited": false,
+      "seed_events_served": true,
+      "model_evidence_gap_codes": [
+        "HTTP_ENTRY_UNOBSERVED",
+        "truncated"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "HTTP_ENTRY_UNOBSERVED",
+        "persistent_webshell_unproven",
+        "truncated"
+      ],
+      "model_analysis_status": "partial"
+    }
+  ],
+  "retry_live_flow": true,
+  "live_run_name": "20261108T092236Z-live-detection-e399b9",
+  "run_id": "9cf08401a9f5471096cb155aba8dbcb1"
+}

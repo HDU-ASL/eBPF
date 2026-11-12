@@ -1,0 +1,19 @@
+{
+  "status": "fail",
+  "duration_seconds": 758.6016797869997,
+  "commands": [
+    {
+      "command": [
+        "/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python",
+        "scripts/live.py",
+        "live-detection"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts/20261108T092236Z-live-detection-e399b9/stdout.log",
+    "artifacts/20261108T092236Z-live-detection-e399b9/stderr.log"
+  ]
+}

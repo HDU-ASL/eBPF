@@ -1,0 +1,110 @@
+{
+  "alert": {
+    "id": "alert-6db876c730e5ed1cee49059ccc84bd21",
+    "scope": [
+      "replay-selection-2344905c7737489bbe84c2534a8321b8",
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    "rule_id": "DET-SF-01",
+    "category": "sensitive_file",
+    "severity": "high",
+    "context_id": "process:first",
+    "object_ids": [
+      "first-file"
+    ],
+    "subject_ids": [
+      "first"
+    ],
+    "access_state": "read_confirmed",
+    "match_status": "matched",
+    "rule_version": "1.0.0",
+    "evidence_level": "candidate",
+    "seed_event_ids": [
+      "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+      "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+    ],
+    "algorithm_version": "1.0.0",
+    "allowlist_version": "1.0.0",
+    "event_time_mono_ns": "2000000000",
+    "matched_conditions": [
+      "sensitive_target",
+      "unexpected_subject",
+      "read_confirmed"
+    ],
+    "missing_conditions": [
+      "lifecycle_unconfirmed"
+    ],
+    "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+    "supporting_edge_ids": [
+      "edge-0106484c76b8b7c1497c21d55c60d12a",
+      "edge-3491c68621b63b6661a39eaff73edf2b"
+    ],
+    "supporting_fact_ids": [
+      "fact-0106484c76b8b7c1497c21d55c60d12a",
+      "fact-3491c68621b63b6661a39eaff73edf2b"
+    ],
+    "evidence_fingerprint": "0885152607d486a4728de8033d592ea8da2d97a1b92fd55f8597f2ab04687be5",
+    "capture_quality_summary": [
+      {
+        "flags": [],
+        "errors": [],
+        "coverage": "synthetic-scoped-sync-vfs",
+        "truncated": false
+      },
+      {
+        "flags": [],
+        "errors": [],
+        "coverage": "synthetic-scoped-sync-vfs",
+        "truncated": false
+      }
+    ],
+    "service_profile_version": "1.0.0",
+    "space": "replay-selection-2344905c7737489bbe84c2534a8321b8",
+    "host_id": "11111111-1111-4111-8111-111111111111",
+    "boot_id": "22222222-2222-4222-8222-222222222222",
+    "incident_id": "incident-4693cf399932353ba68e7d1a6b3a6087",
+    "status": "new",
+    "review_version": 1,
+    "evidence_version": 1,
+    "hits": [
+      "dcb20028861b9ac20038a049417ec75c832c12f20bd7fac4740b57420c5b68d8"
+    ],
+    "facts": [
+      {
+        "text": "entity-f5166cfaa1a543ac755f333e37e74f9b exec entity-8d690be13b710c4aef9ec8624dc02e29",
+        "action": "exec",
+        "result": {
+          "status": "executed"
+        },
+        "fact_id": "fact-3491c68621b63b6661a39eaff73edf2b",
+        "version": 1,
+        "event_ids": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+        ],
+        "object_id": "entity-8d690be13b710c4aef9ec8624dc02e29",
+        "subject_id": "entity-f5166cfaa1a543ac755f333e37e74f9b",
+        "event_time_mono_ns": "1000000000"
+      },
+      {
+        "text": "entity-8d690be13b710c4aef9ec8624dc02e29 read entity-4209f02255f4daea914408cafa4174f0 (64 bytes)",
+        "action": "read",
+        "result": {
+          "errno": null,
+          "status": "succeeded",
+          "return_value": "64"
+        },
+        "fact_id": "fact-0106484c76b8b7c1497c21d55c60d12a",
+        "version": 1,
+        "event_ids": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+        ],
+        "object_id": "entity-4209f02255f4daea914408cafa4174f0",
+        "subject_id": "entity-8d690be13b710c4aef9ec8624dc02e29",
+        "event_time_mono_ns": "2000000000"
+      }
+    ],
+    "analyses": []
+  },
+  "analysis": null
+}

@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "duration_seconds": 3.3439999999827705,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/ssh_web_fixture.py",
+        "stop"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T054450Z-ssh-web-fixture-stop-a1d0e4\\stdout.log",
+    "artifacts\\20261108T054450Z-ssh-web-fixture-stop-a1d0e4\\stderr.log"
+  ]
+}

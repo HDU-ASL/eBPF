@@ -38,9 +38,12 @@ services:
     command: [python, -m, uvicorn, backend.app.api.main:app, --host, 0.0.0.0, --port, '8000']
     depends_on: {migrate: {condition: service_completed_successfully}}
     healthcheck: {test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz')"], interval: 5s, timeout: 3s, retries: 10}
-    secrets: [db_password, model_key]
+    secrets: [db_password, model_key, ssh_vault_key]
     environment:
       <<: *database
+      SSH_ALLOWED_ORIGINS: ${SSH_ALLOWED_ORIGINS:-https://localhost:8443,https://127.0.0.1:8443}
+      SSH_VAULT_KEY_FILE: /run/secrets/ssh_vault_key
+      MODEL_PROTOCOL: ${MODEL_PROTOCOL:-openai}
       MODEL_BASE_URL: ${MODEL_BASE_URL:-}
       MODEL_ID: ${MODEL_ID:-}
       MODEL_API_KEY_FILE: /run/secrets/model_key
@@ -54,6 +57,7 @@ services:
     secrets: [db_password, model_key]
     environment:
       <<: *database
+      MODEL_PROTOCOL: ${MODEL_PROTOCOL:-openai}
       MODEL_BASE_URL: ${MODEL_BASE_URL:-}
       MODEL_ID: ${MODEL_ID:-}
       MODEL_API_KEY_FILE: /run/secrets/model_key
@@ -78,6 +82,7 @@ services:
     logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
 volumes: {pgdata: {}}
 secrets:
+  ssh_vault_key: {file: ../.local/deploy/ssh_vault_key}
   db_password: {file: ../.local/deploy/db_password}
   admin_password: {file: ../.local/deploy/admin_password}
   model_key: {file: ../.local/deploy/model_key}

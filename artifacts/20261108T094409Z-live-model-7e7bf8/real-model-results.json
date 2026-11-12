@@ -1,0 +1,169 @@
+{
+  "status": "partial",
+  "verification_mode": "real_model",
+  "evidence_origin": "live",
+  "scope": "technical flow on four explicit live candidates; valid partial publication retains evidence gaps; not complete P0 acceptance",
+  "technical_completed": true,
+  "strict_complete": false,
+  "evidence_complete": false,
+  "analysis_evidence_status": "partial",
+  "reports": [
+    {
+      "category": "reverse_shell",
+      "alert_id": "alert-936c8ef99fb4deb16762b45e43c31fab",
+      "prior_job_ids": [],
+      "prior_config_hashes": [],
+      "status": "pass",
+      "technical_completed": true,
+      "job_id": "ff9532a8-b501-48f0-ace8-da5bf303b263",
+      "snapshot_id": "snapshot-163d0bdd34922a1f7a7922658debf86f",
+      "job_status": "partial",
+      "evidence": "live-model-reverse_shell.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "ff9532a8-b501-48f0-ace8-da5bf303b263:1",
+      "lease_token": 1,
+      "snapshot_digest": "9f970acdabda87c07e53033735eec48902a5f69291c3691c67d1c3f68b95ef50",
+      "snapshot_event_count": 1346,
+      "tool_context_limited": false,
+      "seed_events_served": true,
+      "model_evidence_gap_codes": [
+        "FD_LINK_UNAVAILABLE",
+        "command_exchange_unobserved"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "FD_LINK_UNAVAILABLE",
+        "command_exchange_unobserved"
+      ],
+      "model_analysis_status": "partial"
+    },
+    {
+      "category": "sensitive_file",
+      "alert_id": "alert-6d6001b971105699da72b1809dc3aa28",
+      "prior_job_ids": [],
+      "prior_config_hashes": [],
+      "status": "partial",
+      "technical_completed": true,
+      "job_id": "b014fbdc-c0f5-45a4-bc33-9d664ae39967",
+      "snapshot_id": "snapshot-78badf8647644229cfc3fe1d424a3947",
+      "job_status": "partial",
+      "evidence": "live-model-sensitive_file.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "b014fbdc-c0f5-45a4-bc33-9d664ae39967:1",
+      "lease_token": 1,
+      "snapshot_digest": "390f4b95782624109faa7d8705ba4fa973fba3cb7d9fb478eadc8e7fa51db706",
+      "snapshot_event_count": 1352,
+      "tool_context_limited": true,
+      "seed_events_served": false,
+      "model_evidence_gap_codes": [
+        "path_unknown",
+        "lifecycle_unconfirmed"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "lifecycle_unconfirmed",
+        "path_unknown"
+      ],
+      "model_analysis_status": "partial"
+    },
+    {
+      "category": "download_execute",
+      "alert_id": "alert-997c183501a033577e7adab67e072fd2",
+      "prior_job_ids": [],
+      "prior_config_hashes": [],
+      "status": "pass",
+      "technical_completed": true,
+      "job_id": "ae6b9ed0-715e-4382-ad49-d336aea0a45d",
+      "snapshot_id": "snapshot-620056ee054d8b492455875c5c75f5d1",
+      "job_status": "partial",
+      "evidence": "live-model-download_execute.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "ae6b9ed0-715e-4382-ad49-d336aea0a45d:1",
+      "lease_token": 1,
+      "snapshot_digest": "c009ede006f3fce9c12e73ac63e56043b603850a8211148d23d4b76990d8b941",
+      "snapshot_event_count": 1369,
+      "tool_context_limited": false,
+      "seed_events_served": true,
+      "model_evidence_gap_codes": [
+        "path_unknown",
+        "network_content_origin_unproven"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "lifecycle_unconfirmed",
+        "network_content_origin_unproven",
+        "path_unknown"
+      ],
+      "model_analysis_status": "partial"
+    },
+    {
+      "category": "web_command",
+      "alert_id": "alert-118325d85b58420ea9812f0fe30455a9",
+      "prior_job_ids": [],
+      "prior_config_hashes": [],
+      "status": "pass",
+      "technical_completed": true,
+      "job_id": "d1924541-0118-4370-abed-5eb8d005e739",
+      "snapshot_id": "snapshot-9d2aa0b59263b15b7b3c73c95736c5ce",
+      "job_status": "partial",
+      "evidence": "live-model-web_command.json",
+      "error_code": null,
+      "references_valid": true,
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "analysis_evidence_status": "partial",
+      "strict_complete": false,
+      "evidence_complete": false,
+      "attempt_id": "d1924541-0118-4370-abed-5eb8d005e739:1",
+      "lease_token": 1,
+      "snapshot_digest": "72f129758f05641c44776c8ac5dee5e95269c6647a77349bd113c0bb0dec61f5",
+      "snapshot_event_count": 1346,
+      "tool_context_limited": false,
+      "seed_events_served": true,
+      "model_evidence_gap_codes": [
+        "HTTP_ENTRY_UNOBSERVED",
+        "truncated"
+      ],
+      "hypothesis_count": 1,
+      "snapshot_coverage_gaps": [
+        "sensor_coverage_unqualified"
+      ],
+      "backend_missing_conditions": [
+        "HTTP_ENTRY_UNOBSERVED",
+        "persistent_webshell_unproven",
+        "truncated"
+      ],
+      "model_analysis_status": "partial"
+    }
+  ],
+  "retry_live_flow": false,
+  "live_run_name": "20261108T094201Z-live-detection-70ecef",
+  "run_id": "b750d202877d485298ec912a54b19353"
+}

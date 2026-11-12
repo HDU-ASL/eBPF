@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import json
 import time
@@ -6,6 +7,7 @@ from pathlib import Path
 from fastapi import HTTPException
 from jsonschema import Draft202012Validator, ValidationError
 from backend.app.domain.contracts import canonical
+from backend.app.domain.projector import order
 from backend.app.domain.models import AnalysisAttempt,Snapshot,ToolAudit
 from backend.app.analysis.jobs import check,reserve
 
@@ -19,16 +21,142 @@ def require_snapshot(snapshot):
     if hashlib.sha256(canonical(snapshot.content)).hexdigest()!=snapshot.digest:raise HTTPException(409,"snapshot_digest_mismatch")
 
 
-def execute(s,job_id,token,name,args):
+def ordered_facts(content,facts):
+    """The validator's display order, using complete frozen event identities."""
+    events={event["event_id"]:event for event in content["events"]}
+    return sorted(facts,key=lambda fact:(min(order(events[eid]) for eid in fact["event_ids"]),fact["fact_id"]))
+
+
+SHARED_FACT_FIELDS=["subject_id","action","object_id","result","version"]
+
+
+def template_text(fact):
+    text=f"{fact['subject_id']} {fact['action']} {fact['object_id']}"
+    if fact["action"] in ["read","write"]:text+=f" ({int(fact['result']['return_value'])} bytes)"
+    return text
+
+
+def expand_response(envelope):
+    """Expand the documented wire references; never query or invent evidence."""
+    result=copy.deepcopy(envelope);view=result.get("evidence_view")
+    if view not in ["shared-references-v1","indexed-fields-v4"]:return result
+    result.pop("evidence_view")
+    pools=result.pop("fact_field_values",None);result.pop("fact_record_fields",None)
+    facts=[]
+    for source in result["facts"]:
+        fact=copy.deepcopy(source)
+        if view=="indexed-fields-v4" and "record" in fact and not any(field in fact for field in SHARED_FACT_FIELDS):
+            sources,when,indices=fact.pop("record")
+            fact.update({field:copy.deepcopy(pools[field][index]) for field,index in zip(SHARED_FACT_FIELDS,indices)})
+            fact["event_ids"]=[result["returned_event_ids"][index] for index in sources];fact["event_time_mono_ns"]=when
+        elif "same_action_as_fact_id" in fact and not any(field in fact for field in SHARED_FACT_FIELDS):
+            reference=fact.pop("same_action_as_fact_id")
+            base=next(value for value in facts if value["fact_id"]==reference)
+            fact.update({field:copy.deepcopy(base[field]) for field in SHARED_FACT_FIELDS})
+        if view and "text" not in fact:fact["text"]=template_text(fact)
+        facts.append(fact)
+    result["facts"]=facts
+    for edge in result["edges"]:
+        reference=edge.pop("same_relation_as_fact_index") if set(edge)=={"edge_id","same_relation_as_fact_index"} else None
+        fact_id=edge.pop("same_relation_as_fact_id") if set(edge)=={"edge_id","same_relation_as_fact_id"} else None
+        fact=facts[reference] if reference is not None else next((value for value in facts if value["fact_id"]==fact_id),None)
+        if fact is not None:
+            edge.update({"source":fact["subject_id"],"target":fact["object_id"],"edge_type":fact["action"],**{field:copy.deepcopy(fact[field]) for field in ["event_ids","result","event_time_mono_ns","version"]}})
+    for item in result["items"]:
+        if not isinstance(item,dict):continue
+        for field in ["seed_event_ids","supporting_fact_ids","supporting_edge_ids"]:
+            if field+"_ref" in item:item[field]=copy.deepcopy(result[item.pop(field+"_ref")])
+        if "capture_quality_summary_shared" in item:
+            shared=item.pop("capture_quality_summary_shared");item["capture_quality_summary"]=[copy.deepcopy(shared["values"][index]) for index in shared["indices"]]
+    return result
+
+
+def compact_response(envelope,context_version=1):
+    """A lossless shared-reference view of duplicated backend template fields.
+
+    Facts keep their typed action/result/endpoints/time/sources. An edge may
+    refer to an identically typed fact instead of repeating those exact fields.
+    No shortened ID or model-generated relationship is introduced here.
+    """
+    result=copy.deepcopy(envelope)
+    if result["status"] not in ["ok","partial"]:return result
+    result["evidence_view"]="shared-references-v1"
+    by_relation={};by_action={}
+    def relation(value,edge=False):
+        return canonical([value.get("source" if edge else "subject_id"),value.get("target" if edge else "object_id"),value.get("edge_type" if edge else "action"),value.get("result"),value.get("event_ids"),value.get("event_time_mono_ns"),value.get("version")])
+    for fact in result["facts"]:
+        by_relation.setdefault(relation(fact),fact["fact_id"])
+        expected=f"{fact['subject_id']} {fact['action']} {fact['object_id']}"
+        if fact["action"] in ["read","write"]:
+            expected+=f" ({int(fact['result']['return_value'])} bytes)"
+        if fact.get("text")==expected:fact.pop("text")
+        shared_fields=["subject_id","action","object_id","result","version"]
+        action_key=canonical([fact.get(key) for key in shared_fields])
+        if action_key in by_action:
+            fact["same_action_as_fact_id"]=by_action[action_key]
+            for key in shared_fields:fact.pop(key,None)
+        else:by_action[action_key]=fact["fact_id"]
+    edge_fields={"edge_id","source","target","edge_type","event_ids","result","event_time_mono_ns","version"}
+    result["edges"]=[{"edge_id":edge["edge_id"],"same_relation_as_fact_id":by_relation[relation(edge,True)]} if set(edge)==edge_fields and relation(edge,True) in by_relation else edge for edge in result["edges"]]
+    for alert in result["items"]:
+        if not isinstance(alert,dict) or "alert_id" not in alert:continue
+        for field,ledger in [("seed_event_ids","returned_event_ids"),("supporting_fact_ids","returned_fact_ids"),("supporting_edge_ids","returned_edge_ids")]:
+            if field in alert and alert[field]==result[ledger]:
+                alert.pop(field);alert[field+"_ref"]=ledger
+        if context_version in [2,3,4] and isinstance(alert.get("capture_quality_summary"),list):
+            qualities=alert["capture_quality_summary"];values=[];indices=[];known={}
+            for quality in qualities:
+                key=canonical(quality)
+                if key not in known:known[key]=len(values);values.append(quality)
+                indices.append(known[key])
+            shared={"values":values,"indices":indices}
+            if len(canonical(shared))+7<len(canonical(qualities)):
+                alert.pop("capture_quality_summary");alert["capture_quality_summary_shared"]=shared
+    if context_version==4:
+        pools={field:[] for field in SHARED_FACT_FIELDS};pool_indices={field:{} for field in SHARED_FACT_FIELDS};rows=[]
+        event_indices={eid:index for index,eid in enumerate(result["returned_event_ids"])}
+        for full in envelope["facts"]:
+            if "record" in full:
+                # Reserved wire-name collisions remain fully explicit.
+                rows.append(copy.deepcopy(full));continue
+            fact=copy.deepcopy(full);indices=[]
+            for field in SHARED_FACT_FIELDS:
+                value=fact.pop(field)
+                key=canonical(value)
+                if key not in pool_indices[field]:pool_indices[field][key]=len(pools[field]);pools[field].append(value)
+                indices.append(pool_indices[field][key])
+            fact["record"]=[[event_indices[eid] for eid in fact.pop("event_ids")],fact.pop("event_time_mono_ns"),indices]
+            if fact.get("text")==template_text(full):fact.pop("text")
+            rows.append(fact)
+        result["facts"]=rows;result["fact_field_values"]=pools
+        result["fact_record_fields"]=["source_event_indices","event_time_mono_ns","shared_fields"]
+        fact_indices={fact["fact_id"]:index for index,fact in enumerate(rows)}
+        for edge in result["edges"]:
+            if "same_relation_as_fact_id" in edge:edge["same_relation_as_fact_index"]=fact_indices[edge.pop("same_relation_as_fact_id")]
+        result["evidence_view"]="indexed-fields-v4"
+    return result
+
+
+def response_envelope(content,snapshot_id):
+    return {"request_id":str(uuid.uuid4()),"status":"ok","items":[],"facts":[],"edges":[],"returned_event_ids":[],"returned_fact_ids":[],"returned_edge_ids":[],"applied_scope":content["scope"]|{"snapshot_id":snapshot_id},"next_cursor":None,"truncated":False,"coverage":content["coverage"],"error_code":None}
+
+
+def deferred_response(content,snapshot_id):
+    # Plan the largest fixed denial before reserving space for the core reply.
+    return {**response_envelope(content,snapshot_id),"status":"denied","error_code":"tool_parameters_invalid","applied_scope":{"snapshot_id":snapshot_id},"coverage":{"evidence_provided":False}}
+
+
+def execute(s,job_id,token,name,args,response_fits=None,response_view=None,defer=False):
     job=check(s,job_id,token);reserve(s,job_id,token,"tools")
     attempt=s.get(AnalysisAttempt,f"{job_id}:{token}");snapshot=s.get(Snapshot,job.snapshot_id)
     require_snapshot(snapshot)
     content=snapshot.content
     started=time.monotonic();denied=None
-    envelope={"request_id":str(uuid.uuid4()),"status":"ok","items":[],"facts":[],"edges":[],"returned_event_ids":[],"returned_fact_ids":[],"returned_edge_ids":[],"applied_scope":content["scope"]|{"snapshot_id":snapshot.id},"next_cursor":None,"truncated":False,"coverage":content["coverage"],"error_code":None}
+    envelope=response_envelope(content,snapshot.id)
     try:
         if name not in SCHEMAS:raise ValueError("tool_not_allowed")
         Draft202012Validator(SCHEMAS[name]).validate(args)
+        if defer:raise ValueError("tool_context_deferred")
         if "start_ns" in args and "end_ns" in args and int(args["start_ns"])>int(args["end_ns"]):raise ValueError("time_bounds_invalid")
         events=content["events"]
         known={"process":{e["proc_uid"] for e in events},"file":set(),"connection":set()}
@@ -93,23 +221,33 @@ def execute(s,job_id,token,name,args):
             envelope["edges"]=[e for e in content["edges"] if set(e["event_ids"])<=ids]
             if name!="get_alert" and name!="lookup_attack_technique":envelope["items"]=selected
             envelope["returned_event_ids"]=sorted(ids);envelope["returned_fact_ids"]=[f["fact_id"] for f in envelope["facts"]];envelope["returned_edge_ids"]=[e["edge_id"] for e in envelope["edges"]]
+            if job.config.get("tool_context_version") in [3,4]:
+                envelope["facts"]=ordered_facts(content,envelope["facts"])
+                envelope["canonical_fact_order_ref"]="facts[].fact_id"
             envelope["status"]="partial" if envelope["truncated"] else "ok"
-            size=len(canonical(envelope))
-            if size<=job.config["limits"]["single_tool_bytes"] and b["tool_bytes"]+size<=job.config["limits"]["tool_bytes"]:break
-            if not selected:raise ValueError("tool_byte_budget_exhausted")
+            wire=response_view(envelope) if response_view is not None else envelope
+            size=len(canonical(wire))
+            bytes_fit=size<=job.config["limits"]["single_tool_bytes"] and b["tool_bytes"]+size<=job.config["limits"]["tool_bytes"]
+            context_fits=response_fits is None or response_fits(wire)
+            if bytes_fit and context_fits:envelope=wire;break
+            if not selected:raise ValueError("tool_byte_budget_exhausted" if not bytes_fit else "tool_context_budget_exhausted")
+            if not context_fits:envelope["coverage"]={**envelope["coverage"],"tool_context_limited":True}
             selected.pop();envelope["truncated"]=True
     except Exception as exc:
         if isinstance(exc,HTTPException):raise
         denied="tool_parameters_invalid" if isinstance(exc,ValidationError) else str(exc).splitlines()[0][:100]
         envelope.update(status="denied",error_code=denied,items=[],facts=[],edges=[],returned_event_ids=[],returned_fact_ids=[],returned_edge_ids=[],next_cursor=None,truncated=False)
+    if defer and envelope["status"]=="denied":
+        envelope["applied_scope"]={"snapshot_id":snapshot.id};envelope["coverage"]={"evidence_provided":False}
     # Charge the exact final wire JSON, including denied calls and the partial
     # status. If even an empty denial cannot fit, stop without serving a body.
     b=dict(job.budget);size=len(canonical(envelope))
     if size>job.config["limits"]["single_tool_bytes"] or b["tool_bytes"]+size>job.config["limits"]["tool_bytes"]:raise HTTPException(409,"tool_byte_budget_exhausted")
+    if response_fits is not None and not response_fits(envelope):raise HTTPException(409,"tool_context_budget_exhausted")
     b["events"]=sorted(set(b["events"])|set(envelope["returned_event_ids"]));b["tool_bytes"]+=size;job.budget=b
     ledger=dict(attempt.served)
     for key,field in [("events","returned_event_ids"),("facts","returned_fact_ids"),("edges","returned_edge_ids")]:ledger[key]=sorted(set(ledger[key])|set(envelope[field]))
     attempt.served=ledger
-    s.add(ToolAudit(attempt_id=attempt.id,payload={"tool":name,"arguments":{k:v for k,v in args.items() if k in SCHEMAS.get(name,{}).get("properties",{})},"status":envelope["status"],"error_code":envelope["error_code"],"returned_event_ids":envelope["returned_event_ids"],"returned_fact_ids":envelope["returned_fact_ids"],"returned_edge_ids":envelope["returned_edge_ids"],"truncated":envelope["truncated"],"duration_ms":round((time.monotonic()-started)*1000,3),"tool_version":"1","provider_mode":job.config["provider_mode"]}))
+    s.add(ToolAudit(attempt_id=attempt.id,payload={"tool":name,"arguments":{k:v for k,v in args.items() if k in SCHEMAS.get(name,{}).get("properties",{})},"status":envelope["status"],"error_code":envelope["error_code"],"returned_event_ids":envelope["returned_event_ids"],"returned_fact_ids":envelope["returned_fact_ids"],"returned_edge_ids":envelope["returned_edge_ids"],"truncated":envelope["truncated"],"context_limited":bool(envelope["coverage"].get("tool_context_limited")),"response_bytes":size,"tool_context_version":job.config.get("tool_context_version",0),"duration_ms":round((time.monotonic()-started)*1000,3),"tool_version":"1","provider_mode":job.config["provider_mode"]}))
     check(s,job_id,token)
     return envelope

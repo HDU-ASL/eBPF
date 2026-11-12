@@ -1,0 +1,30 @@
+{
+  "command": [
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.venv\\Scripts\\python.exe",
+    "-m",
+    "uvicorn",
+    "backend.app.api.main:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18443",
+    "--ssl-keyfile",
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.local\\cloud-manager\\tls.key",
+    "--ssl-certfile",
+    "C:\\Users\\ROG\\Documents\\ChatGPT\\\u6bd5\u4e1a\u8bbe\u8ba1\\.local\\cloud-manager\\tls.crt"
+  ],
+  "exit_code": 0,
+  "tls_verified": true,
+  "readyz": {
+    "status": "ready",
+    "migration": "0004"
+  },
+  "public_certificate_sha256": "3506dc93faa6c914bff08a566d57d3698c3dda1d93af54e57db5b0c46ef33ec4",
+  "environment_variable_names": [
+    "MODEL_PROTOCOL",
+    "MODEL_BASE_URL",
+    "MODEL_ID",
+    "MODEL_API_KEY"
+  ],
+  "listener": "loopback_only"
+}

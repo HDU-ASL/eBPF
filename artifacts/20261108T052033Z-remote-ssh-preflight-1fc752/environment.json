@@ -1,0 +1,21 @@
+{
+  "controller": "Windows-11-10.0.26200-SP0",
+  "controller_python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "remote_kernel": "Linux XTZJ-20221114UK 5.10.16.3-microsoft-standard-WSL2 #1 SMP Fri Apr 2 22:23:49 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux",
+  "remote_architecture": "x86_64",
+  "remote_os_release": "PRETTY_NAME=\"Ubuntu 24.04 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "remote_identity": "uid=1000(leaf) gid=1000(leaf) groups=1000(leaf),27(sudo),100(users)",
+  "remote_python": "Python 3.12.3",
+  "secret_values_recorded": false,
+  "kernel_config": [
+    "# CONFIG_IKHEADERS is not set",
+    "CONFIG_BPF=y",
+    "CONFIG_BPF_SYSCALL=y",
+    "CONFIG_TRACEPOINTS=y",
+    "CONFIG_KPROBES=y",
+    "CONFIG_BPF_JIT=y",
+    "CONFIG_FTRACE=y",
+    "CONFIG_FTRACE_SYSCALLS=y",
+    "CONFIG_KPROBE_EVENTS=y"
+  ]
+}

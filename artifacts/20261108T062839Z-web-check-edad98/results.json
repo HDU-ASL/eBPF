@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "duration_seconds": 6.780999999988126,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "web",
+        "generate-types"
+      ],
+      "executed": true,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/tool.py",
+        "web",
+        "build"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T062839Z-web-check-edad98\\stdout.log",
+    "artifacts\\20261108T062839Z-web-check-edad98\\stderr.log"
+  ]
+}

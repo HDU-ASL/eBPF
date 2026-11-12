@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "duration_seconds": 3.3312755879996985,
+  "commands": [
+    {
+      "command": [
+        "/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python",
+        "scripts/doctor.py",
+        "--live"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts/20261108T063726Z-doctor-live-2ac39a/stdout.log",
+    "artifacts/20261108T063726Z-doctor-live-2ac39a/stderr.log"
+  ]
+}

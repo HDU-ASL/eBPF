@@ -1,0 +1,60 @@
+{
+  "status": "blocked",
+  "P0_complete": false,
+  "recorded_at": "2026-11-08T07:36:42Z",
+  "command": "Aggregate immutable controlled cloud runs, final engineering checks, actual API model smoke and cleanup records",
+  "source_sha256": "68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf",
+  "verification_modes": {
+    "fixture": {
+      "status": "pass",
+      "python_passed": 757,
+      "python_skipped": 1,
+      "go": "pass",
+      "contract_cases": 115,
+      "web_build": "pass",
+      "evidence": "artifacts/20261108T073041Z-ci-31df5b"
+    },
+    "live": {
+      "basic_target_assertions": "pass",
+      "complete_case_matrix": "partial",
+      "kernel": "Ubuntu24.04.2/Linux6.8.0-63-generic/amd64 only",
+      "positive_four_class_scenarios": "pass",
+      "captured_events_persisted": 11725,
+      "captured_event_missing": 0,
+      "captured_event_extra": 0,
+      "continuous_monitoring": "blocked:partition_rebuild_capacity_exceeded",
+      "blocked_detection_tasks": 118,
+      "prior_succeeded_tasks": 141
+    },
+    "real_model": {
+      "status": "fail",
+      "scope": "One controlled live alert, independent of prior synthetic development replay",
+      "error_code": "round_input_exceeded",
+      "prompt_tokens": 2183,
+      "completion_tokens": 17,
+      "raw_provider_response_body_recorded": false,
+      "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\real-model-20261108T070237Z"
+    }
+  },
+  "runtime": {
+    "cloud_agent": "stopped",
+    "additional_local_tls_and_reverse_link": "stopped",
+    "original_local_api_web_database_workers": "running; detector recovered with explicit identity",
+    "temporary_admin_validation_access": "revoked",
+    "native_config_token_and_saved_ssh_credential": "retained project-private"
+  },
+  "native_binaries_identical_to_qualified_r3": true,
+  "release_package": "artifacts/20261108T073302Z-release-package-b4aa6b",
+  "archive_sha256": "c96ee0bd4065ac70065ab6973144dff7949d409b7a1b4fea705435b12233ab85",
+  "remote_source_sha256": "96b0eabe7f6c91f323b39b4fe80d05787a7fffe38378c84a3e6772bd04c873cb",
+  "remote_manifest_files_verified": 313,
+  "remaining": [
+    "Case matrix missing real identity/fault/negative checks",
+    "Durable incremental detector/checkpoints and safe retention",
+    "Bounded real-model context and complete referenced explanation",
+    "Fresh container deployment",
+    "Independent research, normal-host-hours and Linux overhead experiments"
+  ],
+  "final_acceptance": "artifacts/20261108T073229Z-acceptance-afe3bb",
+  "screenshot": "artifacts\\20261108T062417Z-cloud-deploy\\glass-ssh-dialog.png"
+}

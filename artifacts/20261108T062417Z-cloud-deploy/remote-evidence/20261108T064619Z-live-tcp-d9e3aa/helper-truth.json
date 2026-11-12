@@ -1,0 +1,23 @@
+[
+  {
+    "action": "connect_blocking",
+    "pid": 4323,
+    "tid": 4323,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "connect_nonblocking",
+    "pid": 4323,
+    "tid": 4323,
+    "return": -1,
+    "errno": 115
+  },
+  {
+    "action": "connect_refused",
+    "pid": 4323,
+    "tid": 4323,
+    "return": -1,
+    "errno": 111
+  }
+]

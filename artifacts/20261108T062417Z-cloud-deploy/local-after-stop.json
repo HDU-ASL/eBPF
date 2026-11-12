@@ -1,0 +1,8 @@
+{
+  "listeners": {
+    "8000": true,
+    "5173": true,
+    "18443": false
+  },
+  "scope": "original web/API retained, additional TLS listener stopped"
+}

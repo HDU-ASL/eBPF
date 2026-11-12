@@ -1,0 +1,4 @@
+{"phase": "preflight_pass", "native_assets_verified": true}
+{"phase": "simulating", "release_file": ".local\\fullflow-20261108T092154Z-live-fullflow-cd92c2\\release.json", "validation_environment_file": ".local\\fullflow-20261108T092154Z-live-fullflow-cd92c2\\validation-session.json"}
+{"phase": "awaiting_local_analysis", "remote_run": "20261108T092236Z-live-detection-e399b9", "handoff": "live-handoff.json"}
+{"phase": "failed", "error_type": "RuntimeError", "code": "cloud_lab_live_detection_failed"}

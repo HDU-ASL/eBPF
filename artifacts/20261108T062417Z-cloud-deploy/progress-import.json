@@ -1,0 +1,58 @@
+[
+  {
+    "target": "doctor-live",
+    "mode": "live",
+    "status": "pass",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a",
+    "remote_source_sha256": "33914f9f02d1da7d987862206ab6044361b13f613faa0b584ef52d90154aae5b"
+  },
+  {
+    "target": "live-process",
+    "mode": "live",
+    "status": "fail",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073",
+    "remote_source_sha256": "33914f9f02d1da7d987862206ab6044361b13f613faa0b584ef52d90154aae5b"
+  },
+  {
+    "target": "live-process",
+    "mode": "live",
+    "status": "pass",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce",
+    "remote_source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce"
+  },
+  {
+    "target": "live-file",
+    "mode": "live",
+    "status": "pass",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3",
+    "remote_source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce"
+  },
+  {
+    "target": "live-tcp",
+    "mode": "live",
+    "status": "pass",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa",
+    "remote_source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce"
+  },
+  {
+    "target": "live-ingest",
+    "mode": "live",
+    "status": "fail",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525",
+    "remote_source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce"
+  },
+  {
+    "target": "live-ingest",
+    "mode": "live",
+    "status": "pass",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6",
+    "remote_source_sha256": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715"
+  },
+  {
+    "target": "live-detection",
+    "mode": "live",
+    "status": "pass",
+    "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321",
+    "remote_source_sha256": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715"
+  }
+]

@@ -38,6 +38,7 @@ def validate(s,job_id,token,result):
         if not set(edge["event_ids"])<=set(attempt.served["events"]):raise HTTPException(422,"edge_source_unserved")
     rendered={**result,"facts":[facts[f["fact_id"]] for f in result["facts"]],"observed_edges":[edges[eid] for eid in result["observed_edge_ids"]],"case_id":job.alert_id,"job_id":job.id,"snapshot_id":snapshot.id,"analysis_version":1,"model":job.config["model"],"provider_mode":job.config["provider_mode"],"prompt_version":job.config["prompt_version"],"tool_version":job.config["tool_version"],"summary_source":"fake_generated" if job.config["provider_mode"]=="fake" else "model_generated","facts_source":"backend_templates","semantic_review":"required_for_natural_language"}
     rendered["backend_coverage"]=snapshot.content["coverage"]
+    rendered["provider_protocol"]=job.config.get("protocol","openai")
     rendered["backend_missing_conditions"]=snapshot.content["alert"].get("missing_conditions",[])
     rendered["timeline_order_basis"]="event_mono_ns_sequence_event_id_fact_id"
     rendered["timeline_order_is_causality"]=False

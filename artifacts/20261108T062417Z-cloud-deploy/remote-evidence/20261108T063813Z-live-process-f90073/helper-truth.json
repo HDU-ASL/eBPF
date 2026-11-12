@@ -1,0 +1,37 @@
+[
+  {
+    "action": "fork_exec_child",
+    "pid": 3861,
+    "tid": 3861,
+    "return": 3862,
+    "errno": 0
+  },
+  {
+    "action": "execveat_child",
+    "pid": 3861,
+    "tid": 3861,
+    "return": 3863,
+    "errno": 0
+  },
+  {
+    "action": "exec_failed",
+    "pid": 3861,
+    "tid": 3861,
+    "return": -1,
+    "errno": 2
+  },
+  {
+    "action": "nonleader_child",
+    "pid": 3861,
+    "tid": 3861,
+    "return": 3864,
+    "errno": 0
+  },
+  {
+    "action": "nonleader_before_exec",
+    "pid": 3864,
+    "tid": 3865,
+    "return": 0,
+    "errno": 0
+  }
+]

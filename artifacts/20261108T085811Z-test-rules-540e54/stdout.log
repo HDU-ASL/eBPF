@@ -1,0 +1,43 @@
+........................................................................ [ 75%]
+......................F                                                  [100%]
+================================== FAILURES ===================================
+_____ test_coalescing_never_certifies_unseen_later_or_admin_blocked_batch _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017B449446B0>
+
+    def test_coalescing_never_certifies_unseen_later_or_admin_blocked_batch(monkeypatch):
+        stream=Stream();stream.exec()
+        space='replay-'+uuid.uuid4().hex
+        queue(stream.events,space)
+        stream.io()
+        queue([stream.events[-1]],space)
+        with Session.begin() as db:
+            tasks=list(db.scalars(select(DetectionTask).where(DetectionTask.partition['space'].as_string()==space).order_by(DetectionTask.id)))
+            blocked_id=tasks[-1].id;tasks[-1].status='blocked';tasks[-1].error_code='detector_processing_failed'
+        original=detector.partition_rows
+        later_id=[]
+        def new_arrival(*args):
+            rows=original(*args)
+            other=Stream();other.exec(proc='later',when=20)
+            other.events[0]['sequence']='999999';other.events[0]['event_id']=':'.join([other.host,other.boot,other.events[0]['agent_epoch'],'999999'])
+            queue(other.events,space)
+            with Session() as db:later_id.append(db.scalar(select(DetectionTask.id).where(DetectionTask.partition['space'].as_string()==space,DetectionTask.event_ids.contains([other.events[0]['event_id']]))))
+            return rows
+        monkeypatch.setattr(detector,'partition_rows',new_arrival)
+        assert detector.process_one()
+        with Session() as db:
+            assert db.get(DetectionTask,blocked_id).status=='blocked'
+>           assert db.get(DetectionTask,later_id[0]).status=='queued'
+                                        ^^^^^^^^^^^
+E           IndexError: list index out of range
+
+tests\integration\test_detection_capacity.py:137: IndexError
+============================== warnings summary ===============================
+tests/integration/test_detection.py::test_replay_endpoint_is_controlled_and_truth_free
+  C:\Users\ROG\Documents\ChatGPT\毕业设计\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/integration/test_detection_capacity.py::test_coalescing_never_certifies_unseen_later_or_admin_blocked_batch
+1 failed, 94 passed, 1 warning in 36.21s

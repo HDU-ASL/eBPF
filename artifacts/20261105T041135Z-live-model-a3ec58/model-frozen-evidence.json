@@ -1,0 +1,2875 @@
+{
+  "replays": [
+    {
+      "space": "replay-r-eedaa2597924411e970449d4002cca8f",
+      "run_id": "r-eedaa2597924411e970449d4002cca8f",
+      "dataset_id": "d-bd964a85d6d3",
+      "mode": "replay",
+      "source_origin": "synthetic",
+      "event_count": 2,
+      "alerts": [
+        {
+          "id": "alert-2d62907d45304c59891d80601b0802c9",
+          "scope": [
+            "replay-r-eedaa2597924411e970449d4002cca8f",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-RS-01",
+          "category": "reverse_shell",
+          "severity": "high",
+          "context_id": "process:p1",
+          "object_ids": [
+            "c1"
+          ],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": null,
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "2000000000",
+          "matched_conditions": [
+            "shell_executed",
+            "active_tcp_established",
+            "entity_relationship"
+          ],
+          "missing_conditions": [
+            "FD_LINK_UNAVAILABLE",
+            "command_exchange_unobserved"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-232c0bb9fedfafe60ec95590936f791d",
+            "edge-948e1fb7a1ad42fc83651f060f818236"
+          ],
+          "supporting_fact_ids": [
+            "fact-232c0bb9fedfafe60ec95590936f791d",
+            "fact-948e1fb7a1ad42fc83651f060f818236"
+          ],
+          "evidence_fingerprint": "c8baa16deccf1b0b3b7e973a07f09ef97504f1868c61867e006123a86caeb183",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        }
+      ],
+      "edges": [
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca",
+          "target": "entity-f2fd184376cbc9a7935cdf5425b93933",
+          "edge_id": "edge-232c0bb9fedfafe60ec95590936f791d",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+          ],
+          "event_time_mono_ns": "1000000000"
+        },
+        {
+          "result": {
+            "status": "established"
+          },
+          "source": "entity-f2fd184376cbc9a7935cdf5425b93933",
+          "target": "entity-3a1a1897ffc58fae5a72f8860f589e20",
+          "edge_id": "edge-948e1fb7a1ad42fc83651f060f818236",
+          "version": 1,
+          "edge_type": "connect",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "event_time_mono_ns": "2000000000"
+        }
+      ],
+      "event_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ]
+    },
+    {
+      "space": "replay-r-6aa89eada2864667af3f82189510fbda",
+      "run_id": "r-6aa89eada2864667af3f82189510fbda",
+      "dataset_id": "d-c9ff178dcb17",
+      "mode": "replay",
+      "source_origin": "synthetic",
+      "event_count": 2,
+      "alerts": [
+        {
+          "id": "alert-ac32a31842321eca07042ccb4ab23d34",
+          "scope": [
+            "replay-r-6aa89eada2864667af3f82189510fbda",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-SF-01",
+          "category": "sensitive_file",
+          "severity": "high",
+          "context_id": "process:p1",
+          "object_ids": [
+            "f1"
+          ],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": "read_confirmed",
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "2000000000",
+          "matched_conditions": [
+            "sensitive_target",
+            "unexpected_subject",
+            "read_confirmed"
+          ],
+          "missing_conditions": [
+            "lifecycle_unconfirmed"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-4dd537c2164bcc1c6b89f6609c969653",
+            "edge-5a4c66c35080dcd8f5089bcdeff6608e"
+          ],
+          "supporting_fact_ids": [
+            "fact-4dd537c2164bcc1c6b89f6609c969653",
+            "fact-5a4c66c35080dcd8f5089bcdeff6608e"
+          ],
+          "evidence_fingerprint": "65db33b96ff377e7ea6eaaa66967f5f1f306fc8ba2efe6e97e23b89ddf40cf7c",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        }
+      ],
+      "edges": [
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-d6fc1096356c42dc22b14deae97bf09a",
+          "target": "entity-6502982975a59f1c7191f565ee26e258",
+          "edge_id": "edge-5a4c66c35080dcd8f5089bcdeff6608e",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+          ],
+          "event_time_mono_ns": "1000000000"
+        },
+        {
+          "result": {
+            "errno": null,
+            "status": "succeeded",
+            "return_value": "64"
+          },
+          "source": "entity-6502982975a59f1c7191f565ee26e258",
+          "target": "entity-73ef600f735725d31f058a8af1a053b0",
+          "edge_id": "edge-4dd537c2164bcc1c6b89f6609c969653",
+          "version": 1,
+          "edge_type": "read",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "event_time_mono_ns": "2000000000"
+        }
+      ],
+      "event_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ]
+    },
+    {
+      "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+      "run_id": "r-4b2a5dcf22e54391bd43e88651ee4161",
+      "dataset_id": "d-24476fed6287",
+      "mode": "replay",
+      "source_origin": "synthetic",
+      "event_count": 4,
+      "alerts": [
+        {
+          "id": "alert-c31ccc48b8b4d88f3119cd0a78dbf878",
+          "scope": [
+            "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-DX-01",
+          "category": "download_execute",
+          "severity": "high",
+          "context_id": "task:p1",
+          "object_ids": [
+            "f1"
+          ],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": null,
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+          ],
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "4000000000",
+          "matched_conditions": [
+            "same_observation_key",
+            "write_before_execute",
+            "task_bound_outbound",
+            "risk_context",
+            "observed_executable_object"
+          ],
+          "missing_conditions": [
+            "lifecycle_unconfirmed",
+            "network_content_origin_unproven"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-0565cab38d80d5665a157fc2f1792b13",
+            "edge-9f6f9702aecfa5c11867296e25ef2224",
+            "edge-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "edge-d60a6cb8dc91e667814b2f21454f92fc"
+          ],
+          "supporting_fact_ids": [
+            "fact-0565cab38d80d5665a157fc2f1792b13",
+            "fact-9f6f9702aecfa5c11867296e25ef2224",
+            "fact-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "fact-d60a6cb8dc91e667814b2f21454f92fc"
+          ],
+          "evidence_fingerprint": "b22a778537f96889f6d4c5429d764c4bc4bc11b8dcb4e7696d70af7b4c919b53",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        }
+      ],
+      "edges": [
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-40f4bcc94443c30fdb94d118227b466c",
+          "target": "entity-6515953b8554d12c1b8db111897096f5",
+          "edge_id": "edge-fb80893d2bd760d30d45e859b012cca2",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+          ],
+          "event_time_mono_ns": "1000000000"
+        },
+        {
+          "result": {
+            "status": "established"
+          },
+          "source": "entity-6515953b8554d12c1b8db111897096f5",
+          "target": "entity-de9fa9e6c394082a127877c6d93ff56c",
+          "edge_id": "edge-9f6f9702aecfa5c11867296e25ef2224",
+          "version": 1,
+          "edge_type": "connect",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "event_time_mono_ns": "2000000000"
+        },
+        {
+          "result": {
+            "errno": null,
+            "status": "succeeded",
+            "return_value": "64"
+          },
+          "source": "entity-6515953b8554d12c1b8db111897096f5",
+          "target": "entity-259c9453d99d91b68462d08955a3d8b0",
+          "edge_id": "edge-0565cab38d80d5665a157fc2f1792b13",
+          "version": 1,
+          "edge_type": "write",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+          ],
+          "event_time_mono_ns": "3000000000"
+        },
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-40f4bcc94443c30fdb94d118227b466c",
+          "target": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+          "edge_id": "edge-c5091defdf9c6b9aeafcb659e3a90a8d",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+          ],
+          "event_time_mono_ns": "4000000000"
+        },
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+          "target": "entity-259c9453d99d91b68462d08955a3d8b0",
+          "edge_id": "edge-d60a6cb8dc91e667814b2f21454f92fc",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+          ],
+          "event_time_mono_ns": "4000000000"
+        }
+      ],
+      "event_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+      ]
+    },
+    {
+      "space": "replay-r-50c2633415714de3828a89b5f4b27c12",
+      "run_id": "r-50c2633415714de3828a89b5f4b27c12",
+      "dataset_id": "d-feec0425d0be",
+      "mode": "replay",
+      "source_origin": "synthetic",
+      "event_count": 3,
+      "alerts": [
+        {
+          "id": "alert-46560d0578e3c616325f35c3790ac4ee",
+          "scope": [
+            "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-WX-01",
+          "category": "web_command",
+          "severity": "high",
+          "context_id": "web:p1",
+          "object_ids": [],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": null,
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+          ],
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "3000000000",
+          "matched_conditions": [
+            "actual_worker_identity",
+            "new_spawned_branch",
+            "unexpected_command"
+          ],
+          "missing_conditions": [
+            "HTTP_ENTRY_UNOBSERVED",
+            "persistent_webshell_unproven"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-05cb515390d115e8a28bf1be74905cb5",
+            "edge-c25c17976ec213e4cb4c4b99d1bac659",
+            "edge-c9b8cd6a32892fbbc8e9876f5f6859a0"
+          ],
+          "supporting_fact_ids": [
+            "fact-05cb515390d115e8a28bf1be74905cb5",
+            "fact-c25c17976ec213e4cb4c4b99d1bac659",
+            "fact-c9b8cd6a32892fbbc8e9876f5f6859a0"
+          ],
+          "evidence_fingerprint": "6bd82bb88859b703b7f804cbb06bb8af64d9a7fee5e7bc9064a3ab5e4581cbc2",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        }
+      ],
+      "edges": [
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+          "target": "entity-9758c5e467a704b42c10881fe8e12c38",
+          "edge_id": "edge-05cb515390d115e8a28bf1be74905cb5",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+          ],
+          "event_time_mono_ns": "1000000000"
+        },
+        {
+          "result": {
+            "status": "created"
+          },
+          "source": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+          "target": "entity-2282187f8bab950b344b461af2ef1807",
+          "edge_id": "edge-c25c17976ec213e4cb4c4b99d1bac659",
+          "version": 1,
+          "edge_type": "spawn",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "event_time_mono_ns": "2000000000"
+        },
+        {
+          "result": {
+            "status": "executed"
+          },
+          "source": "entity-2282187f8bab950b344b461af2ef1807",
+          "target": "entity-a467fc821631700fa0d6ca8eca2f8255",
+          "edge_id": "edge-c9b8cd6a32892fbbc8e9876f5f6859a0",
+          "version": 1,
+          "edge_type": "exec",
+          "event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+          ],
+          "event_time_mono_ns": "3000000000"
+        }
+      ],
+      "event_ids": [
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+        "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+      ]
+    }
+  ],
+  "analyses": [
+    {
+      "job_id": "03fc8a12-e679-4995-9f33-ed950b36a5d2",
+      "config": {
+        "model": "deepseek-flash",
+        "limits": {
+          "tools": 6,
+          "events": 200,
+          "rounds": 4,
+          "tool_bytes": 262144,
+          "input_tokens": 36000,
+          "wall_seconds": 60,
+          "output_tokens": 6000,
+          "single_tool_bytes": 65536,
+          "per_round_input_tokens": 12000
+        },
+        "version": 1,
+        "protocol": "deepseek",
+        "temperature": 0,
+        "provider_url": "https://api.deepseek.com",
+        "tool_version": "1",
+        "provider_mode": "real",
+        "prompt_version": "2"
+      },
+      "snapshot_id": "snapshot-7fac3eb1b3a7c804ecfbd93be76dcf6f",
+      "snapshot_digest": "2635141b09156e8ef6d3d3b6df989f5d8e703f744eadf1e2b8ba5206fc4bae40",
+      "snapshot": {
+        "alert": {
+          "id": "alert-2d62907d45304c59891d80601b0802c9",
+          "scope": [
+            "replay-r-eedaa2597924411e970449d4002cca8f",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-RS-01",
+          "alert_id": "alert-2d62907d45304c59891d80601b0802c9",
+          "category": "reverse_shell",
+          "severity": "high",
+          "context_id": "process:p1",
+          "object_ids": [
+            "c1"
+          ],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": null,
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "evidence_version": 1,
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "2000000000",
+          "matched_conditions": [
+            "shell_executed",
+            "active_tcp_established",
+            "entity_relationship"
+          ],
+          "missing_conditions": [
+            "FD_LINK_UNAVAILABLE",
+            "command_exchange_unobserved"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-232c0bb9fedfafe60ec95590936f791d",
+            "edge-948e1fb7a1ad42fc83651f060f818236"
+          ],
+          "supporting_fact_ids": [
+            "fact-232c0bb9fedfafe60ec95590936f791d",
+            "fact-948e1fb7a1ad42fc83651f060f818236"
+          ],
+          "evidence_fingerprint": "c8baa16deccf1b0b3b7e973a07f09ef97504f1868c61867e006123a86caeb183",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        },
+        "edges": [
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca",
+            "target": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "edge_id": "edge-232c0bb9fedfafe60ec95590936f791d",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "result": {
+              "status": "established"
+            },
+            "source": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "target": "entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "edge_id": "edge-948e1fb7a1ad42fc83651f060f818236",
+            "version": 1,
+            "edge_type": "connect",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "facts": [
+          {
+            "text": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca exec entity-f2fd184376cbc9a7935cdf5425b93933",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-232c0bb9fedfafe60ec95590936f791d",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "subject_id": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca",
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "text": "entity-f2fd184376cbc9a7935cdf5425b93933 connect entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "action": "connect",
+            "result": {
+              "status": "established"
+            },
+            "fact_id": "fact-948e1fb7a1ad42fc83651f060f818236",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "subject_id": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "scope": {
+          "boot": "22222222-2222-4222-8222-222222222222",
+          "host": "11111111-1111-4111-8111-111111111111",
+          "space": "replay-r-eedaa2597924411e970449d4002cca8f"
+        },
+        "events": [
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "cwd": "/tmp/lab",
+              "argv": [
+                "/bin/sh"
+              ],
+              "old_pid": null,
+              "service": null,
+              "exe_file": null,
+              "exe_path": "/bin/sh",
+              "argv_bytes": 8,
+              "task_boundary": false,
+              "argv_truncated": false,
+              "kernel_exec_id": 1,
+              "leader_start_ns": "9007199254740993",
+              "snapshot_source": false,
+              "identity_uncertain": false
+            },
+            "result": {
+              "status": "executed"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "1",
+            "operation": "exec",
+            "event_type": "process.exec",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-eedaa2597924411e970449d4002cca8f",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:01Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "1000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "dst_ip": "127.0.0.1",
+              "family": "AF_INET",
+              "dst_port": 45678,
+              "protocol": "TCP",
+              "direction": "active",
+              "new_state": "ESTABLISHED",
+              "old_state": "SYN_SENT",
+              "connection_id": "c1",
+              "net_namespace": "net-1",
+              "owner_quality": "initiation_mapping",
+              "owner_exec_seq": 1,
+              "owner_proc_uid": "p1",
+              "socket_generation": "1"
+            },
+            "result": {
+              "status": "established"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "2",
+            "operation": "state",
+            "event_type": "net.state",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-eedaa2597924411e970449d4002cca8f",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:02Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "2000000000",
+            "image_resolution_status": "exec_observed"
+          }
+        ],
+        "policy": {
+          "version": 2,
+          "graph_hops": 2,
+          "max_events": 5000,
+          "observation_delay_seconds": 0,
+          "projection_completed_required": true
+        },
+        "coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 2,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "entities": [
+          {
+            "id": "entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "kind": "connection",
+            "space": "replay-r-eedaa2597924411e970449d4002cca8f",
+            "dst_ip": "127.0.0.1",
+            "family": "AF_INET",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "dst_port": 45678,
+            "protocol": "TCP",
+            "direction": "active",
+            "new_state": "ESTABLISHED",
+            "old_state": "SYN_SENT",
+            "entity_uid": "c1",
+            "connection_id": "c1",
+            "net_namespace": "net-1",
+            "owner_quality": "initiation_mapping",
+            "owner_exec_seq": 1,
+            "owner_proc_uid": "p1",
+            "socket_generation": "1"
+          },
+          {
+            "id": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca",
+            "kind": "process",
+            "space": "replay-r-eedaa2597924411e970449d4002cca8f",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "entity_uid": "p1"
+          },
+          {
+            "id": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "cwd": "/tmp/lab",
+            "argv": [
+              "/bin/sh"
+            ],
+            "kind": "image",
+            "space": "replay-r-eedaa2597924411e970449d4002cca8f",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "old_pid": null,
+            "service": null,
+            "exe_file": null,
+            "exe_path": "/bin/sh",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "argv_bytes": 8,
+            "entity_uid": "image-1b2c602c056aa90e7b4dbd0f29d060da",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "task_boundary": false,
+            "argv_truncated": false,
+            "kernel_exec_id": 1,
+            "leader_start_ns": "9007199254740993",
+            "snapshot_source": false,
+            "identity_uncertain": false
+          }
+        ]
+      },
+      "result": {
+        "facts": [
+          {
+            "text": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca exec entity-f2fd184376cbc9a7935cdf5425b93933",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-232c0bb9fedfafe60ec95590936f791d",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "subject_id": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca",
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "text": "entity-f2fd184376cbc9a7935cdf5425b93933 connect entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "action": "connect",
+            "result": {
+              "status": "established"
+            },
+            "fact_id": "fact-948e1fb7a1ad42fc83651f060f818236",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "subject_id": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "model": "deepseek-flash",
+        "job_id": "03fc8a12-e679-4995-9f33-ed950b36a5d2",
+        "case_id": "alert-2d62907d45304c59891d80601b0802c9",
+        "summary": "告警为反向Shell候选：实体执行后建立TCP连接，但缺少FD关联与命令交互证据，仅投影快照。",
+        "hypotheses": [
+          {
+            "text": "被执行实体可能为反向Shell进程，执行后主动外连对端；因无FD与命令交互证据，仅为候选。",
+            "missing_evidence": "缺少进程FD到套接字的关联、连接对端身份及命令收发内容。",
+            "supporting_fact_ids": [
+              "fact-232c0bb9fedfafe60ec95590936f791d",
+              "fact-948e1fb7a1ad42fc83651f060f818236"
+            ]
+          }
+        ],
+        "snapshot_id": "snapshot-7fac3eb1b3a7c804ecfbd93be76dcf6f",
+        "facts_source": "backend_templates",
+        "tool_version": "1",
+        "evidence_gaps": [
+          {
+            "code": "FD_LINK_UNAVAILABLE",
+            "description": "无文件描述符证据将执行实体与已建立连接绑定。"
+          },
+          {
+            "code": "command_exchange_unobserved",
+            "description": "未观察到连接上的命令交互内容，无法确认Shell语义。"
+          }
+        ],
+        "provider_mode": "real",
+        "observed_edges": [
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-8edab65a9b8d5fce0b1b2ccaa4d498ca",
+            "target": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "edge_id": "edge-232c0bb9fedfafe60ec95590936f791d",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "result": {
+              "status": "established"
+            },
+            "source": "entity-f2fd184376cbc9a7935cdf5425b93933",
+            "target": "entity-3a1a1897ffc58fae5a72f8860f589e20",
+            "edge_id": "edge-948e1fb7a1ad42fc83651f060f818236",
+            "version": 1,
+            "edge_type": "connect",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "prompt_version": "2",
+        "summary_source": "model_generated",
+        "analysis_status": "partial",
+        "semantic_review": "required_for_natural_language",
+        "analysis_version": 1,
+        "backend_coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 2,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "observed_edge_ids": [
+          "edge-232c0bb9fedfafe60ec95590936f791d",
+          "edge-948e1fb7a1ad42fc83651f060f818236"
+        ],
+        "provider_protocol": "deepseek",
+        "timeline_fact_ids": [
+          "fact-232c0bb9fedfafe60ec95590936f791d",
+          "fact-948e1fb7a1ad42fc83651f060f818236"
+        ],
+        "recommended_checks": [
+          "补充采集该进程的FD与套接字映射，确认连接归属。",
+          "采集连接对端信息及会话内容，验证是否存在命令交互。"
+        ],
+        "technique_mappings": [
+          {
+            "technique_id": "T1059",
+            "supporting_fact_ids": [
+              "fact-232c0bb9fedfafe60ec95590936f791d",
+              "fact-948e1fb7a1ad42fc83651f060f818236"
+            ]
+          }
+        ],
+        "timeline_order_basis": "event_mono_ns_sequence_event_id_fact_id",
+        "model_analysis_status": "partial",
+        "backend_missing_conditions": [
+          "FD_LINK_UNAVAILABLE",
+          "command_exchange_unobserved"
+        ],
+        "timeline_order_is_causality": false
+      }
+    },
+    {
+      "job_id": "dc02ed68-5de6-407d-b330-510e03b9ed2c",
+      "config": {
+        "model": "deepseek-flash",
+        "limits": {
+          "tools": 6,
+          "events": 200,
+          "rounds": 4,
+          "tool_bytes": 262144,
+          "input_tokens": 36000,
+          "wall_seconds": 60,
+          "output_tokens": 6000,
+          "single_tool_bytes": 65536,
+          "per_round_input_tokens": 12000
+        },
+        "version": 1,
+        "protocol": "deepseek",
+        "temperature": 0,
+        "provider_url": "https://api.deepseek.com",
+        "tool_version": "1",
+        "provider_mode": "real",
+        "prompt_version": "2"
+      },
+      "snapshot_id": "snapshot-f43da3196718fc203f59a4b87aafea31",
+      "snapshot_digest": "1b6f7a6618fbc8f9ef43751e0c3a4750378e23c562fbba02377ac33ba2bdcfb6",
+      "snapshot": {
+        "alert": {
+          "id": "alert-ac32a31842321eca07042ccb4ab23d34",
+          "scope": [
+            "replay-r-6aa89eada2864667af3f82189510fbda",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-SF-01",
+          "alert_id": "alert-ac32a31842321eca07042ccb4ab23d34",
+          "category": "sensitive_file",
+          "severity": "high",
+          "context_id": "process:p1",
+          "object_ids": [
+            "f1"
+          ],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": "read_confirmed",
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ],
+          "evidence_version": 1,
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "2000000000",
+          "matched_conditions": [
+            "sensitive_target",
+            "unexpected_subject",
+            "read_confirmed"
+          ],
+          "missing_conditions": [
+            "lifecycle_unconfirmed"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-4dd537c2164bcc1c6b89f6609c969653",
+            "edge-5a4c66c35080dcd8f5089bcdeff6608e"
+          ],
+          "supporting_fact_ids": [
+            "fact-4dd537c2164bcc1c6b89f6609c969653",
+            "fact-5a4c66c35080dcd8f5089bcdeff6608e"
+          ],
+          "evidence_fingerprint": "65db33b96ff377e7ea6eaaa66967f5f1f306fc8ba2efe6e97e23b89ddf40cf7c",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        },
+        "edges": [
+          {
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "source": "entity-6502982975a59f1c7191f565ee26e258",
+            "target": "entity-73ef600f735725d31f058a8af1a053b0",
+            "edge_id": "edge-4dd537c2164bcc1c6b89f6609c969653",
+            "version": 1,
+            "edge_type": "read",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-d6fc1096356c42dc22b14deae97bf09a",
+            "target": "entity-6502982975a59f1c7191f565ee26e258",
+            "edge_id": "edge-5a4c66c35080dcd8f5089bcdeff6608e",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          }
+        ],
+        "facts": [
+          {
+            "text": "entity-6502982975a59f1c7191f565ee26e258 read entity-73ef600f735725d31f058a8af1a053b0 (64 bytes)",
+            "action": "read",
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "fact_id": "fact-4dd537c2164bcc1c6b89f6609c969653",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-73ef600f735725d31f058a8af1a053b0",
+            "subject_id": "entity-6502982975a59f1c7191f565ee26e258",
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "text": "entity-d6fc1096356c42dc22b14deae97bf09a exec entity-6502982975a59f1c7191f565ee26e258",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-5a4c66c35080dcd8f5089bcdeff6608e",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-6502982975a59f1c7191f565ee26e258",
+            "subject_id": "entity-d6fc1096356c42dc22b14deae97bf09a",
+            "event_time_mono_ns": "1000000000"
+          }
+        ],
+        "scope": {
+          "boot": "22222222-2222-4222-8222-222222222222",
+          "host": "11111111-1111-4111-8111-111111111111",
+          "space": "replay-r-6aa89eada2864667af3f82189510fbda"
+        },
+        "events": [
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "cwd": "/tmp/lab",
+              "argv": [
+                "/usr/bin/cat"
+              ],
+              "old_pid": null,
+              "service": null,
+              "exe_file": null,
+              "exe_path": "/usr/bin/cat",
+              "argv_bytes": 13,
+              "task_boundary": false,
+              "argv_truncated": false,
+              "kernel_exec_id": 1,
+              "leader_start_ns": "9007199254740993",
+              "snapshot_source": false,
+              "identity_uncertain": false
+            },
+            "result": {
+              "status": "executed"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "1",
+            "operation": "exec",
+            "event_type": "process.exec",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-6aa89eada2864667af3f82189510fbda",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:01Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "1000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "inode": "9007199254740997",
+              "file_uid": "f1",
+              "path_raw": "/opt/lab/private/demo.conf",
+              "dev_major": 8,
+              "dev_minor": 1,
+              "bytes_count": 64,
+              "synchronous": true,
+              "i_generation": null,
+              "path_display": "/opt/lab/private/demo.conf",
+              "mount_context": "mount-1",
+              "path_resolution": "kernel_open",
+              "lifecycle_quality": "unconfirmed",
+              "observed_write_generation": 0
+            },
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "2",
+            "operation": "read",
+            "event_type": "file.read",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-6aa89eada2864667af3f82189510fbda",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:02Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "2000000000",
+            "image_resolution_status": "exec_observed"
+          }
+        ],
+        "policy": {
+          "version": 2,
+          "graph_hops": 2,
+          "max_events": 5000,
+          "observation_delay_seconds": 0,
+          "projection_completed_required": true
+        },
+        "coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 2,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "entities": [
+          {
+            "id": "entity-6502982975a59f1c7191f565ee26e258",
+            "cwd": "/tmp/lab",
+            "argv": [
+              "/usr/bin/cat"
+            ],
+            "kind": "image",
+            "space": "replay-r-6aa89eada2864667af3f82189510fbda",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "old_pid": null,
+            "service": null,
+            "exe_file": null,
+            "exe_path": "/usr/bin/cat",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "argv_bytes": 13,
+            "entity_uid": "image-1b2c602c056aa90e7b4dbd0f29d060da",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "task_boundary": false,
+            "argv_truncated": false,
+            "kernel_exec_id": 1,
+            "leader_start_ns": "9007199254740993",
+            "snapshot_source": false,
+            "identity_uncertain": false
+          },
+          {
+            "id": "entity-73ef600f735725d31f058a8af1a053b0",
+            "kind": "file",
+            "inode": "9007199254740997",
+            "space": "replay-r-6aa89eada2864667af3f82189510fbda",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "file_uid": "f1",
+            "path_raw": "/opt/lab/private/demo.conf",
+            "dev_major": 8,
+            "dev_minor": 1,
+            "entity_uid": "f1",
+            "bytes_count": 64,
+            "synchronous": true,
+            "i_generation": null,
+            "path_display": "/opt/lab/private/demo.conf",
+            "mount_context": "mount-1",
+            "path_resolution": "kernel_open",
+            "lifecycle_quality": "unconfirmed",
+            "observed_write_generation": 0
+          },
+          {
+            "id": "entity-d6fc1096356c42dc22b14deae97bf09a",
+            "kind": "process",
+            "space": "replay-r-6aa89eada2864667af3f82189510fbda",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "entity_uid": "p1"
+          }
+        ]
+      },
+      "result": {
+        "facts": [
+          {
+            "text": "entity-d6fc1096356c42dc22b14deae97bf09a exec entity-6502982975a59f1c7191f565ee26e258",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-5a4c66c35080dcd8f5089bcdeff6608e",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-6502982975a59f1c7191f565ee26e258",
+            "subject_id": "entity-d6fc1096356c42dc22b14deae97bf09a",
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "text": "entity-6502982975a59f1c7191f565ee26e258 read entity-73ef600f735725d31f058a8af1a053b0 (64 bytes)",
+            "action": "read",
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "fact_id": "fact-4dd537c2164bcc1c6b89f6609c969653",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-73ef600f735725d31f058a8af1a053b0",
+            "subject_id": "entity-6502982975a59f1c7191f565ee26e258",
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "model": "deepseek-flash",
+        "job_id": "dc02ed68-5de6-407d-b330-510e03b9ed2c",
+        "case_id": "alert-ac32a31842321eca07042ccb4ab23d34",
+        "summary": "合成快照告警：进程p1先执行后读取敏感对象f1共64字节，读取成功；生命周期未确认，证据有限。",
+        "hypotheses": [
+          {
+            "text": "进程p1可能为异常主体，执行后读取敏感对象f1（64字节），符合敏感文件访问候选。",
+            "missing_evidence": "缺少进程生命周期、命令行、父进程及文件内容与用途证据。",
+            "supporting_fact_ids": [
+              "fact-5a4c66c35080dcd8f5089bcdeff6608e",
+              "fact-4dd537c2164bcc1c6b89f6609c969653"
+            ]
+          }
+        ],
+        "snapshot_id": "snapshot-f43da3196718fc203f59a4b87aafea31",
+        "facts_source": "backend_templates",
+        "tool_version": "1",
+        "evidence_gaps": [
+          {
+            "code": "lifecycle_unconfirmed",
+            "description": "告警缺失条件lifecycle_unconfirmed，进程p1生命周期未确认。"
+          },
+          {
+            "code": "synthetic_projection_only",
+            "description": "证据为合成投影，传感器覆盖未知，非实况资格，不能推断未记录行为。"
+          }
+        ],
+        "provider_mode": "real",
+        "observed_edges": [
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-d6fc1096356c42dc22b14deae97bf09a",
+            "target": "entity-6502982975a59f1c7191f565ee26e258",
+            "edge_id": "edge-5a4c66c35080dcd8f5089bcdeff6608e",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "source": "entity-6502982975a59f1c7191f565ee26e258",
+            "target": "entity-73ef600f735725d31f058a8af1a053b0",
+            "edge_id": "edge-4dd537c2164bcc1c6b89f6609c969653",
+            "version": 1,
+            "edge_type": "read",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          }
+        ],
+        "prompt_version": "2",
+        "summary_source": "model_generated",
+        "analysis_status": "partial",
+        "semantic_review": "required_for_natural_language",
+        "analysis_version": 1,
+        "backend_coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 2,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "observed_edge_ids": [
+          "edge-5a4c66c35080dcd8f5089bcdeff6608e",
+          "edge-4dd537c2164bcc1c6b89f6609c969653"
+        ],
+        "provider_protocol": "deepseek",
+        "timeline_fact_ids": [
+          "fact-5a4c66c35080dcd8f5089bcdeff6608e",
+          "fact-4dd537c2164bcc1c6b89f6609c969653"
+        ],
+        "recommended_checks": [
+          "补充获取进程p1的命令行、父进程与生命周期证据。",
+          "确认敏感对象f1的路径、敏感级别及读取后是否外传。"
+        ],
+        "technique_mappings": [
+          {
+            "technique_id": "T1005",
+            "supporting_fact_ids": [
+              "fact-4dd537c2164bcc1c6b89f6609c969653"
+            ]
+          }
+        ],
+        "timeline_order_basis": "event_mono_ns_sequence_event_id_fact_id",
+        "model_analysis_status": "partial",
+        "backend_missing_conditions": [
+          "lifecycle_unconfirmed"
+        ],
+        "timeline_order_is_causality": false
+      }
+    },
+    {
+      "job_id": "76343bce-5af7-4375-a0e0-7bb74389627d",
+      "config": {
+        "model": "deepseek-flash",
+        "limits": {
+          "tools": 6,
+          "events": 200,
+          "rounds": 4,
+          "tool_bytes": 262144,
+          "input_tokens": 36000,
+          "wall_seconds": 60,
+          "output_tokens": 6000,
+          "single_tool_bytes": 65536,
+          "per_round_input_tokens": 12000
+        },
+        "version": 1,
+        "protocol": "deepseek",
+        "temperature": 0,
+        "provider_url": "https://api.deepseek.com",
+        "tool_version": "1",
+        "provider_mode": "real",
+        "prompt_version": "2"
+      },
+      "snapshot_id": "snapshot-fba58a2fd2d31cd9653e403fbaeaa749",
+      "snapshot_digest": "0c21d4ec08e3b17ca6aa1e5bff7badf44e3fb8b13b9c76840361e343b26feb89",
+      "snapshot": {
+        "alert": {
+          "id": "alert-c31ccc48b8b4d88f3119cd0a78dbf878",
+          "scope": [
+            "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-DX-01",
+          "alert_id": "alert-c31ccc48b8b4d88f3119cd0a78dbf878",
+          "category": "download_execute",
+          "severity": "high",
+          "context_id": "task:p1",
+          "object_ids": [
+            "f1"
+          ],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": null,
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+          ],
+          "evidence_version": 1,
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "4000000000",
+          "matched_conditions": [
+            "same_observation_key",
+            "write_before_execute",
+            "task_bound_outbound",
+            "risk_context",
+            "observed_executable_object"
+          ],
+          "missing_conditions": [
+            "lifecycle_unconfirmed",
+            "network_content_origin_unproven"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-0565cab38d80d5665a157fc2f1792b13",
+            "edge-9f6f9702aecfa5c11867296e25ef2224",
+            "edge-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "edge-d60a6cb8dc91e667814b2f21454f92fc"
+          ],
+          "supporting_fact_ids": [
+            "fact-0565cab38d80d5665a157fc2f1792b13",
+            "fact-9f6f9702aecfa5c11867296e25ef2224",
+            "fact-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "fact-d60a6cb8dc91e667814b2f21454f92fc"
+          ],
+          "evidence_fingerprint": "b22a778537f96889f6d4c5429d764c4bc4bc11b8dcb4e7696d70af7b4c919b53",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        },
+        "edges": [
+          {
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "source": "entity-6515953b8554d12c1b8db111897096f5",
+            "target": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "edge_id": "edge-0565cab38d80d5665a157fc2f1792b13",
+            "version": 1,
+            "edge_type": "write",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "event_time_mono_ns": "3000000000"
+          },
+          {
+            "result": {
+              "status": "established"
+            },
+            "source": "entity-6515953b8554d12c1b8db111897096f5",
+            "target": "entity-de9fa9e6c394082a127877c6d93ff56c",
+            "edge_id": "edge-9f6f9702aecfa5c11867296e25ef2224",
+            "version": 1,
+            "edge_type": "connect",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "target": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "edge_id": "edge-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "event_time_mono_ns": "4000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "target": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "edge_id": "edge-d60a6cb8dc91e667814b2f21454f92fc",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "event_time_mono_ns": "4000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "target": "entity-6515953b8554d12c1b8db111897096f5",
+            "edge_id": "edge-fb80893d2bd760d30d45e859b012cca2",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          }
+        ],
+        "facts": [
+          {
+            "text": "entity-6515953b8554d12c1b8db111897096f5 write entity-259c9453d99d91b68462d08955a3d8b0 (64 bytes)",
+            "action": "write",
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "fact_id": "fact-0565cab38d80d5665a157fc2f1792b13",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "object_id": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "subject_id": "entity-6515953b8554d12c1b8db111897096f5",
+            "event_time_mono_ns": "3000000000"
+          },
+          {
+            "text": "entity-6515953b8554d12c1b8db111897096f5 connect entity-de9fa9e6c394082a127877c6d93ff56c",
+            "action": "connect",
+            "result": {
+              "status": "established"
+            },
+            "fact_id": "fact-9f6f9702aecfa5c11867296e25ef2224",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-de9fa9e6c394082a127877c6d93ff56c",
+            "subject_id": "entity-6515953b8554d12c1b8db111897096f5",
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "text": "entity-40f4bcc94443c30fdb94d118227b466c exec entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "object_id": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "subject_id": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "event_time_mono_ns": "4000000000"
+          },
+          {
+            "text": "entity-daac0ee598b6ed79d4695bc9d547fcf4 exec entity-259c9453d99d91b68462d08955a3d8b0",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-d60a6cb8dc91e667814b2f21454f92fc",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "object_id": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "subject_id": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "event_time_mono_ns": "4000000000"
+          },
+          {
+            "text": "entity-40f4bcc94443c30fdb94d118227b466c exec entity-6515953b8554d12c1b8db111897096f5",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-fb80893d2bd760d30d45e859b012cca2",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-6515953b8554d12c1b8db111897096f5",
+            "subject_id": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "event_time_mono_ns": "1000000000"
+          }
+        ],
+        "scope": {
+          "boot": "22222222-2222-4222-8222-222222222222",
+          "host": "11111111-1111-4111-8111-111111111111",
+          "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161"
+        },
+        "events": [
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "cwd": "/tmp/lab",
+              "argv": [
+                "/usr/bin/python3"
+              ],
+              "old_pid": null,
+              "service": null,
+              "exe_file": null,
+              "exe_path": "/usr/bin/python3",
+              "argv_bytes": 17,
+              "task_boundary": true,
+              "argv_truncated": false,
+              "kernel_exec_id": 1,
+              "leader_start_ns": "9007199254740993",
+              "snapshot_source": false,
+              "identity_uncertain": false
+            },
+            "result": {
+              "status": "executed"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "1",
+            "operation": "exec",
+            "event_type": "process.exec",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:01Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "1000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "dst_ip": "127.0.0.1",
+              "family": "AF_INET",
+              "dst_port": 45678,
+              "protocol": "TCP",
+              "direction": "active",
+              "new_state": "ESTABLISHED",
+              "old_state": "SYN_SENT",
+              "connection_id": "c1",
+              "net_namespace": "net-1",
+              "owner_quality": "initiation_mapping",
+              "owner_exec_seq": 1,
+              "owner_proc_uid": "p1",
+              "socket_generation": "1"
+            },
+            "result": {
+              "status": "established"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "2",
+            "operation": "state",
+            "event_type": "net.state",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:02Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "2000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "inode": "9007199254740997",
+              "file_uid": "f1",
+              "path_raw": "/tmp/lab/item",
+              "dev_major": 8,
+              "dev_minor": 1,
+              "bytes_count": 64,
+              "synchronous": true,
+              "i_generation": null,
+              "path_display": "/tmp/lab/item",
+              "mount_context": "mount-1",
+              "path_resolution": "kernel_open",
+              "lifecycle_quality": "unconfirmed",
+              "observed_write_generation": 0
+            },
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "3",
+            "operation": "write",
+            "event_type": "file.write",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:03Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "3000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "cwd": "/tmp/lab",
+              "argv": [
+                "/tmp/lab/item"
+              ],
+              "old_pid": null,
+              "service": null,
+              "exe_file": {
+                "inode": "9007199254740997",
+                "file_uid": "f1",
+                "path_raw": "/tmp/lab/item",
+                "dev_major": 8,
+                "dev_minor": 1,
+                "i_generation": null,
+                "path_display": "/tmp/lab/item",
+                "mount_context": "mount-1",
+                "path_resolution": "kernel_open",
+                "lifecycle_quality": "unconfirmed",
+                "observed_write_generation": 0
+              },
+              "exe_path": "/tmp/lab/item",
+              "argv_bytes": 14,
+              "task_boundary": false,
+              "argv_truncated": false,
+              "kernel_exec_id": 2,
+              "leader_start_ns": "9007199254740993",
+              "snapshot_source": false,
+              "identity_uncertain": false
+            },
+            "result": {
+              "status": "executed"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4",
+            "exec_seq": 2,
+            "proc_uid": "p1",
+            "sequence": "4",
+            "operation": "exec",
+            "event_type": "process.exec",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:04Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "4000000000",
+            "image_resolution_status": "exec_observed"
+          }
+        ],
+        "policy": {
+          "version": 2,
+          "graph_hops": 2,
+          "max_events": 5000,
+          "observation_delay_seconds": 0,
+          "projection_completed_required": true
+        },
+        "coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 4,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "entities": [
+          {
+            "id": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "kind": "file",
+            "inode": "9007199254740997",
+            "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "file_uid": "f1",
+            "path_raw": "/tmp/lab/item",
+            "dev_major": 8,
+            "dev_minor": 1,
+            "entity_uid": "f1",
+            "bytes_count": 64,
+            "synchronous": true,
+            "i_generation": null,
+            "path_display": "/tmp/lab/item",
+            "mount_context": "mount-1",
+            "path_resolution": "kernel_open",
+            "lifecycle_quality": "unconfirmed",
+            "observed_write_generation": 0
+          },
+          {
+            "id": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "kind": "process",
+            "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "entity_uid": "p1"
+          },
+          {
+            "id": "entity-6515953b8554d12c1b8db111897096f5",
+            "cwd": "/tmp/lab",
+            "argv": [
+              "/usr/bin/python3"
+            ],
+            "kind": "image",
+            "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "old_pid": null,
+            "service": null,
+            "exe_file": null,
+            "exe_path": "/usr/bin/python3",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "argv_bytes": 17,
+            "entity_uid": "image-1b2c602c056aa90e7b4dbd0f29d060da",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "task_boundary": true,
+            "argv_truncated": false,
+            "kernel_exec_id": 1,
+            "leader_start_ns": "9007199254740993",
+            "snapshot_source": false,
+            "identity_uncertain": false
+          },
+          {
+            "id": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "cwd": "/tmp/lab",
+            "argv": [
+              "/tmp/lab/item"
+            ],
+            "kind": "image",
+            "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "old_pid": null,
+            "service": null,
+            "exe_file": {
+              "inode": "9007199254740997",
+              "file_uid": "f1",
+              "path_raw": "/tmp/lab/item",
+              "dev_major": 8,
+              "dev_minor": 1,
+              "i_generation": null,
+              "path_display": "/tmp/lab/item",
+              "mount_context": "mount-1",
+              "path_resolution": "kernel_open",
+              "lifecycle_quality": "unconfirmed",
+              "observed_write_generation": 0
+            },
+            "exe_path": "/tmp/lab/item",
+            "exec_seq": 2,
+            "proc_uid": "p1",
+            "argv_bytes": 14,
+            "entity_uid": "image-9fa7228b6782724dd953254a1620b7d0",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "task_boundary": false,
+            "argv_truncated": false,
+            "kernel_exec_id": 2,
+            "leader_start_ns": "9007199254740993",
+            "snapshot_source": false,
+            "identity_uncertain": false
+          },
+          {
+            "id": "entity-de9fa9e6c394082a127877c6d93ff56c",
+            "kind": "connection",
+            "space": "replay-r-4b2a5dcf22e54391bd43e88651ee4161",
+            "dst_ip": "127.0.0.1",
+            "family": "AF_INET",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "dst_port": 45678,
+            "protocol": "TCP",
+            "direction": "active",
+            "new_state": "ESTABLISHED",
+            "old_state": "SYN_SENT",
+            "entity_uid": "c1",
+            "connection_id": "c1",
+            "net_namespace": "net-1",
+            "owner_quality": "initiation_mapping",
+            "owner_exec_seq": 1,
+            "owner_proc_uid": "p1",
+            "socket_generation": "1"
+          }
+        ]
+      },
+      "result": {
+        "facts": [
+          {
+            "text": "entity-6515953b8554d12c1b8db111897096f5 connect entity-de9fa9e6c394082a127877c6d93ff56c",
+            "action": "connect",
+            "result": {
+              "status": "established"
+            },
+            "fact_id": "fact-9f6f9702aecfa5c11867296e25ef2224",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-de9fa9e6c394082a127877c6d93ff56c",
+            "subject_id": "entity-6515953b8554d12c1b8db111897096f5",
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "text": "entity-6515953b8554d12c1b8db111897096f5 write entity-259c9453d99d91b68462d08955a3d8b0 (64 bytes)",
+            "action": "write",
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "fact_id": "fact-0565cab38d80d5665a157fc2f1792b13",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "object_id": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "subject_id": "entity-6515953b8554d12c1b8db111897096f5",
+            "event_time_mono_ns": "3000000000"
+          },
+          {
+            "text": "entity-40f4bcc94443c30fdb94d118227b466c exec entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "object_id": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "subject_id": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "event_time_mono_ns": "4000000000"
+          },
+          {
+            "text": "entity-daac0ee598b6ed79d4695bc9d547fcf4 exec entity-259c9453d99d91b68462d08955a3d8b0",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-d60a6cb8dc91e667814b2f21454f92fc",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "object_id": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "subject_id": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "event_time_mono_ns": "4000000000"
+          }
+        ],
+        "model": "deepseek-flash",
+        "job_id": "76343bce-5af7-4375-a0e0-7bb74389627d",
+        "case_id": "alert-c31ccc48b8b4d88f3119cd0a78dbf878",
+        "summary": "快照显示同一主体先建立出站连接，随后写入64字节，再执行对象；下载执行链候选，但网络内容来源与生命周期未证实。",
+        "hypotheses": [
+          {
+            "text": "主体可能经出站连接获取内容并写入对象，随后执行该对象，构成下载执行链候选。",
+            "missing_evidence": "缺少网络内容与写入对象的字节级关联、文件生命周期及执行对象身份证据。",
+            "supporting_fact_ids": [
+              "fact-9f6f9702aecfa5c11867296e25ef2224",
+              "fact-0565cab38d80d5665a157fc2f1792b13",
+              "fact-c5091defdf9c6b9aeafcb659e3a90a8d",
+              "fact-d60a6cb8dc91e667814b2f21454f92fc"
+            ]
+          }
+        ],
+        "snapshot_id": "snapshot-fba58a2fd2d31cd9653e403fbaeaa749",
+        "facts_source": "backend_templates",
+        "tool_version": "1",
+        "evidence_gaps": [
+          {
+            "code": "network_content_origin_unproven",
+            "description": "连接已建立且发生写入，但无证据表明写入内容来自该网络连接。"
+          },
+          {
+            "code": "lifecycle_unconfirmed",
+            "description": "对象创建、执行与后续状态的生命周期未确认。"
+          }
+        ],
+        "provider_mode": "real",
+        "observed_edges": [
+          {
+            "result": {
+              "status": "established"
+            },
+            "source": "entity-6515953b8554d12c1b8db111897096f5",
+            "target": "entity-de9fa9e6c394082a127877c6d93ff56c",
+            "edge_id": "edge-9f6f9702aecfa5c11867296e25ef2224",
+            "version": 1,
+            "edge_type": "connect",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "result": {
+              "errno": null,
+              "status": "succeeded",
+              "return_value": "64"
+            },
+            "source": "entity-6515953b8554d12c1b8db111897096f5",
+            "target": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "edge_id": "edge-0565cab38d80d5665a157fc2f1792b13",
+            "version": 1,
+            "edge_type": "write",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "event_time_mono_ns": "3000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-40f4bcc94443c30fdb94d118227b466c",
+            "target": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "edge_id": "edge-c5091defdf9c6b9aeafcb659e3a90a8d",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "event_time_mono_ns": "4000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-daac0ee598b6ed79d4695bc9d547fcf4",
+            "target": "entity-259c9453d99d91b68462d08955a3d8b0",
+            "edge_id": "edge-d60a6cb8dc91e667814b2f21454f92fc",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+            ],
+            "event_time_mono_ns": "4000000000"
+          }
+        ],
+        "prompt_version": "2",
+        "summary_source": "model_generated",
+        "analysis_status": "partial",
+        "semantic_review": "required_for_natural_language",
+        "analysis_version": 1,
+        "backend_coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 4,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "observed_edge_ids": [
+          "edge-9f6f9702aecfa5c11867296e25ef2224",
+          "edge-0565cab38d80d5665a157fc2f1792b13",
+          "edge-c5091defdf9c6b9aeafcb659e3a90a8d",
+          "edge-d60a6cb8dc91e667814b2f21454f92fc"
+        ],
+        "provider_protocol": "deepseek",
+        "timeline_fact_ids": [
+          "fact-9f6f9702aecfa5c11867296e25ef2224",
+          "fact-0565cab38d80d5665a157fc2f1792b13",
+          "fact-c5091defdf9c6b9aeafcb659e3a90a8d",
+          "fact-d60a6cb8dc91e667814b2f21454f92fc"
+        ],
+        "recommended_checks": [
+          "核验连接目标与写入对象的字节级关联及文件哈希。",
+          "补充对象生命周期与执行后行为证据。"
+        ],
+        "technique_mappings": [
+          {
+            "technique_id": "T1105",
+            "supporting_fact_ids": [
+              "fact-9f6f9702aecfa5c11867296e25ef2224",
+              "fact-0565cab38d80d5665a157fc2f1792b13",
+              "fact-c5091defdf9c6b9aeafcb659e3a90a8d"
+            ]
+          }
+        ],
+        "timeline_order_basis": "event_mono_ns_sequence_event_id_fact_id",
+        "model_analysis_status": "partial",
+        "backend_missing_conditions": [
+          "lifecycle_unconfirmed",
+          "network_content_origin_unproven"
+        ],
+        "timeline_order_is_causality": false
+      }
+    },
+    {
+      "job_id": "26c0a3f5-e204-4f59-94ec-05d5fdc6d749",
+      "config": {
+        "model": "deepseek-flash",
+        "limits": {
+          "tools": 6,
+          "events": 200,
+          "rounds": 4,
+          "tool_bytes": 262144,
+          "input_tokens": 36000,
+          "wall_seconds": 60,
+          "output_tokens": 6000,
+          "single_tool_bytes": 65536,
+          "per_round_input_tokens": 12000
+        },
+        "version": 1,
+        "protocol": "deepseek",
+        "temperature": 0,
+        "provider_url": "https://api.deepseek.com",
+        "tool_version": "1",
+        "provider_mode": "real",
+        "prompt_version": "2"
+      },
+      "snapshot_id": "snapshot-c251e3c58f5bcc5fe1dc66ddb408a930",
+      "snapshot_digest": "685d254617cbca3f672e6b058ebade79e8ff22a5e3a52a8e83c53fb732870716",
+      "snapshot": {
+        "alert": {
+          "id": "alert-46560d0578e3c616325f35c3790ac4ee",
+          "scope": [
+            "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "rule_id": "DET-WX-01",
+          "alert_id": "alert-46560d0578e3c616325f35c3790ac4ee",
+          "category": "web_command",
+          "severity": "high",
+          "context_id": "web:p1",
+          "object_ids": [],
+          "subject_ids": [
+            "p1"
+          ],
+          "access_state": null,
+          "match_status": "matched",
+          "rule_version": "1.0.0",
+          "evidence_level": "candidate",
+          "seed_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+          ],
+          "evidence_version": 1,
+          "algorithm_version": "1.0.0",
+          "allowlist_version": "1.0.0",
+          "event_time_mono_ns": "3000000000",
+          "matched_conditions": [
+            "actual_worker_identity",
+            "new_spawned_branch",
+            "unexpected_command"
+          ],
+          "missing_conditions": [
+            "HTTP_ENTRY_UNOBSERVED",
+            "persistent_webshell_unproven"
+          ],
+          "rule_config_sha256": "9765191f3fe3e8cff9a02052cb440f4bd9deba41a56a313c53ad4fc140b5ff89",
+          "supporting_edge_ids": [
+            "edge-05cb515390d115e8a28bf1be74905cb5",
+            "edge-c25c17976ec213e4cb4c4b99d1bac659",
+            "edge-c9b8cd6a32892fbbc8e9876f5f6859a0"
+          ],
+          "supporting_fact_ids": [
+            "fact-05cb515390d115e8a28bf1be74905cb5",
+            "fact-c25c17976ec213e4cb4c4b99d1bac659",
+            "fact-c9b8cd6a32892fbbc8e9876f5f6859a0"
+          ],
+          "evidence_fingerprint": "6bd82bb88859b703b7f804cbb06bb8af64d9a7fee5e7bc9064a3ab5e4581cbc2",
+          "capture_quality_summary": [
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            }
+          ],
+          "service_profile_version": "1.0.0"
+        },
+        "edges": [
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "target": "entity-9758c5e467a704b42c10881fe8e12c38",
+            "edge_id": "edge-05cb515390d115e8a28bf1be74905cb5",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "result": {
+              "status": "created"
+            },
+            "source": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "target": "entity-2282187f8bab950b344b461af2ef1807",
+            "edge_id": "edge-c25c17976ec213e4cb4c4b99d1bac659",
+            "version": 1,
+            "edge_type": "spawn",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-2282187f8bab950b344b461af2ef1807",
+            "target": "entity-a467fc821631700fa0d6ca8eca2f8255",
+            "edge_id": "edge-c9b8cd6a32892fbbc8e9876f5f6859a0",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "event_time_mono_ns": "3000000000"
+          }
+        ],
+        "facts": [
+          {
+            "text": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab exec entity-9758c5e467a704b42c10881fe8e12c38",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-05cb515390d115e8a28bf1be74905cb5",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-9758c5e467a704b42c10881fe8e12c38",
+            "subject_id": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "text": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab spawn entity-2282187f8bab950b344b461af2ef1807",
+            "action": "spawn",
+            "result": {
+              "status": "created"
+            },
+            "fact_id": "fact-c25c17976ec213e4cb4c4b99d1bac659",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-2282187f8bab950b344b461af2ef1807",
+            "subject_id": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "text": "entity-2282187f8bab950b344b461af2ef1807 exec entity-a467fc821631700fa0d6ca8eca2f8255",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-c9b8cd6a32892fbbc8e9876f5f6859a0",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "object_id": "entity-a467fc821631700fa0d6ca8eca2f8255",
+            "subject_id": "entity-2282187f8bab950b344b461af2ef1807",
+            "event_time_mono_ns": "3000000000"
+          }
+        ],
+        "scope": {
+          "boot": "22222222-2222-4222-8222-222222222222",
+          "host": "11111111-1111-4111-8111-111111111111",
+          "space": "replay-r-50c2633415714de3828a89b5f4b27c12"
+        },
+        "events": [
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "cwd": "/opt/app",
+              "argv": [
+                "/usr/bin/gunicorn"
+              ],
+              "old_pid": null,
+              "service": "web",
+              "exe_file": null,
+              "exe_path": "/usr/bin/gunicorn",
+              "argv_bytes": 18,
+              "task_boundary": false,
+              "argv_truncated": false,
+              "kernel_exec_id": 1,
+              "leader_start_ns": "9007199254740993",
+              "snapshot_source": false,
+              "identity_uncertain": false
+            },
+            "result": {
+              "status": "executed"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "exec_seq": 1,
+            "proc_uid": "web",
+            "sequence": "1",
+            "operation": "exec",
+            "event_type": "process.exec",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:01Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "1000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "child_tid": 3202,
+              "child_tgid": 3202,
+              "creation_type": "process",
+              "child_proc_uid": "p1",
+              "child_start_ns": "9007199254741993"
+            },
+            "result": {
+              "status": "created"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "exec_seq": 1,
+            "proc_uid": "web",
+            "sequence": "2",
+            "operation": "fork",
+            "event_type": "process.fork",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:02Z",
+            "parent_proc_uid": null,
+            "event_time_mono_ns": "2000000000",
+            "image_resolution_status": "exec_observed"
+          },
+          {
+            "tid": 3201,
+            "uid": 1001,
+            "euid": 1001,
+            "tgid": 3201,
+            "object": {
+              "cwd": "/tmp/lab",
+              "argv": [
+                "/bin/sh"
+              ],
+              "old_pid": null,
+              "service": null,
+              "exe_file": null,
+              "exe_path": "/bin/sh",
+              "argv_bytes": 8,
+              "task_boundary": false,
+              "argv_truncated": false,
+              "kernel_exec_id": 1,
+              "leader_start_ns": "9007199254740993",
+              "snapshot_source": false,
+              "identity_uncertain": false
+            },
+            "result": {
+              "status": "executed"
+            },
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "event_id": "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "sequence": "3",
+            "operation": "exec",
+            "event_type": "process.exec",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "data_origin": "replay",
+            "data_space_id": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "source_origin": "synthetic",
+            "schema_version": 1,
+            "capture_quality": {
+              "flags": [],
+              "errors": [],
+              "coverage": "synthetic-scoped-sync-vfs",
+              "truncated": false
+            },
+            "event_time_wall": "2026-01-01T00:00:03Z",
+            "parent_proc_uid": "web",
+            "event_time_mono_ns": "3000000000",
+            "image_resolution_status": "exec_observed"
+          }
+        ],
+        "policy": {
+          "version": 2,
+          "graph_hops": 2,
+          "max_events": 5000,
+          "observation_delay_seconds": 0,
+          "projection_completed_required": true
+        },
+        "coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 3,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "entities": [
+          {
+            "id": "entity-2282187f8bab950b344b461af2ef1807",
+            "kind": "process",
+            "space": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "entity_uid": "p1"
+          },
+          {
+            "id": "entity-9758c5e467a704b42c10881fe8e12c38",
+            "cwd": "/opt/app",
+            "argv": [
+              "/usr/bin/gunicorn"
+            ],
+            "kind": "image",
+            "space": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "old_pid": null,
+            "service": "web",
+            "exe_file": null,
+            "exe_path": "/usr/bin/gunicorn",
+            "exec_seq": 1,
+            "proc_uid": "web",
+            "argv_bytes": 18,
+            "entity_uid": "image-6d786d225188d88356569ff855665188",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "task_boundary": false,
+            "argv_truncated": false,
+            "kernel_exec_id": 1,
+            "leader_start_ns": "9007199254740993",
+            "snapshot_source": false,
+            "identity_uncertain": false
+          },
+          {
+            "id": "entity-a467fc821631700fa0d6ca8eca2f8255",
+            "cwd": "/tmp/lab",
+            "argv": [
+              "/bin/sh"
+            ],
+            "kind": "image",
+            "space": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "old_pid": null,
+            "service": null,
+            "exe_file": null,
+            "exe_path": "/bin/sh",
+            "exec_seq": 1,
+            "proc_uid": "p1",
+            "argv_bytes": 8,
+            "entity_uid": "image-1b2c602c056aa90e7b4dbd0f29d060da",
+            "agent_epoch": "33333333-3333-4333-8333-333333333333",
+            "task_boundary": false,
+            "argv_truncated": false,
+            "kernel_exec_id": 1,
+            "leader_start_ns": "9007199254740993",
+            "snapshot_source": false,
+            "identity_uncertain": false
+          },
+          {
+            "id": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "kind": "process",
+            "space": "replay-r-50c2633415714de3828a89b5f4b27c12",
+            "boot_id": "22222222-2222-4222-8222-222222222222",
+            "host_id": "11111111-1111-4111-8111-111111111111",
+            "entity_uid": "web"
+          }
+        ]
+      },
+      "result": {
+        "facts": [
+          {
+            "text": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab exec entity-9758c5e467a704b42c10881fe8e12c38",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-05cb515390d115e8a28bf1be74905cb5",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "object_id": "entity-9758c5e467a704b42c10881fe8e12c38",
+            "subject_id": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "text": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab spawn entity-2282187f8bab950b344b461af2ef1807",
+            "action": "spawn",
+            "result": {
+              "status": "created"
+            },
+            "fact_id": "fact-c25c17976ec213e4cb4c4b99d1bac659",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "object_id": "entity-2282187f8bab950b344b461af2ef1807",
+            "subject_id": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "text": "entity-2282187f8bab950b344b461af2ef1807 exec entity-a467fc821631700fa0d6ca8eca2f8255",
+            "action": "exec",
+            "result": {
+              "status": "executed"
+            },
+            "fact_id": "fact-c9b8cd6a32892fbbc8e9876f5f6859a0",
+            "version": 1,
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "object_id": "entity-a467fc821631700fa0d6ca8eca2f8255",
+            "subject_id": "entity-2282187f8bab950b344b461af2ef1807",
+            "event_time_mono_ns": "3000000000"
+          }
+        ],
+        "model": "deepseek-flash",
+        "job_id": "26c0a3f5-e204-4f59-94ec-05d5fdc6d749",
+        "case_id": "alert-46560d0578e3c616325f35c3790ac4ee",
+        "summary": "告警DET-WX-01为web_command候选：实体bb2d执行9758，派生2282，再由2282执行a467；HTTP入口与持久化WebShell均未证实。",
+        "hypotheses": [
+          {
+            "text": "Web工作进程bb2d派生2282并执行a467，符合Web命令执行分支，但仅为候选。",
+            "missing_evidence": "缺少HTTP请求、argv、文件写入与持久化证据",
+            "supporting_fact_ids": [
+              "fact-05cb515390d115e8a28bf1be74905cb5",
+              "fact-c25c17976ec213e4cb4c4b99d1bac659",
+              "fact-c9b8cd6a32892fbbc8e9876f5f6859a0"
+            ]
+          }
+        ],
+        "snapshot_id": "snapshot-c251e3c58f5bcc5fe1dc66ddb408a930",
+        "facts_source": "backend_templates",
+        "tool_version": "1",
+        "evidence_gaps": [
+          {
+            "code": "HTTP_ENTRY_UNOBSERVED",
+            "description": "未观测到HTTP入口请求，无法确认Web派生来源。"
+          },
+          {
+            "code": "persistent_webshell_unproven",
+            "description": "未提供WebShell文件或持久化证据。"
+          }
+        ],
+        "provider_mode": "real",
+        "observed_edges": [
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "target": "entity-9758c5e467a704b42c10881fe8e12c38",
+            "edge_id": "edge-05cb515390d115e8a28bf1be74905cb5",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1"
+            ],
+            "event_time_mono_ns": "1000000000"
+          },
+          {
+            "result": {
+              "status": "created"
+            },
+            "source": "entity-bb2dbdf5dfca1516de9cc2d3618e4cab",
+            "target": "entity-2282187f8bab950b344b461af2ef1807",
+            "edge_id": "edge-c25c17976ec213e4cb4c4b99d1bac659",
+            "version": 1,
+            "edge_type": "spawn",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+            ],
+            "event_time_mono_ns": "2000000000"
+          },
+          {
+            "result": {
+              "status": "executed"
+            },
+            "source": "entity-2282187f8bab950b344b461af2ef1807",
+            "target": "entity-a467fc821631700fa0d6ca8eca2f8255",
+            "edge_id": "edge-c9b8cd6a32892fbbc8e9876f5f6859a0",
+            "version": 1,
+            "edge_type": "exec",
+            "event_ids": [
+              "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+            ],
+            "event_time_mono_ns": "3000000000"
+          }
+        ],
+        "prompt_version": "2",
+        "summary_source": "model_generated",
+        "analysis_status": "partial",
+        "semantic_review": "required_for_natural_language",
+        "analysis_version": 1,
+        "backend_coverage": {
+          "gaps": [],
+          "truncated": false,
+          "event_count": 3,
+          "evidence_scope": "synthetic_scope",
+          "source_origins": [
+            "synthetic"
+          ],
+          "projection_only": true,
+          "sensor_coverage": "unknown_not_historically_frozen",
+          "live_qualification": "not_live_qualification"
+        },
+        "observed_edge_ids": [
+          "edge-05cb515390d115e8a28bf1be74905cb5",
+          "edge-c25c17976ec213e4cb4c4b99d1bac659",
+          "edge-c9b8cd6a32892fbbc8e9876f5f6859a0"
+        ],
+        "provider_protocol": "deepseek",
+        "timeline_fact_ids": [
+          "fact-05cb515390d115e8a28bf1be74905cb5",
+          "fact-c25c17976ec213e4cb4c4b99d1bac659",
+          "fact-c9b8cd6a32892fbbc8e9876f5f6859a0"
+        ],
+        "recommended_checks": [
+          "核查实体2282与a467的argv及父进程链",
+          "检索对应时间窗的HTTP访问日志与落盘文件"
+        ],
+        "technique_mappings": [
+          {
+            "technique_id": "T1059",
+            "supporting_fact_ids": [
+              "fact-05cb515390d115e8a28bf1be74905cb5",
+              "fact-c9b8cd6a32892fbbc8e9876f5f6859a0"
+            ]
+          }
+        ],
+        "timeline_order_basis": "event_mono_ns_sequence_event_id_fact_id",
+        "model_analysis_status": "partial",
+        "backend_missing_conditions": [
+          "HTTP_ENTRY_UNOBSERVED",
+          "persistent_webshell_unproven"
+        ],
+        "timeline_order_is_causality": false
+      }
+    }
+  ]
+}

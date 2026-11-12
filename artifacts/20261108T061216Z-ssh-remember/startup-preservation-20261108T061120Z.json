@@ -1,0 +1,48 @@
+{
+  "before": {
+    "revision": "0003",
+    "rows": {
+      "events": 106,
+      "observed_facts": 105,
+      "entity_edges": 105,
+      "evidence_snapshots": 0,
+      "analysis_results": 0,
+      "users": 1,
+      "hosts": 2,
+      "ssh_hosts": 1,
+      "host_credentials": 1
+    }
+  },
+  "backup": ".local\\backups\\web-start-20261108T061120Z\\hostsec-before-start.dump",
+  "backup_sha256": "286307b52aa57afc4437456dbfdcb1b066ac861416cf3a53fc182e04f1606e59",
+  "backup_command": [
+    "pg_dump",
+    "-Fc",
+    "--no-owner",
+    "--no-acl"
+  ],
+  "backup_exit_code": 0,
+  "backup_list_exit_code": 0,
+  "model_variables_present": [
+    "MODEL_PROTOCOL",
+    "MODEL_BASE_URL",
+    "MODEL_ID",
+    "MODEL_API_KEY"
+  ],
+  "dev_start_exit_code": 0,
+  "after": {
+    "revision": "0004",
+    "rows": {
+      "events": 106,
+      "observed_facts": 105,
+      "entity_edges": 105,
+      "evidence_snapshots": 0,
+      "analysis_results": 0,
+      "users": 1,
+      "hosts": 2,
+      "ssh_hosts": 1,
+      "host_credentials": 1
+    }
+  },
+  "existing_rows_retained": true
+}

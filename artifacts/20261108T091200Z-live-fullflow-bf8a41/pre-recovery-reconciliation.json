@@ -1,0 +1,18 @@
+{
+  "captured": 2117,
+  "persisted": 2029,
+  "missing": 88,
+  "types": {
+    "file.read": 1447,
+    "file.write": 69,
+    "net.state": 11,
+    "file.open": 567,
+    "process.fork": 7,
+    "process.exec": 7,
+    "process.exit": 7,
+    "net.connect": 2
+  },
+  "tasks": {
+    "succeeded": 329
+  }
+}

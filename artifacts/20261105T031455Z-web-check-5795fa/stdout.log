@@ -1,0 +1,3 @@
+
+src/App.vue(115,159): error TS18047: 'analysis.value' is possibly 'null'.
+[ELIFECYCLE] Command failed with exit code 2.

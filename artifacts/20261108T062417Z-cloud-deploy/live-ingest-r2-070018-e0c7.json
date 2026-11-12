@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python .local/run-live.py live-ingest",
+  "exit_code": 0,
+  "stdout": "EXEC [\"/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python\", \"scripts/live.py\", \"live-ingest\"]\n{\"status\": \"pass\", \"target\": \"live-ingest\", \"event_count\": 61, \"verification_mode\": \"live\"}\n{\"status\": \"pass\", \"evidence\": \"artifacts/20261108T065907Z-live-ingest-d7f1e6\"}\n",
+  "stderr": "",
+  "duration_seconds": 70.25,
+  "source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "source_sha256_after": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "executed_at": "2026-11-08T07:00:18.107522+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

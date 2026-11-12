@@ -1,0 +1,1 @@
+{"status": "pass", "processes": [{"name": "web", "outcome": "stopped"}, {"name": "api", "outcome": "stopped"}, {"name": "ssh", "outcome": "stopped"}], "database": "owned UUID fixture database dropped", "user_application": "untouched"}

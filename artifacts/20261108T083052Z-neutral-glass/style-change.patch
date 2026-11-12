@@ -1,0 +1,80 @@
+--- style-before.css
++++ web/src/style.css
+@@ -191,41 +191,42 @@
+  .ssh-intro{margin-bottom:18px}.ssh-fingerprint{padding:13px}.ssh-fingerprint>code{font-size:11px}.ssh-terminal-note{font-size:9px}
+ }
+ 
+-/* Clear glass material only: retain the current host and dialog layouts. */
++/* Neutral clear glass: the paper remains behind the surface, not in its tint. */
+ .host-card,.ssh-dialog{
+- background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.025) 70%),rgba(250,242,222,.22);
+- border-color:rgba(255,255,255,.62);
+- border-top-color:rgba(255,255,255,.86);
+- box-shadow:inset 0 1px 0 rgba(255,255,255,.82),inset 0 -1px 0 rgba(107,121,111,.07),0 12px 38px rgba(59,66,56,.075);
+- -webkit-backdrop-filter:blur(28px) saturate(132%);
+- backdrop-filter:blur(28px) saturate(132%);
++ background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.035) 65%),rgba(255,255,255,.10);
++ border-color:rgba(255,255,255,.66);
++ border-top-color:rgba(255,255,255,.94);
++ box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.28),inset 1px 0 0 rgba(255,255,255,.30),inset -1px 0 0 rgba(0,0,0,.035),0 12px 38px rgba(0,0,0,.075);
++ -webkit-backdrop-filter:blur(28px) saturate(85%);
++ backdrop-filter:blur(28px) saturate(85%);
+ }
+ .ssh-backdrop{
+- background:rgba(46,54,50,.12);
+- -webkit-backdrop-filter:blur(7px) saturate(110%);
+- backdrop-filter:blur(7px) saturate(110%);
++ background:rgba(0,0,0,.10);
++ -webkit-backdrop-filter:blur(8px);
++ backdrop-filter:blur(8px);
+ }
+ .ssh-dialog{
+- background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.035) 65%),rgba(250,244,228,.20);
+- box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 28px 85px rgba(42,53,46,.17),0 4px 16px rgba(42,53,46,.05);
+- -webkit-backdrop-filter:blur(42px) saturate(140%);
+- backdrop-filter:blur(42px) saturate(140%);
++ background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 62%,rgba(255,255,255,.16)),rgba(255,255,255,.12);
++ box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.38),inset -1px 0 0 rgba(0,0,0,.05),0 28px 85px rgba(0,0,0,.16),0 4px 16px rgba(0,0,0,.04);
++ -webkit-backdrop-filter:blur(36px) saturate(45%) brightness(1.06);
++ backdrop-filter:blur(36px) saturate(45%) brightness(1.06);
+ }
+ .ssh-dialog input:not([type="checkbox"]),.ssh-dialog button.secondary{
+- background:rgba(255,254,247,.30);
+- border-color:rgba(255,255,255,.60);
+- box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 3px rgba(71,73,57,.025);
+-}
+-.ssh-dialog input[readonly]{background:rgba(225,232,220,.20);color:#5E6357}
++ background:rgba(255,255,255,.18);
++ border-color:rgba(255,255,255,.66);
++ box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(0,0,0,.025);
++}
++.ssh-dialog input[readonly]{background:rgba(255,255,255,.10);color:#5C5650}
+ .ssh-dialog input:not([type="checkbox"]):focus{border-color:rgba(73,111,118,.48)}
+-.ssh-dialog button.secondary:hover:not(:disabled){background:rgba(255,254,247,.48);border-color:rgba(255,255,255,.85)}
++.ssh-dialog button.secondary:hover:not(:disabled){background:rgba(255,255,255,.34);border-color:rgba(255,255,255,.94)}
+ .ssh-dialog .ssh-associated,.ssh-dialog .ssh-fingerprint,.ssh-dialog .ssh-saved-credential{
+- background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.015)),rgba(211,230,222,.18);
+- border:1px solid rgba(255,255,255,.48);
+- box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(101,123,107,.035);
+-}
+-.host-card .category-mark{background:rgba(211,230,222,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+-.host-card pre{background:rgba(255,253,245,.32);border-color:rgba(255,255,255,.44)}
++ background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.025));
++ border:1px solid rgba(255,255,255,.56);
++ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.16);
++}
++.ssh-dialog .ssh-associated,.ssh-dialog .ssh-fingerprint>strong,.ssh-dialog .ssh-saved-credential strong{color:#494641}
++.host-card .category-mark{background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
++.host-card pre{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.50)}
+ @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .host-card,.ssh-dialog{background:#F8F0E1}
+  .ssh-dialog input:not([type="checkbox"]),.ssh-dialog button.secondary,.ssh-dialog .ssh-associated,.ssh-dialog .ssh-fingerprint,.ssh-dialog .ssh-saved-credential,.host-card pre{background:#FBF5E9;border-color:#D5C9B3}
+@@ -233,7 +234,7 @@
+ @media(prefers-reduced-transparency:reduce){
+  .host-card,.ssh-dialog{background:#F8F0E1;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ssh-dialog input:not([type="checkbox"]),.ssh-dialog button.secondary,.ssh-dialog .ssh-associated,.ssh-dialog .ssh-fingerprint,.ssh-dialog .ssh-saved-credential,.host-card pre{background:#FBF5E9;border-color:#D5C9B3}
+- .ssh-backdrop{background:rgba(35,43,41,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
++ .ssh-backdrop{background:rgba(0,0,0,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+ }
+ @media(forced-colors:active){
+  .host-card,.ssh-dialog,.ssh-dialog input:not([type="checkbox"]),.ssh-dialog button.secondary,.ssh-dialog .ssh-associated,.ssh-dialog .ssh-fingerprint,.ssh-dialog .ssh-saved-credential,.host-card pre{background:Canvas;border-color:CanvasText;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}

@@ -1,0 +1,7 @@
+{
+  "command": "project pg_dump -Fc, then pg_restore --list; secret-bearing outputs omitted",
+  "exit_code": 0,
+  "backup_file": ".local/backups/before-20261108T091133Z-manager-refresh-4c9107.dump",
+  "bytes": 2249998,
+  "sha256": "b95d7e8fbee7dd5832258a3867ed5de8c6b47156951f060d246d4378dd4e7791"
+}

@@ -1,0 +1,17 @@
+
+vite v6.3.6 building for production...
+transforming...
+✓ 604 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.36 kB │ gzip:   0.29 kB
+dist/assets/butterfly-specimens-oYGytevO.png    1,275.33 kB
+dist/assets/natural-history-paper-CijPchqI.png  6,151.66 kB
+dist/assets/index-U7Mg6GmR.css                     44.89 kB │ gzip:  10.49 kB
+dist/assets/_commonjsHelpers-CqkleIqs.js            0.12 kB │ gzip:   0.13 kB
+dist/assets/addon-fit-CevVMrUA.js                   1.81 kB │ gzip:   0.83 kB
+dist/assets/index-BdXsh-d3.js                     144.41 kB │ gzip:  52.92 kB
+dist/assets/xterm-D6Mng-DB.js                     291.27 kB │ gzip:  72.67 kB
+dist/assets/cytoscape.esm-C7GKQNGl.js             442.45 kB │ gzip: 141.91 kB
+dist/assets/charts-CxtbgrVQ.js                    482.73 kB │ gzip: 162.51 kB
+✓ built in 3.91s

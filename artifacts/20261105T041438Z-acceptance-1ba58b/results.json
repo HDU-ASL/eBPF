@@ -1,0 +1,18 @@
+{
+  "status": "blocked",
+  "duration_seconds": 0.25,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/acceptance.py"
+      ],
+      "executed": true,
+      "exit_code": 3
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261105T041438Z-acceptance-1ba58b\\stdout.log",
+    "artifacts\\20261105T041438Z-acceptance-1ba58b\\stderr.log"
+  ]
+}

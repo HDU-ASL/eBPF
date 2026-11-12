@@ -1,14 +1,36 @@
 {
   "contract_version": 1,
   "baseline_candidate": "x86_64 Ubuntu 24.04 LTS kernel 6.8 with BTF",
-  "verified_linux_baseline": null,
+  "verified_linux_baseline": {
+    "distribution": "Ubuntu 24.04.2 LTS",
+    "kernel": "6.8.0-63-generic",
+    "architecture": "x86_64",
+    "btf_sha256": "9784c179c9be82ff72f7ac8092e8495e71f4fb1193234a6d4cbec5a17f4aa283",
+    "agent_version": "0.1.0",
+    "recorded_on": "2026-11-08",
+    "scope": "One authorized cloud VM, controlled synchronous P0 suites and per-run source versions only; not all Linux or continuous monitoring",
+    "source_versions": {
+      "process_file_tcp": {
+        "remote_source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+        "local_build_source_sha256": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901"
+      },
+      "ingest_detection_flush": {
+        "remote_source_sha256": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715",
+        "local_build_source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730"
+      }
+    },
+    "evidence_root": "artifacts/20261108T062417Z-cloud-deploy",
+    "environment_evidence": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064554Z-live-process-c812ce/kernel-environment.json"
+  },
   "process": {
     "route": "execve/execveat syscalls + raw sched fork/exec/exit",
-    "live": "blocked"
+    "live": "pass",
+    "scope": "Controlled helper observations: 30 events including successful/failed exec, fork/exit and nonleader exec on the verified baseline only",
+    "evidence": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064554Z-live-process-c812ce"
   },
   "file": {
     "route": "open/openat/openat2 + fentry security_file_open + fexit vfs_read/vfs_write",
-    "live": "blocked",
+    "live": "pass",
     "lifecycle_default": "unconfirmed",
     "requested_coverage": [
       "read",
@@ -16,16 +38,35 @@
       "write",
       "pwrite64"
     ],
-    "verified_live_coverage": []
+    "verified_live_coverage": [
+      "read",
+      "pread64",
+      "write",
+      "pwrite64"
+    ],
+    "scope": "14 controlled synchronous VFS events on the verified baseline; not inode-lifetime or arbitrary workload completeness",
+    "verified_boundaries": [
+      "positive byte read",
+      "EOF is not content read",
+      "failed open",
+      "O_PATH is open-only"
+    ],
+    "evidence": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064606Z-live-file-9c3eb3",
+    "boundary_evidence": "artifacts/20261108T062417Z-cloud-deploy/behavior-boundaries-r2.json",
+    "inode_reuse_lifecycle": "unconfirmed; no lifecycle upgrade from the helper"
   },
   "network": {
     "route": "connect syscall + fentry tcp_v4_connect + inet_sock_set_state",
-    "live": "blocked",
+    "live": "pass",
     "owner": "initiation mapping, never callback current",
     "requested_coverage": [
       "IPv4 active TCP"
     ],
-    "verified_live_coverage": []
+    "verified_live_coverage": [
+      "IPv4 active TCP: pending, established, failed and closed"
+    ],
+    "scope": "17 controlled helper events on the verified baseline only",
+    "evidence": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064619Z-live-tcp-d9e3aa"
   },
   "excluded": [
     "io_uring",
@@ -42,15 +83,37 @@
     "P0": "candidate",
     "FD_evidence": "not implemented P1"
   },
-  "real_model": "blocked",
+  "real_model": {
+    "development_replay": {
+      "status": "pass",
+      "result": "Four synthetic frozen cases returned partial; engineering interface/tool/reference checks, not semantic accuracy",
+      "evidence": "artifacts/20261105T041135Z-live-model-a3ec58"
+    },
+    "controlled_live_smoke": {
+      "status": "fail",
+      "model": "deepseek-flash",
+      "error_code": "round_input_exceeded",
+      "scope": "One controlled real cloud alert, separate from the four development replay cases",
+      "first_response_usage": {
+        "prompt_tokens": 2183,
+        "completion_tokens": 17
+      },
+      "served_tool": "get_alert",
+      "tool_response_bytes": 8473,
+      "provider_response_metadata_recorded": true,
+      "raw_provider_response_recorded": false,
+      "evidence": "artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z"
+    },
+    "complete_live_explanation": "not_accepted"
+  },
   "development_verified": {
     "C_ABI": "4500 bytes; C/Go binary golden",
     "BPF_ELF": "20 programs, BTF present, parsed by cilium/ebpf 0.19.0",
-    "Linux_link": "amd64 cross build only",
-    "kernel_verifier": "not_run",
-    "live_scenario_helpers": "source and Linux cross compilation only",
+    "Linux_link": "Linux amd64 native Agent exercised on verified_linux_baseline; per-run artifact versions only",
+    "kernel_verifier": "pass on verified_linux_baseline only",
+    "live_scenario_helpers": "process/file/TCP/ingest and four controlled candidate classes exercised; no general efficacy claim",
     "agent_shutdown": "decoded userspace queue and tail batch persisted; unread kernel buffer loss remains unknown",
-    "database_migration": "0001 to 0002 preserves raw events, normalized facts and queued tasks",
+    "database_migration": "0002 preserves raw events/facts/tasks; 0003 SSH metadata; 0004 optional per-admin encrypted credentials; historical migrations unchanged",
     "image_identity": "space/host/boot/proc_uid/agent_epoch/exec_seq; stable hashed image UID",
     "alert_corrections": "matched/invalidated, evidence fingerprint and immutable history; fixture validation",
     "endurance": "See progress/session_20261030.json and final soak/fuzz reports; mixed-source review run is not final-version Linux performance"
@@ -61,19 +124,58 @@
     "retention": "not implemented",
     "startup_proc_snapshot": "not implemented; initial unknown image is preserved",
     "cwd": "unknown in live collector; cwd-bound backup/CI allowlists cannot be claimed live",
-    "service_role": "configured exact executable plus uid; target-host validation pending",
-    "live_coverage": "no actual behavior qualified",
-    "short_task_boundary": "not implemented in live Agent; always false; sibling task-bound DX currently fixture-only",
+    "service_role": "exact executable/uid/service triple exercised for the controlled helper worker; real business identities need separate verification",
+    "live_coverage": "controlled single-target suites only; ARM64, other kernels, workload completeness and long-term monitoring unqualified",
+    "short_task_boundary": "always false in live Agent; controlled same-process/observed-fork DX passed, arbitrary sibling task attribution unqualified",
     "historical_sensor_health": "not frozen; policy v2 explicitly records sensor coverage unknown"
   },
   "cloud_vm": {
     "target": "ordinary Linux x86_64 VM",
     "candidate": "Ubuntu 24.04 / Linux 6.8 / BTF",
-    "actual_linux_host": "unavailable",
-    "cloud_deployment": "not_run",
+    "actual_linux_host": "existing authorized Ubuntu cloud VM tested on 2026-11-08",
+    "cloud_deployment": "controlled native Agent test passed; no global service installed and no collector left running",
     "package": "native Agent/BPF/helper and management build sources; no offline images",
     "runtime_preflight": "scripts/cloud_preflight.py",
     "deployment_guide": "docs/linux-cloud-deployment.md",
-    "continuous_production_monitoring": "unsupported: retained partition limited to 10000 events"
-  }
+    "actual_backhaul_record": "docs/cloud-agent-local-backhaul.md",
+    "continuous_production_monitoring": "blocked: retained partition limited to 10000 events; 118 tasks actually capacity-blocked after preserving 11725 events"
+  },
+  "controlled_live_pipeline": {
+    "live_ingest": {
+      "status": "pass",
+      "helper_event_count": 61
+    },
+    "live_detection": {
+      "status": "pass",
+      "helper_event_count": 90,
+      "classes": [
+        "reverse_shell",
+        "sensitive_file",
+        "download_execute",
+        "web_command"
+      ]
+    },
+    "captured_raw_ids": {
+      "captured_unique": 11725,
+      "persisted_unique": 11725,
+      "missing": 0,
+      "extra": 0,
+      "scope": "All recorded JSONL including failed runs; unknown kernel contents are not counted"
+    },
+    "old_spool_recovery": {
+      "acknowledged_batches": 171,
+      "pending": 0,
+      "quarantined": 0,
+      "collection_started": false
+    },
+    "final_queue_snapshot": {
+      "succeeded_tasks": 141,
+      "capacity_blocked_tasks": 118,
+      "continuous_monitoring": "blocked"
+    },
+    "reconciliation_evidence": "artifacts/20261108T062417Z-cloud-deploy/captured-facts-reconciliation.json",
+    "capacity_evidence": "artifacts/20261108T062417Z-cloud-deploy/capacity-status.json",
+    "current_run_cleanup": "Native Agent, additional local TLS API and reverse link stopped; temporary validation login revoked; private recovery configuration retained"
+  },
+  "acceptance_scope": "Basic live target assertions on one recorded kernel; full case negative/fault variants remain partial. See progress/acceptance_cases.csv."
 }

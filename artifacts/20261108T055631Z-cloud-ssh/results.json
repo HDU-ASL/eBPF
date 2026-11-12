@@ -1,0 +1,82 @@
+{
+  "status": "pass",
+  "scope": "real cloud SSH + read-only inventory",
+  "ssh_native": "pass",
+  "ssh_browser": "pass",
+  "prerequisites": "pass",
+  "commands": [
+    {
+      "command": "ssh -p 22 -o StrictHostKeyChecking=ask -o UserKnownHostsFile=.local/ssh_known_hosts root@120.55.119.187 uname -a",
+      "exit_code": 0,
+      "output": "Linux iZbp1394fjau6vlmj7cflqZ 6.8.0-63-generic x86_64 GNU/Linux"
+    },
+    {
+      "command": "Web UI: add cloud-120.55.119.187; get/confirm key; connect; open WebSocket terminal",
+      "result": "pass",
+      "exit_code": null,
+      "note": "Browser protocol action, not a subprocess exit"
+    },
+    {
+      "command": "uname -r; head -n 2 /etc/os-release; id; python3 --version",
+      "result": "expected output observed",
+      "exit_code": null,
+      "note": "Individual shell exit values were not captured in this UI command; raw rendered output is saved"
+    },
+    {
+      "command": "test -r /sys/kernel/btf/vmlinux",
+      "exit_code": 0
+    },
+    {
+      "command": "test -r /sys/kernel/tracing/events",
+      "exit_code": 0
+    },
+    {
+      "command": "test -r /sys/kernel/debug/tracing/events",
+      "exit_code": 0
+    },
+    {
+      "command": "findmnt -rn -t tracefs -o TARGET",
+      "exit_code": 0,
+      "output": [
+        "/sys/kernel/tracing",
+        "/sys/kernel/debug/tracing"
+      ]
+    }
+  ],
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "host_name": "cloud-120.55.119.187",
+  "ssh": {
+    "address": "120.55.119.187",
+    "port": 22,
+    "username": "root",
+    "fingerprint": "SHA256:JC/A1CKypJnU/W3b9mxlb6ozuhTT9DK6JTlLKW+w1M8"
+  },
+  "agent_heartbeat": "not_reported",
+  "agent_installed": "not_attempted",
+  "kernel_load_attach": "not_run",
+  "live_process_file_tcp": "not_run",
+  "live_ingest_detection": "not_run",
+  "fixture": "not_rerun",
+  "real_model": "not_rerun",
+  "existing_model_evidence": "unchanged",
+  "system_configuration_changes": [],
+  "global_service_installations": [],
+  "public_deployment": "not_performed",
+  "original_host_preserved": true,
+  "database_row_counts_after": {
+    "events": 106,
+    "hosts": 2,
+    "ssh_hosts": 1
+  },
+  "input_rate_guard": {
+    "observed": "Automation sent a long command as rapid individual keystrokes and triggered the existing 100-frame/s guard. The session closed as designed.",
+    "recovery": "Reconnected with saved fingerprint and used terminal paste; readonly commands succeeded. No guard was weakened."
+  },
+  "session_after_review": "web terminal left connected for user; normal idle/max-time limits apply",
+  "evidence": [
+    "cloud-terminal.png",
+    "system-check-lines.json",
+    "kernel-check-lines.json"
+  ],
+  "next_action": "Prepare version-matched Agent and trusted HTTPS path on this target, then run doctor-live before independent behavior/ingestion/detection acceptance."
+}

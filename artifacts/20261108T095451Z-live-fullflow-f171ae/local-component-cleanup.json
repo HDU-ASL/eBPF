@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "processes": [
+    {
+      "name": "cloud-link",
+      "stop_result": "stop_requested",
+      "original_process_gone": true
+    },
+    {
+      "name": "cloud-api",
+      "stop_result": "stop_requested",
+      "original_process_gone": true
+    }
+  ],
+  "original_stack": "not stopped by cloud lab"
+}

@@ -1,0 +1,18 @@
+root@iZbp1394fjau6vlmj7cflqZ:~# uname -r; head -n 2 /etc/os-release; id; python3 --version
+for p in /sys/kernel/btf/vmlinux /sys/kernel/tracing/events; do test -r "$p"; rc=$?; printf "check=%s exit=
+%s\n" "$p" "$rc"; done
+6.8.0-63-generic
+PRETTY_NAME="Ubuntu 24.04.2 LTS"
+NAME="Ubuntu"
+uid=0(root) gid=0(root) groups=0(root)
+Python 3.12.3
+check=/sys/kernel/btf/vmlinux exit=0
+check=/sys/kernel/tracing/events exit=0
+root@iZbp1394fjau6vlmj7cflqZ:~#  
+
+check=/sys/kernel/btf/vmlinux exit=0
+check=/sys/kernel/tracing/events exit=0
+check=/sys/kernel/debug/tracing/events exit=0
+/sys/kernel/tracing
+/sys/kernel/debug/tracing
+findmnt_exit=0

@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python .local/run-live.py live-detection",
+  "exit_code": 0,
+  "stdout": "EXEC [\"/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python\", \"scripts/live.py\", \"live-detection\"]\n{\"status\": \"pass\", \"target\": \"live-detection\", \"event_count\": 90, \"verification_mode\": \"live\"}\n{\"status\": \"pass\", \"evidence\": \"artifacts/20261108T070018Z-live-detection-42f321\"}\n",
+  "stderr": "",
+  "duration_seconds": 123.73399999999674,
+  "source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "source_sha256_after": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "executed_at": "2026-11-08T07:02:22.208876+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

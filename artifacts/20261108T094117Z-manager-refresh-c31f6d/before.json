@@ -1,0 +1,11 @@
+{
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "events": 14639,
+  "payload_bytes": 19666225,
+  "analysis_jobs_by_status": {
+    "failed": 2,
+    "partial": 7
+  },
+  "immutable_event_id_digest_sha256": "caf67a3b8c3258d938363b4dc41553018a2a2d56b46ae39a61537046f2ee095a",
+  "tasks_to_retry": []
+}

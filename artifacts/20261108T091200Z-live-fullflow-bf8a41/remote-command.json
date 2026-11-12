@@ -1,0 +1,7 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python /root/.local/share/hostsec/agent-20261108T062417Z/.local/fullflow-20261108T091200Z-live-fullflow-bf8a41/launcher.py",
+  "exit_code": 1,
+  "stdout": "EXEC [\"/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python\", \"scripts/live.py\", \"live-detection\"]\n{\"status\": \"fail\", \"evidence\": \"artifacts/20261108T091244Z-live-detection-2b1d63\"}\n",
+  "stderr": "Traceback (most recent call last):\n  File \"/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live.py\", line 118, in <module>\n    if sent.returncode:raise RuntimeError(\"live run spool not acknowledged; inspect flush evidence\")\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: live run spool not acknowledged; inspect flush evidence\n",
+  "duration_seconds": 120.25
+}

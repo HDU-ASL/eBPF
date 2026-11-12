@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "duration_seconds": 59.703000000008615,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/agent_build.py"
+      ],
+      "executed": true,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/package_release.py"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T101211Z-release-package-3cce3d\\stdout.log",
+    "artifacts\\20261108T101211Z-release-package-3cce3d\\stderr.log"
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "action": "fork_exec_child",
+    "pid": 4897,
+    "tid": 4897,
+    "return": 4898,
+    "errno": 0
+  },
+  {
+    "action": "execveat_child",
+    "pid": 4897,
+    "tid": 4897,
+    "return": 4899,
+    "errno": 0
+  },
+  {
+    "action": "exec_failed",
+    "pid": 4897,
+    "tid": 4897,
+    "return": -1,
+    "errno": 2
+  },
+  {
+    "action": "nonleader_child",
+    "pid": 4897,
+    "tid": 4897,
+    "return": 4900,
+    "errno": 0
+  },
+  {
+    "action": "nonleader_before_exec",
+    "pid": 4900,
+    "tid": 4901,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "stat",
+    "pid": 4902,
+    "inode": "658757",
+    "device": "64771"
+  },
+  {
+    "action": "write",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 9,
+    "errno": 0
+  },
+  {
+    "action": "pwrite64",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 1,
+    "errno": 0
+  },
+  {
+    "action": "pread64",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 9,
+    "errno": 0
+  },
+  {
+    "action": "read",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 9,
+    "errno": 0
+  },
+  {
+    "action": "eof",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "open_only",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 3,
+    "errno": 0
+  },
+  {
+    "action": "o_path",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 3,
+    "errno": 0
+  },
+  {
+    "action": "relative_dirfd",
+    "pid": 4902,
+    "tid": 4902,
+    "return": 4,
+    "errno": 0
+  },
+  {
+    "action": "open_failed",
+    "pid": 4902,
+    "tid": 4902,
+    "return": -1,
+    "errno": 2
+  },
+  {
+    "action": "new_stat",
+    "pid": 4902,
+    "inode": "658757"
+  },
+  {
+    "action": "connect_blocking",
+    "pid": 4903,
+    "tid": 4903,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "connect_nonblocking",
+    "pid": 4903,
+    "tid": 4903,
+    "return": -1,
+    "errno": 115
+  },
+  {
+    "action": "connect_refused",
+    "pid": 4903,
+    "tid": 4903,
+    "return": -1,
+    "errno": 111
+  }
+]

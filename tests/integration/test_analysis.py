@@ -13,7 +13,7 @@ from backend.app.db import Session
 from backend.app.domain.models import Alert,Snapshot,AnalysisJob,AnalysisAttempt,AnalysisResult,EventRow,ToolAudit
 from backend.app.analysis.snapshots import freeze
 from backend.app.analysis.jobs import create_job,claim,renew,cancel,check,reserve,settle,finish,fail_without_lease,analyzer_config
-from backend.app.analysis.tools import execute
+from backend.app.analysis.tools import execute,expand_response
 from backend.app.analysis.validator import validate
 from backend.app.domain.contracts import canonical
 from tests.integration.test_detection import inject
@@ -43,6 +43,7 @@ def claimed(alert,config=None):
 
 
 def result_from(tool):
+    tool=expand_response(tool)
     facts=sorted(tool["facts"],key=lambda f:(min((int(f["event_time_mono_ns"]),int(eid.rsplit(":",1)[1]),eid) for eid in f["event_ids"]),f["fact_id"]))
     return {"summary":"根据已提供证据归纳，其他行为仍未知。","facts":[{"fact_id":f["fact_id"]} for f in facts],"timeline_fact_ids":[f["fact_id"] for f in facts],"observed_edge_ids":tool["returned_edge_ids"],"hypotheses":[],"evidence_gaps":[{"code":"SCOPE","description":"仅元数据，不包含文件内容"}],"technique_mappings":[],"recommended_checks":["人工复核已观测事实"],"analysis_status":"partial"}
 

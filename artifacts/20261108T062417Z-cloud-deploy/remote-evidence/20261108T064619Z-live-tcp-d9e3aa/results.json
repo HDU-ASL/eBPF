@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "duration_seconds": 10.534351964000052,
+  "commands": [
+    {
+      "command": [
+        "/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python",
+        "scripts/live.py",
+        "live-tcp"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts/20261108T064619Z-live-tcp-d9e3aa/stdout.log",
+    "artifacts/20261108T064619Z-live-tcp-d9e3aa/stderr.log"
+  ]
+}

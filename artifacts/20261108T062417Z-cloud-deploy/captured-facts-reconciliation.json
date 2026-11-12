@@ -1,0 +1,18 @@
+{
+  "verification_mode": "live",
+  "scope": "All captured raw JSONL events for this host across failed and successful runs; no claim of unknown kernel buffer contents",
+  "per_run_counts": {
+    "20261108T063813Z-live-process-f90073": 3348,
+    "20261108T064554Z-live-process-c812ce": 1208,
+    "20261108T064606Z-live-file-9c3eb3": 587,
+    "20261108T064619Z-live-tcp-d9e3aa": 632,
+    "20261108T064702Z-live-ingest-b82525": 2623,
+    "20261108T065907Z-live-ingest-d7f1e6": 801,
+    "20261108T070018Z-live-detection-42f321": 2526
+  },
+  "captured_unique": 11725,
+  "persisted_unique": 11725,
+  "missing_count": 0,
+  "extra_count": 0,
+  "status": "pass"
+}

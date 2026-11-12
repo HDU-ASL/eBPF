@@ -16,12 +16,15 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from backend.app.db import Session, engine
 from backend.app.domain.models import *
 from backend.app.domain.contracts import EVENT_SCHEMA, BATCH_SCHEMA
-from backend.app.security import check_password, digest, user, host, lock
+from backend.app.security import check_password, digest, user, host, lock, token
 from backend.app.ingest import ingest
 from backend.app.api.auth_limits import LoginLimits
 from backend.app.json_bounds import loads as load_json,JSONNestingError
+from backend.app import ssh_connections
 
 app = FastAPI(title="Linux Host Evidence API", version="0.1.0")
+app.include_router(ssh_connections.router)
+app.add_event_handler("shutdown", lambda: ssh_connections.manager.close_all())
 login_limits = LoginLimits()
 
 
@@ -88,7 +91,7 @@ def health():
 def ready():
     with engine.connect() as c:
         revision = c.execute(text("SELECT version_num FROM alembic_version")).scalar()
-        if revision != "0002":
+        if revision != "0004":
             raise HTTPException(503, "migration_required")
     return {"status": "ready", "migration": revision}
 
@@ -124,6 +127,7 @@ def logout(request: Request):
         old = s.get(UserSession, digest(token(request)))
         if old:
             s.delete(old)
+    ssh_connections.manager.close_auth(digest(token(request)))
     response = JSONResponse({"status": "logged_out"})
     response.delete_cookie("hostsec_session")
     return response
@@ -157,6 +161,7 @@ async def register(request: Request):
 def revoke(host_id: str, request: Request):
     with Session.begin() as s:
         actor = user(request, s, "admin")
+        lock(s, "host-credentials:" + host_id)
         for record in s.scalars(select(HostCredential).where(HostCredential.host_id == host_id)):
             record.revoked = True
         s.add(AuditLog(user_id=actor.id, action="revoke_host", payload={"host_id": host_id}))
@@ -217,9 +222,18 @@ def paged(s, query, model, cursor, limit, filters):
 @app.get("/api/v1/hosts")
 def hosts(request: Request, cursor: str | None = None, limit: int = 50):
     with Session() as s:
-        user(request, s)
+        actor = user(request, s)
         rows, paging = paged(s, select(Host), Host, cursor, limit, {})
-        return {"items": [{"id": h.id, "name": h.name, "last_seen": str(h.last_seen), "mode": h.heartbeat.get("mode", "unsupported"), "status": "offline" if time.time_ns() - int(h.last_seen) > 30 * 10**9 else "degraded" if h.heartbeat.get("missing_intervals") else "collecting", "health": h.heartbeat} for h in rows], **paging}
+        profiles = {p.host_id: p for p in s.scalars(select(SSHHost).where(SSHHost.host_id.in_([h.id for h in rows])))} if rows else {}
+        saved_ids = set(s.scalars(select(SSHSavedCredential.host_id).where(SSHSavedCredential.owner_id == actor.id, SSHSavedCredential.host_id.in_([h.id for h in rows])))) if rows else set()
+        # SSH availability and Agent health are independent observations.
+        connected = ssh_connections.manager.connected_host_ids(actor.id, digest(token(request)))
+        items = []
+        for h in rows:
+            profile = profiles.get(h.id)
+            ssh = {"address": profile.address, "port": profile.port, "username": profile.username, "fingerprint": profile.fingerprint, "connected": h.id in connected, "credential_saved": h.id in saved_ids} if profile else None
+            items.append({"id": h.id, "name": h.name, "last_seen": str(h.last_seen), "mode": h.heartbeat.get("mode", "not_reported"), "status": "offline" if time.time_ns() - int(h.last_seen) > 30 * 10**9 else "degraded" if h.heartbeat.get("missing_intervals") else "collecting", "health": h.heartbeat, "ssh": ssh})
+        return {"items": items, **paging}
 
 
 @app.get("/api/v1/detection-tasks")

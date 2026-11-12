@@ -14,7 +14,7 @@ SPECS = [
     ("S07", ["S03"], ["DET-RS-01", "DET-SF-01", "DET-DX-01", "DET-WX-01", "GRA-01"], ["test-rules", "replay-all", "live-detection"]),
     ("S08", ["S07-fixture"], ["SNP-01", "JOB-01"], ["test-snapshots", "test-tools", "test-jobs"]),
     ("S09", ["S08", "model-credentials"], ["LLM-01", "LLM-02"], ["test-analysis", "test-analysis-security", "live-model"]),
-    ("S10", ["S07", "S09-fixture"], ["UI-01"], ["web-check", "web-e2e"]),
+    ("S10", ["S07", "S09-fixture"], ["UI-01", "SSH-01"], ["web-check", "web-e2e", "test-ssh"]),
     ("S11", ["S06", "S07", "S08", "S09", "S10"], ["OPS-01", "CLOUD-01", "REL-PKG-01"], ["ci", "deploy-check", "resilience", "soak", "loadtest", "test-deploy", "test-release", "release-package", "cloud-preflight", "deploy-build"]),
     ("S12", ["S00-S11-P0"], ["EXP-01"], ["experiment", "evaluate", "acceptance", "evidence-bundle"]),
 ]

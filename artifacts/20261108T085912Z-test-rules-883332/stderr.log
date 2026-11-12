@@ -1,0 +1,41 @@
+Windows fatal exception: access violation
+
+Current thread 0x000216c4 (most recent call first):
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 149 in f_locals
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 322 in ishidden
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 439 in <lambda>
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 374 in __init__
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 442 in filter
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\python.py", line 1688 in _traceback_filter
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 1563 in filter_excinfo_traceback
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 1116 in repr_traceback
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 1202 in repr_excinfo
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\_code\code.py", line 766 in getrepr
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\nodes.py", line 456 in _repr_failure_py
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\python.py", line 1713 in repr_failure
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\reports.py", line 377 in from_item_and_call
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\runner.py", line 368 in pytest_runtest_makereport
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\runner.py", line 248 in call_and_report
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\runner.py", line 136 in runtestprotocol
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\runner.py", line 117 in pytest_runtest_protocol
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\main.py", line 367 in pytest_runtestloop
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\main.py", line 343 in _main
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\main.py", line 289 in wrap_session
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\main.py", line 336 in pytest_cmdline_main
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\config\__init__.py", line 175 in main
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\_pytest\config\__init__.py", line 201 in console_main
+  File "C:\Users\ROG\Documents\ChatGPT\\u6bd5\u4e1a\u8bbe\u8ba1\.venv\Lib\site-packages\pytest\__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main

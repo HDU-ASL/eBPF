@@ -1,0 +1,43 @@
+........................................................................ [ 74%]
+.....................F...                                                [100%]
+================================== FAILURES ===================================
+____ test_default_context_budget_serves_full_multievent_alert_and_finishes ____
+
+alert = 'alert-76e2716f2916004f5629a9069975025f'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000227ECF65F70>
+deepseek_config = {'limits': {'events': 200, 'input_tokens': 36000, 'output_tokens': 6000, 'per_round_input_tokens': 12000, ...}, 'model': 'deepseek-fixture-only', 'prompt_version': '2', 'protocol': 'deepseek', ...}
+
+    def test_default_context_budget_serves_full_multievent_alert_and_finishes(alert,monkeypatch,deepseek_config):
+        stream=Stream();stream.exec(exe="/usr/bin/cat")
+        for second in range(2,7):stream.io(when=second)
+        space="replay-"+uuid.uuid4().hex;inject(stream.events,space)
+        with Session() as session:alert_id=session.scalar(select(Alert.id).where(Alert.space==space))
+        item=claimed_job(alert_id,deepseek_config)
+        with Session() as session:
+            snapshot=session.get(Snapshot,session.get(AnalysisJob,item["id"]).snapshot_id)
+            seed_ids=set(snapshot.content["alert"]["seed_event_ids"])
+            seed_facts={f["fact_id"] for f in snapshot.content["facts"] if set(f["event_ids"])<=seed_ids}
+            assert len(seed_ids)==6 and len(seed_facts)==6
+        def respond(body,number):
+            assert len(canonical(body))+512<=12000
+            if number==1:return tool_message()
+            served=json.loads(next(m["content"] for m in reversed(body["messages"]) if m["role"]=="tool"))
+            assert set(served["returned_event_ids"])==seed_ids
+            assert set(served["returned_fact_ids"])==seed_facts
+            assert not served["truncated"] and not served["coverage"].get("tool_context_limited")
+            return {"role":"assistant","content":json.dumps(result_from(served),ensure_ascii=False)}
+        requests=mock_transport(monkeypatch,respond);analyzer.run_claim(item)
+        with Session() as session:
+            job=session.get(AnalysisJob,item["id"])
+            last_tool=json.loads(next(m["content"] for m in reversed(requests[-1]["messages"]) if m["role"]=="tool"))
+>           assert job.status=="partial" and job.error_code is None,(job.error_code,len(canonical(requests[-1]))+512,len(last_tool["returned_event_ids"]),len(canonical(last_tool)),last_tool["truncated"])
+E           AssertionError: ('AssertionError', 10869, 3, 5471, True)
+E           assert ('failed' == 'partial'
+E             
+E             - partial
+E             + failed)
+
+tests\integration\test_deepseek.py:315: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_deepseek.py::test_default_context_budget_serves_full_multievent_alert_and_finishes
+1 failed, 96 passed in 10.54s

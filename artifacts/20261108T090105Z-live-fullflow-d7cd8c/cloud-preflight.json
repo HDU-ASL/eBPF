@@ -1,0 +1,9 @@
+{
+  "command": "python3 -c 'import hashlib,json,os,pathlib,platform; r=pathlib.Path('\"'\"'/root/.local/share/hostsec/agent-20261108T062417Z'\"'\"'); print(json.dumps({'\"'\"'uname'\"'\"':platform.uname()._asdict(),'\"'\"'btf_readable'\"'\"':os.access('\"'\"'/sys/kernel/btf/vmlinux'\"'\"',os.R_OK),'\"'\"'tracefs_events'\"'\"':pathlib.Path('\"'\"'/sys/kernel/tracing/events'\"'\"').is_dir(),'\"'\"'assets'\"'\"':{n:hashlib.sha256((r/n).read_bytes()).hexdigest() for n in ['\"'\"'host-agent'\"'\"','\"'\"'sensor_bpfel.o'\"'\"','\"'\"'live-helper-linux-amd64'\"'\"']},'\"'\"'live_script_sha256'\"'\"':hashlib.sha256((r/'\"'\"'scripts/live.py'\"'\"').read_bytes()).hexdigest(),'\"'\"'agent_config_exists'\"'\"':(r/'\"'\"'.local/agent-config.json'\"'\"').is_file(),'\"'\"'agent_token_exists'\"'\"':(r/'\"'\"'.local/agent-token'\"'\"').is_file()}))'",
+  "exit_code": 0,
+  "stdout": "{\"uname\": {\"system\": \"Linux\", \"node\": \"iZbp1394fjau6vlmj7cflqZ\", \"release\": \"6.8.0-63-generic\", \"version\": \"#66-Ubuntu SMP PREEMPT_DYNAMIC Fri Jun 13 20:25:30 UTC 2025\", \"machine\": \"x86_64\", \"processor\": \"x86_64\"}, \"btf_readable\": true, \"tracefs_events\": true, \"assets\": {\"host-agent\": \"e47ab8e0b67a00082f216f2c52cd0e219bf59a22173866c397a1d64175c70d02\", \"sensor_bpfel.o\": \"6e3cdd375eee761ee2bcdf4ec883a072d4200755b48e6cf0cf8fe0b2dfac272e\", \"live-helper-linux-amd64\": \"ce96642db445b7c3614853fbf1651730dc5705a0081782b50a5e6684359975d3\"}, \"live_script_sha256\": \"9c7ddaf38e52f0fc51ae2fdfb67bf4451720d5520025a587c62a17e65c59dc73\", \"agent_config_exists\": true, \"agent_token_exists\": true}\n",
+  "stderr": "",
+  "duration_seconds": 0.156,
+  "source_sha256": "22b5e95503249b912d8f92ac66a26cf0c7939c7c756af243ce18d5ad90232827",
+  "environment_id": "cloud-12976eeb-baac-4c49-af2d-ff91bfdd95bf"
+}

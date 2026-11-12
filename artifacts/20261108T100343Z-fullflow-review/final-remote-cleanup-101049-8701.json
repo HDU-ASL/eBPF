@@ -1,0 +1,11 @@
+{
+  "command": "python3 -c 'import json,pathlib,socket,os,sys,platform\nr=pathlib.Path('\"'\"'/root/.local/share/hostsec/agent-20261108T062417Z'\"'\"')\nresult={'\"'\"'validation_file_exists'\"'\"':(r/'\"'\"'.local'\"'\"'/('\"'\"'fullflow-'\"'\"'+'\"'\"'20261108T095451Z-live-fullflow-f171ae'\"'\"')/'\"'\"'validation.json'\"'\"').exists(),\n        '\"'\"'rule_checkpoint_status'\"'\"':json.loads((r/'\"'\"'artifacts'\"'\"'/'\"'\"'20261108T095526Z-live-detection-e1d39a'\"'\"'/'\"'\"'rule-versions.json'\"'\"').read_text())['\"'\"'status'\"'\"'],\n        '\"'\"'agent_run_count'\"'\"':0,'\"'\"'environment'\"'\"':{'\"'\"'python'\"'\"':sys.version,'\"'\"'system'\"'\"':platform.platform()}}\nfor p in pathlib.Path('\"'\"'/proc'\"'\"').iterdir():\n if not p.name.isdecimal():continue\n try:\n  args=(p/'\"'\"'cmdline'\"'\"').read_bytes().split(b'\"'\"'\\0'\"'\"')\n  if args and pathlib.Path(os.fsdecode(args[0])).name=='\"'\"'host-agent'\"'\"' and b'\"'\"'run'\"'\"' in args and (p/'\"'\"'cwd'\"'\"').resolve()==r:\n   result['\"'\"'agent_run_count'\"'\"']+=1\n except (OSError,RuntimeError):pass\ns=socket.socket();s.settimeout(2);result['\"'\"'port_18443_closed'\"'\"']=s.connect_ex(('\"'\"'127.0.0.1'\"'\"',18443))!=0;s.close()\nassert not result['\"'\"'validation_file_exists'\"'\"'] and result['\"'\"'rule_checkpoint_status'\"'\"']=='\"'\"'restored'\"'\"'\nassert result['\"'\"'agent_run_count'\"'\"']==0 and result['\"'\"'port_18443_closed'\"'\"']\nprint(json.dumps(result))\n'",
+  "exit_code": 0,
+  "stdout": "{\"validation_file_exists\": false, \"rule_checkpoint_status\": \"restored\", \"agent_run_count\": 0, \"environment\": {\"python\": \"3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0]\", \"system\": \"Linux-6.8.0-63-generic-x86_64-with-glibc2.39\"}, \"port_18443_closed\": true}\n",
+  "stderr": "",
+  "duration_seconds": 0.7339999999967404,
+  "source_sha256": "7bc6266c53674a9606b52ba872eb528ea8872086c1667ae63690abf90a2f4989",
+  "source_sha256_after": "7bc6266c53674a9606b52ba872eb528ea8872086c1667ae63690abf90a2f4989",
+  "executed_at": "2026-11-08T10:10:49.402206+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from cryptography.fernet import Fernet
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.archive_safety import linked
@@ -29,6 +31,31 @@ def prepare(root=ROOT, openssl=None):
     private_directory(root / ".local")
     out = root / ".local/deploy"
     private_directory(out)
+    vault, initialized = out / "ssh_vault_key", out / ".ssh_vault.initialized"
+    if linked(vault) or linked(initialized):
+        raise ValueError("deployment_secret_symlink_rejected")
+    if not vault.exists() and initialized.exists():
+        raise ValueError("ssh_vault_key_missing_restore_original_key")
+    if not vault.exists():
+        try:
+            descriptor = os.open(vault, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(descriptor, "wb") as stream:
+                stream.write(Fernet.generate_key())
+        except FileExistsError:
+            pass
+    try:
+        Fernet(vault.read_bytes().strip())
+    except (ValueError, TypeError):
+        raise ValueError("ssh_vault_key_invalid") from None
+    if not initialized.exists():
+        try:
+            with initialized.open("x", encoding="utf-8") as stream:
+                stream.write("Keep the matching SSH vault key with database backups.\n")
+        except FileExistsError:
+            pass
+    if os.name == "posix":
+        vault.chmod(0o444)
+        initialized.chmod(0o444)
     for name in ["db_password", "admin_password", "model_key"]:
         path = out / name
         if linked(path):

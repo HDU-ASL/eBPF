@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "duration_seconds": 0.9060000000172295,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_live_handoff.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T090050Z-test-live-handoff-3cd888\\stdout.log",
+    "artifacts\\20261108T090050Z-test-live-handoff-3cd888\\stderr.log"
+  ]
+}

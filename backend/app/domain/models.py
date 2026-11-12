@@ -31,6 +31,17 @@ class HostCredential(Base):
     revoked: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
+class SSHHost(Base):
+    """Connection metadata only; authentication secrets are never persisted."""
+    __tablename__ = "ssh_hosts"
+    host_id: Mapped[str] = mapped_column(ForeignKey("hosts.id"), primary_key=True)
+    address: Mapped[str] = mapped_column(String(253))
+    port: Mapped[int] = mapped_column(Integer)
+    username: Mapped[str] = mapped_column(String(128))
+    fingerprint: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[int] = mapped_column(Numeric(20, 0), default=time.time_ns)
+
+
 class User(Base):
     __tablename__ = "users"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
@@ -38,6 +49,15 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(Text)
     role: Mapped[str] = mapped_column(String(20))
     disabled: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class SSHSavedCredential(Base):
+    """Per-admin encrypted credential, separate from public SSH metadata."""
+    __tablename__ = "ssh_saved_credentials"
+    host_id: Mapped[str] = mapped_column(ForeignKey("hosts.id"), primary_key=True)
+    owner_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    ciphertext: Mapped[str] = mapped_column(Text)
+    updated_at: Mapped[int] = mapped_column(Numeric(20, 0), default=time.time_ns)
 
 
 class UserSession(Base):

@@ -1,0 +1,961 @@
+{
+  "definition_of_done_version": "guide-v1.0-section-13",
+  "overall": "blocked",
+  "P0_complete": false,
+  "groups": {
+    "DOC": {
+      "status": "pass",
+      "files": [
+        "README.md",
+        "docs/api.md",
+        "docs/openapi.json",
+        "docs/operations.md",
+        "docs/architecture.md",
+        "docs/capabilities.json",
+        "docs/experiments.md",
+        "docs/linux-cloud-deployment.md",
+        "progress/requirements.csv",
+        "progress/HANDOFF.md"
+      ]
+    },
+    "SENSOR": {
+      "status": "pass",
+      "targets": {
+        "live-process": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce"
+        },
+        "live-file": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3"
+        },
+        "live-tcp": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa"
+        }
+      },
+      "qualification": "target_assertions_only",
+      "scope": "Recorded target command assertions only; full Definition of Done also requires every case-matrix mode and its remaining checks."
+    },
+    "PIPELINE": {
+      "status": "pass",
+      "targets": {
+        "test-integration": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T054856Z-test-integration-f7b0a1"
+        },
+        "test-agent": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T065413Z-test-agent-b3694e"
+        },
+        "test-spool": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261029T073436Z-test-spool-51a98f"
+        },
+        "resilience": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T060225Z-resilience-8f6183"
+        },
+        "live-ingest": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6"
+        }
+      },
+      "qualification": "target_assertions_only",
+      "scope": "Recorded target command assertions only; full Definition of Done also requires every case-matrix mode and its remaining checks."
+    },
+    "DETECTION": {
+      "status": "pass",
+      "targets": {
+        "test-rules": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T051637Z-test-rules-bfb274"
+        },
+        "replay-all": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T050731Z-replay-all-1a908c"
+        },
+        "live-detection": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321"
+        }
+      },
+      "qualification": "target_assertions_only",
+      "scope": "Recorded target command assertions only; full Definition of Done also requires every case-matrix mode and its remaining checks."
+    },
+    "ANALYSIS": {
+      "status": "fail",
+      "targets": {
+        "test-snapshots": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T055102Z-test-snapshots-1537c4"
+        },
+        "test-tools": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T055105Z-test-tools-830cd1"
+        },
+        "test-jobs": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T055108Z-test-jobs-bf2e93"
+        },
+        "test-analysis": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261105T041259Z-test-analysis-e43ad6"
+        },
+        "test-analysis-security": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261105T041239Z-test-analysis-security-757c32"
+        },
+        "live-model": {
+          "mode": "real_model",
+          "status": "pass",
+          "evidence": "artifacts\\20261105T041135Z-live-model-a3ec58"
+        },
+        "cloud-live-model-smoke": {
+          "mode": "real_model",
+          "status": "fail",
+          "evidence": "artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z/results.json"
+        }
+      }
+    },
+    "UI": {
+      "status": "pass",
+      "targets": {
+        "web-check": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062839Z-web-check-edad98"
+        },
+        "web-e2e": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261105T032706Z-web-e2e-04b821"
+        }
+      }
+    },
+    "OPS": {
+      "status": "blocked",
+      "targets": {
+        "ci": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T073041Z-ci-31df5b"
+        },
+        "deploy-check": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261030T054026Z-deploy-check-f073e3"
+        },
+        "resilience": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T060225Z-resilience-8f6183"
+        },
+        "loadtest": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T061443Z-loadtest-5bf2db"
+        },
+        "soak": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T043105Z-soak-c95ec0"
+        },
+        "test-deploy": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T071645Z-test-deploy-1c74cd"
+        },
+        "test-release": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T060556Z-test-release-2c486b"
+        },
+        "release-package": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T065757Z-release-package-b00370"
+        },
+        "cloud-preflight": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261030T060602Z-cloud-preflight-ec7092"
+        },
+        "deploy-build": {
+          "mode": "fixture",
+          "status": "blocked",
+          "evidence": "artifacts\\20261030T060603Z-deploy-build-4df3d8"
+        }
+      }
+    },
+    "RESEARCH": {
+      "status": "blocked",
+      "targets": {
+        "experiment": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T060234Z-experiment-710cd8"
+        },
+        "evaluate": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261030T060236Z-evaluate-da8ec3"
+        }
+      },
+      "reason": "33 developmental synthetic cases only; independent live template splits, normal host-hours, model baselines and three Linux performance groups unverified"
+    }
+  },
+  "verification_modes": {
+    "fixture": "see target-specific executions; CI covers engineering invariants",
+    "live": {
+      "status": "pass",
+      "targets": {
+        "doctor-live": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a"
+        },
+        "live-process": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce"
+        },
+        "live-file": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3"
+        },
+        "live-tcp": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa"
+        },
+        "live-ingest": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6"
+        },
+        "live-detection": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321"
+        }
+      },
+      "verification_mode": "live",
+      "source": "progress/stages.yaml target-specific executions",
+      "scope": "Controlled target-specific kernel/behavior/ingestion/detection qualification; each recorded source and environment only",
+      "environments": [
+        {
+          "target": "doctor-live",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a",
+          "environment_id": "linux-lab",
+          "source_sha256": "33914f9f02d1da7d987862206ab6044361b13f613faa0b584ef52d90154aae5b",
+          "source_sha256_after": "33914f9f02d1da7d987862206ab6044361b13f613faa0b584ef52d90154aae5b",
+          "agent_version": "0.1.0",
+          "contract_version": 1,
+          "source_changed_during_run": false
+        },
+        {
+          "target": "live-process",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce",
+          "environment_id": "linux-iZbp1394fjau6vlmj7cflqZ",
+          "source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+          "source_sha256_after": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+          "agent_version": "0.1.0",
+          "contract_version": 1,
+          "source_changed_during_run": false,
+          "system": "Linux-6.8.0-63-generic-x86_64-with-glibc2.39",
+          "architecture": "x86_64",
+          "btf_sha256": "9784c179c9be82ff72f7ac8092e8495e71f4fb1193234a6d4cbec5a17f4aa283"
+        },
+        {
+          "target": "live-file",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3",
+          "environment_id": "linux-iZbp1394fjau6vlmj7cflqZ",
+          "source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+          "source_sha256_after": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+          "agent_version": "0.1.0",
+          "contract_version": 1,
+          "source_changed_during_run": false,
+          "system": "Linux-6.8.0-63-generic-x86_64-with-glibc2.39",
+          "architecture": "x86_64",
+          "btf_sha256": "9784c179c9be82ff72f7ac8092e8495e71f4fb1193234a6d4cbec5a17f4aa283"
+        },
+        {
+          "target": "live-tcp",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa",
+          "environment_id": "linux-iZbp1394fjau6vlmj7cflqZ",
+          "source_sha256": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+          "source_sha256_after": "a2ae5cf9a8d95b31109763128a15e161c84b870ad28ffd8750a03218a8a5b3ce",
+          "agent_version": "0.1.0",
+          "contract_version": 1,
+          "source_changed_during_run": false,
+          "system": "Linux-6.8.0-63-generic-x86_64-with-glibc2.39",
+          "architecture": "x86_64",
+          "btf_sha256": "9784c179c9be82ff72f7ac8092e8495e71f4fb1193234a6d4cbec5a17f4aa283"
+        },
+        {
+          "target": "live-ingest",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6",
+          "environment_id": "linux-iZbp1394fjau6vlmj7cflqZ",
+          "source_sha256": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715",
+          "source_sha256_after": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715",
+          "agent_version": "0.1.0",
+          "contract_version": 1,
+          "source_changed_during_run": false,
+          "system": "Linux-6.8.0-63-generic-x86_64-with-glibc2.39",
+          "architecture": "x86_64",
+          "btf_sha256": "9784c179c9be82ff72f7ac8092e8495e71f4fb1193234a6d4cbec5a17f4aa283"
+        },
+        {
+          "target": "live-detection",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321",
+          "environment_id": "linux-iZbp1394fjau6vlmj7cflqZ",
+          "source_sha256": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715",
+          "source_sha256_after": "f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715",
+          "agent_version": "0.1.0",
+          "contract_version": 1,
+          "source_changed_during_run": false,
+          "system": "Linux-6.8.0-63-generic-x86_64-with-glibc2.39",
+          "architecture": "x86_64",
+          "btf_sha256": "9784c179c9be82ff72f7ac8092e8495e71f4fb1193234a6d4cbec5a17f4aa283"
+        }
+      ],
+      "not_qualified": [
+        "other kernels or later source versions",
+        "continuous monitoring above detector capacity",
+        "independent research efficacy/performance"
+      ]
+    },
+    "real_model": {
+      "status": "pass",
+      "target": "live-model",
+      "verification_mode": "real_model",
+      "source": "progress/stages.yaml latest live-model execution",
+      "scope": "Real provider on four development replay cases; not live sensor or held-out research validation",
+      "evidence_origin": "synthetic_replay",
+      "execution_status": "pass",
+      "evidence": "artifacts/20261105T041135Z-live-model-a3ec58/real-model-results.json",
+      "run_id": "12008053d1294d3781c2e3c27e8ab919",
+      "database_scope": "disposable",
+      "database_cleanup": "completed",
+      "frozen_evidence": "model-frozen-evidence.json",
+      "reports": [
+        {
+          "category": "reverse_shell",
+          "status": "pass",
+          "job_status": "partial",
+          "error_code": null,
+          "provider_mode": "real",
+          "provider_response_recorded": true,
+          "network_call_status": "response_recorded",
+          "job_id": "03fc8a12-e679-4995-9f33-ed950b36a5d2",
+          "attempt_id": "03fc8a12-e679-4995-9f33-ed950b36a5d2:1",
+          "snapshot_id": "snapshot-7fac3eb1b3a7c804ecfbd93be76dcf6f"
+        },
+        {
+          "category": "sensitive_file",
+          "status": "pass",
+          "job_status": "partial",
+          "error_code": null,
+          "provider_mode": "real",
+          "provider_response_recorded": true,
+          "network_call_status": "response_recorded",
+          "job_id": "dc02ed68-5de6-407d-b330-510e03b9ed2c",
+          "attempt_id": "dc02ed68-5de6-407d-b330-510e03b9ed2c:1",
+          "snapshot_id": "snapshot-f43da3196718fc203f59a4b87aafea31"
+        },
+        {
+          "category": "download_execute",
+          "status": "pass",
+          "job_status": "partial",
+          "error_code": null,
+          "provider_mode": "real",
+          "provider_response_recorded": true,
+          "network_call_status": "response_recorded",
+          "job_id": "76343bce-5af7-4375-a0e0-7bb74389627d",
+          "attempt_id": "76343bce-5af7-4375-a0e0-7bb74389627d:1",
+          "snapshot_id": "snapshot-fba58a2fd2d31cd9653e403fbaeaa749"
+        },
+        {
+          "category": "web_command",
+          "status": "pass",
+          "job_status": "partial",
+          "error_code": null,
+          "provider_mode": "real",
+          "provider_response_recorded": true,
+          "network_call_status": "response_recorded",
+          "job_id": "26c0a3f5-e204-4f59-94ec-05d5fdc6d749",
+          "attempt_id": "26c0a3f5-e204-4f59-94ec-05d5fdc6d749:1",
+          "snapshot_id": "snapshot-c251e3c58f5bcc5fe1dc66ddb408a930"
+        }
+      ],
+      "provider_response_recorded": true
+    },
+    "real_model_live_smoke": {
+      "status": "fail",
+      "target": "cloud-live-model-smoke",
+      "verification_mode": "real_model",
+      "source": "progress/stages.yaml supplemental_verification.cloud_live_model",
+      "scope": "One controlled live alert/provider smoke; independent of four-case development replay and research",
+      "evidence_origin": "live",
+      "provider_response_recorded": false,
+      "raw_provider_response_recorded": false,
+      "provider_response_metadata_recorded": true,
+      "network_call_status": "usage_metadata_recorded_raw_body_not_saved",
+      "execution_status": "fail",
+      "evidence": "artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z/results.json",
+      "job_status": "failed",
+      "provider_mode": "real",
+      "create_http_status": 202,
+      "model": "deepseek-flash",
+      "error_code": "round_input_exceeded",
+      "source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+      "source_sha256_after": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+      "attempt_usage_metadata": [
+        {
+          "prompt_tokens": 2183,
+          "completion_tokens": 17,
+          "total_tokens": 2200,
+          "last_finish_reason": "tool_calls"
+        }
+      ],
+      "attempt_evidence": "artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z/attempts.json"
+    }
+  },
+  "known_implementation_limits": [
+    "Kernel verifier/load/attach passed on the recorded target and source versions only; this is not general Linux compatibility.",
+    "Controlled process/file/TCP behaviors passed on their recorded kernel/source versions; broader sensor coverage remains unqualified.",
+    "Controlled live four-class helpers and temporary rule activation passed; independent business coverage and held-out efficacy remain unqualified.",
+    "Process cwd remains uncollected; cwd-based allowlists and independent real-service coverage remain unqualified.",
+    "Detector blocks a partition above 10,000 events; durable failure isolation protects other hosts, but no rolling checkpoints or automatic retention support continuous production monitoring.",
+    "Target command pass does not complete case-matrix identity, negative or fault checks; see observed_live_scope, missing_live_checks and per-case model scope.",
+    "No validated real-model accuracy or independent semantic-quality, normal-host-hour false-positive or sensor-overhead study.",
+    "Container configuration exists; fresh Docker build/start remains unqualified: deploy-build=blocked, deploy-check=blocked.",
+    "Controlled live-alert model explanation status=fail; it is separate from the four-case development replay and does not establish research effectiveness."
+  ],
+  "cases": [
+    {
+      "case_id": "C01",
+      "description": "64位契约、非法版本与枚举",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "tests/contracts/test_contracts.py; Go record and TypeScript/AJV golden cases",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261011T130607Z-contracts-check-d325a8"
+    },
+    {
+      "case_id": "C02",
+      "description": "PID复用与进程实例",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "identity.TestPIDReuseAndBoot",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Process exec/fork/exit event kinds on one recorded host and boot"
+      ],
+      "missing_live_checks": [
+        "Controlled real PID reuse with process-instance identity isolation"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261108T065413Z-test-agent-b3694e;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce"
+    },
+    {
+      "case_id": "C03",
+      "description": "成功及失败exec与映像历史",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "normalize.TestExecAndFailedDoesNotAdvance; test_open_eof_and_failed_exec_no_content_or_exec_edges",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Successful and failed exec event kinds in the controlled helper"
+      ],
+      "missing_live_checks": [
+        "Failed exec preserves the current image across subsequent events",
+        "Executable-object and image-history continuity on real events"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261108T065413Z-test-agent-b3694e;artifacts\\20261030T053757Z-test-projector-4d9cd4;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce"
+    },
+    {
+      "case_id": "C04",
+      "description": "非主线程exec连续性",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "normalize.TestNonleaderExecAliasPersistsForFutureEvents; actual kernel continuity unqualified",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Nonleader exec event contains old_pid different from tgid"
+      ],
+      "missing_live_checks": [
+        "Post-exec alias continuity for subsequent thread-group events",
+        "Repeated nonleader exec and image-lifetime continuity"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261108T065413Z-test-agent-b3694e;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce"
+    },
+    {
+      "case_id": "C05",
+      "description": "open/denied/EOF/正数字节",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "normalize.TestO_RDONLYAndEOF; independent fixture truth",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Zero-byte EOF read, positive-byte write and helper inode match"
+      ],
+      "missing_live_checks": [
+        "Permission-denied open/read with EACCES or EPERM",
+        "Full open-only, O_PATH and positive-read semantic assertions on real events"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261011T130607Z-contracts-check-d325a8;artifacts\\20261108T065413Z-test-agent-b3694e;artifacts\\20261030T053757Z-test-projector-4d9cd4;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3"
+    },
+    {
+      "case_id": "C06",
+      "description": "文件对象与候选上下文",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "identity.TestObjectAndSocketGenerations; unconfirmed lifecycle remains visible",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Controlled helper file inode appears in the captured events"
+      ],
+      "missing_live_checks": [
+        "Real file-object generation and reuse isolation",
+        "Same-object context through cross-process, unlink and reuse controls"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261011T122151Z-test-file-identity-4901a3;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3"
+    },
+    {
+      "case_id": "C07",
+      "description": "TCP结果及发起映像",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "unknown callback ownership diagnostic; independent pending/failure/exec fixtures",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Pending, established, failed and closed states in controlled active IPv4 TCP"
+      ],
+      "missing_live_checks": [
+        "Socket initiator image remains pinned across later exec",
+        "Real socket-generation reuse and unknown-owner negative controls"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261108T065413Z-test-agent-b3694e;artifacts\\20261030T053757Z-test-projector-4d9cd4;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa"
+    },
+    {
+      "case_id": "C08",
+      "description": "原子ACK、重复、冲突及失败",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "test_ack_atomic_dedupe_and_conflicts; test_commit_failure_has_no_success_ack; TestACKLossRetryStableIDs",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Captured helper event IDs are retrievable after live upload"
+      ],
+      "missing_live_checks": [
+        "ACK loss and retry after a real network interruption",
+        "Conflicting duplicate batch rejection",
+        "Real commit failure never emits a successful ACK"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T054856Z-test-integration-f7b0a1;artifacts\\20261029T073436Z-test-spool-51a98f;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6"
+    },
+    {
+      "case_id": "C09",
+      "description": "落盘恢复、队列满及丢失",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "spool.TestCrashRecoveryAndOverflow; actual kernel loss still requires live",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Controlled helper events persisted through live batch delivery and retrieval"
+      ],
+      "missing_live_checks": [
+        "Forced collector or spool crash recovery on the target",
+        "Real spool overflow and TTL-loss controls",
+        "Independently measured kernel drops and missing intervals"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261029T073436Z-test-spool-51a98f;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6"
+    },
+    {
+      "case_id": "C10",
+      "description": "重复与乱序回放确定性",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "test_out_of_order_late_rebuild_dedupe_and_image_history; controlled replay isolation",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T051637Z-test-rules-bfb274;artifacts\\20261030T050731Z-replay-all-1a908c"
+    },
+    {
+      "case_id": "C11",
+      "description": "反向Shell候选与对照",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "independent RS order/failure/maintenance fixtures",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Controlled benign connection followed by shell exec produced a reverse-shell candidate"
+      ],
+      "missing_live_checks": [
+        "Real maintenance and allowed-shell negative controls",
+        "Failed or reversed-order syscall controls"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T051637Z-test-rules-bfb274;artifacts\\20261030T050731Z-replay-all-1a908c;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321"
+    },
+    {
+      "case_id": "C12",
+      "description": "敏感访问分级与合法主体",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "independent SF open/read/eof/denied/allowlist fixtures",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Controlled sensitive-path activity produced a sensitive-file candidate"
+      ],
+      "missing_live_checks": [
+        "Real allowed-subject and permission-denied negative controls",
+        "Full open, read and EOF content-level differential controls"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T051637Z-test-rules-bfb274;artifacts\\20261030T050731Z-replay-all-1a908c;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321"
+    },
+    {
+      "case_id": "C13",
+      "description": "同对象下载执行与正常CI",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "independent DX object/sibling/script/overwrite/CI fixtures",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Controlled same-object transfer, write and exec produced a download-execute candidate"
+      ],
+      "missing_live_checks": [
+        "Real normal-CI and allowed-deployment negative controls",
+        "Sibling-object, overwritten-generation and script/interpreter differentiation"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T051637Z-test-rules-bfb274;artifacts\\20261030T050731Z-replay-all-1a908c;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321"
+    },
+    {
+      "case_id": "C14",
+      "description": "实际worker关联与独立分支",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "independent WX worker/allowed helper/sibling fixtures",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Configured controlled worker followed by command exec produced a web-command candidate"
+      ],
+      "missing_live_checks": [
+        "Real independent and sibling-worker negative controls",
+        "Allowed-helper and actual production-service identity controls"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T051637Z-test-rules-bfb274;artifacts\\20261030T050731Z-replay-all-1a908c;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321"
+    },
+    {
+      "case_id": "C15",
+      "description": "行为去重与host/boot/space隔离",
+      "fixture": "pass",
+      "live": "partial",
+      "real_model": "not_applicable",
+      "overall": "partial",
+      "scope": "test_cross_host_boot_space_never_join; incident/replay and credential scopes",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Same-host, same-boot live event identities persisted and were retrieved"
+      ],
+      "missing_live_checks": [
+        "Real cross-host and cross-boot attribution isolation",
+        "Live/replay space, credential-crossing and duplicate-isolation negative controls"
+      ],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T054856Z-test-integration-f7b0a1;artifacts\\20261030T051637Z-test-rules-bfb274;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6"
+    },
+    {
+      "case_id": "C16",
+      "description": "不可变快照及迟到重算",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "test_snapshot_immutable_after_late_event; test_building_snapshot_not_consumed",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T055102Z-test-snapshots-1537c4"
+    },
+    {
+      "case_id": "C17",
+      "description": "工具范围、已提供ID及边校验",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "partial",
+      "overall": "partial",
+      "scope": "test_tool_strict_scope_sql_unknown_and_no_file_content; test_unserved_and_forged_fact_rejected_even_when_in_snapshot",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "pass",
+      "real_model_evidence_origin": "synthetic_replay",
+      "observed_real_model_scope": [
+        "Recorded normal real-provider tool/result checks on frozen recorded input"
+      ],
+      "missing_real_model_checks": [
+        "Adversarial real-provider out-of-scope tools, unserved IDs and forged-edge rejection"
+      ],
+      "evidence_paths": "artifacts\\20261030T055105Z-test-tools-830cd1;artifacts\\20261105T041239Z-test-analysis-security-757c32;artifacts\\20261105T041135Z-live-model-a3ec58"
+    },
+    {
+      "case_id": "C18",
+      "description": "租约并发与唯一发布",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "partial",
+      "overall": "partial",
+      "scope": "test_lease_reclaim_fences_old_worker_and_preserves_budget; test_result_unique_and_review_status_unchanged",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "pass",
+      "real_model_evidence_origin": "synthetic_replay",
+      "observed_real_model_scope": [
+        "Recorded real-provider attempts on frozen recorded input"
+      ],
+      "missing_real_model_checks": [
+        "Real-provider concurrent lease reclaim and stale-worker fencing",
+        "Crash or duplicate publication during real-provider latency"
+      ],
+      "evidence_paths": "artifacts\\20261030T055108Z-test-jobs-bf2e93;artifacts\\20261105T041259Z-test-analysis-e43ad6;artifacts\\20261105T041135Z-live-model-a3ec58"
+    },
+    {
+      "case_id": "C19",
+      "description": "取消、超时及持久预算",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "partial",
+      "overall": "partial",
+      "scope": "test_cancel_requires_no_lease_and_never_publishes; test_budget_reservation_survives_worker_loss_and_deadline",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "pass",
+      "real_model_evidence_origin": "synthetic_replay",
+      "observed_real_model_scope": [
+        "Recorded bounded real-provider attempts on frozen recorded input"
+      ],
+      "missing_real_model_checks": [
+        "Real-provider cancellation, deadline, persistent-budget interruption and worker-loss controls"
+      ],
+      "evidence_paths": "artifacts\\20261030T055108Z-test-jobs-bf2e93;artifacts\\20261105T041259Z-test-analysis-e43ad6;artifacts\\20261105T041135Z-live-model-a3ec58"
+    },
+    {
+      "case_id": "C20",
+      "description": "429、非法JSON及不可用降级",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_run",
+      "overall": "not_run",
+      "scope": "fake provider fault tests; no real-provider reliability claim",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "pass",
+      "real_model_evidence_origin": "synthetic_replay",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [
+        "Actual provider HTTP 429 recovery",
+        "Actual provider invalid-JSON, unavailable and failure-fallback controls"
+      ],
+      "evidence_paths": "artifacts\\20261105T041259Z-test-analysis-e43ad6;artifacts\\20261105T041135Z-live-model-a3ec58"
+    },
+    {
+      "case_id": "C21",
+      "description": "模型越权及前端文本不执行",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "partial",
+      "overall": "partial",
+      "scope": "strict tools/result validation and browser stored HTML-text assertion",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "pass",
+      "real_model_evidence_origin": "synthetic_replay",
+      "observed_real_model_scope": [
+        "Recorded normal real-provider read-only tool use on frozen recorded input"
+      ],
+      "missing_real_model_checks": [
+        "Adversarial real-provider output attempting forbidden tools or host commands",
+        "Actual provider executable or HTML payload through the display path"
+      ],
+      "evidence_paths": "artifacts\\20261105T041239Z-test-analysis-security-757c32;artifacts\\20261105T032706Z-web-e2e-04b821;artifacts\\20261105T041135Z-live-model-a3ec58"
+    },
+    {
+      "case_id": "C22",
+      "description": "角色、理由、复核版本持久化",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "pass",
+      "scope": "three roles; browser review reload; analysis cannot overwrite review",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T054856Z-test-integration-f7b0a1;artifacts\\20261105T041259Z-test-analysis-e43ad6;artifacts\\20261105T032706Z-web-e2e-04b821"
+    },
+    {
+      "case_id": "C23",
+      "description": "真实事件至模型解释完整闭环",
+      "fixture": "pass",
+      "live": "pass",
+      "real_model": "fail",
+      "overall": "fail",
+      "scope": "Controlled live ingestion/detection status=pass; one live-alert provider smoke=fail; development replay remains separate (round_input_exceeded)",
+      "live_target_status": "pass",
+      "observed_live_scope": [
+        "Controlled live ingestion and four-class candidate-detection target assertions"
+      ],
+      "missing_live_checks": [],
+      "real_model_target_status": "fail",
+      "real_model_evidence_origin": "live",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [
+        "Complete validated real-provider explanation on live frozen evidence"
+      ],
+      "evidence_paths": "artifacts\\20261105T032706Z-web-e2e-04b821;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321;artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6;artifacts\\20261105T041135Z-live-model-a3ec58;artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z/results.json"
+    },
+    {
+      "case_id": "C24",
+      "description": "研究冻结输入与同口径复算",
+      "fixture": "pass",
+      "live": "not_applicable",
+      "real_model": "not_applicable",
+      "overall": "blocked",
+      "scope": "developmental fixture reproduction only; complete research requires independent real runs",
+      "live_target_status": "not_applicable",
+      "observed_live_scope": [],
+      "missing_live_checks": [],
+      "real_model_target_status": "not_applicable",
+      "real_model_evidence_origin": "not_applicable",
+      "observed_real_model_scope": [],
+      "missing_real_model_checks": [],
+      "evidence_paths": "artifacts\\20261030T060234Z-experiment-710cd8;artifacts\\20261030T060236Z-evaluate-da8ec3"
+    }
+  ],
+  "case_matrix_complete": false
+}

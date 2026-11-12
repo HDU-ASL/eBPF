@@ -1,0 +1,18 @@
+{
+  "run_id": "20261108T052033Z-remote-ssh-preflight-1fc752",
+  "executed_at": "2026-11-08T05:18:39.857351+00:00",
+  "target": "remote-ssh-preflight",
+  "environment_id": "wsl2-leaf-192.168.5.23-2222",
+  "verification_mode": "live",
+  "qualification": "read_only_prerequisite_inventory_only",
+  "source_sha256": "4e0e4f1177a9a0937684ec32e338ed1acf41feb98160767fed1a251d54c04de3",
+  "source_digest_measured": "after remote probe, before evidence/progress recording",
+  "source_changed_during_remote_probe": null,
+  "contract_version": 1,
+  "agent_version": "0.1.0",
+  "ssh_host_key_fingerprint": "SHA256:RRAL922k3E0piPBKot+cDtEkjJqZmUAd0sOBRWGsAf0",
+  "authentication": "interactive_password; value not stored in repository or artifacts",
+  "remote_changes": [],
+  "probe_load_attempted": false,
+  "service_installed": false
+}

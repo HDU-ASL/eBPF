@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "duration_seconds": 41.171999999991385,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_ssh_vault.py",
+        "tests/integration/test_ssh_connections.py",
+        "tests/integration/test_ingest.py",
+        "tests/integration/test_resilience.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T060929Z-test-ssh-b8196a\\stdout.log",
+    "artifacts\\20261108T060929Z-test-ssh-b8196a\\stderr.log"
+  ]
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live.py", line 86, in <module>
+    assert observed
+           ^^^^^^^^
+AssertionError

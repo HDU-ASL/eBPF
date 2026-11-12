@@ -65,6 +65,32 @@ def test_partial_tls_is_not_overwritten(tmp_path):
     assert not (destination / "localhost.key").exists()
 
 
+def test_saved_ssh_key_is_api_only_and_missing_key_is_not_regenerated(tmp_path, tls_material):
+    destination = copy_tls(tmp_path, tls_material)
+    assert prepare_deploy.prepare(tmp_path)["status"] == "pass"
+    vault = destination / "ssh_vault_key"
+    original = vault.read_bytes()
+    assert prepare_deploy.prepare(tmp_path)["status"] == "pass"
+    assert vault.read_bytes() == original
+    vault.unlink()
+    with pytest.raises(ValueError, match="restore_original_key"):
+        prepare_deploy.prepare(tmp_path)
+    assert not vault.exists()
+    assert "ssh_vault_key" in CONFIG["services"]["api"]["secrets"]
+    for name in ["analyzer", "detector", "web", "migrate", "postgres"]:
+        assert "ssh_vault_key" not in CONFIG["services"][name].get("secrets", [])
+
+
+def test_invalid_existing_ssh_key_is_preserved(tmp_path):
+    destination = tmp_path / ".local/deploy"
+    destination.mkdir(parents=True)
+    vault = destination / "ssh_vault_key"
+    vault.write_bytes(b"invalid-fixture-key")
+    with pytest.raises(ValueError, match="ssh_vault_key_invalid"):
+        prepare_deploy.prepare(tmp_path)
+    assert vault.read_bytes() == b"invalid-fixture-key"
+
+
 def test_empty_required_password_fails_without_replacement(tmp_path):
     destination = tmp_path / ".local/deploy"
     destination.mkdir(parents=True)

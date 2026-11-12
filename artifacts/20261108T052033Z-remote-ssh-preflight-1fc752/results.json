@@ -1,0 +1,137 @@
+{
+  "status": "blocked",
+  "ssh_connection": "pass",
+  "prerequisites": "blocked",
+  "verification_mode": "live",
+  "qualification": "prerequisite_inventory_only",
+  "fixture": "not_run",
+  "live_behavior": "not_run",
+  "real_model": "not_run",
+  "commands": [
+    {
+      "command": [
+        "ssh",
+        "-p",
+        "2222",
+        "-o",
+        "StrictHostKeyChecking=ask",
+        "-o",
+        "UserKnownHostsFile=.local/ssh_known_hosts",
+        "leaf@192.168.5.23",
+        "uname -a"
+      ],
+      "executed": true,
+      "exit_code": 0
+    },
+    {
+      "command": "uname -a",
+      "exit_code": 0,
+      "stdout": "Linux XTZJ-20221114UK 5.10.16.3-microsoft-standard-WSL2 #1 SMP Fri Apr 2 22:23:49 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "command": "uname -m",
+      "exit_code": 0,
+      "stdout": "x86_64\n",
+      "stderr": ""
+    },
+    {
+      "command": "cat /etc/os-release",
+      "exit_code": 0,
+      "stdout": "PRETTY_NAME=\"Ubuntu 24.04 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "stderr": ""
+    },
+    {
+      "command": "id",
+      "exit_code": 0,
+      "stdout": "uid=1000(leaf) gid=1000(leaf) groups=1000(leaf),27(sudo),100(users)\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "stdout": "Python 3.12.3\n",
+      "stderr": ""
+    },
+    {
+      "command": "test -e /sys/kernel/btf/vmlinux",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "test -r /sys/kernel/btf/vmlinux",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "ls -ld /sys/kernel/btf /sys/kernel/tracing /sys/kernel/debug",
+      "exit_code": 2,
+      "stdout": "dr-xr-xr-x 2 root root 0 Nov  8 13:18 /sys/kernel/debug\ndr-xr-xr-x 2 root root 0 Nov  8 13:18 /sys/kernel/tracing\n",
+      "stderr": "ls: cannot access '/sys/kernel/btf': No such file or directory\n"
+    },
+    {
+      "command": "test -d /sys/kernel/tracing/events",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "test -d /sys/kernel/debug/tracing/events",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "findmnt -t tracefs -n -o TARGET",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "command -v bpftool",
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "sudo -n true",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "sudo: a password is required\n"
+    },
+    {
+      "command": "ip -4 -o addr show scope global; ss -ltn '( sport = :22 or sport = :2222 )'; ps -p 1 -o comm=",
+      "exit_code": 0,
+      "wsl_ipv4": "172.30.53.125/20",
+      "ssh_listen": "0.0.0.0:22",
+      "pid_1": "init",
+      "note": "Observed from terminal; TCP 2222 reaches this Linux SSH listener, but Windows forwarding configuration was not inspected."
+    }
+  ],
+  "blockers": [
+    {
+      "code": "TARGET_BTF_MISSING",
+      "detail": "/sys/kernel/btf and /sys/kernel/btf/vmlinux do not exist; test exit 1 and ls exit 2"
+    },
+    {
+      "code": "TRACEFS_EVENTS_UNAVAILABLE",
+      "detail": "Neither expected events directory exists; both tests exit 1; no mount was attempted"
+    },
+    {
+      "code": "SUDO_INTERACTIVE_REQUIRED",
+      "detail": "sudo -n true exit 1: a password is required; membership in sudo group is confirmed, actual privileged execution was not attempted"
+    },
+    {
+      "code": "HTTPS_INGRESS_NOT_PREPARED",
+      "detail": "Current controller application uses loopback HTTP 127.0.0.1:8000; Agent requires trusted HTTPS. No ingress, tunnel or firewall changes were made."
+    }
+  ],
+  "evidence": [
+    "artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/remote-preflight.json",
+    "artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/environment.json"
+  ],
+  "next_action": "On target Windows, update WSL; user schedules WSL shutdown/restart, then recheck BTF/tracefs and SSH before temporary load/attach and HTTPS enrollment.",
+  "limits": "No verifier, probe attach, actual collection, ingestion, detection, or model request was attempted. SSH success is not Agent or full-pipeline acceptance."
+}

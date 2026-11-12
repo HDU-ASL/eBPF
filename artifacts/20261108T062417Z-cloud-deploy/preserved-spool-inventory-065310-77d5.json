@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && python3 -c \"import pathlib,json,hashlib; p=pathlib.Path('.local/agent/spool'); count=0; ids=set(); batches=0; h=hashlib.sha256(); total=0; exec(\\\"for f in sorted(p.glob('*.json')):\\\\n if f.name=='metrics.json':continue\\\\n b=f.read_bytes(); e=json.loads(b); payload=e.get('payload');\\\\n if not isinstance(payload,dict):continue\\\\n batches+=1;total+=len(b);h.update(f.name.encode());h.update(b); ids.update(x['event_id'] for x in payload['events']);count+=len(payload['events'])\\\"); print(json.dumps({'queued_batches':batches,'queued_event_references':count,'unique_events':len(ids),'queue_bytes':total,'queue_tree_sha256':h.hexdigest(),'preserved':True}))\"",
+  "exit_code": 0,
+  "stdout": "{\"queued_batches\": 171, \"queued_event_references\": 7520, \"unique_events\": 7520, \"queue_bytes\": 9521020, \"queue_tree_sha256\": \"e4b124b791307615057418481024967c4fe0fb1a1470b7830d665dad8e29c270\", \"preserved\": true}\n",
+  "stderr": "",
+  "duration_seconds": 1.187000000005355,
+  "source_sha256": "a01707bdbe7c09c7eb2266694ebc0f695aa6805144aa711a399ce2413622e24c",
+  "source_sha256_after": "a01707bdbe7c09c7eb2266694ebc0f695aa6805144aa711a399ce2413622e24c",
+  "executed_at": "2026-11-08T06:53:10.038698+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

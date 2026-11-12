@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python .local/run-live.py live-process",
+  "exit_code": 1,
+  "stdout": "EXEC [\"/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python\", \"scripts/live.py\", \"live-process\"]\n{\"status\": \"fail\", \"evidence\": \"artifacts/20261108T063813Z-live-process-f90073\"}\n",
+  "stderr": "Traceback (most recent call last):\n  File \"/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live.py\", line 86, in <module>\n    assert observed\n           ^^^^^^^^\nAssertionError\n",
+  "duration_seconds": 15.312000000005355,
+  "source_sha256": "e984693535394caf62238391724db571c5a95518d94da58a010685fc280eecc8",
+  "source_sha256_after": "e984693535394caf62238391724db571c5a95518d94da58a010685fc280eecc8",
+  "executed_at": "2026-11-08T06:38:27.241440+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

@@ -1,0 +1,17 @@
+{
+  "controller": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "remote": {
+    "system": "Ubuntu 24.04.2 LTS",
+    "kernel": "6.8.0-63-generic",
+    "architecture": "x86_64",
+    "uid": 0,
+    "python": "3.12.3"
+  },
+  "authentication_fields_used": [
+    "username",
+    "password"
+  ],
+  "authentication_secret_values_recorded": false,
+  "host_key_trust": "first-use key accepted in native SSH, same ED25519 fingerprint observed and pinned in web UI; not an independent out-of-band identity verification"
+}

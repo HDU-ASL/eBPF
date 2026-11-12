@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "duration_seconds": 0.7969999999913853,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/dev.py",
+        "status"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T073230Z-dev-status-9fb6a1\\stdout.log",
+    "artifacts\\20261108T073230Z-dev-status-9fb6a1\\stderr.log"
+  ]
+}

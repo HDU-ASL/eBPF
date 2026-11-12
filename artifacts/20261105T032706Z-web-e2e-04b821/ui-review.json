@@ -1,0 +1,44 @@
+{
+  "mode": "fixture",
+  "visual_review": {
+    "result": "pass",
+    "screenshots": [
+      "login.png",
+      "overview-populated.png",
+      "mobile-alerts.png"
+    ],
+    "notes": [
+      "warm paper and blue specimen retained",
+      "terracotta accents replaced with muted blue",
+      "readable focus and action states"
+    ]
+  },
+  "application_database_revision": [
+    "0001"
+  ],
+  "temporary_e2e_databases_remaining": 0,
+  "assets": {
+    "butterfly-specimens.png": {
+      "sha256": "953de276a0b32474fd373ac661062f24e5469a36af62c74541f3484e3e544d72",
+      "bytes": 1275333
+    },
+    "natural-history-paper.png": {
+      "sha256": "2f1668e29716fc60cf6bd9fc9e5544f84420e9fb0d0c0fdfaf6d104f04f1ef13",
+      "bytes": 6151656
+    }
+  },
+  "real_kernel": "not_run_this_change_remains_blocked",
+  "real_model": "not_run_this_change_remains_blocked",
+  "live_cloud_deployment": "not_run_this_change_remains_blocked",
+  "image_size_limit": "7.43 MB of local original PNG assets before HTTP transfer encoding",
+  "setup_command": "python scripts/localdb.py",
+  "setup_exit_code": 0,
+  "palette": {
+    "paper": "#F2E1C1",
+    "accent": "#496F76",
+    "accent_soft": "#D8E4DF",
+    "link": "#3C6269"
+  },
+  "cleanup_command": "python scripts/localdb.py stop",
+  "cleanup_exit_code": 0
+}

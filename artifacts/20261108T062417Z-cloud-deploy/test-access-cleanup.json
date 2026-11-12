@@ -1,0 +1,10 @@
+{
+  "command": "Remove this run temporary cloud acceptance session file; DELETE own API validation session; verify it rejected",
+  "exit_code": 0,
+  "cloud_temporary_secret_file": "removed",
+  "local_validation_session_file": "removed",
+  "validation_session_http_status": 401,
+  "agent_token_config_and_saved_ssh_credential": "preserved",
+  "source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "recorded_at": "2026-11-08T07:10:02Z"
+}

@@ -1,0 +1,11 @@
+{
+  "command": "python3 -c 'import hashlib,tarfile,pathlib; root=pathlib.Path('\"'\"'/root/.local/share/hostsec/agent-20261108T062417Z'\"'\"'); package=root/'\"'\"'.deployment-package-r2.tar.gz'\"'\"'; assert hashlib.sha256(package.read_bytes()).hexdigest()=='\"'\"'239700571453d20d91072034b59ba2fef5d8f1d8ecf7783dcde3965022ed47a0'\"'\"'; t=tarfile.open(package); prefix='\"'\"'hostsec-0.1.0-linux-amd64/'\"'\"'; members=t.getmembers(); assert all(m.name.startswith(prefix) and not m.issym() and not m.islnk() for m in members); exec(\"for m in members:\\n m.name=m.name[len(prefix):]\\n if m.name:t.extract(m,path=root,filter='\"'\"'data'\"'\"')\"); print('\"'\"'Verified archive and extracted public project files'\"'\"')'",
+  "exit_code": 0,
+  "stdout": "Verified archive and extracted public project files\n",
+  "stderr": "",
+  "duration_seconds": 2.6559999999881256,
+  "source_sha256": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901",
+  "source_sha256_after": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901",
+  "executed_at": "2026-11-08T06:45:34.587361+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "duration_seconds": 1.4059999999881256,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_cloud_link.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T062827Z-test-cloud-link-f00bf2\\stdout.log",
+    "artifacts\\20261108T062827Z-test-cloud-link-f00bf2\\stderr.log"
+  ]
+}

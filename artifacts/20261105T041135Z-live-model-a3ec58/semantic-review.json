@@ -1,0 +1,23 @@
+{
+  "verification_scope": "manual spot review of four development replay outputs; not an accuracy benchmark",
+  "status": "issues_found",
+  "checks": [
+    "All four outputs retained partial conclusions and evidence gaps.",
+    "No reverse-shell command exchange, network-to-file content or persistent WebShell claim was observed in the four summaries."
+  ],
+  "issues": [
+    {
+      "category": "sensitive_file",
+      "field": "evidence_gaps[lifecycle_unconfirmed].description",
+      "finding": "Model attributed lifecycle_unconfirmed to process p1; detector engine.py sensitive-file condition refers to the file object lifecycle_quality.",
+      "required_action": "Human reviewer must correct this explanation before using it in a report; canonical facts and original generated text remain unchanged.",
+      "severity": "semantic_interpretation",
+      "reference": "backend/app/detection/engine.py:218"
+    }
+  ],
+  "not_qualified": [
+    "model accuracy",
+    "held-out experiments",
+    "Linux live sensors"
+  ]
+}

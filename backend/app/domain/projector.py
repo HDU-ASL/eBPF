@@ -2,6 +2,17 @@ import hashlib
 import json
 
 
+# Resource bounds describe derived state, not an arbitrary raw-event cutoff.
+# A failed rebuild is rolled back by the worker; no projection is truncated.
+MAX_PROJECTED_ENTITIES = 100_000
+MAX_PROJECTED_FACTS = 100_000
+MAX_PROJECTED_EDGES = 100_000
+
+
+class ProjectionCapacityExceeded(RuntimeError):
+    pass
+
+
 def stable(prefix, values):
     return prefix + "-" + hashlib.sha256(json.dumps(values, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:32]
 
@@ -27,16 +38,22 @@ def project(events):
         def node(uid, kind, payload=None):
             key = stable("entity", [scope, uid])
             entities[key] = {**entities.get(key, {}), "id": key, "entity_uid": uid, "kind": kind, "space": scope[0], "host_id": scope[1], "boot_id": scope[2], **(payload or {})}
+            if len(entities) > MAX_PROJECTED_ENTITIES:
+                raise ProjectionCapacityExceeded()
             return key
         def fact(action, source, target, details=None, facet=None):
             key = [scope, e["event_id"], action] + ([facet] if facet else [])
             fid = stable("fact", key)
             facts[fid] = {"fact_id": fid, "subject_id": source, "action": action, "object_id": target, "result": e["result"], "event_ids": [e["event_id"]], "event_time_mono_ns": e["event_time_mono_ns"], "text": f"{source} {action} {target}" + (f" ({o['bytes_count']} bytes)" if action in ["read", "write"] else ""), "version": 1, **(details or {})}
+            if len(facts) > MAX_PROJECTED_FACTS:
+                raise ProjectionCapacityExceeded()
             return fid
         def edge(action, source, target, facet=None):
             key = [scope, e["event_id"], action] + ([facet] if facet else [])
             eid = stable("edge", key)
             edges[eid] = {"edge_id": eid, "source": source, "target": target, "edge_type": action, "event_ids": [e["event_id"]], "result": e["result"], "event_time_mono_ns": e["event_time_mono_ns"], "version": 1}
+            if len(edges) > MAX_PROJECTED_EDGES:
+                raise ProjectionCapacityExceeded()
             fact(action, source, target, facet=facet)
         proc = e["proc_uid"]
         if not proc and kind not in ["net.connect", "net.state"]:

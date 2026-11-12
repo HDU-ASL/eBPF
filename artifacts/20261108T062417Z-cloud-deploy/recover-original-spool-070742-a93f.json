@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && python3 -c \"import pathlib,os,json; expected=str(pathlib.Path('host-agent').resolve()); active=[]; exec(\\\"for p in pathlib.Path('/proc').glob('[0-9]*'):\\\\n try:\\\\n  args=(p/'cmdline').read_bytes().split(b'\\\\\\\\0'); exe=os.readlink(p/'exe')\\\\n  if exe==expected and len(args)>1 and args[1]==b'run':active.append(p.name)\\\\n except (OSError,PermissionError):pass\\\"); print(json.dumps({'active_collectors':active})); assert not active\" && SSL_CERT_FILE=.local/manager-ca.crt ./host-agent flush --config .local/agent-config.json --timeout 300s",
+  "exit_code": 0,
+  "stdout": "{\"active_collectors\": []}\n{\"status\":\"complete\",\"sent_batches\":171,\"attempts\":171,\"pending_spool_batches\":0,\"quarantined_batches\":0,\"collection_started\":false}\n",
+  "stderr": "",
+  "duration_seconds": 235.06200000000536,
+  "source_sha256": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "source_sha256_after": "1ac6c97f233d58902513db4a98982d4617e55423d6100a34182568c5ec766730",
+  "executed_at": "2026-11-08T07:07:42.689980+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

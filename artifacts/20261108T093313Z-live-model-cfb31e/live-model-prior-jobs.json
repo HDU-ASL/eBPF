@@ -1,0 +1,42 @@
+{
+  "retry_live_flow": true,
+  "run_name": "20261108T092236Z-live-detection-e399b9",
+  "alerts": {
+    "alert-a327a59cea7b0a1e131dd02247f279a7": [
+      {
+        "id": "4245d8f5-6c22-4b18-b95c-347d8aea4aaf",
+        "config_hash": "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b",
+        "snapshot_id": "snapshot-091972dd0b1a5987bc79b8ff683f5159",
+        "status": "partial",
+        "lease_token": 1
+      }
+    ],
+    "alert-0227f97aad9a3ff057a4c2986e7ceabf": [
+      {
+        "id": "435bfa40-839c-4708-9890-58783eeecedc",
+        "config_hash": "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b",
+        "snapshot_id": "snapshot-35a54d3893694bea752617a229e55a80",
+        "status": "partial",
+        "lease_token": 1
+      }
+    ],
+    "alert-281b2279c564bbe893d12b12f06dea68": [
+      {
+        "id": "829b9388-07cc-4f49-bad5-4b95f15e4f46",
+        "config_hash": "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b",
+        "snapshot_id": "snapshot-7ac7224d86b4123b285c2913ea61064f",
+        "status": "partial",
+        "lease_token": 1
+      }
+    ],
+    "alert-7557662dfea29dfd5b891e7ac43badc5": [
+      {
+        "id": "e5f27aad-101e-4c5d-87d6-8cf6f91cb1e4",
+        "config_hash": "2e29339567ac25b03561296c220fdd6a2eafde54f581c38c77febccca30db17b",
+        "snapshot_id": "snapshot-5c346318a4d95eefd923f4691b48b5d1",
+        "status": "partial",
+        "lease_token": 1
+      }
+    ]
+  }
+}

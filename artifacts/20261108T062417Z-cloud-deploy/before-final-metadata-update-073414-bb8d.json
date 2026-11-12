@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python -c 'from pathlib import Path\nimport shutil,json,sys\nfrom scripts.run import source_digest\nexpected='\"'\"'f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715'\"'\"'\nactual=source_digest();assert actual==expected,'\"'\"'cloud_source_changed_preserve_before_update'\"'\"'\np=Path('\"'\"'.local/progress-before-r4'\"'\"');p.mkdir(mode=0o700)\nfor name in ['\"'\"'stages.yaml'\"'\"','\"'\"'requirements.csv'\"'\"','\"'\"'acceptance_cases.csv'\"'\"','\"'\"'final_acceptance.json'\"'\"']:\n f=Path('\"'\"'progress'\"'\"')/name\n if f.exists():shutil.copy2(f,p/name)\nprint(json.dumps({'\"'\"'source_before'\"'\"':actual,'\"'\"'progress_backup'\"'\"':'\"'\"'project-private .local/progress-before-r4'\"'\"','\"'\"'source_check'\"'\"':'\"'\"'matches qualified r3'\"'\"'}))\n'",
+  "exit_code": 0,
+  "stdout": "{\"source_before\": \"f80098c1d1dc050d56ad7a1d461b1c22ec526946612d9fcd3bc2081ccb677715\", \"progress_backup\": \"project-private .local/progress-before-r4\", \"source_check\": \"matches qualified r3\"}\n",
+  "stderr": "",
+  "duration_seconds": 1.125,
+  "source_sha256": "68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf",
+  "source_sha256_after": "68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf",
+  "executed_at": "2026-11-08T07:34:14.022809+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

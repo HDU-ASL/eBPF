@@ -1,0 +1,44 @@
+[
+  {
+    "id": "f05e71d2-7aa3-420a-b091-d3f562344618:1",
+    "job_id": "f05e71d2-7aa3-420a-b091-d3f562344618",
+    "lease_token": 1,
+    "usage": {
+      "model": "deepseek-flash",
+      "protocol": "deepseek",
+      "final_only": false,
+      "last_usage": {
+        "total_tokens": 2200,
+        "prompt_tokens": 2183,
+        "completion_tokens": 17
+      },
+      "temperature": 0,
+      "usage_known": true,
+      "provider_mode": "real",
+      "last_finish_reason": "tool_calls",
+      "initial_context_version": 2
+    },
+    "served": {
+      "edges": [
+        "edge-17cfdb929bd6644d077724f6a524399e",
+        "edge-a3830a8dc8a1469878ff6969e7b53162",
+        "edge-d85546b8428be9d2acd4a112e8307ead",
+        "edge-dd6cef0a253e55bf59657f86056d49b0",
+        "edge-f6ddf5610ce63ae99e2b9025e1729e37"
+      ],
+      "facts": [
+        "fact-17cfdb929bd6644d077724f6a524399e",
+        "fact-a3830a8dc8a1469878ff6969e7b53162",
+        "fact-d85546b8428be9d2acd4a112e8307ead",
+        "fact-dd6cef0a253e55bf59657f86056d49b0",
+        "fact-f6ddf5610ce63ae99e2b9025e1729e37"
+      ],
+      "events": [
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:195",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:198",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:232",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:3bb4402e-78b8-4652-a7e3-cd07028d7eee:237"
+      ]
+    }
+  }
+]

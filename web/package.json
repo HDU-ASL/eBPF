@@ -2,6 +2,6 @@
   "name": "host-evidence-web", "private": true, "version": "0.1.0", "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {"dev": "vite --host 127.0.0.1", "build": "vue-tsc --noEmit && vite build", "contracts": "node scripts/contracts.mjs", "generate-types": "node scripts/generate-types.mjs", "e2e": "node scripts/e2e.mjs"},
-  "dependencies": {"vue": "3.5.21", "echarts": "6.0.0", "cytoscape": "3.33.1"},
+  "dependencies": {"vue": "3.5.21", "echarts": "6.0.0", "cytoscape": "3.33.1", "@xterm/xterm": "5.5.0", "@xterm/addon-fit": "0.10.0"},
   "devDependencies": {"vite": "6.3.6", "typescript": "5.9.2", "vue-tsc": "3.0.7", "@vitejs/plugin-vue": "6.0.1", "ajv": "8.17.1", "ajv-formats": "3.0.1", "json-schema-to-typescript": "15.0.4", "@types/cytoscape": "3.31.0", "playwright": "1.55.1", "@types/node": "24.3.1"}
 }

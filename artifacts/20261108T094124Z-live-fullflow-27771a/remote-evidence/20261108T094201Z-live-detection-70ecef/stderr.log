@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live.py", line 159, in <module>
+    hold_for_analysis(out,{"host_id":cfg["host_id"],"boot_id":events[0]["boot_id"],
+  File "/root/.local/share/hostsec/agent-20261108T062417Z/scripts/live_handoff.py", line 30, in hold_for_analysis
+    response = json.loads(release.read_text(encoding="utf-8"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

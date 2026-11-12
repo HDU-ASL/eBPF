@@ -135,7 +135,9 @@ def test_queued_too_old_evidence_is_not_briefly_published_before_its_task():
     enqueue([stream.events[-1]], space, "00000000")
     assert process_one()
     with Session() as db:
-        assert db.get(DetectionTask, old_id).status == "queued"
+        # The atomic rebuild covers every batch in its captured membership,
+        # including late rows; coalesced tasks may be completed together.
+        assert db.get(DetectionTask, old_id).status == "succeeded"
         row = db.scalar(select(EventRow).where(EventRow.space == space, EventRow.event_id == old_event["event_id"]))
         assert row.late and not row.evaluated
         assert not db.scalar(select(Alert.id).where(Alert.space == space))

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "status": "restored",
+  "previous": [
+    "DET-DX-01:1",
+    "DET-RS-01:1",
+    "DET-SF-01:1",
+    "DET-WX-01:1"
+  ],
+  "temporary": [
+    "DET-DX-01:5",
+    "DET-RS-01:5",
+    "DET-SF-01:5",
+    "DET-WX-01:5"
+  ],
+  "rules": [
+    {
+      "rule_id": "DET-DX-01",
+      "original_version_id": "DET-DX-01:1",
+      "temporary_version_ids": [
+        "DET-DX-01:5"
+      ],
+      "phase": "restored",
+      "configuration_version": "live-ced85e709c74",
+      "expected_active_version_id": "DET-DX-01:5",
+      "active_temporary_version_id": "DET-DX-01:5"
+    },
+    {
+      "rule_id": "DET-RS-01",
+      "original_version_id": "DET-RS-01:1",
+      "temporary_version_ids": [
+        "DET-RS-01:5"
+      ],
+      "phase": "restored",
+      "configuration_version": "live-09727d59907f",
+      "expected_active_version_id": "DET-RS-01:5",
+      "active_temporary_version_id": "DET-RS-01:5"
+    },
+    {
+      "rule_id": "DET-SF-01",
+      "original_version_id": "DET-SF-01:1",
+      "temporary_version_ids": [
+        "DET-SF-01:5"
+      ],
+      "phase": "restored",
+      "configuration_version": "live-f3ff0fba615c",
+      "expected_active_version_id": "DET-SF-01:5",
+      "active_temporary_version_id": "DET-SF-01:5"
+    },
+    {
+      "rule_id": "DET-WX-01",
+      "original_version_id": "DET-WX-01:1",
+      "temporary_version_ids": [
+        "DET-WX-01:5"
+      ],
+      "phase": "restored",
+      "configuration_version": "live-d0f11365dd3b",
+      "expected_active_version_id": "DET-WX-01:5",
+      "active_temporary_version_id": "DET-WX-01:5"
+    }
+  ],
+  "recovery": "Run python scripts/run.py live-rule-recovery --checkpoint <this file>, with LIVE_ADMIN_TOKEN and SSL_CERT_FILE from a protected environment. Only restore when the active version is still a recorded temporary ID; preserve newer operator changes."
+}

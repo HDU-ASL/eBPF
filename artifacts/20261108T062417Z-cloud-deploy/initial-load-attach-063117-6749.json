@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && ./host-agent doctor --load --object ./sensor_bpfel.o",
+  "exit_code": 0,
+  "stdout": "BTF security_file_open: FuncProto:c00031aba0[args=1 return=Int:\"int\":c00000e030]\nBTF vfs_read: FuncProto:c000e2f410[args=4 return=Typedef:\"ssize_t\":c0002e9680]\nBTF vfs_write: FuncProto:c000e2f440[args=4 return=Typedef:\"ssize_t\":c0002e9680]\nBTF tcp_v4_connect: FuncProto:c000e2f470[args=3 return=Int:\"int\":c00000e030]\nLoaded and attached 20 P0 probes; behavior suites still required\n",
+  "stderr": "",
+  "duration_seconds": 4.405999999988126,
+  "source_sha256": "e984693535394caf62238391724db571c5a95518d94da58a010685fc280eecc8",
+  "source_sha256_after": "e984693535394caf62238391724db571c5a95518d94da58a010685fc280eecc8",
+  "executed_at": "2026-11-08T06:31:17.507487+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

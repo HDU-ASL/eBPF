@@ -83,9 +83,9 @@ def test_actual_postgres_dump_restore_of_isolated_database():
         assert p.returncode==0,"pg_restore failed (credential-safe error)"
         with psycopg.connect(url.set(drivername="postgresql",database=target).render_as_string(hide_password=False)) as c:
             assert c.execute("SELECT count(*) FROM events").fetchone()[0]==before
-            assert c.execute("SELECT version_num FROM alembic_version").fetchone()[0]=="0002"
+            assert c.execute("SELECT version_num FROM alembic_version").fetchone()[0]=="0004"
         if os.getenv("EVIDENCE_DIR"):
-            (Path(os.environ["EVIDENCE_DIR"])/"backup-restore.json").write_text(json.dumps({"database":"isolated test and restore databases","format":"PostgreSQL custom","rows":before,"migration":"0002","dump_contains_secrets":"excluded from evidence"}))
+            (Path(os.environ["EVIDENCE_DIR"])/"backup-restore.json").write_text(json.dumps({"database":"isolated test and restore databases","format":"PostgreSQL custom","rows":before,"migration":"0004","dump_contains_secrets":"excluded from evidence"}))
     finally:
         with psycopg.connect(maintenance,autocommit=True) as c:c.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(target)))
         backup.unlink(missing_ok=True)
@@ -114,13 +114,13 @@ def test_upgrade_0001_preserves_existing_facts_and_queued_task():
             c.execute("INSERT INTO observed_facts(id,space,payload) VALUES ('original-fact','live','{\"event_ids\":[\"original-event\"],\"text\":\"original canonical fact\"}')")
         migrate("head")
         with psycopg.connect(source) as c:
-            assert c.execute("SELECT version_num FROM alembic_version").fetchone()[0]=="0002"
+            assert c.execute("SELECT version_num FROM alembic_version").fetchone()[0]=="0004"
             task=c.execute("SELECT status,event_ids,partition,attempts,retry_after,error_code FROM detection_tasks WHERE id='upgrade-task'").fetchone()
             assert task==("queued",["original-event"],{"space":"live","host":"original-host","boot":"original-boot"},0,0,None)
             assert c.execute("SELECT payload FROM events WHERE id='original-row'").fetchone()[0]=={"immutable":"original-payload"}
             assert c.execute("SELECT payload FROM observed_facts WHERE id='original-fact'").fetchone()[0]=={"event_ids":["original-event"],"text":"original canonical fact"}
             assert c.execute("SELECT indexname FROM pg_indexes WHERE tablename='detection_tasks' AND indexname='ix_detection_tasks_ready'").fetchone()
         if os.getenv("EVIDENCE_DIR"):
-            (Path(os.environ["EVIDENCE_DIR"])/"migration-upgrade.json").write_text(json.dumps({"commands":commands,"path":"0001 with existing queue/event -> 0002","preserved":["raw_event_payload","observed_fact_payload","queued_task","event_ids","partition"],"retry_defaults":{"attempts":0,"retry_after":0,"error_code":None}},indent=2))
+            (Path(os.environ["EVIDENCE_DIR"])/"migration-upgrade.json").write_text(json.dumps({"commands":commands,"path":"0001 with existing queue/event -> 0004","preserved":["raw_event_payload","observed_fact_payload","queued_task","event_ids","partition"],"retry_defaults":{"attempts":0,"retry_after":0,"error_code":None}},indent=2))
     finally:
         with psycopg.connect(maintenance,autocommit=True) as c:c.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(target)))

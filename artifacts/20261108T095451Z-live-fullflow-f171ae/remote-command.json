@@ -1,0 +1,7 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python /root/.local/share/hostsec/agent-20261108T062417Z/.local/fullflow-20261108T095451Z-live-fullflow-f171ae/launcher.py",
+  "exit_code": 0,
+  "stdout": "EXEC [\"/root/.local/share/hostsec/agent-20261108T062417Z/.venv/bin/python\", \"scripts/live.py\", \"live-detection\"]\n{\"status\": \"pass\", \"target\": \"live-detection\", \"event_count\": 90, \"verification_mode\": \"live\"}\n{\"status\": \"pass\", \"evidence\": \"artifacts/20261108T095526Z-live-detection-e1d39a\"}\n",
+  "stderr": "",
+  "duration_seconds": 427.1720000000205
+}

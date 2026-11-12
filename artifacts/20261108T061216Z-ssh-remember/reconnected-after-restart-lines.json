@@ -1,0 +1,6 @@
+[
+  "root@iZbp1394fjau6vlmj7cflqZ:~# printf 'SAVED_AFTER_RESTART_OK\\n'; whoami",
+  "SAVED_AFTER_RESTART_OK",
+  "root",
+  "root@iZbp1394fjau6vlmj7cflqZ:~#  "
+]

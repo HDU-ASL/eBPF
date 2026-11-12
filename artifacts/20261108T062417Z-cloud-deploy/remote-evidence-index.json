@@ -1,0 +1,637 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && python3 -c 'import tarfile,pathlib,sys; root=pathlib.Path('\"'\"'artifacts'\"'\"'); tf=tarfile.open(fileobj=sys.stdout.buffer,mode='\"'\"'w|gz'\"'\"'); runs=[p for p in root.iterdir() if p.is_dir() and (p/'\"'\"'results.json'\"'\"').is_file()]; exec(\"for run in runs:\\n for p in run.rglob('\"'\"'*'\"'\"'):\\n  if p.is_file() and not p.is_symlink() and p.suffix in ['\"'\"'.json'\"'\"','\"'\"'.jsonl'\"'\"','\"'\"'.log'\"'\"','\"'\"'.txt'\"'\"']:tf.add(p,arcname=str(p),recursive=False)\"); tf.close()'",
+  "exit_code": 0,
+  "archive_sha256": "35a1acdf3a6104df50aec083973650e78abaefe298d485a0bc93313a1f0a6693",
+  "files": [
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\agent-ready.json",
+      "sha256": "a019cacf64193b0aff3792c7b7d93b212b196ae7ed9925b0e939da3f63403096",
+      "size": 175
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\live-assertions.json",
+      "sha256": "cfcb151e69fcd003c008e8316499daf74fc15b60bbb27e46aef0eb3f41462c3f",
+      "size": 2984
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\startup-status.json",
+      "sha256": "815c54f4b6c4d29a4c3504dc544f2c8d616c8e1dd460b8546f262e358eaaf7ab",
+      "size": 218
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\kernel-environment.json",
+      "sha256": "6bfd0d62be22efde8b7dd1a699c3b040c0c576e7d7caca5f0639b9b2fc4aab48",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\helper-truth.json",
+      "sha256": "64bc834b0241b47cf32af77e5e8a183a589c4d94fdc0c640a84386795ea1e5b9",
+      "size": 1074
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\events.jsonl",
+      "sha256": "639ca36b2e8d763e757836ec8782ae603e703b291177b61d1627e458fe8c0fae",
+      "size": 740530
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\manifest.json",
+      "sha256": "00b4fcb6218f1f8090d8c24c587951325154150031e12508a00037eaed9ecd5c",
+      "size": 914
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\live-assets.json",
+      "sha256": "5268194aa2b8c279c8e8b9c68cb8b07f3586b007947e3bbc7c9d4f0b9a623561",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\agent.log",
+      "sha256": "2364cd1022ebac65cc82d52d1fd8c87252fa290530d36ee8f4ed453c0a6f9578",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\results.json",
+      "sha256": "96e2f09b53b0485928eb3507452a50e8bf4d18793aa4dfdd5890d454ab433d49",
+      "size": 439
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\stdout.log",
+      "sha256": "771e3097aca7eb4726d3b45b9dd208ac4d0a15f51951a518bc0ea1b3996d0602",
+      "size": 90
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\agent-ready.json",
+      "sha256": "1c282dec3de4ad2ead43c20a0d769963e330abdd1a7732ff2e31c15e9d85d412",
+      "size": 175
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\live-assertions.json",
+      "sha256": "1e99d6b68adaaafca96d06b1f4b008fb45bc7e894e5eb067316e819abf5ca9b4",
+      "size": 4324
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\startup-status.json",
+      "sha256": "15712f9d01080c25ff5b215bfaa95465a4e374d446bf9e0aab9ab78a0190056b",
+      "size": 218
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\kernel-environment.json",
+      "sha256": "a8917de0996102d6feaf69cc2dacea2a162dfe6a24b02f31c20194cb8fc5b483",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\helper-truth.json",
+      "sha256": "a202955f0592c60a0239cc2da66a957050536e440e9b56ea95c2add6f44c2a7c",
+      "size": 553
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\events.jsonl",
+      "sha256": "b1363ee32e1a32c120e1917c9f460b93179e3c4997830087e361a1c304521a36",
+      "size": 1515930
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\manifest.json",
+      "sha256": "aa1c3dbff2b249bbb967205bd32a3e9871fc2040eae63093705c61e25cdf97d5",
+      "size": 920
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\live-assets.json",
+      "sha256": "5268194aa2b8c279c8e8b9c68cb8b07f3586b007947e3bbc7c9d4f0b9a623561",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\agent.log",
+      "sha256": "ed10c289f35c07f8b997a64ea52d7a5e71a0c222eb62fc2918eb3b75fcdd3cab",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\results.json",
+      "sha256": "8f42cd98fcd4f7b93cf6a919d445269dfd2af942ae1a84d93c029a72c0672190",
+      "size": 448
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\stdout.log",
+      "sha256": "cfe30a0178e8cf2ad9d9ba3491ced7de5704014d49e05a01a605b1fdf900015a",
+      "size": 93
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\agent-ready.json",
+      "sha256": "5ef8c3fd24b8040e27aee925a8db2de793d8ee7a9ac6650397a21d8f67225955",
+      "size": 175
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\stderr.log",
+      "sha256": "bcae4e136710a4d849d7fffa5dc71be087a421e442d83b9e952827530438f8ef",
+      "size": 276
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\startup-status.json",
+      "sha256": "ca9d7193e40543f4ef1693b6b23ba180adc0daa2df2eb869fcb62ffbb1511217",
+      "size": 218
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\kernel-environment.json",
+      "sha256": "837de66e262267de80241ba7de2f6246570a08609097fd9dcea5a9b0e22f794f",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\helper-truth.json",
+      "sha256": "928ed29724d693b0c82e49adb3602abd7cc39511a238c96ca2fc90e336d5c78d",
+      "size": 1960
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\events.jsonl",
+      "sha256": "baf0c44fc48ec9c26d7dd30ec50e2d11f1adef34d46aa7bdc3fe051584e95412",
+      "size": 3300747
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\manifest.json",
+      "sha256": "72e972a7ff090679472c15f7b70384488bfc316b6e1669d87102da12920ca9a1",
+      "size": 918
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\live-assets.json",
+      "sha256": "5268194aa2b8c279c8e8b9c68cb8b07f3586b007947e3bbc7c9d4f0b9a623561",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\agent.log",
+      "sha256": "660eef058e91826570b3f75eae7f712e28e0ccec1fe52b9c80aa0f27f73eba75",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\results.json",
+      "sha256": "cf05ed888e2bcaa484832f56727693347b8cfef702b8e235abbc18f63000d5a0",
+      "size": 444
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\agent-ready.json",
+      "sha256": "8ffabad96b945943805fb3ea557f048382cc1b45780ddbee8c5a4947739ce801",
+      "size": 175
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\live-assertions.json",
+      "sha256": "e53092870b8459f478473edddabca4fa421528881316905026e3316e34c08c91",
+      "size": 2504
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\startup-status.json",
+      "sha256": "c052edc02516e7c48c3480e95b83538704b529fe1fb5e49fc120b377395579b3",
+      "size": 219
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\kernel-environment.json",
+      "sha256": "4e59a2b0012cb3e1f483bb125bfcd1e6c1f5bb4816a9dbca2698ab083d54d974",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\helper-truth.json",
+      "sha256": "cc2e8fea24f8d070c260e55bf7e73240a1408b962a71cc46896aa3594b29e1c9",
+      "size": 337
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\events.jsonl",
+      "sha256": "132c2fb97a45c03f11e7c46fd6a86433c987ba663429cffeea12027461466326",
+      "size": 796300
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\manifest.json",
+      "sha256": "74e4fd6510a6199716b218bf8c70d3dbf8461270ae99e884cfe068cbf5baa76c",
+      "size": 912
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\live-assets.json",
+      "sha256": "5268194aa2b8c279c8e8b9c68cb8b07f3586b007947e3bbc7c9d4f0b9a623561",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\agent.log",
+      "sha256": "c1f8fe698e9e5f44b460513962dc4b7d2b24104b272eb52cccb07fff7a552968",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\results.json",
+      "sha256": "6d9feb483ef1f3c10918abf1d8d85e9bc8005a73c6b01c83ab415737281bfae9",
+      "size": 436
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\stdout.log",
+      "sha256": "7249064da7c01a81a101323609161cb1c21828dd5a4c697da77009c751e36a5f",
+      "size": 89
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-tcp-stdout.log",
+      "sha256": "87c474bdb93d8e43820997c5951f6254b13dab0d391129f96cf4c212078b93eb",
+      "size": 227
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-tcp-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\agent-ready.json",
+      "sha256": "6b511464a2b8b09791c2c206417aa8b591d37a57ea532c86abe6f4e2750cb494",
+      "size": 175
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\spool-scope.json",
+      "sha256": "c579e00a9e3cf652b4899e3f45c171a60db1f39a271d99b8967c36310e2cd0d3",
+      "size": 484
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-process-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\live-assertions.json",
+      "sha256": "025d801e232f73bb62564b193aa4878055b672df602e89b4ad4ff5d448be180f",
+      "size": 9708
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-file-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-process-stdout.log",
+      "sha256": "b389ac39dd12f619842c18c1e5a09d93d4bbf4e0a933552471c1d1297f4c55a5",
+      "size": 371
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-process-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\flush-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\flush-stdout.log",
+      "sha256": "312f3095987da1f64f9a809939e2e5b09a5bc9e1eca599ee2804af24f3e1eeda",
+      "size": 131
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\startup-status.json",
+      "sha256": "7d0347d387c278bbd59afd792613e62447c15442856895034be553a1e506b3aa",
+      "size": 218
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\kernel-environment.json",
+      "sha256": "15844d1c87900e03bc3d7104611ea6b70c594a4d6a390eb480b867964154ac94",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-truth.json",
+      "sha256": "f3dd0427327149d110c3b7f208c079ac7a89fc038f4b0717167686cee16cbc67",
+      "size": 1960
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\flush-status.json",
+      "sha256": "3aa95722d5c61d5fcd166532e17bc4d84f6a47186de83c440b18578ce2337e15",
+      "size": 67
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\events.jsonl",
+      "sha256": "71e08dc378b971de45180cd2ddd51915a5841bd59eb97a93703ae52c8aed902c",
+      "size": 1010791
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\manifest.json",
+      "sha256": "f5f4cd3c89d54da59ea9b5ff7f8382f7e94e3296a3191d9a7ea51d4fdb2435a0",
+      "size": 918
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\live-assets.json",
+      "sha256": "b262a6011abd79777d2b7f98df4b8695bec89d6de7ee6edb855688e0ee4bf5a7",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\agent.log",
+      "sha256": "ccdc1c5751a102c72ac90928d6c5eaa10cef57c4cfb96b190637b7a01f566ee2",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\results.json",
+      "sha256": "9f4342cbc73600fa2ecfc30cd9bb702cda4b827e2d12959cba5460d97c5f92a6",
+      "size": 444
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-tcp-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-file-stdout.log",
+      "sha256": "ef1fed70936c01e8b2778b751a8ed7b6611828a9470f446b08ca72bbaba94145",
+      "size": 694
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\stdout.log",
+      "sha256": "69a2b8d4f183487c4993a8761041b188d5f107b0b1945737a6e8ddeccff28543",
+      "size": 92
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\agent-exit.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\helper-file-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\stderr.log",
+      "sha256": "226f80c9d91cb30737c3da8ddf1e9be3faacc7550b7f476e15099b72b1f0ab13",
+      "size": 187
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\kernel-environment.json",
+      "sha256": "be48892d2ed5e76dd55ed041dc7f74e36e8f2700e4379b5f00ede1df8d9a1589",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\helper-truth.json",
+      "sha256": "1b1ebcd2b9cc08403464ddbd5721dca4849a06ed16dc9424743137b4e5ad60f5",
+      "size": 553
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\events.jsonl",
+      "sha256": "b250c421efce3897133ea7183d4cd35ae600bc0fbe9ff6ea40f15bb5630a37ff",
+      "size": 4221173
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\manifest.json",
+      "sha256": "5d76a27e7e0b485d11f420cdc67d7c408ef97c2fc64c9a079f5396ceee6936a2",
+      "size": 920
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\live-assets.json",
+      "sha256": "97aca3d9272dbc3584d7b0c10f952b2cb0633ae52ccafba500cbd792cee2bcfd",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\agent.log",
+      "sha256": "ca8790580781d047a36175c02661929bcd3ef8106eaaa968d95d2d9cb89361d8",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\results.json",
+      "sha256": "6751a75ec01f3f0d67e40a873d257bd854243f064a6afa67961bc289624b715e",
+      "size": 448
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-transfer-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\agent-ready.json",
+      "sha256": "a75acd3186c469fb7f0a2e20873fa8bfac4645e4ea54cca02ca9c797c57dc25b",
+      "size": 175
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-worker-stdout.log",
+      "sha256": "bdae43224463269867dd497fb098f2cb8f554621f454010bcfdb0f7c55843840",
+      "size": 79
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\spool-scope.json",
+      "sha256": "241ae5d39f893193549f46c6bb1fd6c1347d5b8987086da9f9ce65e874cceae1",
+      "size": 487
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-relay-stdout.log",
+      "sha256": "d251e7045b1df2c336ef34abe0b29cf7c24f13e3842e9c8a24ea5675342f5175",
+      "size": 143
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-relay-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\live-assertions.json",
+      "sha256": "46ad5d68e87aeafc1e75876792989b1d649e0a43293cab6f933f59b9c211cbda",
+      "size": 13013
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-file-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-worker-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\flush-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\flush-stdout.log",
+      "sha256": "33540cd05766685f076cba3904e2ec8ba71d24f29b0c731f8be9f873c4b2d219",
+      "size": 131
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\startup-status.json",
+      "sha256": "2b586434d0f842bd31a90ef6e76002824a0f632c29ea40f444ebdbfbd5a20d01",
+      "size": 219
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-transfer-stdout.log",
+      "sha256": "ab9a0a3184a1bca1fbd93293758046d942873bdb39ff02445f3a65f3ee22bdb7",
+      "size": 208
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\kernel-environment.json",
+      "sha256": "c1a80fe9a12f6b7d2fd67f6cb17afb6e48b3164e270051333069477c35370f36",
+      "size": 60834
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-truth.json",
+      "sha256": "64c31af444c759c08c3a2405ac0077bfe4278441034e8d15e4aca75ac7cf5d69",
+      "size": 1708
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\flush-status.json",
+      "sha256": "3aa95722d5c61d5fcd166532e17bc4d84f6a47186de83c440b18578ce2337e15",
+      "size": 67
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\events.jsonl",
+      "sha256": "3c538a65527887792f042346457909e799ccc18d79c1b5b316d4dc5b7f5ffce2",
+      "size": 3180394
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\manifest.json",
+      "sha256": "44acb40b05af216cfbd07ab997d30204a1c90fc4b082d40d96d45bfb29549eda",
+      "size": 924
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\live-assets.json",
+      "sha256": "b262a6011abd79777d2b7f98df4b8695bec89d6de7ee6edb855688e0ee4bf5a7",
+      "size": 288
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\agent.log",
+      "sha256": "64b788766b5ae807108c0abfda670d01eeec4a81d8d7e51961ecfeb94c5373cb",
+      "size": 317
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\results.json",
+      "sha256": "528d137e8c34c495265f18c79f74b9c186e7f56cb267735afd61e4af47241a58",
+      "size": 454
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-worker-stderr.log",
+      "sha256": "fc3d8b4b0e33fb1f31463b9d9cd99f48ffe46527b94f1c91b780c6cea56d1e4d",
+      "size": 20
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-file-stdout.log",
+      "sha256": "0bb158565f6de7a59ea0f35a93be723c6c763bf2d7d6e144f883f911ab3d2fb4",
+      "size": 694
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\live-alerts.json",
+      "sha256": "486c8abbde7062682aa38436f6ab8e698e16bdbd89916c91b5a6fba0961b84d1",
+      "size": 16948
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-transfer-status.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\stdout.log",
+      "sha256": "9b71d85fd5c7bf92748c2fc49066ac61c548930adea9b2a22d65fe477481563b",
+      "size": 95
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\environment.json",
+      "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+      "size": 61718
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\agent-exit.json",
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+      "size": 16
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-file-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\rule-versions.json",
+      "sha256": "1c953171add49a9025d51b1541b2c4dd8f8360b99533a0e6e6ba206d8a0994b6",
+      "size": 1842
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\live-alerts-captured.json",
+      "sha256": "d081bffadfcc444d9424afba0ad2190ee01675a9cb8e17396df9ab17b32ab86c",
+      "size": 18091
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\helper-relay-stderr.log",
+      "sha256": "5fda4575f9751ba66fa56edb43fbf531579a085f16bee456406d6d8fa59efff8",
+      "size": 9
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a\\stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a\\manifest.json",
+      "sha256": "95e1afdfd54d4418a4752d0daa4ed283f04b686ee169d0b54b9e250db27da88a",
+      "size": 918
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a\\results.json",
+      "sha256": "82d3047506cdde9a3169c95e6df74bfc9a17648f68f29cceff27ea2f0cc9bd36",
+      "size": 442
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a\\stdout.log",
+      "sha256": "c9d996439f651e3a5eea3b409f02baf1cbe1e27a087efb444c9ae953d8207b2d",
+      "size": 60835
+    },
+    {
+      "path": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a\\environment.json",
+      "sha256": "ddac27d0c3c6c441cae6fa5d0b0c1c89bde584681a269bbb04bc87f7882c19c9",
+      "size": 704
+    }
+  ]
+}

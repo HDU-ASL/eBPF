@@ -1,0 +1,22 @@
+{
+  "status": "fail",
+  "duration_seconds": 557.7960000000021,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/cloud_fullflow.py",
+        "--config",
+        ".local/cloud-fullflow.json",
+        "--phase",
+        "simulate"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T091200Z-live-fullflow-bf8a41\\stdout.log",
+    "artifacts\\20261108T091200Z-live-fullflow-bf8a41\\stderr.log"
+  ]
+}

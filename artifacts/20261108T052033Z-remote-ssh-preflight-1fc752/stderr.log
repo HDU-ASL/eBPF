@@ -1,0 +1,5 @@
+ls -ld /sys/kernel/btf /sys/kernel/tracing /sys/kernel/debug
+ls: cannot access '/sys/kernel/btf': No such file or directory
+
+sudo -n true
+sudo: a password is required

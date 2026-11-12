@@ -145,3 +145,112 @@ def test_unix_stop_signals_only_open_descriptors_with_matching_process_identity(
     dev.terminate_unix_process(row)
     assert signals == ([101] if child_reused else [102, 101])
     assert sorted(closed) == [101, 102]
+
+
+@pytest.fixture
+def status_journal(tmp_path, monkeypatch):
+    folder = tmp_path / ".local/dev"
+    folder.mkdir(parents=True)
+    rows = [{"name": name, "pid": 20001 + i, "identity": {"kind": "test_creation", "value": str(i)}, "new_session": False}
+            for i, name in enumerate(["api", "detector", "analyzer", "web"])]
+    path = folder / "pids.json"
+    path.write_text(json.dumps(rows), encoding="utf-8")
+    identities = {row["pid"]: row["identity"] for row in rows}
+    monkeypatch.setattr(dev, "process_identity", lambda pid: identities[pid])
+    monkeypatch.setattr(dev.httpx, "get", lambda *args, **kwargs: SimpleNamespace(status_code=200))
+    monkeypatch.setattr(dev, "start", lambda *args: pytest.fail("status must not start any process"))
+    monkeypatch.setattr(dev, "stop", lambda *args: pytest.fail("status must not stop any process"))
+    return tmp_path, path, rows, identities
+
+
+def test_status_requires_each_owned_component_and_never_changes_journal(status_journal, monkeypatch):
+    root, path, rows, identities = status_journal
+    original = path.read_bytes()
+    monkeypatch.setenv("MODEL_API_KEY", "fixture-secret-that-must-not-be-returned")
+    result = dev.status(root)
+    assert result["status"] == "pass" and result["journal"] == "valid"
+    assert result["ready"] == 200 and result["web_ready"] == 200
+    assert [row["name"] for row in result["processes"]] == ["api", "detector", "analyzer", "web"]
+    assert all(row["alive"] is True and row["identity_status"] == "verified" for row in result["processes"])
+    assert path.read_bytes() == original
+    assert os.environ["MODEL_API_KEY"] not in json.dumps(result)
+
+
+@pytest.mark.parametrize("condition,expected_status,identity_status,alive", [
+    ("exited", "fail", "process_exited", False),
+    ("reused", "fail", "mismatch", False),
+    ("missing_identity", "blocked", "missing", None),
+    ("unverifiable", "blocked", "unverifiable", None),
+])
+def test_api_200_cannot_hide_dead_reused_or_unverified_worker(status_journal, monkeypatch, condition, expected_status, identity_status, alive):
+    root, path, rows, identities = status_journal
+    detector = rows[1]
+    if condition == "exited":
+        identities[detector["pid"]] = None
+    elif condition == "reused":
+        identities[detector["pid"]] = {"kind": "test_creation", "value": "another-instance"}
+    elif condition == "missing_identity":
+        detector.pop("identity")
+        path.write_text(json.dumps(rows), encoding="utf-8")
+    else:
+        def identify(pid):
+            if pid == detector["pid"]:
+                raise PermissionError("fixture secret must not appear in output")
+            return identities[pid]
+        monkeypatch.setattr(dev, "process_identity", identify)
+    original = path.read_bytes()
+    result = dev.status(root)
+    worker = next(row for row in result["processes"] if row["name"] == "detector")
+    assert result["ready"] == 200 and result["status"] == expected_status
+    assert worker["identity_status"] == identity_status and worker["alive"] is alive
+    assert path.read_bytes() == original
+    assert "fixture secret" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("endpoint,condition", [("api", "503"), ("api", "connection_error"), ("web", "503")])
+def test_status_reports_http_failure_even_with_matching_worker_identities(status_journal, monkeypatch, endpoint, condition):
+    root, path, rows, identities = status_journal
+    def get(url, **kwargs):
+        assert kwargs == {"timeout": 2, "trust_env": False}
+        if ("8000" in url) == (endpoint == "api"):
+            if condition == "connection_error":
+                raise dev.httpx.ConnectError("fixture credential must not be exposed")
+            return SimpleNamespace(status_code=503)
+        return SimpleNamespace(status_code=200)
+    monkeypatch.setattr(dev.httpx, "get", get)
+    result = dev.status(root)
+    assert result["status"] == "fail"
+    assert result["ready" if endpoint == "api" else "web_ready"] == (False if condition == "connection_error" else 503)
+    assert all(row["identity_status"] == "verified" for row in result["processes"])
+    assert "fixture credential" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("journal_case", ["missing", "malformed", "wrong_shape", "incomplete", "duplicate", "invalid_pid"])
+def test_status_never_passes_without_complete_unambiguous_journal(status_journal, journal_case):
+    root, path, rows, identities = status_journal
+    if journal_case == "missing":
+        path.unlink()
+    elif journal_case == "malformed":
+        path.write_text("{bad json", encoding="utf-8")
+    elif journal_case == "wrong_shape":
+        path.write_text(json.dumps({"name": "api"}), encoding="utf-8")
+    else:
+        if journal_case == "incomplete":
+            rows.pop(1)
+        elif journal_case == "duplicate":
+            rows.append(rows[1])
+        else:
+            rows[1]["pid"] = True
+        path.write_text(json.dumps(rows), encoding="utf-8")
+    original = path.read_bytes() if path.exists() else None
+    result = dev.status(root)
+    assert result["ready"] == 200 and result["status"] == "blocked"
+    assert len(result["processes"]) == 4
+    assert (path.read_bytes() if path.exists() else None) == original
+
+
+@pytest.mark.parametrize("outcome,exit_code", [("pass", 0), ("blocked", 3), ("fail", 1)])
+def test_status_cli_exit_matches_unhealthy_or_unverified_result(monkeypatch, capsys, outcome, exit_code):
+    monkeypatch.setattr(dev, "status", lambda root: {"status": outcome})
+    assert dev.main(["status"]) == exit_code
+    assert json.loads(capsys.readouterr().out)["status"] == outcome

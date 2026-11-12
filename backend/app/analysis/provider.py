@@ -89,8 +89,41 @@ def strict_tools():
         for key,value in list(parameters["properties"].items()):
             if key not in parameters["required"]:parameters["properties"][key]={"anyOf":[value,{"type":"null"}]}
         parameters["required"]=list(parameters["properties"])
-        tools.append({"type":"function","function":{"name":name,"description":"Read only evidence within the bound snapshot: "+name,"strict":True,"parameters":parameters}})
+        tools.append({"type":"function","function":{"name":name,"strict":True,"parameters":parameters}})
     return tools
+
+
+def build_request(config,messages,max_output,first=False,final=False):
+    """Build the wire request once for both transport and input accounting."""
+    protocol=config.get("protocol","openai")
+    if protocol not in ["openai","deepseek"]:raise ProviderError("provider_protocol_invalid")
+    body={"model":config["model"],"messages":messages,"tool_choice":"required" if first else "auto","temperature":config["temperature"],"stream":False}
+    if config.get("tool_context_version") in [1,2]:
+        body["messages"]=[{"role":"system","content":"Tool shared-references-v1: same_action_as_fact_id inherits subject_id/action/object_id/result/version from that fact; same_relation_as_fact_id inherits the full relation from that fact. *_ids_ref names a returned ID array. IDs stay exact; these references do not create new evidence."},*messages]
+    if config.get("tool_context_version")==2:
+        body["messages"][0]["content"]+=" Use one tool at a time, get_alert first; extra same-round calls are deferred. Quality _shared values/indices expand the original array."
+    if config.get("tool_context_version")==3:
+        body["messages"]=[{"role":"system","content":"Refs: same_action_as_fact_id copies subject_id/action/object_id/result/version; same_relation_as_fact_id copies the identical relation from that fact. *_ids_ref names a returned ID array; quality_shared uses values/indices. One tool per turn, get_alert first. Facts are in backend mono/sequence/event ID/fact ID order; keep this order in timeline_fact_ids. Order is not causality."},*messages]
+    if config.get("tool_context_version")==4:
+        body["messages"]=[{"role":"system","content":"Wire v4: each fact keeps its exact fact_id; record=[source indices into returned_event_ids, mono_ns, value indices for subject_id/action/object_id/result/version in fact_field_values]. same_relation_as_fact_index points into facts and copies that full edge relation; exact edge_id stays. *_ids_ref copies its named array; quality_shared uses values/indices. Use one tool per turn, get_alert first. Keep facts order for timeline; display order is not causality."},*messages]
+    schema={k:v for k,v in SCHEMA.items() if k!="$schema"}
+    if protocol=="deepseek":
+        # Stable endpoint: JSON mode is not server-side schema enforcement.
+        # The worker still validates every tool argument and result citation.
+        example={"summary":"","facts":[],"timeline_fact_ids":[],"observed_edge_ids":[],"hypotheses":[],"evidence_gaps":[],"technique_mappings":[],"recommended_checks":[],"analysis_status":"partial"}
+        instruction="Final JSON Schema: "+json.dumps(schema,ensure_ascii=False,separators=(",",":"))+"\nShape only, not an answer; first query evidence tools: "+json.dumps(example,separators=(",",":"))
+        body.update(messages=[{"role":"system","content":instruction},*body["messages"]],
+                    tools=[{"type":"function","function":{"name":name,"parameters":copy.deepcopy(source)}} for name,source in SCHEMAS.items()],
+                    max_tokens=max_output,response_format={"type":"json_object"},thinking={"type":"disabled"})
+    else:
+        body.update(tools=strict_tools(),parallel_tool_calls=False,max_completion_tokens=max_output,
+                    response_format={"type":"json_schema","json_schema":{"name":"analysis_v1","strict":True,"schema":schema}})
+    if final:
+        if first:raise ProviderError("provider_final_before_evidence")
+        body.pop("tools",None);body.pop("parallel_tool_calls",None)
+        body["tool_choice"]="none"
+        body["messages"]=[*body["messages"],{"role":"user","content":"Final JSON now: summary <=100 Chinese characters; at most 1 hypothesis, 2 gaps, 1 technique and 2 checks. Cite only served IDs; mark partial for missing evidence. No more tools."}]
+    return body
 
 
 def validate_message(message,max_calls):
@@ -116,14 +149,15 @@ class RealProvider:
     mode="real"
     def __init__(self,config):
         self.config=config
+        if config.get("protocol","openai") not in ["openai","deepseek"]:raise ProviderError("provider_protocol_invalid")
         url=urlparse(config["provider_url"])
         if not url.hostname or url.username or url.password or url.query or url.fragment or url.scheme not in ["https","http"] or (url.scheme!="https" and url.hostname not in ["127.0.0.1","localhost","::1"]):raise ProviderError("provider_url_invalid")
         if not os.getenv("MODEL_API_KEY"):raise ProviderError("provider_unconfigured")
 
-    def request(self,messages,max_output,remaining,first=False,cancel_event=None):
+    def request(self,messages,max_output,remaining,first=False,cancel_event=None,final=False):
         if remaining<=0:raise ProviderError("provider_deadline_exceeded")
         deadline=time.monotonic()+remaining
-        body={"model":self.config["model"],"messages":messages,"tools":strict_tools(),"tool_choice":"required" if first else "auto","parallel_tool_calls":False,"temperature":self.config["temperature"],"max_completion_tokens":max_output,"response_format":{"type":"json_schema","json_schema":{"name":"analysis_v1","strict":True,"schema":{k:v for k,v in SCHEMA.items() if k!="$schema"}}},"stream":False}
+        body=build_request(self.config,messages,max_output,first,final)
         api_key=os.getenv("MODEL_API_KEY")
         if not api_key:raise ProviderError("provider_unconfigured")
         client_factory=httpx.AsyncClient
@@ -154,7 +188,9 @@ class RealProvider:
                     if usage is None:usage={}
                     if not isinstance(usage,dict) or any(v is not None and (type(v) is not int or v<0) for v in [usage.get("prompt_tokens"),usage.get("completion_tokens"),usage.get("total_tokens")]):raise ProviderError("provider_usage_invalid")
                     usage={k:v for k,v in usage.items() if k in ["prompt_tokens","completion_tokens","total_tokens"]}
-                    return {"message":message,"usage":usage,"provider_mode":"real"}
+                    reason=value["choices"][0].get("finish_reason")
+                    if reason not in ["stop","length","tool_calls","content_filter","insufficient_system_resource","aborted"]:reason=None
+                    return {"message":message,"usage":usage,"provider_mode":"real","finish_reason":reason}
         except TimeoutError as e:raise ProviderError("provider_deadline_exceeded") from e
         except httpx.TransportError as e:raise ProviderError("provider_network_timeout",True) from e
         except (KeyError,ValueError,TypeError,IndexError) as e:raise ProviderError("provider_response_invalid") from e
@@ -164,11 +200,12 @@ class FakeProvider:
     """Only explicitly passed by fixture tests; never selected by production configuration."""
     mode="fake"
     def __init__(self,error=None):self.error=error
-    def request(self,messages,max_output,remaining,first=False,cancel_event=None):
+    def request(self,messages,max_output,remaining,first=False,cancel_event=None,final=False):
         if cancel_event and cancel_event.is_set():raise ProviderError("cancelled_or_lease_lost")
         if self.error:raise ProviderError(self.error,self.error=="provider_429")
         if first:return {"message":{"role":"assistant","content":None,"tool_calls":[{"id":"fake-call-1","type":"function","function":{"name":"get_alert","arguments":"{}"}}]},"usage":{"prompt_tokens":100,"completion_tokens":20},"provider_mode":"fake"}
-        tool=json.loads(next(m["content"] for m in reversed(messages) if m["role"]=="tool"))
+        from backend.app.analysis.tools import expand_response
+        tool=expand_response(json.loads(next(m["content"] for m in reversed(messages) if m["role"]=="tool")))
         # Current projector facts each cite one raw event. Its stable ID ends
         # in the decimal receipt sequence; equal monotonic times still have a
         # deterministic display order, without claiming physical causality.

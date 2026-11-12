@@ -7,6 +7,12 @@
 | /api/v1/auth/session | POST / GET / DELETE | 登录、当前会话、退出；HttpOnly/SameSite Strict cookie，部署 Secure |
 | /api/v1/admin/hosts | POST | admin；注册 UUID 主机，原始凭据仅显示一次 |
 | /api/v1/admin/hosts/{id}/revoke | POST | admin；撤销主机凭据 |
+| /api/v1/admin/hosts/{id}/credentials | POST | admin；confirm=true，撤销旧上报令牌并生成一次显示的新令牌 |
+| /api/v1/admin/ssh/host-key | POST | admin；address/port，只握手并返回服务器公钥指纹 |
+| /api/v1/admin/ssh/connections | POST | admin；name/address/port/username/password/fingerprint/可选host_id，认证后返回本次session_id |
+| /api/v1/admin/ssh/sessions/{id} | DELETE | admin；仅当前登录会话所有者关闭自己的SSH会话 |
+| /api/v1/admin/ssh/hosts/{id}/credential | DELETE | admin；忘记当前管理员自己的已保存SSH凭据，并关闭本账号该主机终端 |
+| /api/v1/admin/ssh/sessions/{id}/terminal | WebSocket | admin及Origin校验；input/resize入帧，output/closed出帧 |
 | /api/v1/agent/events/batch | POST | 独立主机 Bearer；整批原子写入，host 身份必须匹配 |
 | /api/v1/agent/heartbeat | POST | 主机凭据；live 健康，最大16 KiB |
 | /api/v1/hosts | GET | viewer；分页、模式、离线/降级和真实健康 |
@@ -39,5 +45,7 @@
 指数溢出形成的无穷值、不能编码成UTF-8的孤立代理项、PostgreSQL JSONB不能持久化的NUL文本（含键）均在入口返回422 `invalid_json`，不误报数据库故障。快照策略v2明确 sensor_coverage 未按历史窗口冻结；投影成功不能作为传感器完整采集证明。
 
 成功打开可描述 opened；read需正数字节。EOF不是内容读取，EINPROGRESS是pending。模型、snapshot、task和图 schema不能接受自由 SQL 或任意 URL。主机凭据不等同用户会话。
+
+SSH连接可选`remember=true`，实际认证成功后按当前管理员加密保存密码；已有凭据可使用`host_id`和`use_saved_credential=true`连接，此时不传password。响应只含`credential_saved`布尔状态，不返回密码或密文；列表中的该状态只对应当前用户。未指定remember的旧客户端仍为一次性认证。主密钥须预先配置，缺失/无效拒绝保存或已保存凭据登录，不自动重建；普通remember=false连接不依赖主密钥。SSH加密凭据与Agent上报令牌分别管理。
 
 证据：test-integration、test-rules、test-analysis、web-e2e 和 ci 运行目录。正向主机 API 的构造输入只存在于 disposable 测试数据库，验证模式仍 fixture；不作为真实传感器样本或 live 验收结果。

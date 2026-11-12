@@ -269,6 +269,96 @@ def start(root):
     return {"status": "pass", "url": "http://127.0.0.1:5173", "credentials_file": ".local/dev-admin.json", "processes": processes, "binding": "loopback only"}
 
 
+def status(root):
+    """Read-only snapshot: HTTP readiness cannot stand in for owned workers."""
+    required = ("api", "detector", "analyzer", "web")
+    endpoints = {"api": "http://127.0.0.1:8000/readyz", "web": "http://127.0.0.1:5173"}
+    checks = []
+    for name, url in endpoints.items():
+        try:
+            response = httpx.get(url, timeout=2, trust_env=False)
+            checks.append({"name": name, "status_code": response.status_code, "ready": response.status_code == 200})
+        except httpx.HTTPError as error:
+            checks.append({"name": name, "status_code": None, "ready": False, "error_type": type(error).__name__})
+
+    state = root / ".local/dev/pids.json"
+    rows, journal = [], "valid"
+    try:
+        reject_links(state, root)
+        if not state.exists():
+            journal = "missing"
+        elif state.stat().st_size > 65536:
+            journal = "invalid"
+        else:
+            rows = json.loads(state.read_text(encoding="utf-8"))
+            if not isinstance(rows, list) or len(rows) > 32:
+                rows, journal = [], "invalid"
+    except (OSError, ValueError):
+        rows, journal = [], "unreadable_or_invalid"
+
+    grouped = {name: [] for name in required}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("name"), str) or row["name"] not in grouped:
+            journal = "invalid"
+            continue
+        grouped[row["name"]].append(row)
+    processes = []
+    for name in required:
+        records = grouped[name]
+        component = {"name": name, "pid": None, "alive": None, "identity_status": "not_recorded", "status": "blocked"}
+        if not records:
+            if journal == "valid":
+                journal = "incomplete"
+        elif len(records) != 1:
+            component["identity_status"] = "duplicate_records"
+            journal = "ambiguous"
+        else:
+            row = records[0]
+            pid, expected = row.get("pid"), row.get("identity")
+            if type(pid) is not int or not 0 < pid <= 4294967295:
+                component["identity_status"] = "invalid_pid"
+                journal = "invalid"
+            else:
+                component["pid"] = pid
+                try:
+                    current = process_identity(pid)
+                    if current is None:
+                        component.update(alive=False, identity_status="process_exited", status="fail")
+                    elif not isinstance(current, dict) or not current:
+                        component["identity_status"] = "unverifiable"
+                    elif not expected:
+                        component.update(pid_alive=True, identity_status="missing")
+                    elif (not isinstance(expected, dict) or set(expected) != {"kind", "value"}
+                          or any(not isinstance(expected.get(key), str) or not expected[key] for key in ["kind", "value"])):
+                        component.update(pid_alive=True, identity_status="invalid")
+                        journal = "invalid"
+                    elif current != expected:
+                        # The numeric PID exists, but this component's original
+                        # process has exited. Do not report the new owner alive.
+                        component.update(alive=False, pid_alive=True, identity_status="mismatch", status="fail")
+                    else:
+                        component.update(alive=True, identity_status="verified", status="pass")
+                except (OSError, ValueError, KeyError, TypeError):
+                    component["identity_status"] = "unverifiable"
+        processes.append(component)
+
+    statuses = [row["status"] for row in processes]
+    if any(not row["ready"] for row in checks):
+        statuses.append("fail")
+    if journal != "valid":
+        statuses.append("blocked")
+    outcome = "fail" if "fail" in statuses else "blocked" if "blocked" in statuses else "pass"
+    return {
+        "status": outcome,
+        "code": "DEV_COMPONENT_UNHEALTHY" if outcome == "fail" else "DEV_STATUS_UNVERIFIED" if outcome == "blocked" else None,
+        "ready": checks[0]["status_code"] if checks[0]["status_code"] is not None else False,
+        "web_ready": checks[1]["status_code"] if checks[1]["status_code"] is not None else False,
+        "journal": journal,
+        "processes": processes,
+        "http": checks,
+    }
+
+
 def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     action = arguments[0] if arguments else "status"
@@ -278,19 +368,14 @@ def main(arguments=None):
         elif action == "start":
             result = start(ROOT)
         elif action == "status":
-            try:
-                response = httpx.get("http://127.0.0.1:8000/readyz", timeout=2, trust_env=False)
-                state = ROOT / ".local/dev/pids.json"
-                result = {"status": "pass", "ready": response.status_code, "processes": json.loads(state.read_text(encoding="utf-8")) if state.is_file() else []}
-            except httpx.HTTPError:
-                result = {"status": "pass", "ready": False}
+            result = status(ROOT)
         else:
             return 2
     except (OSError, ValueError, KeyError, RuntimeError) as error:
         print(json.dumps({"status": "fail", "code": "DEV_LIFECYCLE_FAILED", "error_type": type(error).__name__}))
         return 1
     print(json.dumps(result))
-    return 3 if result["status"] == "blocked" else 0
+    return {"pass": 0, "blocked": 3, "fail": 1}[result["status"]]
 
 
 if __name__ == "__main__":

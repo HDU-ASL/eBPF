@@ -1,0 +1,21 @@
+{
+  "status": "fail",
+  "duration_seconds": 4.187999999994645,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_acceptance.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T092531Z-test-acceptance-ee325c\\stdout.log",
+    "artifacts\\20261108T092531Z-test-acceptance-ee325c\\stderr.log"
+  ]
+}

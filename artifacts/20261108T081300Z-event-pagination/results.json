@@ -1,0 +1,127 @@
+{
+  "status": "pass",
+  "verification": {
+    "fixture": "pass",
+    "live": "not_run",
+    "real_model": "not_run"
+  },
+  "scope": "Read-only UI review on already-stored live-origin records. No new kernel collection, SSH deployment, model calls or fact mutation. Prior live/model gates unchanged.",
+  "commands": [
+    {
+      "command": "python scripts/run.py web-check",
+      "exit_code": 0,
+      "evidence": "artifacts/20261108T082133Z-web-check-c3c5a1/results.json"
+    },
+    {
+      "command": "CUA browser actions against http://127.0.0.1:5173/ (events search/pagination only)",
+      "exit_code": null,
+      "outcome": "pass",
+      "evidence": "checks.json"
+    }
+  ],
+  "checks": [
+    {
+      "check": "default_page",
+      "rows": 20,
+      "page": 1
+    },
+    {
+      "check": "next_replaces_rows",
+      "rows": 20,
+      "page": 2
+    },
+    {
+      "check": "previous_returns_first_page",
+      "rows": 20
+    },
+    {
+      "check": "unsubmitted_filter_not_applied_on_next",
+      "page": 2
+    },
+    {
+      "check": "preview_interruption",
+      "status": "crashed_tab_replaced",
+      "note": "Initial IAB tab crashed during refresh verification; replaced tab and repeated checks"
+    },
+    {
+      "check": "previous_returns_first_page",
+      "rows": 20,
+      "page": 1
+    },
+    {
+      "check": "refresh_returns_first_page_with_applied_filters",
+      "page": 1,
+      "rows": 20
+    },
+    {
+      "check": "search_empty_resets_and_disables_next",
+      "page": 1,
+      "rows": 0
+    },
+    {
+      "check": "page_size_50",
+      "page": 1,
+      "rows": 50
+    },
+    {
+      "check": "page_size_100_resets_first_page",
+      "page": 1,
+      "rows": 100
+    },
+    {
+      "check": "filtered_last_page_disables_next",
+      "page": 1,
+      "rows": 9
+    },
+    {
+      "check": "space_change_resets_page_and_cursor",
+      "page": 1,
+      "rows": 0,
+      "input_method": "native keyboard for lazy change binding"
+    },
+    {
+      "check": "restored_live_first_page_20",
+      "page": 1,
+      "rows": 20
+    },
+    {
+      "check": "mobile_390_no_page_overflow",
+      "pageWidth": 375,
+      "pagerRight": 359.0000104904175,
+      "viewport": 375
+    },
+    {
+      "check": "top_bottom_pagers_stay_synchronized",
+      "page": 1,
+      "rows": 20
+    },
+    {
+      "check": "raw_event_dialog_after_paging",
+      "event_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:d0e8c531-14b0-49cb-b461-a2d7949f9d66:2643"
+    },
+    {
+      "check": "final_build_page_navigation",
+      "rows": 20,
+      "page": 1
+    }
+  ],
+  "implementation_review": [
+    "Cursor history uses applied filters and current space; rows replace rather than append.",
+    "Only successful current-generation results commit page,size,cursors and records; obsolete errors ignored.",
+    "No total/last-page invented; API ordering unchanged."
+  ],
+  "limitations": [
+    "Network failure and delayed response paths code-reviewed, not fault-injected in browser.",
+    "Existing full web-e2e not run because it uses occupied 8000/5173; no existing service was interrupted.",
+    "Initial IAB tab crash recovered using a new tab; refresh check repeated successfully.",
+    "Data space lazy change required native keyboard; direct fill did not commit change."
+  ],
+  "evidence": [
+    "event-pagination.png",
+    "mobile-pagination.png",
+    "checks.json",
+    "manifest.json",
+    "environment.json"
+  ],
+  "next_action": "Optional pagination of other lists; prior live/model limitations remain recorded in cloud review."
+}

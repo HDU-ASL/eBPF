@@ -41,6 +41,19 @@ func attach(path string, uid uint32) (*ebpf.Collection, []link.Link, error) {
 		c.Close()
 		return nil, nil, err
 	}
+	// This unpinned map lives exactly as long as this collector process. Its
+	// own TGID cannot be reused while it owns the links; do not suppress a UID,
+	// executable path, or unrelated processes sharing its credentials.
+	excluded, ok := c.Maps["excluded_tgid"]
+	if !ok {
+		c.Close()
+		return nil, nil, fmt.Errorf("collector self-exclusion map missing")
+	}
+	self := uint32(os.Getpid())
+	if err = excluded.Update(&key, &self, ebpf.UpdateAny); err != nil {
+		c.Close()
+		return nil, nil, fmt.Errorf("collector self-exclusion map: %w", err)
+	}
 	links := []link.Link{}
 	for name, ps := range spec.Programs {
 		p := c.Programs[name]
@@ -107,6 +120,9 @@ func Run(path string, uid uint32, consume func(record.Raw) error, health ...func
 	return RunContext(context.Background(), path, uid, consume, health...)
 }
 func RunContext(ctx context.Context, path string, uid uint32, consume func(record.Raw) error, health ...func(map[string]uint64)) error {
+	return RunContextWithReady(ctx, path, uid, consume, nil, health...)
+}
+func RunContextWithReady(ctx context.Context, path string, uid uint32, consume func(record.Raw) error, ready func() error, health ...func(map[string]uint64)) error {
 	c, links, err := attach(path, uid)
 	if err != nil {
 		return err
@@ -121,7 +137,7 @@ func RunContext(ctx context.Context, path string, uid uint32, consume func(recor
 			defer workers.Done()
 			for {
 				values := map[string]uint64{}
-				for index, name := range []string{"emitted", "ring_reserve_failed", "filtered", "map_update_failed", "connect_unclassified", "owner_missing", "owner_expired", "unknown_diagnostic_suppressed"} {
+				for index, name := range []string{"emitted", "ring_reserve_failed", "filtered", "map_update_failed", "connect_unclassified", "owner_missing", "owner_expired", "unknown_diagnostic_suppressed", "collector_self_filtered"} {
 					key := uint32(index)
 					var perCPU []uint64
 					if c.Maps["counters"].Lookup(&key, &perCPU) == nil {
@@ -147,6 +163,11 @@ func RunContext(ctx context.Context, path string, uid uint32, consume func(recor
 		return err
 	}
 	defer reader.Close()
+	if ready != nil {
+		if err := ready(); err != nil {
+			return fmt.Errorf("collector readiness: %w", err)
+		}
+	}
 	return readUntilCancelled(ctx, func() ([]byte, error) {
 		item, err := reader.Read()
 		return item.RawSample, err

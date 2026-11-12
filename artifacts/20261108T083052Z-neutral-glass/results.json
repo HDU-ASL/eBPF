@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "verification": {
+    "fixture": "pass",
+    "live": "not_run",
+    "real_model": "not_run"
+  },
+  "commands": [
+    {
+      "command": "python scripts/run.py web-check",
+      "exit_code": 0,
+      "evidence": "artifacts/20261108T083255Z-web-check-7c2f51/results.json"
+    },
+    {
+      "command": "CUA local browser: open hosts, inspect saved SSH form, open empty SSH form, Escape, reopen saved form",
+      "exit_code": null,
+      "outcome": "pass"
+    }
+  ],
+  "checks": [
+    {
+      "check": "saved_credential_dialog_neutral_material",
+      "status": "pass",
+      "observed": {
+        "background_layers": "white RGB255/255/255, alpha .30/.04/.16 over .12",
+        "filter": "blur(36px) saturate(0.45) brightness(1.06)",
+        "readonly_background": "rgba(255,255,255,0.1)",
+        "readonly_text": "rgb(92,86,80)",
+        "subpanel": "transparent white gradient; no green fill",
+        "shadow": "neutral black outer and white inset",
+        "dialog_size": [
+          700,
+          688
+        ],
+        "viewport": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "check": "new_host_form",
+      "status": "pass",
+      "observed": {
+        "dialog_visible": true,
+        "address_field_visible": true,
+        "empty_submit_disabled": true
+      }
+    },
+    {
+      "check": "escape_closes_dialog",
+      "status": "pass",
+      "observed": {
+        "dialogs_after_escape": 0
+      }
+    },
+    {
+      "check": "existing_saved_form_reopened_without_connecting",
+      "status": "pass"
+    }
+  ],
+  "scope": "Presentation-only style change. No SSH login, credential access/change, host registration, collection, model calls or deployment. Prior live/model failures and blockers unchanged.",
+  "limitations": [
+    "Warm paper background still tints the view through transparent glass.",
+    "No new mobile, forced-colors, reduced-transparency or no-backdrop browser simulation; fallback order source-reviewed.",
+    "No functional SSH/terminal regression rerun for this CSS-only change."
+  ],
+  "evidence": [
+    "ssh-dialog.png",
+    "new-host-form.png",
+    "host-cards.png",
+    "manifest.json",
+    "environment.json",
+    "style-change.patch"
+  ],
+  "next_action": "Review visual appearance; retain existing live capacity and model acceptance limitations."
+}

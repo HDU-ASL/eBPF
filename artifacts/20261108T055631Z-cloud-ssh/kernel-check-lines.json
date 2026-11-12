@@ -1,0 +1,8 @@
+[
+  "check=/sys/kernel/btf/vmlinux exit=0",
+  "check=/sys/kernel/tracing/events exit=0",
+  "check=/sys/kernel/debug/tracing/events exit=0",
+  "/sys/kernel/tracing",
+  "/sys/kernel/debug/tracing",
+  "findmnt_exit=0"
+]

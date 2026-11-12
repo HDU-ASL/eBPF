@@ -1,0 +1,2 @@
+Browser/API persistence and permission assertions passed
+{"mode": "fixture", "database": "isolated PostgreSQL", "browser": "Chromium", "review_persistence": "pass", "screenshots": ["alert-detail.png", "overview.png"]}

@@ -1,0 +1,58 @@
+{
+  "scope": "Operational failures retained; no credentials recorded",
+  "notes": [
+    {
+      "command": "local TLS setup helper",
+      "result": "Initial Windows PowerShell ACL helper failed; native Set-Acl applied only to project private key; readiness later passed",
+      "evidence": "local-tls-api.json"
+    },
+    {
+      "command": "dependency readiness check during setup",
+      "exit_code": 1,
+      "error": "ModuleNotFoundError:pydantic",
+      "evidence": "dependency-setup-status-063339-ed62.json",
+      "resolution": "private-python-environment-063410-8544.json exit0"
+    },
+    {
+      "command": "file-by-file public upload",
+      "result": "Stopped only owned uploader due per-file latency; no user files removed",
+      "resolution": "verified release archive upload"
+    },
+    {
+      "command": "initial compressed evidence copy",
+      "exit_code": 1,
+      "error": "EOFError: compressed stream not fully drained",
+      "resolution": "wait for SSH EOF and drain stdout; no acceptance result inferred"
+    },
+    {
+      "command": "evidence copy concurrent with live run",
+      "exit_code": 1,
+      "error": "tar changed files during active collection",
+      "resolution": "copy only completed runs with results.json; do not read artifacts during behavior collection"
+    },
+    {
+      "command": "python scripts/run.py live-process",
+      "exit_code": 1,
+      "evidence": "remote-evidence/20261108T063813Z-live-process-f90073",
+      "resolution": "explicit probe readiness + collector feedback exclusion; r2 actual process/file/TCP pass"
+    },
+    {
+      "command": "python scripts/run.py live-ingest",
+      "exit_code": 1,
+      "evidence": "remote-evidence/20261108T064702Z-live-ingest-b82525",
+      "resolution": "per-run protected spool, stop probes then native strict-ACK flush; final retry pending"
+    },
+    {
+      "command": "Session-local final delivery checker",
+      "exit_code": 1,
+      "error": "SyntaxError: missing closing bracket in private checker",
+      "resolution": "Fixed private helper before execution; no runtime service or source change"
+    },
+    {
+      "command": "Session-local final delivery checker",
+      "exit_code": 1,
+      "error": "UnicodeDecodeError from Windows default encoding",
+      "resolution": "Explicit UTF-8 for private helper reads; final-delivery-check.json pass, 454 files / no known credential matches / no broken links"
+    }
+  ]
+}

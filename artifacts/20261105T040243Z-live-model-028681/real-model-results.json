@@ -1,0 +1,423 @@
+{
+  "status": "fail",
+  "verification_mode": "real_model",
+  "run_id": "4da176906435422ab023863c4d09fb01",
+  "reports": [
+    {
+      "category": "reverse_shell",
+      "job_id": "0b43e142-30b6-4803-9cb1-d3883ad43dbf",
+      "snapshot_id": "snapshot-7d70f3e8eb7b918de08319723a56d803",
+      "attempt_id": "0b43e142-30b6-4803-9cb1-d3883ad43dbf:1",
+      "lease_token": 1,
+      "status": "fail",
+      "job_status": "failed",
+      "error_code": "round_input_exceeded",
+      "provider_mode": "real",
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "result_attempt_id": null,
+      "budget_cumulative": {
+        "tools": 5,
+        "events": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+        ],
+        "rounds": 2,
+        "repairs": 0,
+        "tool_bytes": 13706,
+        "input_tokens": 5938,
+        "output_tokens": 326,
+        "unknown_reservations": 0
+      },
+      "tools": [
+        {
+          "tool": "get_alert",
+          "status": "ok",
+          "arguments": {},
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-9b3900b0b7ca1f8f57daeee11e6a2875",
+            "edge-f5123dd11482b3b15e707c063875db13"
+          ],
+          "returned_fact_ids": [
+            "fact-9b3900b0b7ca1f8f57daeee11e6a2875",
+            "fact-f5123dd11482b3b15e707c063875db13"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ]
+        },
+        {
+          "tool": "get_process_context",
+          "status": "denied",
+          "arguments": {
+            "depth": 2,
+            "proc_uid": "entity-54adbd11d5c74f1c54a127a1d0e99fe5"
+          },
+          "truncated": false,
+          "error_code": "entity_kind_invalid",
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [],
+          "returned_fact_ids": [],
+          "returned_event_ids": []
+        },
+        {
+          "tool": "get_process_context",
+          "status": "ok",
+          "arguments": {
+            "depth": 2,
+            "proc_uid": "entity-518b60a08fdfe876ddb57aa84fd65bf2"
+          },
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-9b3900b0b7ca1f8f57daeee11e6a2875",
+            "edge-f5123dd11482b3b15e707c063875db13"
+          ],
+          "returned_fact_ids": [
+            "fact-9b3900b0b7ca1f8f57daeee11e6a2875",
+            "fact-f5123dd11482b3b15e707c063875db13"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ]
+        },
+        {
+          "tool": "get_connection_context",
+          "status": "ok",
+          "arguments": {
+            "connection_id": "entity-21653470a80f668f9d41c6ddaa7b9f47"
+          },
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-f5123dd11482b3b15e707c063875db13"
+          ],
+          "returned_fact_ids": [
+            "fact-f5123dd11482b3b15e707c063875db13"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ]
+        },
+        {
+          "tool": "get_evidence_subgraph",
+          "status": "denied",
+          "arguments": {
+            "hops": 2,
+            "seed_ids": [
+              "fact-9b3900b0b7ca1f8f57daeee11e6a2875",
+              "fact-f5123dd11482b3b15e707c063875db13"
+            ],
+            "max_events": 100
+          },
+          "truncated": false,
+          "error_code": "seed_outside_snapshot",
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [],
+          "returned_fact_ids": [],
+          "returned_event_ids": []
+        }
+      ],
+      "usage": {
+        "model": "deepseek-flash",
+        "protocol": "deepseek",
+        "last_usage": {
+          "total_tokens": 4092,
+          "prompt_tokens": 3783,
+          "completion_tokens": 309
+        },
+        "temperature": 0,
+        "usage_known": true,
+        "provider_mode": "real",
+        "initial_context_version": 2
+      }
+    },
+    {
+      "category": "sensitive_file",
+      "job_id": "94443ce9-d094-42a5-be88-8ca91d47ae73",
+      "snapshot_id": "snapshot-9d6b2110944a6da26ab4092919391054",
+      "attempt_id": "94443ce9-d094-42a5-be88-8ca91d47ae73:1",
+      "lease_token": 1,
+      "status": "fail",
+      "job_status": "failed",
+      "error_code": "round_input_exceeded",
+      "provider_mode": "real",
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "result_attempt_id": null,
+      "budget_cumulative": {
+        "tools": 4,
+        "events": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+        ],
+        "rounds": 2,
+        "repairs": 0,
+        "tool_bytes": 8866,
+        "input_tokens": 5910,
+        "output_tokens": 253,
+        "unknown_reservations": 0
+      },
+      "tools": [
+        {
+          "tool": "get_alert",
+          "status": "ok",
+          "arguments": {},
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-6b8e406c477af53541af4d31a9191287",
+            "edge-f0565801592172233f10260d54e0eb8f"
+          ],
+          "returned_fact_ids": [
+            "fact-6b8e406c477af53541af4d31a9191287",
+            "fact-f0565801592172233f10260d54e0eb8f"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ]
+        },
+        {
+          "tool": "get_process_context",
+          "status": "denied",
+          "arguments": {
+            "depth": 2,
+            "proc_uid": "entity-18e5c6357b58d3bca30c21a0f5f6774c"
+          },
+          "truncated": false,
+          "error_code": "entity_kind_invalid",
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [],
+          "returned_fact_ids": [],
+          "returned_event_ids": []
+        },
+        {
+          "tool": "get_file_history",
+          "status": "ok",
+          "arguments": {
+            "file_uid": "entity-f669734db8a04c4030f489bfcfa56bf4"
+          },
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-f0565801592172233f10260d54e0eb8f"
+          ],
+          "returned_fact_ids": [
+            "fact-f0565801592172233f10260d54e0eb8f"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2"
+          ]
+        },
+        {
+          "tool": "get_evidence_subgraph",
+          "status": "denied",
+          "arguments": {
+            "hops": 2,
+            "seed_ids": [
+              "fact-6b8e406c477af53541af4d31a9191287",
+              "fact-f0565801592172233f10260d54e0eb8f"
+            ],
+            "max_events": 50
+          },
+          "truncated": false,
+          "error_code": "seed_outside_snapshot",
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [],
+          "returned_fact_ids": [],
+          "returned_event_ids": []
+        }
+      ],
+      "usage": {
+        "model": "deepseek-flash",
+        "protocol": "deepseek",
+        "last_usage": {
+          "total_tokens": 4006,
+          "prompt_tokens": 3770,
+          "completion_tokens": 236
+        },
+        "temperature": 0,
+        "usage_known": true,
+        "provider_mode": "real",
+        "initial_context_version": 2
+      }
+    },
+    {
+      "category": "download_execute",
+      "job_id": "50827408-ed85-49df-a8ef-3a57aac81a15",
+      "snapshot_id": "snapshot-f5421b6d274c860e836f99276417a1c3",
+      "attempt_id": "50827408-ed85-49df-a8ef-3a57aac81a15:1",
+      "lease_token": 1,
+      "status": "fail",
+      "job_status": "failed",
+      "error_code": "round_input_exceeded",
+      "provider_mode": "real",
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "result_attempt_id": null,
+      "budget_cumulative": {
+        "tools": 1,
+        "events": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+        ],
+        "rounds": 1,
+        "repairs": 0,
+        "tool_bytes": 6877,
+        "input_tokens": 2151,
+        "output_tokens": 17,
+        "unknown_reservations": 0
+      },
+      "tools": [
+        {
+          "tool": "get_alert",
+          "status": "ok",
+          "arguments": {},
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-19f8ab90e46a89489e888159351be910",
+            "edge-34621cd976ccc45e17686fade8ad227f",
+            "edge-d0dfe2e2aa231b7d9457376eaa81169c",
+            "edge-f6052d273cfed7a101a8f5fdb848b420"
+          ],
+          "returned_fact_ids": [
+            "fact-19f8ab90e46a89489e888159351be910",
+            "fact-34621cd976ccc45e17686fade8ad227f",
+            "fact-d0dfe2e2aa231b7d9457376eaa81169c",
+            "fact-f6052d273cfed7a101a8f5fdb848b420"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:4"
+          ]
+        }
+      ],
+      "usage": {
+        "model": "deepseek-flash",
+        "protocol": "deepseek",
+        "last_usage": {
+          "total_tokens": 2168,
+          "prompt_tokens": 2151,
+          "completion_tokens": 17
+        },
+        "temperature": 0,
+        "usage_known": true,
+        "provider_mode": "real",
+        "initial_context_version": 2
+      }
+    },
+    {
+      "category": "web_command",
+      "job_id": "d41927f3-d897-41cf-8560-20e91f7ff2f2",
+      "snapshot_id": "snapshot-055d248b0cd0977e0505a41872ee22f6",
+      "attempt_id": "d41927f3-d897-41cf-8560-20e91f7ff2f2:1",
+      "lease_token": 1,
+      "status": "fail",
+      "job_status": "failed",
+      "error_code": "round_input_exceeded",
+      "provider_mode": "real",
+      "provider_response_recorded": true,
+      "network_call_status": "response_recorded",
+      "result_attempt_id": null,
+      "budget_cumulative": {
+        "tools": 1,
+        "events": [
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+          "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+        ],
+        "rounds": 1,
+        "repairs": 0,
+        "tool_bytes": 5707,
+        "input_tokens": 2153,
+        "output_tokens": 17,
+        "unknown_reservations": 0
+      },
+      "tools": [
+        {
+          "tool": "get_alert",
+          "status": "ok",
+          "arguments": {},
+          "truncated": false,
+          "error_code": null,
+          "duration_ms": 0.0,
+          "tool_version": "1",
+          "provider_mode": "real",
+          "returned_edge_ids": [
+            "edge-81bd27bff3147fc0734aa7734062beba",
+            "edge-946ad521bf1123b22daef3b6d5cb8177",
+            "edge-9a2cf11f3ece475bdff23a547eec6e88"
+          ],
+          "returned_fact_ids": [
+            "fact-81bd27bff3147fc0734aa7734062beba",
+            "fact-946ad521bf1123b22daef3b6d5cb8177",
+            "fact-9a2cf11f3ece475bdff23a547eec6e88"
+          ],
+          "returned_event_ids": [
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:1",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:2",
+            "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222:33333333-3333-4333-8333-333333333333:3"
+          ]
+        }
+      ],
+      "usage": {
+        "model": "deepseek-flash",
+        "protocol": "deepseek",
+        "last_usage": {
+          "total_tokens": 2170,
+          "prompt_tokens": 2153,
+          "completion_tokens": 17
+        },
+        "temperature": 0,
+        "usage_known": true,
+        "provider_mode": "real",
+        "initial_context_version": 2
+      }
+    }
+  ],
+  "scope": "Real provider on four development replay cases; not live sensor or held-out research validation",
+  "database_scope": "disposable",
+  "database_cleanup": "completed",
+  "evidence_origin": "synthetic_replay",
+  "dataset_ids": [
+    "d-bd964a85d6d3",
+    "d-c9ff178dcb17",
+    "d-24476fed6287",
+    "d-feec0425d0be"
+  ],
+  "frozen_evidence": "model-frozen-evidence.json"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "fail",
+  "duration_seconds": 0.18081819999497384,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_live_model_flow.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T090430Z-test-live-model-flow-f6cc70\\stdout.log",
+    "artifacts\\20261108T090430Z-test-live-model-flow-f6cc70\\stderr.log"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "application_schema_revision": "0001",
+  "temporary_databases_remaining": [],
+  "credential_scan": "pass",
+  "credential_matching_paths": [],
+  "credential_git_ignored": true,
+  "new_application_services_started": false,
+  "local_database_stop": {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "scripts/localdb.py",
+      "stop"
+    ],
+    "exit_code": 0,
+    "evidence": "localdb-stop.log"
+  }
+}

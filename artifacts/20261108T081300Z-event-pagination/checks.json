@@ -1,0 +1,86 @@
+[
+  {
+    "check": "default_page",
+    "rows": 20,
+    "page": 1
+  },
+  {
+    "check": "next_replaces_rows",
+    "rows": 20,
+    "page": 2
+  },
+  {
+    "check": "previous_returns_first_page",
+    "rows": 20
+  },
+  {
+    "check": "unsubmitted_filter_not_applied_on_next",
+    "page": 2
+  },
+  {
+    "check": "preview_interruption",
+    "status": "crashed_tab_replaced",
+    "note": "Initial IAB tab crashed during refresh verification; replaced tab and repeated checks"
+  },
+  {
+    "check": "previous_returns_first_page",
+    "rows": 20,
+    "page": 1
+  },
+  {
+    "check": "refresh_returns_first_page_with_applied_filters",
+    "page": 1,
+    "rows": 20
+  },
+  {
+    "check": "search_empty_resets_and_disables_next",
+    "page": 1,
+    "rows": 0
+  },
+  {
+    "check": "page_size_50",
+    "page": 1,
+    "rows": 50
+  },
+  {
+    "check": "page_size_100_resets_first_page",
+    "page": 1,
+    "rows": 100
+  },
+  {
+    "check": "filtered_last_page_disables_next",
+    "page": 1,
+    "rows": 9
+  },
+  {
+    "check": "space_change_resets_page_and_cursor",
+    "page": 1,
+    "rows": 0,
+    "input_method": "native keyboard for lazy change binding"
+  },
+  {
+    "check": "restored_live_first_page_20",
+    "page": 1,
+    "rows": 20
+  },
+  {
+    "check": "mobile_390_no_page_overflow",
+    "pageWidth": 375,
+    "pagerRight": 359.0000104904175,
+    "viewport": 375
+  },
+  {
+    "check": "top_bottom_pagers_stay_synchronized",
+    "page": 1,
+    "rows": 20
+  },
+  {
+    "check": "raw_event_dialog_after_paging",
+    "event_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf:3d357b88-dbe1-45cc-b69f-08352c29a881:d0e8c531-14b0-49cb-b461-a2d7949f9d66:2643"
+  },
+  {
+    "check": "final_build_page_navigation",
+    "rows": 20,
+    "page": 1
+  }
+]

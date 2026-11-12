@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "Exact known local model key, SSH vault master key and DB password; not a comprehensive DLP proof",
+  "credential_variable_names": [
+    "MODEL_API_KEY",
+    "SSH_VAULT_KEY_FILE",
+    "DATABASE_URL_password"
+  ],
+  "files_checked": 324,
+  "matches": [],
+  "executed_at": "2026-11-08T10:11:43.930154+00:00",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "artifacts\\20261108T100343Z-fullflow-review\\evidence_privacy_check.py"
+  ],
+  "script_sha256": "c2c1935137b3d39c0ecef0ae7d220c7847b381647140307e386da408c6162c3c",
+  "exit_code": 0
+}

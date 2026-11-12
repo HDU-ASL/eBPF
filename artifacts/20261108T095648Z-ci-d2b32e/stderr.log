@@ -1,0 +1,7 @@
+
+
+
+
+$ node scripts/contracts.mjs
+
+$ vue-tsc --noEmit && vite build

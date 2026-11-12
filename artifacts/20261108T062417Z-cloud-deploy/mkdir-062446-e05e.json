@@ -1,0 +1,11 @@
+{
+  "command": "install -d -m 700 /root/.local/share/hostsec/agent-20261108T062417Z",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "duration_seconds": 0.75,
+  "source_sha256": "a6ac3c9402dbb37a80bfffef59b937d15903d45135176724ab31b9c79b6d8187",
+  "source_sha256_after": "a6ac3c9402dbb37a80bfffef59b937d15903d45135176724ab31b9c79b6d8187",
+  "executed_at": "2026-11-08T06:24:46.090383+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

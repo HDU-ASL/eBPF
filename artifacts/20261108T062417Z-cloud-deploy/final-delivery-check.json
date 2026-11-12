@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "source_sha256": "68eb517af1a10b4614b61eb50d4e7a98859e38f89252e2bf51601d04ca593ebf",
+  "known_credential_value_matches": 0,
+  "files_scanned": 454,
+  "documentation_links_broken": [],
+  "final_acceptance": "blocked / incomplete full case matrix; no pass inferred",
+  "secret_values_recorded": false
+}

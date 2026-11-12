@@ -1,0 +1,12 @@
+{
+  "verification_mode": "fixture",
+  "events_before": 11725,
+  "events_after": 11726,
+  "payload_canonical_bytes": 14176497,
+  "first_rebuild_seconds_instrumented": 17.421999999991385,
+  "python_traced_current_bytes": 671924,
+  "python_traced_peak_bytes": 92475837,
+  "memory_measurement": "Standard-library tracemalloc(1), Python allocations only; includes instrumentation overhead, not native driver buffers or RSS. Synthetic fixture, not live throughput or soak.",
+  "ancestor_object_and_late_correction": "pass",
+  "frozen_snapshot_immutable": "pass"
+}

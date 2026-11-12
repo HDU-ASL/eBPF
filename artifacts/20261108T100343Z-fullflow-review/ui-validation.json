@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "verification_mode": "live",
+  "access": "existing local UI session, read-only display checks",
+  "checks": [
+    "Four exact new alert details",
+    "Each exact new saved real DeepSeek job",
+    "Live process.fork raw-event modal with stable host/boot/epoch/sequence",
+    "Open remains open; candidate gaps and generated-text labels visible"
+  ],
+  "new_model_calls_from_UI": 0,
+  "human_review_mutations": 0,
+  "screenshots": {
+    "ui-download-execute.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-download-execute.png",
+      "sha256": "2e216cd0f4d80c65be4a80c3959a5acd1e69929ea5347f45277683859fcb474d"
+    },
+    "ui-raw-event.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-raw-event.png",
+      "sha256": "3f88a21d536199234f5f6a329dd20fca3493ddd243bc7caf849cb2b3369150c9"
+    },
+    "ui-reverse-shell.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-reverse-shell.png",
+      "sha256": "a72dc7852927dcb7907c2a9713f1b0329fab509a03d52b44d618a7bcd4a4268d"
+    },
+    "ui-sensitive-file.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-sensitive-file.png",
+      "sha256": "471239b9ff972be89ac2427a7d7cf8422d352587323773ff83c3b0409bcabec4"
+    },
+    "ui-web-command.png": {
+      "path": "artifacts/20261108T095704Z-live-model-6002a0/ui-web-command.png",
+      "sha256": "b470299a5a57019d46aed1594620f6e497746d8322060a3b5534353c9d2d0280"
+    }
+  },
+  "semantic_limit": "RS generated summary/hypothesis places exec before connect; raw facts show connect then exec. Structural validation is not semantic-quality qualification."
+}

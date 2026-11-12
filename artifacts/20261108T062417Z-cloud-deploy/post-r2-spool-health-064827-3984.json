@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && .venv/bin/python -c \"import pathlib,json,collections; p=pathlib.Path('.local/agent/spool'); print('FILES',collections.Counter(x.suffix for x in p.rglob('*') if x.is_file())); print('STATE',[(str(x),x.read_text()[:4000]) for x in p.glob('*.json') if x.name in ['health.json','metrics.json','state.json']]); print('INGEST_LOG',(pathlib.Path('artifacts/20261108T064702Z-live-ingest-b82525/agent.log')).read_text()[-1000:])\"",
+  "exit_code": 0,
+  "stdout": "FILES Counter({'.json': 173})\nSTATE [('.local/agent/spool/metrics.json', '{\"kernel\":{\"collector_self_filtered\":25,\"connect_unclassified\":0,\"emitted\":60,\"filtered\":8,\"map_update_failed\":0,\"owner_expired\":0,\"owner_missing\":2,\"ring_reserve_failed\":0,\"unknown_diagnostic_suppressed\":0},\"transport\":{\"credential_paused\":0,\"retries\":0},\"spool_overflow\":0,\"spool_expired\":0,\"spool_corrupt\":0,\"quarantine_overflow\":0,\"missing_intervals\":[{\"observed_at_unix_ns\":1794119901544857600,\"reason\":\"collector_cancelled_kernel_buffer_unread\"},{\"observed_at_unix_ns\":1794120363862888400,\"reason\":\"collector_cancelled_kernel_buffer_unread\"},{\"observed_at_unix_ns\":1794120376140878300,\"reason\":\"collector_cancelled_kernel_buffer_unread\"},{\"observed_at_unix_ns\":1794120388699809300,\"reason\":\"collector_cancelled_kernel_buffer_unread\"},{\"observed_at_unix_ns\":1794120433448886026,\"reason\":\"collector_cancelled_kernel_buffer_unread\"}],\"loss_condition_counts\":{\"collector_cancelled_kernel_buffer_unread\":5},\"loss_count_started_at\":\"2026-11-08T06:38:21.544852094Z\"}')]\nINGEST_LOG BTF security_file_open: FuncProto:c000228660[args=1 return=Int:\"int\":c0000ec0a8]\nBTF vfs_read: FuncProto:c000eb92c0[args=4 return=Typedef:\"ssize_t\":c0004bf140]\nBTF vfs_write: FuncProto:c000eb92f0[args=4 return=Typedef:\"ssize_t\":c0004bf140]\nBTF tcp_v4_connect: FuncProto:c000eb9320[args=3 return=Int:\"int\":c0000ec0a8]\n\n",
+  "stderr": "",
+  "duration_seconds": 1.25,
+  "source_sha256": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901",
+  "source_sha256_after": "5522b09effa3802e19ea81337217bce1ad7e66fa5332811e4ebb52e6a96d9901",
+  "executed_at": "2026-11-08T06:48:27.382225+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

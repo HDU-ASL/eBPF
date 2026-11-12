@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && ss -ltn '( sport = :18443 )' && python3 -c \"import ssl,urllib.request; c=ssl.create_default_context(cafile='.local/manager-ca.crt'); o=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=c)); r=o.open('https://localhost:18443/readyz',timeout=15); print(r.status,r.read().decode())\"",
+  "exit_code": 0,
+  "stdout": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      128        127.0.0.1:18443      0.0.0.0:*          \n200 {\"status\":\"ready\",\"migration\":\"0004\"}\n",
+  "stderr": "",
+  "duration_seconds": 2.3910000000032596,
+  "source_sha256": "e984693535394caf62238391724db571c5a95518d94da58a010685fc280eecc8",
+  "source_sha256_after": "e984693535394caf62238391724db571c5a95518d94da58a010685fc280eecc8",
+  "executed_at": "2026-11-08T06:33:24.548171+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

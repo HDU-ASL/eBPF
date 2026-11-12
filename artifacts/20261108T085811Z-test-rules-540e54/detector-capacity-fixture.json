@@ -1,0 +1,14 @@
+{
+  "verification_mode": "fixture",
+  "events_before": 11725,
+  "events_after": 11726,
+  "payload_canonical_bytes": 14176497,
+  "first_rebuild_seconds": 5.25,
+  "rss_before_bytes": 147238912,
+  "rss_after_bytes": 220274688,
+  "rss_sampled_peak_bytes": 250728448,
+  "rss_sampled_peak_delta_bytes": 103489536,
+  "memory_measurement": "RSS sampled every 20ms during rebuild, not OS absolute peak; synthetic fixture, not live throughput or soak",
+  "ancestor_object_and_late_correction": "pass",
+  "frozen_snapshot_immutable": "pass"
+}

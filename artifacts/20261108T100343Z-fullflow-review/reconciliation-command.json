@@ -1,0 +1,17 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "artifacts\\20261108T100343Z-fullflow-review\\reconcile.py"
+  ],
+  "exit_code": 0,
+  "executed_at": "2026-11-08T10:04:38.251791+00:00",
+  "system": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "database": "validated project-local PostgreSQL 16.4; URL value omitted",
+  "environment_variables": [
+    "DATABASE_URL"
+  ],
+  "source_sha256": "8e92166fa9d0dd483f66c8fceb216c5a569bf4c52e4d20bf261689b1c9c8f7fc",
+  "source_sha256_after": "8e92166fa9d0dd483f66c8fceb216c5a569bf4c52e4d20bf261689b1c9c8f7fc",
+  "script_sha256": "7190004f7262cb3fccb200028d83945ae72afddb99c388ff5fda4c8d02763320"
+}

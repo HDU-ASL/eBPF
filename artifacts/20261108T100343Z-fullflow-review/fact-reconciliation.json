@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "verification_mode": "live",
+  "database_access": "repeatable-read READ ONLY",
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "data_space_id": "live",
+  "captures": [
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T063813Z-live-process-f90073/events.jsonl",
+      "unique_events": 3348,
+      "file_sha256": "b250c421efce3897133ea7183d4cd35ae600bc0fbe9ff6ea40f15bb5630a37ff"
+    },
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064554Z-live-process-c812ce/events.jsonl",
+      "unique_events": 1208,
+      "file_sha256": "b1363ee32e1a32c120e1917c9f460b93179e3c4997830087e361a1c304521a36"
+    },
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064606Z-live-file-9c3eb3/events.jsonl",
+      "unique_events": 587,
+      "file_sha256": "639ca36b2e8d763e757836ec8782ae603e703b291177b61d1627e458fe8c0fae"
+    },
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064619Z-live-tcp-d9e3aa/events.jsonl",
+      "unique_events": 632,
+      "file_sha256": "132c2fb97a45c03f11e7c46fd6a86433c987ba663429cffeea12027461466326"
+    },
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T064702Z-live-ingest-b82525/events.jsonl",
+      "unique_events": 2623,
+      "file_sha256": "baf0c44fc48ec9c26d7dd30ec50e2d11f1adef34d46aa7bdc3fe051584e95412"
+    },
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T065907Z-live-ingest-d7f1e6/events.jsonl",
+      "unique_events": 801,
+      "file_sha256": "71e08dc378b971de45180cd2ddd51915a5841bd59eb97a93703ae52c8aed902c"
+    },
+    {
+      "path": "artifacts/20261108T062417Z-cloud-deploy/remote-evidence/20261108T070018Z-live-detection-42f321/events.jsonl",
+      "unique_events": 2526,
+      "file_sha256": "3c538a65527887792f042346457909e799ccc18d79c1b5b316d4dc5b7f5ffce2"
+    },
+    {
+      "path": "artifacts/20261108T091200Z-live-fullflow-bf8a41/remote-evidence/20261108T091244Z-live-detection-2b1d63/events.jsonl",
+      "unique_events": 2117,
+      "file_sha256": "8641a6ccccaadee154695f50853afd64be7ce8597eda1f1bffeb94067f83d5c9"
+    },
+    {
+      "path": "artifacts/20261108T092154Z-live-fullflow-cd92c2/remote-evidence/20261108T092236Z-live-detection-e399b9/events.jsonl",
+      "unique_events": 797,
+      "file_sha256": "46fc18011b1644cd6141da649328ab3c269ec333553c2e45cecdfa2d517979dd"
+    },
+    {
+      "path": "artifacts/20261108T094124Z-live-fullflow-27771a/remote-evidence/20261108T094201Z-live-detection-70ecef/events.jsonl",
+      "unique_events": 2923,
+      "file_sha256": "fb10c7be38fee628a1e495ab9866f6a48f04cfbdb910afa8bd59bc8f20ab7bce"
+    },
+    {
+      "path": "artifacts/20261108T095451Z-live-fullflow-f171ae/remote-evidence/20261108T095526Z-live-detection-e1d39a/events.jsonl",
+      "unique_events": 836,
+      "file_sha256": "fc3046355f98c3f5805ee925d10666bf2cdc465cd741f62d759e674bdba1eeb4"
+    }
+  ],
+  "captured_unique_events": 18398,
+  "persisted_host_events": 18398,
+  "missing": [],
+  "extra": [],
+  "changed_digests": [],
+  "corrupt_payload_digests": [],
+  "original_events_preserved": 11725,
+  "original_event_digest_unchanged": true,
+  "original_event_id_digest_sha256": "b379de639f8f153cb6fe1399a73e6c1633a0a4115eea78a0085305a6b7ca8fd0",
+  "all_captured_event_id_digest_sha256": "192da40ae5d957d7d040d8f8164a40e083df0a267050fa7cb3bd28a50a92fc3e",
+  "detection_tasks_by_status": {
+    "succeeded": 418
+  },
+  "qualification": "Exact captured userspace event sets and payload digests only; not a proof of unknown kernel-buffer completeness."
+}

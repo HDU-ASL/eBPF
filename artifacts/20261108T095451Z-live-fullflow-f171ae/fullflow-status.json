@@ -1,0 +1,13 @@
+{
+  "phase": "live_complete",
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "private_state": ".local/fullflow-20261108T095451Z-live-fullflow-f171ae",
+  "updated_at": "2026-11-08T10:02:51.652012+00:00",
+  "native_assets_verified": true,
+  "release_file": ".local\\fullflow-20261108T095451Z-live-fullflow-f171ae\\release.json",
+  "validation_environment_file": ".local\\fullflow-20261108T095451Z-live-fullflow-f171ae\\validation-session.json",
+  "remote_run": "20261108T095526Z-live-detection-e1d39a",
+  "handoff": "live-handoff.json",
+  "rules_restored": true,
+  "model_verification": "separate live-model evidence required"
+}

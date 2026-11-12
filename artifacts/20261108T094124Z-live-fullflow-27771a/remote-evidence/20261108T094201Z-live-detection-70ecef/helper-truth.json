@@ -1,0 +1,116 @@
+[
+  {
+    "action": "stat",
+    "pid": 7406,
+    "inode": "784952",
+    "device": "64771"
+  },
+  {
+    "action": "write",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 9,
+    "errno": 0
+  },
+  {
+    "action": "pwrite64",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 1,
+    "errno": 0
+  },
+  {
+    "action": "pread64",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 9,
+    "errno": 0
+  },
+  {
+    "action": "read",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 9,
+    "errno": 0
+  },
+  {
+    "action": "eof",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "open_only",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 3,
+    "errno": 0
+  },
+  {
+    "action": "o_path",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 3,
+    "errno": 0
+  },
+  {
+    "action": "relative_dirfd",
+    "pid": 7406,
+    "tid": 7406,
+    "return": 4,
+    "errno": 0
+  },
+  {
+    "action": "open_failed",
+    "pid": 7406,
+    "tid": 7406,
+    "return": -1,
+    "errno": 2
+  },
+  {
+    "action": "new_stat",
+    "pid": 7406,
+    "inode": "784952"
+  },
+  {
+    "action": "action_child",
+    "pid": 7407,
+    "tid": 7407,
+    "return": 7408,
+    "errno": 0
+  },
+  {
+    "action": "connect_action",
+    "pid": 7408,
+    "tid": 7408,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "action_child",
+    "pid": 7409,
+    "tid": 7409,
+    "return": 7410,
+    "errno": 0
+  },
+  {
+    "action": "connect_action",
+    "pid": 7410,
+    "tid": 7410,
+    "return": 0,
+    "errno": 0
+  },
+  {
+    "action": "written_executable_stat",
+    "pid": 7410,
+    "inode": "784963"
+  },
+  {
+    "action": "worker_action_child",
+    "pid": 7411,
+    "tid": 7411,
+    "return": 7412,
+    "errno": 0
+  }
+]

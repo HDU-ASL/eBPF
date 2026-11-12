@@ -1,0 +1,13 @@
+{
+  "phase": "failed",
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "private_state": ".local/fullflow-20261108T092154Z-live-fullflow-cd92c2",
+  "updated_at": "2026-11-08T09:35:27.118120+00:00",
+  "native_assets_verified": true,
+  "release_file": ".local\\fullflow-20261108T092154Z-live-fullflow-cd92c2\\release.json",
+  "validation_environment_file": ".local\\fullflow-20261108T092154Z-live-fullflow-cd92c2\\validation-session.json",
+  "remote_run": "20261108T092236Z-live-detection-e399b9",
+  "handoff": "live-handoff.json",
+  "error_type": "RuntimeError",
+  "code": "cloud_lab_live_detection_failed"
+}

@@ -1,0 +1,35 @@
+{
+  "verification_mode": "fixture",
+  "scope": "CSS-only frosted surfaces; manual browser inspection on running local platform",
+  "source_sha256": "4e0e4f1177a9a0937684ec32e338ed1acf41feb98160767fed1a251d54c04de3",
+  "source_changed_during_build": false,
+  "desktop": {
+    "viewport_width": 1280,
+    "page_horizontal_overflow": false,
+    "overview_columns": 2,
+    "background": "rgba(255,253,247,0.46)",
+    "backdrop_filter": "blur(20px) saturate(1.2)",
+    "element_opacity": 1
+  },
+  "mobile": {
+    "viewport_width": 390,
+    "page_horizontal_overflow": false,
+    "metric_columns": 1,
+    "backdrop_filter": "blur(14px) saturate(1.15)",
+    "table_scroll_remains_inside_container": true
+  },
+  "screenshots": [
+    "glass-desktop.png",
+    "glass-overview.png",
+    "glass-mobile.png",
+    "glass-mobile-alerts.png"
+  ],
+  "limitations": [
+    "No new live/model acceptance.",
+    "No data mutation or model request used for visual inspection.",
+    "Reduced-transparency and unsupported-browser fallback reviewed in CSS, not emulated in browser.",
+    "Raw evidence modal and populated tables not visually exercised this time."
+  ],
+  "browser_viewport_restored": true,
+  "application_left_running": true
+}

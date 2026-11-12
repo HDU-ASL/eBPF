@@ -1,0 +1,152 @@
+[
+  {
+    "name": "helper-transfer-stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "name": "agent-ready.json",
+    "sha256": "96097c8bfbb35112c44389a066343d40b9c34a5477803d278be3d8148ba82d68",
+    "bytes": 175
+  },
+  {
+    "name": "helper-worker-stdout.log",
+    "sha256": "d6cce681956e4c6cd537c61b1a9c1d841a22b72f5a55a367da8f5ac325909c8a",
+    "bytes": 79
+  },
+  {
+    "name": "spool-scope.json",
+    "sha256": "d8801bb504a6cf7a753a24cf9dd597c4ca2f6c5bdcd61488ac03281e77c1ab6c",
+    "bytes": 487
+  },
+  {
+    "name": "helper-relay-stdout.log",
+    "sha256": "ff952b7312554c571306f8499148c8822379cf9427fa460db6f911665e0ecc79",
+    "bytes": 143
+  },
+  {
+    "name": "helper-relay-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16
+  },
+  {
+    "name": "helper-file-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16
+  },
+  {
+    "name": "helper-worker-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16
+  },
+  {
+    "name": "stderr.log",
+    "sha256": "5362b260665909c6ef3479a7c3436c45cb87e7e64aee11e7b6e84a901d071993",
+    "bytes": 405
+  },
+  {
+    "name": "flush-stderr.log",
+    "sha256": "89b5bc711f65e069a4ddcc69af03949d38e1d157e96fc87797e7c725a547b8b4",
+    "bytes": 42
+  },
+  {
+    "name": "flush-stdout.log",
+    "sha256": "e4f5fcdc2a899bfa6f31edde1dafd172458c7decc38f4b889767a9fe1958e8ff",
+    "bytes": 129
+  },
+  {
+    "name": "startup-status.json",
+    "sha256": "026fadc697dd5bdda32bf06220100bf2a4efa1bf75ef3effac294a880530386f",
+    "bytes": 218
+  },
+  {
+    "name": "helper-transfer-stdout.log",
+    "sha256": "709783ce8fce6b9de81fa2d5e7bec4cee49b6d6fca2fe0a8bf9556967dce0bea",
+    "bytes": 208
+  },
+  {
+    "name": "kernel-environment.json",
+    "sha256": "f9a0369229ca28bb84890d8ad6bf9298b4690aee94b3d5f6210813f80ba343d2",
+    "bytes": 60834
+  },
+  {
+    "name": "helper-truth.json",
+    "sha256": "e08758a373c79030d46970c4282706222cc37124f5c9953b6f725b09a929ae0c",
+    "bytes": 1708
+  },
+  {
+    "name": "flush-status.json",
+    "sha256": "97c74fa4464c8c565d5a28f454950113226ee4a412f821d7890f808ed887bbe2",
+    "bytes": 67
+  },
+  {
+    "name": "events.jsonl",
+    "sha256": "8641a6ccccaadee154695f50853afd64be7ce8597eda1f1bffeb94067f83d5c9",
+    "bytes": 2668989
+  },
+  {
+    "name": "manifest.json",
+    "sha256": "1d1f4b87c2649b5158c08ec94edad81c5ccb7dadf21a8137dcbe835d181af2cf",
+    "bytes": 924
+  },
+  {
+    "name": "live-assets.json",
+    "sha256": "b262a6011abd79777d2b7f98df4b8695bec89d6de7ee6edb855688e0ee4bf5a7",
+    "bytes": 288
+  },
+  {
+    "name": "agent.log",
+    "sha256": "e04f40254220f6aded0d4cd663c56152cb1abc2638c01de68ecb8224c189002e",
+    "bytes": 317
+  },
+  {
+    "name": "results.json",
+    "sha256": "890e15caf5724c59468f367b26e6c6ec7b403457f603ea5b22fe38c6d5ba134e",
+    "bytes": 454
+  },
+  {
+    "name": "helper-worker-stderr.log",
+    "sha256": "fc3d8b4b0e33fb1f31463b9d9cd99f48ffe46527b94f1c91b780c6cea56d1e4d",
+    "bytes": 20
+  },
+  {
+    "name": "helper-file-stdout.log",
+    "sha256": "e98933ba3e7626459f8d18f5003df2de01c473a56358311ca70717dc75074096",
+    "bytes": 694
+  },
+  {
+    "name": "helper-transfer-status.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16
+  },
+  {
+    "name": "stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "name": "environment.json",
+    "sha256": "ab0c35faeb9b8aa303208fb4d0fbee18002acf60f31b46280b2396c13182fb8c",
+    "bytes": 61718
+  },
+  {
+    "name": "agent-exit.json",
+    "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01",
+    "bytes": 16
+  },
+  {
+    "name": "helper-file-stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "name": "rule-versions.json",
+    "sha256": "9e597d09571ef383cc80384fe63794fc540621c402f9cfc2cebe3613188a4d94",
+    "bytes": 1842
+  },
+  {
+    "name": "helper-relay-stderr.log",
+    "sha256": "5fda4575f9751ba66fa56edb43fbf531579a085f16bee456406d6d8fa59efff8",
+    "bytes": 9
+  }
+]

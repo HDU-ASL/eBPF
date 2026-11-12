@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "duration_seconds": 13.64100000000326,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/manager_refresh.py",
+        "--host-id",
+        "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+        "--model-key-file",
+        ".local/deepseek-api-key"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T091133Z-manager-refresh-4c9107\\stdout.log",
+    "artifacts\\20261108T091133Z-manager-refresh-4c9107\\stderr.log"
+  ]
+}

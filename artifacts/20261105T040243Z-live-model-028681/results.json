@@ -1,0 +1,19 @@
+{
+  "status": "fail",
+  "duration_seconds": 15.734000000054948,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/live_model.py",
+        "--isolated-replay"
+      ],
+      "executed": true,
+      "exit_code": 1
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261105T040243Z-live-model-028681\\stdout.log",
+    "artifacts\\20261105T040243Z-live-model-028681\\stderr.log"
+  ]
+}

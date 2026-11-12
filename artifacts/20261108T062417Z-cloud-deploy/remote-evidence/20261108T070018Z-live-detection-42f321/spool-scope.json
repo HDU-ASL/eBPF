@@ -1,0 +1,9 @@
+{
+  "scope": "this acceptance run only; earlier spools preserved",
+  "spool_dir": "/root/.local/share/hostsec/agent-20261108T062417Z/.local/live-spool/20261108T070018Z-live-detection-42f321",
+  "host_id": "12976eeb-baac-4c49-af2d-ff91bfdd95bf",
+  "data_space_id": "live",
+  "partition_capacity_bypassed": false,
+  "protected_config_file": "/root/.local/share/hostsec/agent-20261108T062417Z/.local/live-config/07b705b712b6471e964688956f8a8dbb.json",
+  "failed_run_config_retained": true
+}

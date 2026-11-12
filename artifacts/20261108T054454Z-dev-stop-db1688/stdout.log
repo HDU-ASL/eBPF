@@ -1,0 +1,1 @@
+{"status": "pass", "processes": [{"name": "api", "pid": 122432, "outcome": "stopped"}, {"name": "detector", "pid": 91072, "outcome": "stopped"}, {"name": "analyzer", "pid": 127096, "outcome": "stopped"}, {"name": "web", "pid": 130720, "outcome": "stopped"}], "database": "retained", "recovery": null}

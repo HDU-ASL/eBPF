@@ -1,0 +1,11 @@
+{
+  "command": "cd /root/.local/share/hostsec/agent-20261108T062417Z && python3 -c 'import json,pathlib,subprocess\nroot=pathlib.Path.cwd();p=subprocess.run(['\"'\"'ss'\"'\"','\"'\"'-ltn'\"'\"','\"'\"'( sport = :18443 )'\"'\"'],capture_output=True,text=True,check=True)\nprint(json.dumps({'\"'\"'temporary_admin_secret_file_present'\"'\"':(root/'\"'\"'.local/live-secrets.json'\"'\"').exists(),'\"'\"'reverse_listener'\"'\"':p.stdout,'\"'\"'agent_config_present'\"'\"':(root/'\"'\"'.local/agent-config.json'\"'\"').is_file(),'\"'\"'agent_token_present'\"'\"':(root/'\"'\"'.local/agent-token'\"'\"').is_file()}))\n'",
+  "exit_code": 0,
+  "stdout": "{\"temporary_admin_secret_file_present\": false, \"reverse_listener\": \"State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\\n\", \"agent_config_present\": true, \"agent_token_present\": true}\n",
+  "stderr": "",
+  "duration_seconds": 1.1719999999913853,
+  "source_sha256": "2b91c40e8e68ca253052c3bdcd37a345e69a39e206127d44a18885fb3f7e6528",
+  "source_sha256_after": "2b91c40e8e68ca253052c3bdcd37a345e69a39e206127d44a18885fb3f7e6528",
+  "executed_at": "2026-11-08T07:15:31.703459+00:00",
+  "environment_id": "cloud-120.55.119.187"
+}

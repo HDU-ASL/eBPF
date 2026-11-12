@@ -1,0 +1,3 @@
+$ node scripts/generate-types.mjs
+
+$ vue-tsc --noEmit && vite build

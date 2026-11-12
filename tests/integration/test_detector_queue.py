@@ -61,7 +61,9 @@ def test_partition_capacity_is_visible_blocked_and_other_partition_succeeds(monk
     small=Stream();small.exec();small.io()
     full_id,full_space=enqueue(full)
     small_id,small_space=enqueue(small,"00000001")
-    monkeypatch.setattr(detector,"MAX_PARTITION_EVENTS",3)
+    # Admission metadata, payload bytes and derived-state counts are actual
+    # resource boundaries; a raw number of 10,000 events is no longer one.
+    monkeypatch.setattr(detector,"MAX_ADMISSION_BYTES",700)
     assert detector.process_one()
     assert detector.process_one()
     with Session() as s:

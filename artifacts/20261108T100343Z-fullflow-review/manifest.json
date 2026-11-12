@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "artifacts\\20261108T100343Z-fullflow-review\\finalize.py"
+  ],
+  "exit_code": 0,
+  "executed_at": "2026-11-08T10:14:49.550089+00:00",
+  "environment_id": "windows-local-01 + recorded cloud Linux",
+  "system": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "source_sha256": "7bc6266c53674a9606b52ba872eb528ea8872086c1667ae63690abf90a2f4989",
+  "script_sha256": "5afc0a86068afc95f897d944facd02b7bfbc99dfb1b50e3102187e987d147f8c",
+  "versions": "Contract1/Agent0.1.0/rule1.0.0/prompt2/tool1/context4; exact per-run source scopes retained",
+  "environment_variables": "No credential values or private files read by this finalizer"
+}

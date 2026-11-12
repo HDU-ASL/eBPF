@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "duration_seconds": 1.014999999984866,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_live_model_flow.py",
+        "-q"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T090712Z-test-live-model-flow-d8edf4\\stdout.log",
+    "artifacts\\20261108T090712Z-test-live-model-flow-d8edf4\\stderr.log"
+  ]
+}

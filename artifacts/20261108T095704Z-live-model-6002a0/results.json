@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "duration_seconds": 41.60899999999674,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\.venv\\Scripts\\python.exe",
+        "scripts/live_model.py",
+        "--live-alert-file",
+        "C:\\Users\\ROG\\Documents\\ChatGPT\\毕业设计\\artifacts\\20261108T095451Z-live-fullflow-f171ae\\live-handoff.json"
+      ],
+      "executed": true,
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    "artifacts\\20261108T095704Z-live-model-6002a0\\stdout.log",
+    "artifacts\\20261108T095704Z-live-model-6002a0\\stderr.log"
+  ]
+}

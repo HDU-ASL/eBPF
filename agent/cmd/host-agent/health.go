@@ -25,7 +25,7 @@ func heartbeatPayload(m spool.Metrics) ([]byte, error) {
 		if len(visible) == 0 && total > 0 {
 			visible = []map[string]interface{}{{"reason": "health_interval_details_omitted", "omitted_count": total}}
 		}
-		body, err := json.Marshal(map[string]interface{}{"mode": "live", "agent_version": version, "capabilities": []string{"process", "sync-vfs", "active-ipv4-tcp", "lifecycle-unconfirmed"}, "counters": counters, "missing_intervals": visible})
+		body, err := json.Marshal(map[string]interface{}{"mode": "live", "agent_version": version, "capabilities": []string{"process", "sync-vfs", "active-ipv4-tcp", "lifecycle-unconfirmed", "collector-self-excluded"}, "counters": counters, "missing_intervals": visible})
 		if err != nil {
 			return nil, err
 		}

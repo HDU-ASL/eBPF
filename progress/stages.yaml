@@ -14,7 +14,7 @@
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
-        "live": "blocked",
+        "live": "pass",
         "real_model": "not_run"
       },
       "executions": {
@@ -25,8 +25,8 @@
         },
         "doctor-live": {
           "mode": "live",
-          "status": "blocked",
-          "evidence": "artifacts\\20261030T054025Z-doctor-live-744dfa"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a"
         }
       },
       "evidence": [
@@ -37,13 +37,12 @@
         "artifacts\\20261023T044108Z-doctor-live-417e59\\results.json",
         "artifacts\\20261029T072350Z-doctor-live-7dc2f8\\results.json",
         "artifacts\\20261030T053759Z-doctor-2b3a7e\\results.json",
-        "artifacts\\20261030T054025Z-doctor-live-744dfa\\results.json"
+        "artifacts\\20261030T054025Z-doctor-live-744dfa\\results.json",
+        "artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/results.json",
+        "artifacts/20261108T055631Z-cloud-ssh/results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063726Z-doctor-live-2ac39a\\results.json"
       ],
       "next_action": "next ready dependency",
-      "blocker": {
-        "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261030T054025Z-doctor-live-744dfa\\stdout.log"
-      },
       "changed_files": [
         "scripts/doctor.py",
         "scripts/bootstrap.py",
@@ -51,7 +50,38 @@
         "docs/capabilities.json"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
-      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits"
+      "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
+      "remote_host_preflight": {
+        "target": "leaf@192.168.5.23:2222",
+        "status": "blocked",
+        "ssh": "pass",
+        "qualification": "read_only_prerequisite_inventory_only",
+        "evidence": "artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/results.json",
+        "not_equivalent_to": [
+          "doctor-live",
+          "live-process",
+          "live-file",
+          "live-tcp",
+          "live-ingest",
+          "live-detection"
+        ],
+        "followup": "User replaced the WSL target with cloud-120.55.119.187; old target troubleshooting stays stopped. New cloud SSH/read-only evidence: artifacts/20261108T055631Z-cloud-ssh"
+      },
+      "cloud_readonly_preflight": {
+        "status": "pass",
+        "mode": "live",
+        "environment_id": "cloud-120.55.119.187",
+        "evidence": "artifacts/20261108T055631Z-cloud-ssh/results.json",
+        "kernel_load_attach": "not_run",
+        "behavior": "not_run"
+      },
+      "historical_blockers": [
+        {
+          "code": "BLOCKED_KERNEL",
+          "detail": "See actual command error in artifacts\\20261030T054025Z-doctor-live-744dfa\\stdout.log"
+        }
+      ],
+      "live_environment_note": "Cloud Ubuntu24.04.2/Linux6.8.0-63 actual pass; Windows host remains non-sensor. See per-target manifest and environment."
     },
     {
       "stage_id": "S01",
@@ -245,18 +275,18 @@
         "test-agent",
         "live-process"
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
-        "live": "blocked",
+        "live": "partial",
         "real_model": "not_run"
       },
       "executions": {
         "test-agent": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261029T072229Z-test-agent-6b1a07"
+          "evidence": "artifacts\\20261108T065413Z-test-agent-b3694e"
         },
         "agent-build": {
           "mode": "fixture",
@@ -265,8 +295,8 @@
         },
         "live-process": {
           "mode": "live",
-          "status": "blocked",
-          "evidence": "artifacts\\20261011T122505Z-live-process-886c8b"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce"
         }
       },
       "evidence": [
@@ -282,13 +312,13 @@
         "artifacts\\20261011T125957Z-agent-build-ff4f9a\\results.json",
         "artifacts\\20261011T130416Z-test-agent-8e79da\\results.json",
         "artifacts\\20261011T130645Z-test-agent-0d7d3b\\results.json",
-        "artifacts\\20261029T072229Z-test-agent-6b1a07\\results.json"
+        "artifacts\\20261029T072229Z-test-agent-6b1a07\\results.json",
+        "artifacts\\20261108T064230Z-test-agent-9c4c80\\results.json",
+        "artifacts\\20261108T065413Z-test-agent-b3694e\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T063813Z-live-process-f90073\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064554Z-live-process-c812ce\\results.json"
       ],
-      "next_action": "complete remaining acceptance; external gates stay open",
-      "blocker": {
-        "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261011T122505Z-live-process-886c8b\\stdout.log"
-      },
+      "next_action": "Complete missing_live_checks in acceptance case matrix after capacity work; retain basic target pass and all actual failures.",
       "changed_files": [
         "agent/bpf/sensor.bpf.c",
         "agent/internal/collector/linux.go",
@@ -307,6 +337,23 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
+      },
+      "historical_blockers": [
+        {
+          "code": "BLOCKED_KERNEL",
+          "detail": "See actual command error in artifacts\\20261011T122505Z-live-process-886c8b\\stdout.log"
+        }
+      ],
+      "live_environment_note": "Cloud Ubuntu24.04.2/Linux6.8.0-63 actual pass; Windows host remains non-sensor. See per-target manifest and environment.",
+      "case_verification": {
+        "live": "partial",
+        "cases": [
+          "C02",
+          "C03",
+          "C04"
+        ],
+        "evidence": "progress/acceptance_cases.csv",
+        "scope": "Basic command assertions passed; missing physical/fault/negative checks remain incomplete"
       }
     },
     {
@@ -321,11 +368,11 @@
         "test-file-identity",
         "live-file"
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
-        "live": "blocked",
+        "live": "partial",
         "real_model": "not_run"
       },
       "executions": {
@@ -336,19 +383,16 @@
         },
         "live-file": {
           "mode": "live",
-          "status": "blocked",
-          "evidence": "artifacts\\20261011T122506Z-live-file-a3963c"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3"
         }
       },
       "evidence": [
         "artifacts\\20261011T122151Z-test-file-identity-4901a3\\results.json",
-        "artifacts\\20261011T122506Z-live-file-a3963c\\results.json"
+        "artifacts\\20261011T122506Z-live-file-a3963c\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064606Z-live-file-9c3eb3\\results.json"
       ],
-      "next_action": "On an existing authorized Linux lab host, run the blocked live targets and preserve raw references.",
-      "blocker": {
-        "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261011T122506Z-live-file-a3963c\\stdout.log"
-      },
+      "next_action": "Complete missing_live_checks in acceptance case matrix after capacity work; retain basic target pass and all actual failures.",
       "changed_files": [
         "agent/bpf/sensor.bpf.c",
         "agent/internal/normalize/normalize.go",
@@ -362,6 +406,22 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+      },
+      "historical_blockers": [
+        {
+          "code": "BLOCKED_KERNEL",
+          "detail": "See actual command error in artifacts\\20261011T122506Z-live-file-a3963c\\stdout.log"
+        }
+      ],
+      "live_environment_note": "Cloud Ubuntu24.04.2/Linux6.8.0-63 actual pass; Windows host remains non-sensor. See per-target manifest and environment.",
+      "case_verification": {
+        "live": "partial",
+        "cases": [
+          "C05",
+          "C06"
+        ],
+        "evidence": "progress/acceptance_cases.csv",
+        "scope": "Basic command assertions passed; missing physical/fault/negative checks remain incomplete"
       }
     },
     {
@@ -379,11 +439,11 @@
         "live-tcp",
         "live-ingest"
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
-        "live": "blocked",
+        "live": "partial",
         "real_model": "not_run"
       },
       "executions": {
@@ -394,13 +454,13 @@
         },
         "live-tcp": {
           "mode": "live",
-          "status": "blocked",
-          "evidence": "artifacts\\20261011T122507Z-live-tcp-152d77"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa"
         },
         "live-ingest": {
           "mode": "live",
-          "status": "blocked",
-          "evidence": "artifacts\\20261011T122507Z-live-ingest-191560"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6"
         }
       },
       "evidence": [
@@ -408,13 +468,12 @@
         "artifacts\\20261011T120005Z-test-spool-5d4b9c\\results.json",
         "artifacts\\20261011T122507Z-live-tcp-152d77\\results.json",
         "artifacts\\20261011T122507Z-live-ingest-191560\\results.json",
-        "artifacts\\20261029T073436Z-test-spool-51a98f\\results.json"
+        "artifacts\\20261029T073436Z-test-spool-51a98f\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064619Z-live-tcp-d9e3aa\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T064702Z-live-ingest-b82525\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T065907Z-live-ingest-d7f1e6\\results.json"
       ],
-      "next_action": "complete remaining acceptance; external gates stay open",
-      "blocker": {
-        "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261011T122507Z-live-ingest-191560\\stdout.log"
-      },
+      "next_action": "Complete missing_live_checks in acceptance case matrix after capacity work; retain basic target pass and all actual failures.",
       "changed_files": [
         "agent/internal/spool/spool.go",
         "agent/internal/transport/transport.go",
@@ -434,6 +493,24 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
+      },
+      "historical_blockers": [
+        {
+          "code": "BLOCKED_KERNEL",
+          "detail": "See actual command error in artifacts\\20261011T122507Z-live-ingest-191560\\stdout.log"
+        }
+      ],
+      "live_environment_note": "Cloud Ubuntu24.04.2/Linux6.8.0-63 actual pass; Windows host remains non-sensor. See per-target manifest and environment.",
+      "case_verification": {
+        "live": "partial",
+        "cases": [
+          "C07",
+          "C08",
+          "C09",
+          "C15"
+        ],
+        "evidence": "progress/acceptance_cases.csv",
+        "scope": "Basic command assertions passed; missing physical/fault/negative checks remain incomplete"
       }
     },
     {
@@ -453,18 +530,18 @@
         "replay-all",
         "live-detection"
       ],
-      "status": "blocked",
+      "status": "verified",
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
-        "live": "blocked",
+        "live": "pass",
         "real_model": "not_run"
       },
       "executions": {
         "test-rules": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T051637Z-test-rules-bfb274"
+          "evidence": "artifacts\\20261108T093940Z-test-rules-014fa6"
         },
         "replay-all": {
           "mode": "fixture",
@@ -473,8 +550,8 @@
         },
         "live-detection": {
           "mode": "live",
-          "status": "blocked",
-          "evidence": "artifacts\\20261011T122508Z-live-detection-a8f683"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T095451Z-live-fullflow-f171ae\\remote-evidence\\20261108T095526Z-live-detection-e1d39a"
         }
       },
       "evidence": [
@@ -505,13 +582,21 @@
         "artifacts\\20261030T050538Z-test-rules-db0606\\results.json",
         "artifacts\\20261030T050645Z-test-rules-e9c7da\\results.json",
         "artifacts\\20261030T050731Z-replay-all-1a908c\\results.json",
-        "artifacts\\20261030T051637Z-test-rules-bfb274\\results.json"
+        "artifacts\\20261030T051637Z-test-rules-bfb274\\results.json",
+        "artifacts\\20261108T062417Z-cloud-deploy\\remote-evidence\\20261108T070018Z-live-detection-42f321\\results.json",
+        "artifacts\\20261108T085750Z-test-rules-853d4e\\results.json",
+        "artifacts\\20261108T085811Z-test-rules-540e54\\results.json",
+        "artifacts\\20261108T085912Z-test-rules-883332\\results.json",
+        "artifacts\\20261108T090113Z-test-rules-01ff4c\\results.json",
+        "artifacts\\20261108T090806Z-test-rules-1cc94c\\results.json",
+        "artifacts\\20261108T093836Z-test-rules-ae5b0c\\results.json",
+        "artifacts\\20261108T093940Z-test-rules-014fa6\\results.json",
+        "artifacts\\20261108T091200Z-live-fullflow-bf8a41\\remote-evidence\\20261108T091244Z-live-detection-2b1d63\\results.json",
+        "artifacts\\20261108T092154Z-live-fullflow-cd92c2\\remote-evidence\\20261108T092236Z-live-detection-e399b9\\results.json",
+        "artifacts\\20261108T094124Z-live-fullflow-27771a\\remote-evidence\\20261108T094201Z-live-detection-70ecef\\results.json",
+        "artifacts\\20261108T095451Z-live-fullflow-f171ae\\remote-evidence\\20261108T095526Z-live-detection-e1d39a\\results.json"
       ],
-      "next_action": "complete remaining acceptance; external gates stay open",
-      "blocker": {
-        "code": "BLOCKED_KERNEL",
-        "detail": "See actual command error in artifacts\\20261011T122508Z-live-detection-a8f683\\stdout.log"
-      },
+      "next_action": "Complete actual identity, legitimate-control, fault and isolation negatives; bounded full-history rebuild does not qualify unbounded monitoring.",
       "changed_files": [
         "backend/app/detection/config.py",
         "backend/app/detection/engine.py",
@@ -521,7 +606,10 @@
         "tests/integration/test_detection.py",
         "rules/default.v1.json",
         "tests/integration/test_detector_queue.py",
-        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md",
+        "backend/app/domain/projector.py",
+        "tests/integration/test_detection_capacity.py",
+        "docs/adr/ADR-022-bounded-full-history-rebuild.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
@@ -529,6 +617,30 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
+      },
+      "historical_blockers": [
+        {
+          "code": "BLOCKED_KERNEL",
+          "detail": "See actual command error in artifacts\\20261011T122508Z-live-detection-a8f683\\stdout.log"
+        }
+      ],
+      "live_environment_note": "Cloud Ubuntu24.04.2/Linux6.8.0-63 actual pass; Windows host remains non-sensor. See per-target manifest and environment.",
+      "case_verification": {
+        "live": "partial",
+        "cases": [
+          "C11",
+          "C12",
+          "C13",
+          "C14"
+        ],
+        "evidence": "progress/acceptance_cases.csv",
+        "scope": "Basic command assertions passed; missing physical/fault/negative checks remain incomplete"
+      },
+      "bounded_rebuild_review": {
+        "mode": "live",
+        "status": "pass",
+        "evidence": "artifacts/20261108T100343Z-fullflow-review/fact-reconciliation.json",
+        "scope": "18398 captured facts including all original 11725 preserved; 418 scoped tasks succeeded; 64MiB admission remains bounded, no rolling checkpoint/retention."
       }
     },
     {
@@ -612,28 +724,28 @@
         "test-analysis-security",
         "live-model"
       ],
-      "status": "blocked",
+      "status": "verified",
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
         "live": "not_run",
-        "real_model": "blocked"
+        "real_model": "pass"
       },
       "executions": {
         "test-analysis": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T055030Z-test-analysis-bdc684"
+          "evidence": "artifacts\\20261108T095335Z-test-analysis-5f0ac2"
         },
         "test-analysis-security": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261011T123544Z-test-analysis-security-a3aaba"
+          "evidence": "artifacts\\20261108T095504Z-test-analysis-security-406ccd"
         },
         "live-model": {
           "mode": "real_model",
-          "status": "blocked",
-          "evidence": "artifacts\\20261030T054028Z-live-model-c59148"
+          "status": "pass",
+          "evidence": "artifacts\\20261108T095704Z-live-model-6002a0"
         }
       },
       "evidence": [
@@ -654,22 +766,59 @@
         "artifacts\\20261030T052149Z-test-analysis-905b66\\results.json",
         "artifacts\\20261030T053631Z-test-analysis-70dfb5\\results.json",
         "artifacts\\20261030T054028Z-live-model-c59148\\results.json",
-        "artifacts\\20261030T055030Z-test-analysis-bdc684\\results.json"
+        "artifacts\\20261030T055030Z-test-analysis-bdc684\\results.json",
+        "artifacts\\20261105T035816Z-test-analysis-2c991f\\results.json",
+        "artifacts\\20261105T040159Z-test-analysis-98ac62\\results.json",
+        "artifacts\\20261105T040243Z-live-model-028681\\results.json",
+        "artifacts\\20261105T040511Z-test-analysis-48f4e1\\results.json",
+        "artifacts\\20261105T040544Z-live-model-23aa13\\results.json",
+        "artifacts\\20261105T041135Z-live-model-a3ec58\\results.json",
+        "artifacts\\20261105T041239Z-test-analysis-security-757c32\\results.json",
+        "artifacts\\20261105T041259Z-test-analysis-e43ad6\\results.json",
+        "artifacts\\20261108T085517Z-test-analysis-ab9806\\results.json",
+        "artifacts\\20261108T085752Z-test-analysis-797bd5\\results.json",
+        "artifacts\\20261108T085957Z-test-analysis-3b3f65\\results.json",
+        "artifacts\\20261108T090047Z-test-analysis-4f867c\\results.json",
+        "artifacts\\20261108T090146Z-test-analysis-1cb43d\\results.json",
+        "artifacts\\20261108T090247Z-test-analysis-security-6f97c1\\results.json",
+        "artifacts\\20261108T092508Z-live-model-338534\\results.json",
+        "artifacts\\20261108T092829Z-test-analysis-ca2120\\results.json",
+        "artifacts\\20261108T092930Z-test-analysis-fedd27\\results.json",
+        "artifacts\\20261108T093218Z-test-analysis-33fee1\\results.json",
+        "artifacts\\20261108T093323Z-test-analysis-security-66e57a\\results.json",
+        "artifacts\\20261108T093313Z-live-model-cfb31e\\results.json",
+        "artifacts\\20261108T093816Z-test-analysis-0ed732\\results.json",
+        "artifacts\\20261108T093914Z-test-analysis-security-c0135e\\results.json",
+        "artifacts\\20261108T094409Z-live-model-7e7bf8\\results.json",
+        "artifacts\\20261108T095226Z-test-analysis-cbfc34\\results.json",
+        "artifacts\\20261108T095335Z-test-analysis-5f0ac2\\results.json",
+        "artifacts\\20261108T095504Z-test-analysis-security-406ccd\\results.json",
+        "artifacts\\20261108T095704Z-live-model-6002a0\\results.json"
       ],
-      "next_action": "complete remaining acceptance; external gates stay open",
-      "blocker": {
-        "code": "BLOCKED_MODEL",
-        "detail": "See actual command error in artifacts\\20261030T054028Z-live-model-c59148\\stdout.log"
-      },
+      "next_action": "Review model narrative quality; qualify sensor gaps and real-provider negative/fault cases without relabelling candidate evidence complete.",
       "changed_files": [
+        "Makefile",
+        "backend/app/analysis/jobs.py",
+        "backend/app/analysis/prompt.v1.txt",
+        "backend/app/analysis/prompt.v2.txt",
         "backend/app/analysis/provider.py",
         "backend/app/analysis/validator.py",
-        "backend/app/analysis/prompt.v1.txt",
         "backend/app/workers/analyzer.py",
-        "tests/integration/test_analysis.py",
-        "scripts/live_model.py",
         "contracts/analysis.v1.schema.json",
-        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
+        "deploy/compose.yaml",
+        "deploy/model.env.example",
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md",
+        "docs/adr/ADR-017-deepseek-protocol.md",
+        "docs/deepseek-setup.md",
+        "scripts/acceptance.py",
+        "scripts/live_model.py",
+        "scripts/run.py",
+        "scripts/targets.py",
+        "tests/integration/test_analysis.py",
+        "tests/integration/test_deepseek.py",
+        "tests/unit/test_acceptance.py",
+        "backend/app/analysis/tools.py",
+        "tests/unit/test_live_model_flow.py"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
@@ -677,6 +826,38 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
+      },
+      "supplemental_verification": {
+        "cloud_live_model": {
+          "mode": "real_model",
+          "status": "fail",
+          "evidence": "artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z/results.json",
+          "scope": "One controlled live cloud alert; first response requested get_alert, next request exceeded round input budget; no complete explanation"
+        },
+        "cloud_live_flow": {
+          "mode": "real_model",
+          "status": "pass",
+          "evidence": "artifacts/20261108T095704Z-live-model-6002a0/real-model-results.json"
+        }
+      },
+      "historical_failures": [
+        {
+          "code": "round_input_exceeded",
+          "evidence": "artifacts/20261108T062417Z-cloud-deploy/real-model-20261108T070237Z/results.json"
+        }
+      ],
+      "case_verification": {
+        "real_model": "partial",
+        "cases": [
+          "C17",
+          "C18",
+          "C19",
+          "C20",
+          "C21",
+          "C23"
+        ],
+        "evidence": "progress/acceptance_cases.csv",
+        "scope": "Four current live explanations technically published; partial evidence, candidate gaps and real-provider adversarial/fault studies remain incomplete."
       }
     },
     {
@@ -686,29 +867,47 @@
         "S09-fixture"
       ],
       "requirements": [
-        "UI-01"
+        "UI-01",
+        "SSH-01",
+        "SSH-02"
       ],
       "targets": [
         "web-check",
-        "web-e2e"
+        "web-e2e",
+        "test-ssh"
       ],
       "status": "verified",
       "contract_version": 1,
       "verification": {
         "fixture": "pass",
-        "live": "not_run",
+        "live": "pass",
         "real_model": "not_run"
       },
       "executions": {
         "web-check": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T043401Z-web-check-0e7741"
+          "evidence": "artifacts\\20261108T083255Z-web-check-7c2f51"
         },
         "web-e2e": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T060030Z-web-e2e-954cca"
+          "evidence": "artifacts\\20261105T032706Z-web-e2e-04b821"
+        },
+        "test-ssh": {
+          "mode": "fixture",
+          "status": "pass",
+          "evidence": "artifacts\\20261108T060929Z-test-ssh-b8196a"
+        },
+        "cloud-ssh-browser-review": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts/20261108T055631Z-cloud-ssh"
+        },
+        "remembered-ssh-browser-review": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts/20261108T061216Z-ssh-remember"
         }
       },
       "evidence": [
@@ -732,7 +931,34 @@
         "artifacts\\20261030T043401Z-web-check-0e7741\\results.json",
         "artifacts\\20261030T043652Z-web-e2e-75e484\\results.json",
         "artifacts\\20261030T052420Z-web-e2e-7f8788\\results.json",
-        "artifacts\\20261030T060030Z-web-e2e-954cca\\results.json"
+        "artifacts\\20261030T060030Z-web-e2e-954cca\\results.json",
+        "artifacts\\20261105T031307Z-web-check-978e9f\\results.json",
+        "artifacts\\20261105T031455Z-web-check-5795fa\\results.json",
+        "artifacts\\20261105T031505Z-web-check-0340f7\\results.json",
+        "artifacts\\20261105T031514Z-web-e2e-1567c9\\results.json",
+        "artifacts\\20261105T031813Z-web-check-c454a0\\results.json",
+        "artifacts\\20261105T031823Z-web-e2e-095092\\results.json",
+        "artifacts\\20261105T032325Z-web-check-c0c757\\results.json",
+        "artifacts\\20261105T032336Z-web-e2e-8a6cd1\\results.json",
+        "artifacts\\20261105T032647Z-web-check-14faa0\\results.json",
+        "artifacts\\20261105T032706Z-web-e2e-04b821\\results.json",
+        "artifacts\\20261108T044628Z-web-check-f352df\\results.json",
+        "artifacts\\20261108T044628Z-web-check-f352df\\visual-review.json",
+        "artifacts\\20261108T053236Z-web-check-2a5ebc\\results.json",
+        "artifacts\\20261108T053212Z-test-ssh-15ce3e\\results.json",
+        "artifacts\\20261108T053400Z-test-ssh-c22bea\\results.json",
+        "artifacts\\20261108T053919Z-test-ssh-f43e73\\results.json",
+        "artifacts/20261108T053813Z-ssh-ui-review/visual-review.json",
+        "artifacts/20261108T055631Z-cloud-ssh/results.json",
+        "artifacts\\20261108T060931Z-web-check-1aeb95\\results.json",
+        "artifacts\\20261108T060929Z-test-ssh-b8196a\\results.json",
+        "artifacts/20261108T061216Z-ssh-remember/results.json",
+        "artifacts\\20261108T062839Z-web-check-edad98\\results.json",
+        "artifacts\\20261108T081154Z-web-check-9b5096\\results.json",
+        "artifacts\\20261108T082133Z-web-check-c3c5a1\\results.json",
+        "artifacts/20261108T081300Z-event-pagination/results.json",
+        "artifacts\\20261108T083255Z-web-check-7c2f51\\results.json",
+        "artifacts/20261108T083052Z-neutral-glass/results.json"
       ],
       "next_action": "next ready dependency",
       "changed_files": [
@@ -741,7 +967,12 @@
         "web/src/style.css",
         "web/src/charts.ts",
         "web/scripts/e2e.mjs",
-        "scripts/web_e2e.py"
+        "scripts/web_e2e.py",
+        "web/src/UiIcon.vue",
+        "web/src/presentation.ts",
+        "web/src/assets/",
+        "docs/frontend-workbench.md",
+        "docs/adr/ADR-016-evidence-workspace-ux.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "per-run manifest: source_sha256, contract/agent/rule/prompt/tool/dataset versions; no Git commits",
@@ -749,6 +980,32 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261023T045513Z-ci-47a6fb"
+      },
+      "ssh_ui_review": {
+        "status": "pass",
+        "mode": "fixture",
+        "evidence": "artifacts/20261108T053813Z-ssh-ui-review/visual-review.json",
+        "source_sha256": "f81bac438d777583fa343dae041580dff27cd98ceb30fdec68301e3b1f21b79e"
+      },
+      "cloud_ssh_review": {
+        "status": "pass",
+        "mode": "live",
+        "evidence": "artifacts/20261108T055631Z-cloud-ssh/results.json",
+        "scope": "actual web SSH; not sensor live"
+      },
+      "remembered_ssh_review": {
+        "mode": "live",
+        "status": "pass",
+        "evidence": "artifacts/20261108T061216Z-ssh-remember/results.json",
+        "scope": "save/reconnect/restart without password input; not sensor live"
+      },
+      "supplemental_verification": {
+        "cloud_live_display": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts/20261108T100343Z-fullflow-review/ui-validation.json",
+          "scope": "Read four current saved live-model results and one raw event; no human review or new model calls from UI"
+        }
       }
     },
     {
@@ -803,7 +1060,7 @@
         "ci": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T055922Z-ci-cd7299"
+          "evidence": "artifacts\\20261108T100546Z-ci-e2beee"
         },
         "test-release": {
           "mode": "fixture",
@@ -813,7 +1070,7 @@
         "test-deploy": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T060559Z-test-deploy-5d01d6"
+          "evidence": "artifacts\\20261108T071645Z-test-deploy-1c74cd"
         },
         "deploy-build": {
           "mode": "fixture",
@@ -828,7 +1085,7 @@
         "release-package": {
           "mode": "fixture",
           "status": "pass",
-          "evidence": "artifacts\\20261030T061551Z-release-package-5c2caf"
+          "evidence": "artifacts\\20261108T101211Z-release-package-3cce3d"
         },
         "soak": {
           "mode": "fixture",
@@ -896,7 +1153,33 @@
         "artifacts\\20261030T061147Z-release-package-16cca2\\results.json",
         "artifacts\\20261030T043105Z-soak-c95ec0\\results.json",
         "artifacts\\20261030T061443Z-loadtest-5bf2db\\results.json",
-        "artifacts\\20261030T061551Z-release-package-5c2caf\\results.json"
+        "artifacts\\20261030T061551Z-release-package-5c2caf\\results.json",
+        "artifacts\\20261105T040828Z-ci-cf470c\\results.json",
+        "artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/results.json",
+        "artifacts\\20261108T053409Z-ci-4ad59a\\results.json",
+        "artifacts\\20261108T054212Z-ci-65cd70\\results.json",
+        "artifacts/20261108T055631Z-cloud-ssh/results.json",
+        "artifacts\\20261108T060931Z-test-deploy-c5cadc\\results.json",
+        "artifacts\\20261108T061102Z-ci-5dead5\\results.json",
+        "artifacts/20261108T061216Z-ssh-remember/results.json",
+        "artifacts\\20261108T062958Z-release-package-e17288\\results.json",
+        "artifacts\\20261108T064309Z-ci-cfce6d\\results.json",
+        "artifacts\\20261108T064444Z-release-package-b2df5a\\results.json",
+        "artifacts\\20261108T065456Z-ci-5f5f95\\results.json",
+        "artifacts\\20261108T065629Z-ci-993ea1\\results.json",
+        "artifacts\\20261108T065757Z-release-package-b00370\\results.json",
+        "artifacts\\20261108T071612Z-test-deploy-fcecc6\\results.json",
+        "artifacts\\20261108T071645Z-test-deploy-1c74cd\\results.json",
+        "artifacts\\20261108T071714Z-ci-3209f9\\results.json",
+        "artifacts\\20261108T073041Z-ci-31df5b\\results.json",
+        "artifacts\\20261108T073302Z-release-package-b4aa6b\\results.json",
+        "artifacts\\20261108T090532Z-ci-e69292\\results.json",
+        "artifacts\\20261108T090915Z-ci-636945\\results.json",
+        "artifacts\\20261108T094211Z-ci-edad62\\results.json",
+        "artifacts\\20261108T095648Z-ci-d2b32e\\results.json",
+        "artifacts\\20261108T100546Z-ci-e2beee\\results.json",
+        "artifacts\\20261108T100948Z-release-package-ac32bb\\results.json",
+        "artifacts\\20261108T101211Z-release-package-3cce3d\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
@@ -933,7 +1216,13 @@
         "scripts/prepare_deploy.py",
         "tests/deployment/test_configuration.py",
         "tests/release/test_archive_safety.py",
-        "docs/adr/ADR-013-correctness-and-resource-bounds.md"
+        "docs/adr/ADR-013-correctness-and-resource-bounds.md",
+        "scripts/cloud_fullflow.py",
+        "scripts/manager_refresh.py",
+        "scripts/live_handoff.py",
+        "tests/unit/test_cloud_fullflow.py",
+        "tests/unit/test_live_handoff.py",
+        "docs/cloud-agent-local-backhaul.md"
       ],
       "change_origin": "new files in initially empty repository; shared files refined across stages",
       "version_reference": "Per-run source SHA256 and environment manifests; this review starts from Git b652cf2.",
@@ -941,6 +1230,56 @@
         "mode": "fixture",
         "status": "pass",
         "evidence": "artifacts/20261029T073040Z-ci-9bcf50"
+      },
+      "remote_host_preflight": {
+        "target": "leaf@192.168.5.23:2222",
+        "status": "blocked",
+        "ssh": "pass",
+        "qualification": "read_only_prerequisite_inventory_only",
+        "evidence": "artifacts/20261108T052033Z-remote-ssh-preflight-1fc752/results.json",
+        "not_equivalent_to": [
+          "doctor-live",
+          "live-process",
+          "live-file",
+          "live-tcp",
+          "live-ingest",
+          "live-detection"
+        ],
+        "followup": "User replaced the WSL target with cloud-120.55.119.187; old target troubleshooting stays stopped. New cloud SSH/read-only evidence: artifacts/20261108T055631Z-cloud-ssh"
+      },
+      "cloud_readonly_preflight": {
+        "status": "pass",
+        "mode": "live",
+        "environment_id": "cloud-120.55.119.187",
+        "evidence": "artifacts/20261108T055631Z-cloud-ssh/results.json",
+        "kernel_load_attach": "not_run",
+        "behavior": "not_run"
+      },
+      "vault_deployment_review": {
+        "status": "pass",
+        "mode": "fixture",
+        "evidence": "artifacts/20261108T060931Z-test-deploy-c5cadc/results.json",
+        "scope": "key provisioning/preservation and API-only secret configuration; no fresh Docker startup"
+      },
+      "supplemental_verification": {
+        "cloud_native_deployment": {
+          "mode": "live",
+          "status": "blocked",
+          "evidence": "artifacts/20261108T062417Z-cloud-deploy/capacity-status.json",
+          "scope": "Controlled native cloud run passed basic behavior/ingest/four-class detection; 11725 captured facts retained; continuous monitoring blocked at 10000-event partition limit; Agent/backhaul stopped"
+        },
+        "cloud_controlled_fullflow": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts/20261108T095451Z-live-fullflow-f171ae/results.json",
+          "scope": "Fourth controlled run passed collection, ACK drain, four-class detection, atomic handoff/release, CAS restoration, session revocation and owned-component cleanup; real-model evidence is separate."
+        },
+        "fact_preservation": {
+          "mode": "live",
+          "status": "pass",
+          "evidence": "artifacts/20261108T100343Z-fullflow-review/fact-reconciliation.json",
+          "scope": "18398 captured facts including all original 11725 preserved; 418 scoped tasks succeeded; 64MiB admission remains bounded, no rolling checkpoint/retention."
+        }
       }
     },
     {
@@ -978,7 +1317,7 @@
         "acceptance": {
           "mode": "fixture",
           "status": "blocked",
-          "evidence": "artifacts\\20261030T061550Z-acceptance-c02ab2"
+          "evidence": "artifacts\\20261108T101348Z-acceptance-f06e65"
         },
         "evidence-bundle": {
           "mode": "fixture",
@@ -1005,12 +1344,17 @@
         "artifacts\\20261030T060234Z-experiment-710cd8\\results.json",
         "artifacts\\20261030T060236Z-evaluate-da8ec3\\results.json",
         "artifacts\\20261030T061550Z-acceptance-c02ab2\\results.json",
-        "artifacts\\20261030T061822Z-evidence-bundle-a93570\\results.json"
+        "artifacts\\20261030T061822Z-evidence-bundle-a93570\\results.json",
+        "artifacts\\20261105T041438Z-acceptance-1ba58b\\results.json",
+        "artifacts\\20261108T071930Z-acceptance-7f0623\\results.json",
+        "artifacts\\20261108T073229Z-acceptance-afe3bb\\results.json",
+        "artifacts\\20261108T100757Z-acceptance-d32787\\results.json",
+        "artifacts\\20261108T101348Z-acceptance-f06e65\\results.json"
       ],
       "next_action": "complete remaining acceptance; external gates stay open",
       "blocker": {
         "code": "P0_GATES_INCOMPLETE",
-        "detail": "See actual command error in artifacts\\20261030T061550Z-acceptance-c02ab2\\stdout.log"
+        "detail": "See actual command error in artifacts\\20261108T101348Z-acceptance-f06e65\\stdout.log"
       },
       "changed_files": [
         "experiments/plans/final.yaml",
